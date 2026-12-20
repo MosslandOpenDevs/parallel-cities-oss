@@ -8,6 +8,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "build:pages": "node scripts/pages.js",
     "test": "node tests/snapshots.js && node tests/test.js && node tests/han-test.js && node tests/flow-test.js && node tests/portal-test.js && node tests/rush-test.js && node tests/street-test.js && node tests/open-city-test.js && node tests/skyline-test.js && node tests/atlas-test.js && node tests/block-test.js",
     "render": "node scripts/render.js",
     "seoul": "node scripts/capture.js && node scripts/han-film.js",

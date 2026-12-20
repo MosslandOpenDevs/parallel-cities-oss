@@ -1,0 +1,28 @@
+// Build a self-contained site. Only allow web assets tracked by the public repo.
+import {execFileSync} from "node:child_process";
+import {mkdir, readFile, writeFile, copyFile, rm} from "node:fs/promises";
+import {dirname} from "node:path";
+
+const out="output/pages";
+await rm(out,{recursive:true,force:true});
+await mkdir(out,{recursive:true});
+const tracked=execFileSync("git",["ls-files","-z"],{encoding:"utf8"}).split("\0");
+const data=new Set(["city","land","seoul","london","paris","dubai","tokyo","newyork","plurality","runoff"].map(k=>k+".json"));
+for(const file of tracked){
+  if(file.endsWith(".html")&&!file.includes("/")){
+    const page=(await readFile(file,"utf8"))
+      .replaceAll("./node_modules/three/","./vendor/three/")
+      .replaceAll('href="index.html"','href="ballot.html"');
+    await writeFile(out+"/"+(file==="index.html"?"ballot.html":file),page);
+    if(file==="earth.html")await writeFile(out+"/index.html",page);
+  }else if(data.has(file)||file==="LICENSE"||file==="NOTICE.md"||
+    (/^[a-z][a-z0-9-]*\.(js|css)$/.test(file)&&file!=="run.js")){
+    await copyFile(file,out+"/"+file);
+  }
+}
+for(const file of ["LICENSE","build/three.module.js","build/three.core.js",
+  "examples/jsm/controls/OrbitControls.js","examples/jsm/geometries/RoundedBoxGeometry.js"]){
+  const target=out+"/vendor/three/"+file;
+  await mkdir(dirname(target),{recursive:true});
+  await copyFile("node_modules/three/"+file,target);
+}

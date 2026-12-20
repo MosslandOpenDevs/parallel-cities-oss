@@ -22,7 +22,7 @@ The Shibuya previews in [docs](docs/) use [tokyo.json](tokyo.json). The scene la
 
 The Jamsil importer accepts compatible Open City files supplied by the user. No separate Open City dataset is distributed here. Obtain permission for your own input and for any images or data you intend to redistribute. A valid file format says nothing about permission.
 
-The lockfile identifies [Three.js](https://github.com/mrdoob/three.js/blob/dev/LICENSE) (MIT) and [Playwright](https://github.com/microsoft/playwright/blob/main/LICENSE) (Apache-2.0). These are installed separately. Browser and video tools are not bundled. Chromium has its own third-party notices and FFmpeg licensing depends on the build, including use of libx264.
+The lockfile identifies [Three.js](https://github.com/mrdoob/three.js/blob/dev/LICENSE) (MIT) and [Playwright](https://github.com/microsoft/playwright/blob/main/LICENSE) (Apache-2.0). The hosted demo includes the required Three.js modules and their [MIT notice](https://mosslandopendevs.github.io/parallel-cities-oss/vendor/three/LICENSE). Playwright is a development dependency. Browser and video tools are not bundled. Chromium has its own third-party notices and FFmpeg licensing depends on the build, including use of libx264.
 
 ## 한국어
 

@@ -1,12 +1,18 @@
 # Parallel Cities
 
+## [▶ Launch the live demo · 설치 없이 바로 체험하기](https://mosslandopendevs.github.io/parallel-cities-oss/)
+
+[Seoul · 한강 다리 우회](https://mosslandopendevs.github.io/parallel-cities-oss/earth.html#mini-seoul)　·　[Tokyo · 시부야의 두 세계](https://mosslandopendevs.github.io/parallel-cities-oss/earth.html#daily-tokyo)　·　[Bridge vote · 교량 투표](https://mosslandopendevs.github.io/parallel-cities-oss/ballot.html)
+
+The 3D scenes require WebGL 2. If playback is paused, select **▶ 재생**. 3D 화면은 WebGL 2를 지원하는 브라우저에서 열어 주세요.
+
 **What changes when the same city makes a different choice?**
 
 Follow one commuter across two versions of Seoul, or watch a Shibuya crossing turn into a pedestrian plaza. Parallel Cities is a Mossland project for exploring urban decisions in a browser. It pairs local maps with reproducible simulations and illustrated scenes.
 
 [한국어 안내](#한국어) · [Animated comparison](docs/crossing.gif) · [Experiment guide](GUIDE.md) · [Contributing](CONTRIBUTING.md)
 
-![Shibuya in two scenarios. Pedestrians cross at a signal on the left and gather around a concert on the right.](docs/shibuya.jpg)
+[![Shibuya in two scenarios. Pedestrians cross at a signal on the left and gather around a concert on the right.](docs/shibuya.jpg)](https://mosslandopendevs.github.io/parallel-cities-oss/earth.html#daily-tokyo)
 
 *An imagined use of the same intersection. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The preview uses English captions. The interactive controls are in Korean.*
 
