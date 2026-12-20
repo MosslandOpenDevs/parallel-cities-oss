@@ -1,0 +1,191 @@
+import { population } from "./flow-model.js";
+import { network, gate, south } from "./portal-model.js";
+import { shortest, dist } from "./han-model.js";
+
+export function prepare(nodes) {
+  const { people } = population(nodes);
+  const drivers = Array.from({ length: 2040 }, (_, i) => {
+    const p = people[i % people.length];
+    // Three staggered cohorts; rotate destinations within the same origin bank.
+    const peers = people.filter(
+      (q) => south(nodes[q.start]) === south(nodes[p.start]),
+    );
+    return {
+      ...p,
+      id: i + 1,
+      depart: p.depart * 3 + Math.floor(i / 680) * 65,
+      end: peers[(peers.indexOf(p) + Math.floor(i / 680) * 83) % peers.length]
+        .end,
+    };
+  });
+  const land = network(nodes, 0),
+    links = [];
+  nodes.forEach((p, a) =>
+    p.slice(2).forEach((b) => {
+      const k = gate(p, nodes[b]);
+      if (k >= 0)
+        links.push({ a, b, k, from: shortest(land, a), to: shortest(land, b) });
+    }),
+  );
+  return drivers.map((p) => {
+    const choices = [];
+    for (const { a, b, k, from, to } of links) {
+      if (south(nodes[p.start]) !== south(nodes[a])) continue;
+      const l = from(p.start),
+        r = to(p.end);
+      if (!Number.isFinite(l.meters + r.meters)) continue;
+      const ids = l.ids.reverse().concat(r.ids);
+      const times = [0],
+        edges = [];
+      for (let j = 1; j < ids.length; j++) {
+        const u = ids[j - 1],
+          v = ids[j];
+        times.push(times.at(-1) + (dist(nodes[u], nodes[v]) * 3.6) / p.speed);
+        edges.push(u * 100000 + v);
+      }
+      choices.push({
+        control: l.ids.length - 1,
+        k,
+        ids,
+        times,
+        edges,
+        free: times.at(-1),
+      });
+    }
+    choices.sort((a, b) => a.free - b.free);
+    return { ...p, choices };
+  });
+}
+// Events enter the queue in time order. Capacity is per directed link.
+export function simulateRush(
+  drivers,
+  closed = -1,
+  capacity = 1,
+  adaptive = true,
+) {
+  const buckets = new Map(),
+    slots = new Map(),
+    runs = [],
+    waits = [];
+  let next = 0;
+  function enqueue(e) {
+    const tick = Math.floor(e.time);
+    if (!buckets.has(tick)) buckets.set(tick, []);
+    buckets.get(tick).push(e);
+  }
+  for (const p of drivers) enqueue({ p, time: p.depart });
+  const delay = (e, t) => Math.max(0, (slots.get(e) || 0) - t);
+  while (buckets.size) {
+    const list = buckets.get(next);
+    if (!list) {
+      next++;
+      continue;
+    }
+    list.sort((a, b) => b.time - a.time || b.p.id - a.p.id);
+    const { p, time, run, j = 0 } = list.pop();
+    if (!list.length) buckets.delete(next);
+    let r = run;
+    if (!r) {
+      const choices = p.choices.filter((c) => c.k !== closed);
+      if (!choices.length) throw Error("No crossing");
+      const estimate = (c) =>
+        c.free +
+        (adaptive ? c.edges.reduce((s, e) => s + delay(e, time), 0) : 0);
+      let picked = choices[0],
+        score = estimate(picked);
+      for (const c of choices.slice(1)) {
+        const value = estimate(c);
+        if (value < score) {
+          score = value;
+          picked = c;
+        }
+      }
+      r = {
+        p,
+        path: picked,
+        rerouted: picked !== choices[0],
+        arrival: [time],
+        entry: [],
+        wait: 0,
+      };
+      runs[p.id - 1] = r;
+    }
+    const path = r.path,
+      e = path.edges[j],
+      entry = time + delay(e, time);
+    const crossing = path.ids[j],
+      exit = path.ids[j + 1];
+    const isBridge = path.control === j;
+    const headway =
+      (isBridge ? [1.1, 2.6, 1.65, 1.5][path.k] : 0.62) / capacity;
+    slots.set(e, entry + headway);
+    if (entry > time + 1e-6) {
+      r.wait += entry - time;
+      waits.push({
+        start: time,
+        end: entry,
+        e,
+        from: crossing,
+        to: exit,
+        headway,
+        bridge: isBridge ? path.k : -1,
+      });
+    }
+    r.entry.push(entry);
+    const end = entry + path.times[j + 1] - path.times[j];
+    r.arrival.push(end);
+    if (j + 1 < path.edges.length) enqueue({ p, time: end, run: r, j: j + 1 });
+    else {
+      r.finish = end;
+      r.seconds = end - p.depart;
+    }
+  }
+  const sum = (f) => runs.reduce((s, r) => s + f(r), 0);
+  const duration = Math.ceil(Math.max(...runs.map((r) => r.finish)));
+  const series = Array(duration + 1).fill(0);
+  for (const w of waits) {
+    series[Math.ceil(w.start)]++;
+    series[Math.ceil(w.end)]--;
+  }
+  for (let i = 1; i < series.length; i++) series[i] += series[i - 1];
+  return {
+    runs,
+    waits,
+    series,
+    duration,
+    mean: sum((r) => r.seconds) / runs.length,
+    wait: sum((r) => r.wait) / runs.length,
+    reroutes: sum((r) => +r.rerouted),
+  };
+}
+export function peak(result) {
+  const queues = new Map();
+  let best = { count: 0, time: 0 };
+  for (const w of result.waits) {
+    let q = queues.get(w.e);
+    if (!q) {
+      q = [];
+      queues.set(w.e, q);
+    }
+    while (q.length && q[0] <= w.start) q.shift();
+    q.push(w.end);
+    if (q.length > best.count) best = { ...w, count: q.length, time: w.start };
+  }
+  return best;
+}
+export function sample(r, t) {
+  if (t < r.p.depart || t >= r.finish) return null;
+  let lo = 0,
+    hi = r.entry.length;
+  while (hi - lo > 1) {
+    const m = (lo + hi) >> 1;
+    if (r.arrival[m] <= t) lo = m;
+    else hi = m;
+  }
+  const wait = Math.max(0, r.entry[lo] - t);
+  return {
+    j: lo,
+    wait,
+    f: wait ? 0 : (t - r.entry[lo]) / (r.arrival[lo + 1] - r.entry[lo]),
+  };
+}

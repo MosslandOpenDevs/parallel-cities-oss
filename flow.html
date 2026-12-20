@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>서울 교통 흐름 · Parallel Cities</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./node_modules/three/build/three.module.js",
+        "three/addons/": "./node_modules/three/examples/jsm/"
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="flow.css" />
+  <header>
+    <a href="index.html">◩　Parallel Cities</a
+    ><small>SEOUL　 /　 HAN RIVER</small><a href="seoul.html">서울 3D ↗</a
+    ><button id="theme">☀ 라이트</button>
+  </header>
+  <main>
+    <section>
+      <div>
+        <h1>한강, 두 도시의 출근길</h1>
+        <p id="subtitle">동일한 합성 수요로 경로를 계산하고 있습니다…</p>
+      </div>
+      <nav>
+        <button id="sky">3D 동시 이동</button><button id="flow">통행량</button
+        ><button id="live">실시간 밀도</button
+        ><button id="gain">지역별 수혜</button>
+      </nav>
+    </section>
+    <div id="pair"></div>
+    <div id="skyline" hidden></div>
+    <p id="warning" hidden></p>
+    <div id="verdict"></div>
+    <section class="legend">
+      <div id="scale"></div>
+      <span id="guide"></span
+      ><span
+        ><button id="minus" aria-label="축소">−</button
+        ><button id="center">전체 지도</button
+        ><button id="plus" aria-label="확대">＋</button></span
+      >
+    </section>
+    <section class="control">
+      <button id="play">일시정지</button><button id="peak">동시 이동</button
+      ><output id="clock"></output
+      ><input
+        type="range"
+        min="0"
+        step=".1"
+        aria-label="시뮬레이션 경과 시간"
+        id="time"
+      /><select id="rate" aria-label="재생 속도">
+        <option>5×</option>
+        <option selected>20×</option>
+        <option>40×</option>
+        <option>80×</option></select
+      ><button id="start">처음</button>
+    </section>
+    <article>
+      <section>
+        <h2>어느 지역에서 더 빨라질까요?</h2>
+        <button id="csv">지역별 CSV ↓</button>
+      </section>
+      <p>
+        기존 도로 대비 출발지별 1인 평균 절약 시간입니다. 한 행을 선택하면 두
+        지도의 같은 구역을 강조합니다.
+      </p>
+      <select aria-label="구역 필터" id="filter">
+        <option value="all">모든 구역</option>
+        <option value="left">첫 번째 도시 우세</option>
+        <option value="right">두 번째 도시 우세</option>
+        <option value="tie">차이 없음</option>
+      </select>
+      <div id="summary"></div>
+      <div id="zones"></div>
+    </article>
+    <footer>
+      <strong>모형과 한계</strong>
+      <p id="note"></p>
+      <p>
+        건물과 도로는
+        <a href="https://www.openstreetmap.org/copyright"
+          >© OpenStreetMap contributors · ODbL 1.0</a
+        >
+        자료입니다. 교량·시민·속도·출발 시각은 합성이며 실제 교통량이나 정체
+        예측이 아닙니다. 양방향 최단 거리 기준이며 신호, 혼잡, 회전 제한은
+        제외합니다.
+      </p>
+    </footer>
+  </main>
+  <script type="module" src="flow.js"></script>
+</html>

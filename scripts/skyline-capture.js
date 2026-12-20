@@ -1,0 +1,30 @@
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+import { mkdirSync } from "node:fs";
+mkdirSync("output",{recursive:true});
+const browser = await chromium.launch({args:["--enable-unsafe-swiftshader"]});
+try {
+  const p = await browser.newPage({viewport:{width:1440,height:1080}});
+  const errors=[];
+  p.on("pageerror",e=>errors.push(e.message));
+  await p.goto("http://127.0.0.1:8743/seoul.html#demand");
+  const ready = text=>p.locator("#metrics").filter({hasText:text}).waitFor({timeout:12000});
+  await ready("348대");
+  await p.click("#theme");
+  await p.screenshot({path:"output/skyline.png",fullPage:true});
+  await p.selectOption("#response","0");
+  await ready("174 → 174");
+  await p.click("#half");
+  await p.selectOption("#response","1");
+  await ready("87대");
+  await p.check("#closure");
+  await p.locator("#crossings tr").first().filter({hasText:"0 → 0"}).waitFor();
+  const download=p.waitForEvent("download");
+  await p.click("#saveDemand");
+  let raw="";
+  for await (const chunk of await (await download).createReadStream()) raw+=chunk;
+  assert.equal(JSON.parse(raw).target,87);
+  await p.setViewportSize({width:390,height:844});
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),390);
+  assert.deepEqual(errors,[]);
+} finally {await browser.close()}

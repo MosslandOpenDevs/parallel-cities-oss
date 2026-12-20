@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parallel Cities · 세계 도시 실험</title>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<style>
+*{box-sizing:border-box}
+body{--bg:#070f1e;--tile:#101e34;--fg:#ebf5ff;--sub:#a6bdd5;--mint:#51f4dd;--gold:#ffb577;margin:auto;max-width:1800px;background:var(--bg);color:var(--fg);font:15px system-ui;padding:0 3vw 35px;font-variant-numeric:tabular-nums}
+body.light{--bg:#eef4f8;--tile:white;--fg:#142944;--sub:#435875;--mint:#007365;--gold:#b24a12}
+header,nav,section,footer{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+header{padding:18px 0;border-bottom:1px solid #869db138}
+a{color:inherit}header a{text-decoration:none;font-size:20px;font-weight:800;margin-right:auto}
+button,select{border:1px solid #839cb450;border-radius:10px;background:var(--tile);color:inherit;padding:11px 15px;font:600 14px system-ui;cursor:pointer}
+button:hover,select:hover{border-color:var(--mint)}
+.active{background:var(--mint);color:var(--bg)}
+small{color:var(--mint);font-weight:700;letter-spacing:2px}
+section{justify-content:space-between;margin:22px 0 14px}
+h1{font-size:clamp(23px,3vw,48px);margin:4px 0;letter-spacing:-.05em}
+main{position:relative;height:clamp(430px,58vh,810px);border-radius:20px;overflow:hidden;background:#101b2b;color:white}
+#map,canvas{width:100%;height:100%;display:block}
+main:after{content:"";position:absolute;left:50%;inset-block:0;width:2px;background:#ffffff91;pointer-events:none}
+.card,#credit,#pin{position:absolute;background:#061426df;padding:14px 18px;border-radius:13px;pointer-events:none;top:16px;left:16px;color:#65ffe4}
+.card b{display:block;font-size:26px;line-height:1.5;color:white}
+#after{left:calc(50% + 16px);color:#ffc18a}
+#credit{top:auto;bottom:10px;font-size:11px;color:white;padding:6px 10px;pointer-events:auto}
+#pin{top:auto;left:auto;bottom:10px;right:12px;padding:8px;color:white;font-size:12px}
+footer{margin:12px 0}input{flex:1;min-width:100px;accent-color:var(--mint)}
+#stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+article{padding:16px;background:var(--tile);border-radius:14px;color:var(--sub)}
+article strong{display:block;font-size:clamp(20px,2.2vw,34px);color:var(--fg);margin-top:5px}
+#extra{color:var(--gold)}
+p{color:var(--sub);line-height:1.65}
+@media(max-width:700px){button,select{font-size:12px;padding:9px}header a{width:100%}.card{left:5px;top:8px;padding:8px;font-size:11px}#after{left:calc(50% + 5px)}.card b{font-size:18px}article{padding:9px;font-size:11px}#pin{bottom:44px}#credit{font-size:9px;left:4px}footer input{order:4;flex-basis:100%}#stats{gap:5px}}
+.shoot{padding:0;max-width:none;overflow:hidden}
+.shoot main{position:fixed;inset:0;height:100vh;border-radius:0}
+.shoot main:after,.shoot main>:not(#map),.shoot>:not(main){display:none}
+</style>
+<header><a href="index.html">◩　Parallel Cities</a>
+<button id="london">런던 · Thames</button><button id="seoul">서울 · Han</button>
+<button id="newyork">뉴욕</button><button id="tokyo">도쿄</button><button id="paris">파리</button><button id="dubai">두바이</button><button id="theme">☀ 주간</button></header>
+<section><div><small id="label">RIVER ATLAS</small><h1 id="title">도로망을 불러오는 중…</h1></div>
+<nav><select id="gate" aria-label="차단 교량"></select><button id="reset">시점 복원</button></nav></section>
+<main><div id="map"></div>
+<div class="card">● 개방<b id="left"></b><span id="s0"></span></div>
+<div class="card" id="after">● 차단<b id="right"></b><span id="s1"></span></div>
+<div id="pin">합성 통행 · 지도 위 경로</div>
+<div id="credit"><span id="source"></span><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors · ODbL</a></div>
+</main>
+<footer><button id="play">Ⅱ 정지</button><output id="clock"></output><input type="range" id="time" min="0" step="1" aria-label="출발 후 경과 초"><select id="person" aria-label="우회 거리순 통행"></select><button id="arrive">개방 시 도착 순간</button></footer>
+<div id="stats">
+<article>우회 통행<strong id="affected"></strong></article>
+<article>240건 평균 우회<strong id="mean"></strong></article>
+<article>선택한 통행의 차이<strong id="extra"></strong></article>
+</div>
+<p>두 화면을 드래그하거나 확대해 비교하세요. 흰 점은 같은 시각에 출발한 가상 통행 240건이고, 강조선은 선택한 한 사람의 경로입니다. 기본 선택은 우회 거리가 가장 긴 사례입니다. 거리가 같으면 시간이 같습니다.</p>
+<p>각 도시의 일부 도로만 사용합니다. 양방향 도로의 최단 거리를 계산하는 단순 모형으로 모든 차량은 시속 30km로 이동합니다. 차단 구간은 지도로 남겨 두고 경로에서 제외합니다. 혼잡·신호·회전 제한·일방통행과 범위 밖 경로를 생략했습니다. 실제 길 안내나 도시 간 우열 비교에 사용할 수 없습니다.</p>
+<script type="module">import(location.hash==="#dubai"?"./dubai.js":"./atlas.js")</script></html>

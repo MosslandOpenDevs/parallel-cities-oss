@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parallel Earth · 여섯 도시의 평행 세계</title>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#040e20;color:#f4fbff;--paper:#071931df;--line:#a0d8ff47;--accent:#6afce6;--gold:#ffb36a;font:15px system-ui}
+body.day{--paper:#fffaf0ed;--line:#18496440;--accent:#00685e;--gold:#b54913;color:#102d40;background:#f8f4e9}
+main,#space,iframe,#scene,#flare{position:fixed;inset:0;width:100%;height:100%;border:0}
+main{overflow:hidden}
+#space{background:radial-gradient(ellipse at center,#0b3454,#061529 55%,#020714);overflow:hidden;touch-action:none;cursor:grab}
+.day #space{background:radial-gradient(circle,#a1caca,#eee8d6 60%,#fffcf3)}
+canvas{display:block;width:100%;height:100%}
+#scene{pointer-events:none;background:linear-gradient(#031123ac,transparent 24%,transparent 75%,#031123df)}
+.day #scene{background:linear-gradient(#fff9eae3,transparent 24%,transparent 75%,#fff9eae3)}
+button,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none;pointer-events:auto}
+button{padding:10px 15px;border-radius:50px;border:1px solid var(--line);background:var(--paper);font-size:14px;font-weight:650}
+button:hover,button:focus-visible{border-color:var(--accent);color:var(--accent)}
+header,footer,#choices,#controls,#labels{display:flex;align-items:center;gap:10px}
+header,footer{position:absolute;left:4%;right:4%;top:4%;z-index:3}
+header a{margin-right:auto;letter-spacing:-.04em;font-size:21px;font-weight:750}
+footer{top:auto;bottom:2%;font-size:11px;opacity:.85;justify-content:space-between}
+#intro{position:absolute;text-align:center;top:6%;width:100%}
+h1{font-size:clamp(34px,min(4.8vw,7vh),86px);letter-spacing:-.055em;margin:0;line-height:1.02;font-weight:700}
+#intro p{margin:10px;font-size:clamp(13px,1.3vw,19px)}
+.pin{position:absolute;transform:translate(-50%,-50%);border:0;background:transparent;padding:0;width:36px;height:36px}
+.pin i{display:block;width:12px;height:12px;background:var(--accent);border:2px solid white;border-radius:50%;margin:auto;box-shadow:0 0 16px var(--accent)}
+.pin i:after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid var(--accent);animation:pulse 2.6s infinite}
+@keyframes pulse{from{transform:scale(.4)}to{transform:scale(1.6);opacity:0}}
+.pin span{position:absolute;top:42px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:2px;background:var(--paper);padding:6px 12px;border-radius:18px}
+#choices,#controls{position:absolute;bottom:7%;left:50%;transform:translateX(-50%);justify-content:center;pointer-events:auto}
+#choices button{border-radius:18px;width:clamp(145px,20vw,270px);text-align:left;padding:14px 20px;font-size:20px;backdrop-filter:blur(14px)}
+#choices small{display:block;font-size:11px;color:var(--accent);letter-spacing:2px;margin-bottom:3px}
+#choices b{float:right;color:var(--accent)}
+#controls{background:var(--paper);border:1px solid var(--line);padding:9px 12px;border-radius:25px;width:min(92%,740px)}
+input{accent-color:var(--accent);flex:1;min-width:30px}
+#controls button{white-space:nowrap}
+#chapter{position:absolute;left:5%;top:14%;background:var(--paper);padding:15px 20px;border-radius:15px;max-width:90%}
+#chapter small{letter-spacing:2px;color:var(--accent)}
+h2{font-size:clamp(20px,2.5vw,36px);letter-spacing:-.04em;margin:4px 0 0}
+#labels{position:absolute;top:14%;width:100%;justify-content:space-around}
+#labels b{padding:12px 16px;background:var(--paper);color:var(--accent);border-radius:14px;font-size:clamp(14px,2vw,26px)}
+#labels b+b{color:var(--gold)}
+#seam{position:absolute;left:50%;top:0;height:100%;width:2px;background:#d4ffff;box-shadow:0 0 24px 5px #5beeff8c}
+#flare{pointer-events:none;background:radial-gradient(circle,#e6fffc,#68e7ff84 34%,transparent 70%);opacity:0}
+#back{position:fixed;right:4%;bottom:4%;z-index:5}
+[hidden]{display:none!important}
+@media(max-width:640px){
+header a{font-size:16px}header{gap:4px}button{font-size:12px;padding:9px}
+#controls{gap:5px;flex-wrap:wrap}#controls input{order:-1;flex-basis:100%}
+#intro{top:16%}#choices{bottom:13%}#choices button{font-size:16px;padding:12px}
+footer{font-size:9px}#chapter{top:15%}#labels{top:17%}
+}
+@media(prefers-reduced-motion:reduce){.pin i:after{animation:none}}
+#mini[aria-pressed=true]{color:#122a33;background:#ffda8a}
+#focus{position:fixed;inset:0;pointer-events:none;backdrop-filter:blur(5px);mask-image:linear-gradient(black,transparent 34%,transparent 66%,black);background:linear-gradient(#fff3d733,transparent 40%,transparent 65%,#28453426)}
+#who{position:absolute;bottom:19%;left:50%;transform:translateX(-50%);text-align:center;padding:10px 18px;background:var(--paper);border-radius:16px;white-space:nowrap;font-weight:700}
+#who small{display:block;color:var(--accent);margin-bottom:4px;letter-spacing:1px}
+#labels b{box-shadow:0 4px 24px #04172b29}
+@media(max-width:640px){
+  header{flex-wrap:wrap}header a{font-size:14px}header button{font-size:11px;padding:8px}
+  #controls button{font-size:11px;padding:8px}#who{bottom:22%;font-size:12px}
+  #labels b{font-size:12px;padding:9px}
+}
+#traveler{color:inherit;font:600 13px system-ui;background:var(--paper);border:1px solid var(--line);padding:4px 8px;border-radius:10px;pointer-events:auto;margin-right:9px}
+@media(max-width:640px){#traveler{display:block;margin:4px auto;font-size:12px}#who{bottom:19%}#controls{bottom:6%}}
+#labels b small,#labels b em{display:block;font:600 14px system-ui;color:inherit;margin-top:4px}
+#labels b em{font-size:12px;opacity:.85}
+#labels b i{display:block;background:linear-gradient(to right,#ff5438 var(--level),#899aa54d var(--level));height:5px;margin-top:8px;border-radius:5px}
+#traffic{padding:4px 9px;margin-right:6px;font-size:13px}
+#traffic[aria-pressed=true]{background:var(--accent);color:#081d2e}
+.day #traffic[aria-pressed=true]{color:white}
+@media(max-width:640px){#labels b small,#labels b em{font-size:11px}#traffic,#traveler{display:inline-block;font-size:11px}#who span{display:block;margin-top:3px}#labels{top:13%}}
+#choices button{width:clamp(118px,14vw,196px);padding:11px 14px;font-size:17px}
+#choices small{letter-spacing:0}
+#choices{bottom:5.5%}
+#paris span,#tokyo span{left:32px;top:28px}
+#london span,#seoul span{top:-24px;left:0}
+.pin{width:18px;height:18px}
+#london,#seoul{transform:translate(-90%,-95%)}
+#paris,#tokyo{transform:translate(-10%,0%)}
+#space[style*="pointer-events: none"] .pin{transform:translate(-50%,-50%)}
+@media(max-width:850px){
+ #choices{display:grid;grid-template-columns:repeat(3,1fr);bottom:6%;width:94%;gap:5px}
+ #choices button{width:auto;font-size:14px;padding:8px}
+ #choices small{font-size:10px}
+ #intro{top:12%}
+ .pin span{font-size:9px;padding:4px 6px}
+}
+#choices svg{width:clamp(22px,2.8vw,40px);display:block}
+.pin svg{display:none}
+#space[inert] .pin svg{display:block;position:absolute;width:82px;bottom:25px;left:50%;transform:translateX(-50%);filter:drop-shadow(0 6px 12px #102b4255)}
+#space[inert] .pin span{top:28px}
+@media(max-width:680px){#choices svg{width:20px}}
+#air{position:fixed;inset:0;pointer-events:none}
+#season{position:absolute;top:4%;left:36%;transform:translateX(-50%);background:#142139df;color:white;font-size:12px;letter-spacing:.04em}
+@media(max-width:920px){#season{left:50%;top:9.4%;font-size:10px;padding:5px 10px;white-space:nowrap}}
+@media(max-height:540px){#season{top:auto;bottom:19%;left:15%}}
+#life{position:absolute;top:4%;left:52%;font-size:13px;background:#103941;color:#fff5cf}
+#life[aria-pressed=true]{background:#ffcf79;color:#123741}
+@media(max-width:1100px){#life{top:9.5%;left:auto;right:4%;padding:5px 9px;font-size:11px}}
+@media(max-width:550px){#season{left:39%}}
+#pair{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 49.84%,#fff9de 50%,transparent 50.16%)}
+#pair article{position:absolute;top:15%;left:25%;transform:translateX(-50%);color:white;background:#0c2738eb;border:1px solid #ffffff52;padding:9px 17px;border-radius:14px;text-align:center;white-space:nowrap;font-size:clamp(15px,1.65vw,23px);font-weight:750}
+#pair article+article{left:75%}
+#pair small{display:block;font-size:12px;color:#73f0cf;margin-bottom:3px}
+#pair article+article small{color:#ffb566}
+#pair aside{position:absolute;bottom:18%;left:50%;transform:translateX(-50%);border-radius:18px;background:#10253cec;color:#fff;padding:7px 15px;font-size:13px;white-space:nowrap}
+#pair strong{color:#ffdb48}
+@media(orientation:portrait){
+ #pair{background:linear-gradient(transparent 49.84%,#fff9de 50%,transparent 50.16%)}
+ #pair article,#pair article+article{left:4%;transform:none;top:14%;font-size:14px;padding:6px 10px;text-align:left}
+ #pair article+article{top:51%}
+ #pair small{font-size:11px}
+ #pair aside{font-size:11px;bottom:17%;padding:5px 9px}
+}
+@media(max-height:560px){#pair article{top:19%;padding:4px 10px}#pair aside{bottom:23%}}
+#mirror{padding:4px 9px;color:white;border:1px solid #ffffff66;background:#ffffff18;font-size:inherit;margin-left:5px}
+#mirror[aria-pressed=true]{color:#10253c;background:#ffdb48}
+@media(orientation:portrait){#pair aside{bottom:auto;top:50%;transform:translate(-50%,-50%)}#pair article+article{top:53%}}
+@media(min-width:921px) and (max-width:1100px){#life{top:11%;right:2%}}
+@media(max-width:550px){#life{top:9.5%;font-size:10px}}
+@media(max-width:640px){
+ #pair:not([hidden])~#controls{flex-wrap:nowrap;padding:4px 8px;bottom:5.5%}
+ #pair:not([hidden])~#controls input{order:0;flex-basis:auto}
+ #pair:not([hidden])~#controls :is(#split,#me){display:none}
+}
+</style>
+<main>
+<iframe id="city" title="도시 교량 실험" hidden></iframe>
+<div id="space">
+<button class="pin" id="newyork" aria-label="뉴욕 선택"><i></i><span>NYC</span></button>
+<button class="pin" id="paris" aria-label="파리 선택"><i></i><span>PARIS</span></button>
+<button class="pin" id="dubai" aria-label="두바이 선택"><i></i><span>DUBAI</span></button>
+<button class="pin" id="tokyo" aria-label="도쿄 선택"><i></i><span>TOKYO</span></button>
+<button class="pin" id="london" aria-label="런던 선택"><i></i><span>LONDON</span></button>
+<button class="pin" id="seoul" aria-label="서울 선택"><i></i><span>SEOUL</span></button>
+</div>
+<div id="focus" hidden></div>
+<canvas id="air" hidden></canvas>
+<div id="flare"></div>
+<div id="scene">
+<button id="life" hidden>도시의 하루</button>
+<button id="season" hidden title="가상 날씨와 기본 조명을 전환합니다"></button>
+<header><a href="index.html">◩　Parallel Cities</a><button id="home" hidden>↶ 지구로</button><button id="mini" aria-pressed="false">미니어처</button><button id="style">☀ 종이 판화</button></header>
+<div id="intro"><h1>Parallel Earth</h1><p id="introText">도시를 선택하고 두 세계의 차이를 만나보세요.</p></div>
+<div id="choices"><button id="goSeoul"><small>한강 우회</small>서울 <b>↘</b></button><button id="goLondon"><small>템스강 우회</small>런던 <b>↘</b></button><button id="goNewyork"><small>차 없는 거리</small>뉴욕 <b>↘</b></button><button id="goTokyo"><small>보행자 광장</small>도쿄 <b>↘</b></button><button id="goParis"><small>센강 다리</small>파리 <b>↘</b></button><button id="goDubai"><small>높이 제한</small>두바이 <b>↘</b></button></div>
+<div id="pair" hidden>
+<article><small></small><span></span></article><article><small></small><span></span></article>
+<aside><strong>⌄ 같은 시민</strong> · 가상 시나리오 <button id="mirror">같은 조건 보기</button></aside></div>
+<div id="seam" hidden></div>
+<div id="chapter" hidden><small id="stage"></small><h2 id="caption"></h2></div>
+<div id="labels" hidden><b></b><b></b></div>
+<div id="who" hidden><small></small><button id="traffic" title="선택한 도로의 이용 건수로 만든 신호 대기열입니다. 눌러서 정속 주행과 비교하세요." aria-pressed="true">합성 정체 ✓</button><select aria-label="시민 선택 · 우회 거리순" id="traveler"></select><span></span></div>
+<div id="controls" hidden><button id="play">Ⅱ 정지</button><input id="seek" type="range" min="0" max="25" step=".01" aria-label="비행 시점"><button id="split">분기 순간</button><button id="me">Another Me</button><button id="enter">직접 비교 ↗</button></div>
+<footer><span>Natural Earth · 합성 통행</span><a id="credits" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener"></a></footer>
+</div>
+<button id="back" hidden>↶ Parallel Earth</button>
+</main>
+<script type="module" src="earth.js"></script></html>
