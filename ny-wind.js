@@ -67,6 +67,11 @@ export function windPanel(apply,meanSeconds,duration){
         <details id="gapPriority" style="margin-top:6px">
           <summary id="gapSummary" style="cursor:pointer;color:var(--mint)"></summary>
           <div>한 구간씩 1건 보완 가정 · 4구간 이상 관측 및 연속 결측 해소 · 지연·풍속 제외</div>
+          <div id="gapTrial" style="margin:8px 0">
+            <strong id="gapBeforeAfter" role="status"></strong>
+            <div id="gapChanges"></div>
+            <button id="clearGaps" hidden>선택 해제</button>
+          </div>
           <div id="gapRank"></div>
         </details>
         <details id="windHistory" style="margin-top:6px">
@@ -170,31 +175,61 @@ export function windPanel(apply,meanSeconds,duration){
     const latest=Number(new Date(rows.at(-1)[0]));
     const earliest=Number(new Date(rows[0][0]));
     const candidates=[];
-    // Test presence only. Do not fabricate wind speeds or fill time before the first report.
+    // Evaluate each rolling window once, including when selected gaps overlap.
+    const selected=new Set();
+    const incomplete=windows.map(indices=>coverageIssues(indices.map(k=>k!==undefined)).length>0);
+    const before=incomplete.filter(flag=>!flag).length;
+    function restoredFor(filled){
+      const restored=[];
+      windows.forEach((indices,i)=>{
+        if(!incomplete[i])return;
+        const present=indices.map((k,offset)=>k!==undefined || filled.has(5-i+offset));
+        if(!coverageIssues(present).length)restored.push(stamp(latest-i*hour).slice(11,16));
+      });
+      return restored;
+    }
+    function updateTrial(){
+      const restored=restoredFor(selected);
+      $("gapBeforeAfter").textContent="자료 요건 충족 (모의) · "+before+"/6 → "+(before+restored.length)+"/6시점";
+      $("gapChanges").textContent=selected.size
+        ?"선택 "+selected.size+"구간 · 신규 충족 "+(restored.length?restored.join(", ")+" UTC":"없음")
+        :"함께 보완할 구간 선택 · 모의 비교";
+      $("clearGaps").hidden=!selected.size;
+    }
+    $("clearGaps").onclick=()=>{
+      selected.clear();
+      for(const input of $("gapRank").querySelectorAll("input"))input.checked=false;
+      updateTrial();
+    };
     last.forEach((index,j)=>{
       const end=latest-(10-j)*hour;
       if(index!==undefined || end<=earliest)return;
-      const restored=[];
-      windows.forEach((indices,i)=>{
-        const offset=j-(5-i);
-        if(offset<0 || offset>=indices.length)return;
-        const present=indices.map(k=>k!==undefined);
-        if(!coverageIssues(present).length)return;
-        present[offset]=true;
-        if(!coverageIssues(present).length)restored.push(stamp(latest-i*hour).slice(11,16));
-      });
-      candidates.push({end,restored});
+      candidates.push({j,end,restored:restoredFor(new Set([j]))});
     });
+    $("gapTrial").hidden=!candidates.length;
+    updateTrial();
     candidates.sort((a,b)=>b.restored.length-a.restored.length || b.end-a.end);
     const best=candidates[0]?.restored.length;
     $("gapSummary").textContent=!candidates.length?"관측 기록 내부 빈 구간 없음":
-      best?"결측 확인 순위 · 최대 "+best+"개 시점 개선":"결측 확인 · 한 구간 보완 시 추가 충족 없음";
-    $("gapRank").replaceChildren(...candidates.map(({end,restored})=>{
+      best?"결측 확인 순위 · 단독 보완 시 최대 "+best+"개 시점 개선":"결측 확인 · 한 구간 보완 시 추가 충족 없음";
+    $("gapRank").replaceChildren(...candidates.map(({j,end,restored})=>{
       const row=document.createElement("div");
       row.style.cssText="padding:5px 0;border-top:1px solid #8885";
       if(best && restored.length===best)row.style.color="var(--gold)";
-      row.textContent=(best && restored.length===best?"◆ ":"")+stamp(end).slice(5)+
+      const label=document.createElement("label");
+      label.style.cssText="display:flex;align-items:center;gap:6px;min-height:36px;cursor:pointer";
+      const box=document.createElement("input");
+      box.type="checkbox";
+      box.style.cssText="flex:none;min-width:18px;width:18px;height:18px";
+      box.onchange=()=>{
+        if(box.checked)selected.add(j);
+        else selected.delete(j);
+        updateTrial();
+      };
+      label.textContent=(best && restored.length===best?"◆ ":"")+stamp(end).slice(5)+
         " 종료 구간 · "+restored.length+"시점"+(restored.length?" ("+restored.join(", ")+")":"");
+      label.prepend(box);
+      row.append(label);
       return row;
     }));
   }
