@@ -185,6 +185,7 @@ try{
   assert.equal(await p.innerText("#walkVerdict"),"기준 이내");
   await p.clock.fastForward(60000);
   assert.match(await p.innerText("#walkVerdict"),/판단 유보 · 관측 3시간 이상 지연/);
+  assert.match(await p.innerText("#windTransition"),/기준 이내 → 판단 유보/);
   assert.match(await p.innerText("#windStatus"),/180분 전 .*3시간 이상 지연/);
   await p.clock.setSystemTime(new Date(now+11*60000));
   await p.evaluate(()=>document.dispatchEvent(new Event("visibilitychange")));
@@ -259,6 +260,25 @@ try{
   assert.match(await p.innerText("#walkVerdict"),/판단 유보 · 관측 1\/6/);
   await p.click("#archiveWind");
   assert.match(await p.innerText("#walkVerdict"),/^저장본 모의/);
+  await p.locator("#walkLimit").fill("22");
+  await p.click("#windTransition");
+  for(const width of [390,1280]){
+    await p.setViewportSize({width,height:844});
+    await queryReports([[0,40],[59,40],[60,0],[120,0],[180,0],[240,0],[300,0],[360,0],[420,40]]);
+    assert.match(await p.innerText("#windTransition"),/기준 이내 → 기준 초과/);
+    assert.match(await p.innerText("#priorWindow"),/6\/6 · 20분 32초/);
+    assert.match(await p.innerText("#currentWindow"),/6\/6 · 22분 49초/);
+    assert.match(await p.innerText("#windowShift"),/제외 0.00 km.h · 추가 40.00 km.h/);
+    await p.locator("#walkLimit").fill("23");
+    assert.match(await p.innerText("#windTransition"),/기준 이내 → 기준 이내/);
+    await p.locator("#walkLimit").fill("22");
+    await queryReports([[0,0],[60,0],[120,0],[180,0],[240,0],[300,0],[360,40]]);
+    assert.match(await p.innerText("#windTransition"),/기준 초과 → 기준 이내/);
+    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  }
+  await queryReports([[0,0]]);
+  assert.match(await p.innerText("#windTransition"),/자료 없음 → 판단 유보/);
+  assert.match(await p.innerText("#priorWindow"),/비교 불가/);
   assert.deepEqual(errors,[]);
   console.log("KNYC replay, reduced motion, fallback and reset passed",baseline,windy);
 }finally{await browser.close();}

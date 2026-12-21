@@ -54,6 +54,12 @@ export function windPanel(apply,meanSeconds,duration){
           <strong id="walkRange"></strong><b id="walkVerdict" style="color:var(--gold)"></b>
         </div>
         <div id="walkAssumption"></div>
+        <details id="windHistory" style="margin-top:6px">
+          <summary id="windTransition" style="cursor:pointer;color:var(--mint)"></summary>
+          <div id="priorWindow"></div>
+          <div id="currentWindow"></div>
+          <div id="windowShift"></div>
+        </details>
       </div>
       <div id="windGaps"></div>
       <div id="windSummary"></div>
@@ -104,25 +110,43 @@ export function windPanel(apply,meanSeconds,duration){
   function bucket(i){
     return 5-Math.floor((new Date(rows.at(-1)[0])-new Date(rows[i][0]))/hour);
   }
-  let hourly=[];
-  function compareMissing(){
-    if(!hourly.length)return;
-    const limit=Number($("walkLimit").value);
-    const observed=hourly.filter(i=>i!==undefined);
-    const missing=hourly.length-observed.length;
+  let hourly=[],prior=[];
+  function evaluateWindow(indices,limit,asOf){
+    const observed=indices.filter(i=>i!==undefined);
+    const missing=indices.length-observed.length;
     const total=observed.reduce((sum,i)=>sum+meanSeconds(walkingSpeed(rows[i][1])),0);
-    const scenario=kmh=>Math.round((total+missing*meanSeconds(kmh))/hourly.length);
+    const scenario=kmh=>Math.round((total+missing*meanSeconds(kmh))/indices.length);
     const low=scenario(5),high=scenario(Number(factor.value)===0?5:3);
-    $("limitMinutes").textContent=limit+"분";
-    $("walkRange").textContent=duration(low)+(low===high?"":" ~ "+duration(high));
     // Conservative scenario guardrails, independent of the selected speed coefficient.
-    const gap=hourly.some((index,j)=>j>0 && index===undefined && hourly[j-1]===undefined);
+    const gap=indices.some((index,j)=>j>0 && index===undefined && indices[j-1]===undefined);
     const reasons=[];
-    if(rows!==saved && Date.now()-rows.at(-1)[0]>=3*hour)reasons.push("관측 3시간 이상 지연");
+    if(observed.length && asOf-new Date(rows[observed.at(-1)][0])>=3*hour)reasons.push("관측 3시간 이상 지연");
     if(observed.length<4)reasons.push("관측 "+observed.length+"/6 · 최소 4구간 필요");
     if(gap)reasons.push("2구간 이상 연속 결측");
     const verdict=reasons.length?"판단 유보 · "+reasons.join(" · "):
       low>limit*60?"기준 초과":high<=limit*60?"기준 이내":"판단 유보 · 결측 가정에 따라 달라짐";
+    const range=duration(low)+(low===high?"":" ~ "+duration(high));
+    return {missing,range,verdict};
+  }
+  function compareMissing(){
+    if(!hourly.length)return;
+    const limit=Number($("walkLimit").value);
+    const latest=Number(new Date(rows.at(-1)[0]));
+    const current=evaluateWindow(hourly,limit,rows===saved?latest:Date.now());
+    const previous=evaluateWindow(prior,limit,latest-hour);
+    const {missing,range,verdict}=current;
+    $("limitMinutes").textContent=limit+"분";
+    $("walkRange").textContent=range;
+    const state=result=>result.missing===6?"자료 없음":result.verdict.split(" · ")[0];
+    $("windTransition").textContent="1시간 전과 비교 (재구성) · "+state(previous)+" → "+state(current);
+    function describe(end,result){
+      const detail=result.missing===6?"비교 불가":result.range+" · "+result.verdict;
+      return stamp(end)+" 종료 · "+(6-result.missing)+"/6 · "+detail;
+    }
+    $("priorWindow").textContent=describe(latest-hour,previous);
+    $("currentWindow").textContent=describe(latest,current);
+    const reading=i=>i===undefined?"관측 없음":rows[i][1].toFixed(2)+" km/h";
+    $("windowShift").textContent="현재 자료로 재구성 · 제외 "+reading(prior[0])+" · 추가 "+reading(hourly.at(-1));
     $("walkVerdict").textContent=(rows===saved?"저장본 모의 · ":"")+verdict;
     $("walkAssumption").textContent="6구간 균등 평균 · 구간별 마지막 관측 · "+
       (!missing?"결측 없음":"빈 "+missing+"구간은 "+(Number(factor.value)===0?"감속 없이 5 km/h":"5 또는 3 km/h 가정"));
@@ -132,6 +156,9 @@ export function windPanel(apply,meanSeconds,duration){
     const slots=Array.from({length:6},()=>[]);
     rows.forEach((_,i)=>slots[bucket(i)]?.push(i));
     hourly=slots.map(indices=>indices.at(-1));
+    // The windows share five hours. Never use a report after the prior cutoff.
+    const outgoing=rows.findLastIndex((_,i)=>bucket(i)===-1);
+    prior=[outgoing<0?undefined:outgoing,...hourly.slice(0,-1)];
     compareMissing();
     const latest=Number(new Date(rows.at(-1)[0]));
     $("windCoverage").textContent="관측 구간 "+slots.filter(s=>s.length).length+
