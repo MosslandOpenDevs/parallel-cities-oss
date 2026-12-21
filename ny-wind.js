@@ -101,13 +101,33 @@ export function windPanel(apply,meanTime){
   }
   // Only validated reports from this page stay in memory.
   let lastSuccess=null;
+  // Refresh only the age of the displayed observation, never the data or replay position.
+  let displayed=null,ageTimer;
+  function stopAge(){
+    clearTimeout(ageTimer);
+    displayed=null;
+  }
+  function updateAge(){
+    clearTimeout(ageTimer);
+    if(!displayed||document.hidden)return;
+    const {latest,prefix,quality}=displayed;
+    const age=Math.max(0,Date.now()-latest);
+    const label=prefix+" · 최신 관측 "+Math.floor(age/60000)+"분 전"+
+      (age>=3*3600000?" (3시간 이상 지연)":"")+quality;
+    if($("windStatus").textContent!==label)$("windStatus").textContent=label;
+    ageTimer=setTimeout(updateAge,60000-age%60000);
+  }
+  document.addEventListener("visibilitychange",updateAge);
+  window.addEventListener("pageshow",updateAge);
   function showReports({data,received,quality,audit},source){
-    const age=Date.now()-data.at(-1)[0];
-    load(data,source+" · 조회 "+stamp(received)+" · 최신 관측 "+Math.floor(age/60000)+"분 전"+
-      (age>=3*3600000?" (3시간 이상 지연)":"")+quality,audit);
+    const prefix=source+" · 조회 "+stamp(received);
+    load(data,prefix,audit);
+    displayed={latest:data.at(-1)[0],prefix,quality};
+    updateAge();
   }
   $("lastWind").onclick=()=>showReports(lastSuccess,"직전 성공 기록 · 재조회 아님");
   function load(data,label,audit=null){
+    stopAge();
     $("lastWind").hidden=true;
     $("windAudit").hidden=!audit;
     $("auditSummary").textContent=audit?.summary??"";
@@ -161,6 +181,7 @@ export function windPanel(apply,meanTime){
   $("queryWind").onclick=async()=>{
     stop();
     for(const b of panel.querySelectorAll("button,input"))b.disabled=true;
+    stopAge();
     $("windStatus").textContent="NWS 조회 중…";
     $("windAudit").hidden=true;
     function fallback(reason){

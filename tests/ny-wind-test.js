@@ -165,6 +165,25 @@ try{
   await p.waitForSelector("#queryWind:enabled");
   assert.match(await p.innerText("#windStatus"),/연결 실패/);
   assert.ok(await p.isHidden("#lastWind"));
+  await p.unroute(api);
+  await p.clock.install({time:new Date(now)});
+  await p.reload();
+  await p.clock.setSystemTime(new Date(now));
+  await queryReports([[178,5],[179,12]]);
+  await p.locator("#windBars button").first().click();
+  const selected=await p.innerText("#windValue");
+  const requestCount=requests;
+  assert.match(await p.innerText("#windStatus"),/179분 전/);
+  await p.clock.fastForward(60000);
+  assert.match(await p.innerText("#windStatus"),/180분 전 .*3시간 이상 지연/);
+  await p.clock.setSystemTime(new Date(now+11*60000));
+  await p.evaluate(()=>document.dispatchEvent(new Event("visibilitychange")));
+  assert.match(await p.innerText("#windStatus"),/190분 전/);
+  assert.equal(await p.innerText("#windValue"),selected);
+  await p.click("#archiveWind");
+  await p.clock.fastForward(120000);
+  assert.match(await p.innerText("#windStatus"),/^실측 저장본/);
+  assert.equal(requests,requestCount);
   assert.deepEqual(errors,[]);
   console.log("KNYC replay, reduced motion, fallback and reset passed",baseline,windy);
 }finally{await browser.close();}
