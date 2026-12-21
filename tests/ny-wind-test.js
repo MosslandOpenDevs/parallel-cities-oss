@@ -348,12 +348,15 @@ try{
   await queryReports([[0,1]]);
   assert.match(await p.innerText("#windRecovery"),/첫 유효 관측 수신.*누적 실패 1회/);
   await p.click("#riskSummary");
+  await p.click("#gapSummary");
+  assert.equal(await p.locator("#gapRank > div").count(),0);
   assert.match(await p.innerText("#riskSummary"),/비교 가능 시점 없음/);
   const series=Array.from({length:11},(_,i)=>[60*i,i>=2&&i<=7?40:0]);
   for(const width of [390,1280]){
     await p.setViewportSize({width,height:844});
     await queryReports(series);
     assert.match(await p.innerText("#riskSummary"),/최대 초과 10분 14초.*유보 0/);
+    assert.equal(await p.locator("#gapRank > div").count(),0);
     const entries=await p.locator("#riskRows > div").allTextContents();
     assert.equal(entries.length,6);
     assert.match(entries[2],/^◆ .*34분 14초/);
@@ -366,6 +369,17 @@ try{
     await queryReports(series.filter(([age])=>age!==120&&age!==180));
     assert.doesNotMatch(await p.locator("#riskRows > div").nth(2).innerText(),/^◆/);
     assert.match(await p.locator("#riskRows > div").nth(2).innerText(),/연속 결측/);
+    const rank=p.locator("#gapRank > div");
+    assert.deepEqual((await rank.allTextContents()).map(t=>t.startsWith("◆")&&t.includes("3시점")),[true,true]);
+    await queryReports(series.filter(([age])=>![120,180,240].includes(age)));
+    assert.deepEqual((await rank.allTextContents()).map(t=>t.match(/(\d+)시점/)[1]),["4","1","0"]);
+    assert.equal(await p.locator("#windBars button").count(),8);
+    const priority=await rank.first().innerText();
+    await p.locator("#windFactor").fill("0");
+    assert.equal(await rank.first().innerText(),priority);
+    await p.locator("#windFactor").fill("0.05");
+    await queryReports(series.filter(([age])=>![120,240].includes(age)));
+    assert.match(await p.innerText("#gapSummary"),/추가 충족 없음/);
     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   }
   assert.deepEqual(errors,[]);

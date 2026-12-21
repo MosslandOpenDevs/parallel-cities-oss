@@ -64,6 +64,11 @@ export function windPanel(apply,meanSeconds,duration){
           <div>현재 자료로 재구성 · 각 시점 직전 6시간 · 모의 하한 초과 폭 비교</div>
           <div id="riskRows"></div>
         </details>
+        <details id="gapPriority" style="margin-top:6px">
+          <summary id="gapSummary" style="cursor:pointer;color:var(--mint)"></summary>
+          <div>한 구간씩 1건 보완 가정 · 4구간 이상 관측 및 연속 결측 해소 · 지연·풍속 제외</div>
+          <div id="gapRank"></div>
+        </details>
         <details id="windHistory" style="margin-top:6px">
           <summary id="windTransition" style="cursor:pointer;color:var(--mint)"></summary>
           <div id="priorWindow"></div>
@@ -154,6 +159,45 @@ export function windPanel(apply,meanSeconds,duration){
       (impact===0?"약 0초":"약 "+duration(impact)+(seconds[1]>seconds[0]?" 증가":" 감소"));
     markPair(Number(slider.value));
   }
+  function coverageIssues(present){
+    const count=present.filter(Boolean).length;
+    const issues=[];
+    if(count<4)issues.push("관측 "+count+"/6 · 최소 4구간 필요");
+    if(present.some((ok,j)=>!ok && j>0 && !present[j-1]))issues.push("2구간 이상 연속 결측");
+    return issues;
+  }
+  function rankGaps(last){
+    const latest=Number(new Date(rows.at(-1)[0]));
+    const earliest=Number(new Date(rows[0][0]));
+    const candidates=[];
+    // Test presence only. Do not fabricate wind speeds or fill time before the first report.
+    last.forEach((index,j)=>{
+      const end=latest-(10-j)*hour;
+      if(index!==undefined || end<=earliest)return;
+      const restored=[];
+      windows.forEach((indices,i)=>{
+        const offset=j-(5-i);
+        if(offset<0 || offset>=indices.length)return;
+        const present=indices.map(k=>k!==undefined);
+        if(!coverageIssues(present).length)return;
+        present[offset]=true;
+        if(!coverageIssues(present).length)restored.push(stamp(latest-i*hour).slice(11,16));
+      });
+      candidates.push({end,restored});
+    });
+    candidates.sort((a,b)=>b.restored.length-a.restored.length || b.end-a.end);
+    const best=candidates[0]?.restored.length;
+    $("gapSummary").textContent=!candidates.length?"관측 기록 내부 빈 구간 없음":
+      best?"결측 확인 순위 · 최대 "+best+"개 시점 개선":"결측 확인 · 한 구간 보완 시 추가 충족 없음";
+    $("gapRank").replaceChildren(...candidates.map(({end,restored})=>{
+      const row=document.createElement("div");
+      row.style.cssText="padding:5px 0;border-top:1px solid #8885";
+      if(best && restored.length===best)row.style.color="var(--gold)";
+      row.textContent=(best && restored.length===best?"◆ ":"")+stamp(end).slice(5)+
+        " 종료 구간 · "+restored.length+"시점"+(restored.length?" ("+restored.join(", ")+")":"");
+      return row;
+    }));
+  }
   function evaluateWindow(indices,limit,asOf){
     const observed=indices.filter(i=>i!==undefined);
     const missing=indices.length-observed.length;
@@ -161,11 +205,9 @@ export function windPanel(apply,meanSeconds,duration){
     const scenario=kmh=>Math.round((total+missing*meanSeconds(kmh))/indices.length);
     const low=scenario(5),high=scenario(Number(factor.value)===0?5:3);
     // Conservative scenario guardrails, independent of the selected speed coefficient.
-    const gap=indices.some((index,j)=>j>0 && index===undefined && indices[j-1]===undefined);
     const reasons=[];
     if(observed.length && asOf-new Date(rows[observed.at(-1)][0])>=3*hour)reasons.push("관측 3시간 이상 지연");
-    if(observed.length<4)reasons.push("관측 "+observed.length+"/6 · 최소 4구간 필요");
-    if(gap)reasons.push("2구간 이상 연속 결측");
+    reasons.push(...coverageIssues(indices.map(i=>i!==undefined)));
     const verdict=reasons.length?"판단 유보 · "+reasons.join(" · "):
       low>limit*60?"기준 초과":high<=limit*60?"기준 이내":"판단 유보 · 결측 가정에 따라 달라짐";
     const range=duration(low)+(low===high?"":" ~ "+duration(high));
@@ -257,6 +299,7 @@ export function windPanel(apply,meanSeconds,duration){
     const last=history.map(indices=>indices.at(-1));
     windows=Array.from({length:6},(_,i)=>last.slice(5-i,11-i));
     [hourly,prior]=windows;
+    rankGaps(last);
     compareMissing();
     const latest=Number(new Date(rows.at(-1)[0]));
     $("windCoverage").textContent="관측 구간 "+slots.filter(s=>s.length).length+
