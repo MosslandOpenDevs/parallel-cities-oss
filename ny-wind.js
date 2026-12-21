@@ -42,6 +42,8 @@ export function windPanel(apply,meanTime){
       <div id="auditReasons"></div>
     </details>
     <div id="windTrack" hidden>
+      <div id="windCoverage" style="margin:10px 0 5px"></div>
+      <div id="windHours" style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px"></div>
       <div id="windGaps"></div>
       <div id="windSummary"></div>
       <div id="windBars"></div>
@@ -86,8 +88,39 @@ export function windPanel(apply,meanTime){
   }
   $("prevJump").onclick=()=>jump(-1);
   $("nextJump").onclick=()=>jump(1);
+  // Right-closed one-hour intervals anchored to the newest accepted observation.
+  const hour=3600000;
+  function bucket(i){
+    return 5-Math.floor((new Date(rows.at(-1)[0])-new Date(rows[i][0]))/hour);
+  }
+  function renderHours(){
+    const slots=Array.from({length:6},()=>[]);
+    rows.forEach((_,i)=>slots[bucket(i)]?.push(i));
+    const latest=Number(new Date(rows.at(-1)[0]));
+    $("windCoverage").textContent="관측 구간 "+slots.filter(s=>s.length).length+
+      "/6 · 최신 관측 기준 1시간씩 · 종료 시각 UTC";
+    $("windHours").replaceChildren(...slots.map((indices,j)=>{
+      const end=latest-(5-j)*hour;
+      const cell=document.createElement(indices.length?"button":"span");
+      cell.style.cssText="text-align:center;padding:5px 0;font-size:12px;white-space:pre-line;border-radius:8px";
+      cell.textContent=stamp(end).slice(11,16)+"\n"+(indices.length?indices.length+"건":"없음");
+      cell.title=stamp(end-hour)+" 초과 ~ "+stamp(end)+" 이하 · "+indices.length+"건";
+      if(indices.length){
+        cell.setAttribute("aria-label",cell.title+" · 마지막 관측 선택");
+        cell.onclick=()=>{stop();show(indices.at(-1));};
+      }else cell.style.border="1px dashed currentColor";
+      return cell;
+    }));
+  }
   function show(i){
     slider.value=i;
+    const active=bucket(i);
+    Array.from($("windHours").children).forEach((cell,j)=>{
+      if(cell.tagName==="BUTTON"){
+        cell.setAttribute("aria-pressed",String(j===active));
+        cell.classList.toggle("active",j===active);
+      }
+    });
     const [at,wind]=rows[i];
     $("windValue").textContent=stamp(at)+" · "+wind.toFixed(2)+" km/h";
     if(i)$("windValue").textContent+=" · 직전과 "+reports[i].interval+" 간격";
@@ -142,6 +175,7 @@ export function windPanel(apply,meanTime){
       $("windResult").textContent=apply(5);
       return;
     }
+    renderHours();
     reports=rows.map((_,i)=>compareReport(rows,i));
     $("jumpNav").hidden=!reports.some(r=>r.jump);
     const gaps=reports.filter(r=>r.gap).sort((a,b)=>b.minutes-a.minutes);

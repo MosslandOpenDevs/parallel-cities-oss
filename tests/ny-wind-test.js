@@ -12,6 +12,12 @@ try{
   await p.click("#archiveWind");
   const windy=await p.innerText("#mean");
   assert.notEqual(windy,baseline);
+  assert.match(await p.innerText("#windCoverage"),/5\/6/);
+  assert.equal(await p.locator("#windHours span").innerText(),"01:51\n없음");
+  await p.locator("#windBars button").first().click();
+  assert.equal(await p.locator('#windHours [aria-pressed="true"]').count(),0);
+  await p.locator("#windHours button").last().click();
+  assert.equal(await p.innerText("#mean"),windy);
   assert.match(await p.innerText("#windGaps"),/공백 3곳 · 최장 360분/);
   assert.equal(await p.locator("#windBars .gap").count(),3);
   assert.match(await p.innerText("#windSummary"),/급변 2건/);
@@ -210,6 +216,17 @@ try{
   }
   await queryReports([[0,3]]);
   assert.ok(await p.isHidden("#windRetry"));
+  for(const width of [390,1280]){
+    await p.setViewportSize({width,height:844});
+    await queryReports([[0,0],[1,1],[59,2],[60,3],[61,4],[120,5,"X"],[359,6],[360,7]]);
+    assert.match(await p.innerText("#windCoverage"),/3\/6/);
+    assert.equal(await p.locator("#windHours span").count(),3);
+    assert.match(await p.locator("#windHours button").last().innerText(),/3건/);
+    await p.locator("#windHours button").nth(1).click();
+    assert.match(await p.innerText("#windValue"),/3\.00 km/);
+    assert.match(await p.locator('#windHours [aria-pressed="true"]').innerText(),/2건/);
+    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  }
   assert.deepEqual(errors,[]);
   console.log("KNYC replay, reduced motion, fallback and reset passed",baseline,windy);
 }finally{await browser.close();}
