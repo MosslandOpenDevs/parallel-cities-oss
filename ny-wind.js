@@ -115,7 +115,15 @@ export function windPanel(apply,meanSeconds,duration){
     const low=scenario(5),high=scenario(Number(factor.value)===0?5:3);
     $("limitMinutes").textContent=limit+"분";
     $("walkRange").textContent=duration(low)+(low===high?"":" ~ "+duration(high));
-    $("walkVerdict").textContent=low>limit*60?"기준 초과":high<=limit*60?"기준 이내":"판단 유보 · 결측 가정에 따라 달라짐";
+    // Conservative scenario guardrails, independent of the selected speed coefficient.
+    const gap=hourly.some((index,j)=>j>0 && index===undefined && hourly[j-1]===undefined);
+    const reasons=[];
+    if(rows!==saved && Date.now()-rows.at(-1)[0]>=3*hour)reasons.push("관측 3시간 이상 지연");
+    if(observed.length<4)reasons.push("관측 "+observed.length+"/6 · 최소 4구간 필요");
+    if(gap)reasons.push("2구간 이상 연속 결측");
+    const verdict=reasons.length?"판단 유보 · "+reasons.join(" · "):
+      low>limit*60?"기준 초과":high<=limit*60?"기준 이내":"판단 유보 · 결측 가정에 따라 달라짐";
+    $("walkVerdict").textContent=(rows===saved?"저장본 모의 · ":"")+verdict;
     $("walkAssumption").textContent="6구간 균등 평균 · 구간별 마지막 관측 · "+
       (!missing?"결측 없음":"빈 "+missing+"구간은 "+(Number(factor.value)===0?"감속 없이 5 km/h":"5 또는 3 km/h 가정"));
   }
@@ -178,6 +186,11 @@ export function windPanel(apply,meanSeconds,duration){
     const label=prefix+" · 최신 관측 "+Math.floor(age/60000)+"분 전"+
       (age>=3*3600000?" (3시간 이상 지연)":"")+quality;
     if($("windStatus").textContent!==label)$("windStatus").textContent=label;
+    const delayed=age>=3*hour;
+    if(displayed.delayed!==delayed){
+      displayed.delayed=delayed;
+      compareMissing();
+    }
     ageTimer=setTimeout(updateAge,60000-age%60000);
   }
   document.addEventListener("visibilitychange",updateAge);
