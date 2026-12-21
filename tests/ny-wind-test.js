@@ -1,0 +1,88 @@
+import {chromium} from "playwright";
+import assert from "node:assert/strict";
+
+const browser=await chromium.launch({args:["--enable-unsafe-swiftshader"]});
+try{
+  const p=await browser.newPage({reducedMotion:"reduce",viewport:{width:390,height:844}});
+  const errors=[];
+  p.on("pageerror",e=>errors.push(e.message));
+  await p.goto("http://127.0.0.1:8743/atlas.html#newyork");
+  await p.waitForSelector("#windResult");
+  const baseline=await p.innerText("#mean");
+  await p.click("#archiveWind");
+  const windy=await p.innerText("#mean");
+  assert.notEqual(windy,baseline);
+  assert.match(await p.innerText("#windGaps"),/공백 3곳 · 최장 360분/);
+  assert.equal(await p.locator("#windBars .gap").count(),3);
+  assert.match(await p.innerText("#windSummary"),/급변 2건/);
+  assert.match(await p.innerText("#windChange"),/급증 · 7.56 → 16.56 km.h .*\+9.00/);
+  assert.equal(await p.locator("#windBars .gap.jump").count(),0);
+  for(const width of [1280,390]){
+    await p.setViewportSize({width,height:844});
+    await p.click("#prevJump");
+    assert.equal(await p.inputValue("#windTime"),"4");
+    assert.match(await p.innerText("#jumpDelta"),/모의 평균 도보 .* → /);
+    await p.click("#nextJump");
+    assert.equal(await p.inputValue("#windTime"),"9");
+    assert.ok((await p.innerText("#jumpDelta")).endsWith(windy));
+    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  }
+  await p.locator("#windBars .jump").first().click();
+  assert.match(await p.innerText("#windChange"),/급감 .*-7.56/);
+  await p.locator("#windBars .gap").first().click();
+  assert.match(await p.innerText("#windChange"),/공백 · 급변 판정 제외/);
+  assert.match(await p.innerText("#windValue"),/360분 간격/);
+  assert.equal(await p.innerText("#jumpDelta"),"");
+  await p.locator("#windBars button").last().click();
+  for(const [factor,expected] of [["0",baseline],["0.15","34분 14초"],["0.05",windy]]){
+    await p.locator("#windFactor").fill(factor);
+    assert.equal(await p.innerText("#mean"),expected);
+    console.log(factor,await p.innerText("#windResult"));
+  }
+  assert.equal(await p.innerText("#playWind"),"다음 관측");
+  await p.click("#playWind");
+  assert.equal(await p.innerText("#mean"),baseline);
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  if(process.argv.includes("--live")){
+    await p.click("#queryWind");
+    await p.waitForSelector("#queryWind:enabled");
+    console.log(await p.innerText("#wind"));
+    assert.match(await p.innerText("#windStatus"),/^API 실측/);
+  }
+  const api="https://api.weather.gov/**";
+  await p.route(api,route=>route.fulfill({json:{features:[{properties:{
+    timestamp:new Date(Date.now()-181*60000).toISOString(),
+    windSpeed:{value:4,qualityControl:"V",unitCode:"wmoUnit:km_h-1"}
+  }}]}}));
+  await p.click("#queryWind");
+  await p.waitForSelector("#queryWind:enabled");
+  assert.match(await p.innerText("#windStatus"),/181분 전.*3시간 이상 지연/);
+  assert.match(await p.innerText("#windGaps"),/공백 0곳/);
+  assert.ok(await p.isHidden("#jumpNav"));
+  await p.unroute(api);
+  await p.setViewportSize({width:1280,height:900});
+  const start=Date.now()-200*60000;
+  await p.route(api,route=>route.fulfill({json:{features:[[0,1],[5400,8],[10801,0]].map(([s,value])=>({
+    properties:{timestamp:new Date(start+s*1000).toISOString(),windSpeed:{value,qualityControl:"V",unitCode:"wmoUnit:km_h-1"}}
+  }))}}));
+  await p.click("#queryWind");
+  await p.waitForSelector("#queryWind:enabled");
+  assert.match(await p.innerText("#windSummary"),/급변 1건/);
+  assert.match(await p.innerText("#windValue"),/90분 1초 간격/);
+  assert.match(await p.innerText("#windChange"),/판정 제외/);
+  await p.locator("#windBars .jump").click();
+  assert.match(await p.innerText("#windChange"),/급증 .*\+7.00/);
+  await p.unroute(api);
+  await p.route(api,route=>route.abort());
+  await p.click("#queryWind");
+  await p.waitForSelector("#queryWind:enabled");
+  assert.match(await p.innerText("#windStatus"),/연결 실패.*저장본/);
+  assert.equal(await p.innerText("#mean"),windy);
+  await p.emulateMedia({reducedMotion:"no-preference"});
+  await p.click("#playWind");
+  await p.waitForFunction(()=>document.querySelector("#windTime").value==="1",null,{timeout:5000});
+  await p.click("#resetWind");
+  assert.equal(await p.innerText("#mean"),baseline);
+  assert.deepEqual(errors,[]);
+  console.log("KNYC replay, reduced motion, fallback and reset passed",baseline,windy);
+}finally{await browser.close();}

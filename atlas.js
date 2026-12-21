@@ -24,6 +24,7 @@ const wheel=key==="london"?observationWheel(view.trafficContext().scene):()=>{};
 view.compare(true);
 let night=true, trips, selected, time=0, running=!matchMedia("(prefers-reduced-motion: reduce)").matches;
 const speed=30/3.6;
+let walkRatio=6;
 const duration=seconds=>Math.floor(seconds/60)+"분 "+Math.floor(seconds%60)+"초";
 const km=m=>(m/1000).toFixed(2)+" km";
 function cameraScale(){
@@ -85,7 +86,7 @@ function select(){
   });
   for(const [a,b] of city.gates[+$("gate").value][1])
     path([data.nodes[a],data.nodes[b]],1,city.span*.007,0xff345e,1);
-  $("extra").textContent=city.walk?duration(selected.paths[0].meters*5/speed):"+"+km(selected.extra);
+  $("extra").textContent=city.walk?duration(selected.paths[0].meters*(walkRatio-1)/speed):"+"+km(selected.extra);
   $("pin").textContent="가상 통행 #"+selected.id+" · 재생 18배속 · 빨간색은 차단";
   if(city.walk)$("pin").textContent="가상 통행 #"+selected.id+" · 같은 경로";
   time=0;
@@ -98,18 +99,18 @@ function run(){
   $("affected").textContent=trips.filter(t=>t.extra>0).length+" / 240";
   $("mean").textContent=Math.round(trips.reduce((sum,t)=>sum+t.extra,0)/240)+" m";
   $("person").replaceChildren(...trips.map((t,i)=>new Option("#"+t.id+" · +"+km(t.extra),i)));
-  $("time").max=Math.ceil(Math.max(...trips.map(t=>t.paths[1].meters))/speed*(city.walk?6:1));
+  $("time").max=Math.ceil(Math.max(...trips.map(t=>t.paths[1].meters))/speed*(city.walk?walkRatio:1));
   if(city.walk){
     const average=trips.reduce((sum,t)=>sum+t.paths[0].meters,0)/trips.length;
     $("affected").textContent=duration(average/speed);
-    $("mean").textContent=duration(average*6/speed);
+    $("mean").textContent=duration(average*walkRatio/speed);
     $("person").replaceChildren(...trips.map((t,i)=>new Option("#"+t.id+" · "+km(t.paths[0].meters),i)));
   }
   select();
 }
 function paint(){
   dots.forEach(({attr,particles,marker},i)=>{
-    const meters=time*speed/(city.walk&&i?6:1);
+    const meters=time*speed/(city.walk&&i?walkRatio:1);
     let count=0;
     for(const t of trips){
       const r=t.paths[i];
@@ -162,6 +163,23 @@ $("gate").setAttribute("aria-label","실험 조건");
 view.theme(night);
 reset();
 run();
+if(city.walk&&!cinema){
+  const {windPanel}=await import("./ny-wind.js");
+  const average=trips.reduce((sum,t)=>sum+t.paths[0].meters,0)/trips.length;
+  const longest=Math.max(...trips.map(t=>t.paths[1].meters));
+  const seconds=kmh=>Math.floor(average*3.6/kmh);
+  windPanel(kmh=>{
+    walkRatio=30/kmh;
+    $("after").firstChild.data="● 도보 "+kmh.toFixed(2)+" km/h";
+    $("time").max=Math.ceil(longest*walkRatio/speed);
+    time=Math.min(time,Number($("time").max));
+    $("mean").textContent=duration(average*walkRatio/speed);
+    $("extra").textContent=duration(selected.paths[0].meters*(walkRatio-1)/speed);
+    paint();
+    return "모의 도보 "+kmh.toFixed(2)+" km/h · 평균 "+$("mean").textContent+
+      " (기본 대비 +"+duration(Math.floor(average*walkRatio/speed)-Math.floor(average*6/speed))+")";
+  },kmh=>duration(seconds(kmh)));
+}
 let last=performance.now();
 function tick(now){
   if (cinema && document.body.classList.contains("shoot")) return;

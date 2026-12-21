@@ -1,0 +1,166 @@
+// NWS Central Park observations, UTC and km/h. Missing reports are omitted.
+const endpoint="https://api.weather.gov/stations/KNYC/observations?limit=24";
+const saved=[
+  ["2026-12-20T10:51Z",0],["2026-12-20T11:51Z",0],["2026-12-20T17:51Z",14.76],
+  ["2026-12-20T20:51Z",12.96],["2026-12-20T21:51Z",5.4],["2026-12-20T22:51Z",11.16],
+  ["2026-12-20T23:51Z",12.96],["2026-12-21T00:51Z",9.36],["2026-12-21T02:51Z",7.56],
+  ["2026-12-21T03:51Z",16.56]
+];
+const stamp=t=>new Date(t).toISOString().slice(0,16).replace("T"," ")+" UTC";
+
+// Exploratory adjacent-report threshold, not an NWS warning criterion.
+const threshold=7;
+function compareReport(rows,i){
+  if(!i)return {minutes:0,reason:"첫 관측 · 비교 대상 없음"};
+  const [at,w]=rows[i], [before,prev]=rows[i-1];
+  const seconds=(new Date(at)-new Date(before))/1000;
+  const minutes=seconds/60;
+  const interval=Math.floor(minutes)+"분"+(seconds%60?" "+seconds%60+"초":"");
+  if(seconds<=0)return {minutes,interval,reason:"동일 시각 · 비교 제외"};
+  if(minutes>90)return {minutes,interval,gap:true,reason:"관측 공백 · 급변 판정 제외"};
+  const delta=Math.round(w*100)-Math.round(prev*100);
+  const jump=Math.abs(delta)>=threshold*100;
+  const sign=delta>0?"+":"";
+  const label=jump?(delta>0?"급증":"급감"):"기준 미만";
+  return {minutes,interval,jump,reason:label+" · "+prev.toFixed(2)+" → "+w.toFixed(2)+
+    " km/h ("+sign+(delta/100).toFixed(2)+" km/h)"};
+}
+
+export function windPanel(apply,meanTime){
+  const panel=document.createElement("aside");
+  panel.id="wind";
+  panel.innerHTML=`
+    <div class="wind-row"><strong>센트럴파크 · 풍속</strong>
+      <button id="queryWind">최신 관측 조회</button><button id="archiveWind">실측 저장본</button>
+      <button id="resetWind">기본 모의</button>
+      <span id="windStatus" role="status"></span>
+    </div>
+    <div id="windTrack" hidden>
+      <div id="windGaps"></div>
+      <div id="windSummary"></div>
+      <div id="windBars"></div>
+      <div id="jumpNav">
+        <button id="prevJump">‹ 이전 급변</button><button id="nextJump">다음 급변 ›</button>
+        <span id="jumpDelta" aria-live="polite"></span>
+      </div>
+      <strong id="windChange"></strong>
+      <div class="wind-row"><button id="playWind">▶ 기록 재생</button>
+        <input type="range" min="0" step="1" id="windTime" aria-label="관측 순서">
+        <output id="windValue"></output>
+      </div>
+      <label class="wind-row">가상 맞바람 감속 계수
+        <input id="windFactor" type="range" min="0" max="0.15" step="0.01" value="0.05">
+        <output for="windFactor" id="factorValue"></output>
+      </label>
+    </div>
+    <div class="wind-row"><strong id="windResult"></strong>
+      <span>모의 속도 = 5 − 풍속 × 계수 (최저 3 km/h)</span>
+      <a href="${endpoint}" rel="noreferrer">NOAA/NWS KNYC ↗</a>
+    </div>`;
+  document.querySelector("main").before(panel);
+  const $=id=>panel.querySelector("#"+id);
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+  const play=$("playWind"),slider=$("windTime"),bars=$("windBars");
+  const factor=$("windFactor");
+  let rows=[],timer,reports=[];
+  factor.oninput=()=>{stop();show(Number(slider.value));};
+  function stop(){
+    clearInterval(timer);
+    timer=null;
+    play.textContent=reduced.matches?"다음 관측":"▶ 기록 재생";
+  }
+  const walkingSpeed=wind=>Math.max(3,5-wind*Number(factor.value));
+  function jump(direction){
+    stop();
+    const current=Number(slider.value);
+    for(let step=1;step<=rows.length;step++){
+      const i=(current+step*direction+rows.length)%rows.length;
+      if(reports[i].jump){show(i);return;}
+    }
+  }
+  $("prevJump").onclick=()=>jump(-1);
+  $("nextJump").onclick=()=>jump(1);
+  function show(i){
+    slider.value=i;
+    const [at,wind]=rows[i];
+    $("windValue").textContent=stamp(at)+" · "+wind.toFixed(2)+" km/h";
+    if(i)$("windValue").textContent+=" · 직전과 "+reports[i].interval+" 간격";
+    $("windChange").textContent=reports[i].reason;
+    Array.from(bars.children).forEach((bar,j)=>bar.classList.toggle("current",j===i));
+    const speed=walkingSpeed(wind);
+    $("jumpDelta").textContent=reports[i].jump
+      ?"급변 전후 · 모의 평균 도보 "+meanTime(walkingSpeed(rows[i-1][1]))+" → "+meanTime(speed)
+      :"";
+    $("factorValue").textContent=Number(factor.value).toFixed(2)+(speed<=3?" · 최저 속도 적용":"");
+    $("windResult").textContent=apply(speed);
+  }
+  function load(data,label){
+    stop();
+    rows=data;
+    $("windStatus").textContent=label;
+    $("windTrack").hidden=!rows.length;
+    if(!rows.length){
+      factor.value="0.05";
+      $("windResult").textContent=apply(5);
+      return;
+    }
+    reports=rows.map((_,i)=>compareReport(rows,i));
+    $("jumpNav").hidden=!reports.some(r=>r.jump);
+    const gaps=reports.filter(r=>r.gap).sort((a,b)=>b.minutes-a.minutes);
+    $("windGaps").textContent="관측 순서 · 90분 초과 공백 "+gaps.length+"곳"+
+      (gaps.length?" · 최장 "+gaps[0].interval+" · 점선으로 구분":"")+" · 보간 없음";
+    $("windSummary").textContent="◆ 급변 "+reports.filter(r=>r.jump).length+
+      "건 · 실험 기준 90분 이내 풍속 차이 "+threshold+" km/h 이상";
+    slider.max=rows.length-1;
+    const max=Math.max(1,...rows.map(r=>r[1]));
+    bars.replaceChildren(...rows.map(([at,w],i)=>{
+      const bar=document.createElement("button");
+      bar.title=stamp(at)+" · "+w+" km/h";
+      if(reports[i].gap)bar.classList.add("gap");
+      if(reports[i].jump)bar.classList.add("jump");
+      bar.title+=" · "+reports[i].reason;
+      bar.setAttribute("aria-label",bar.title);
+      bar.style.height=6+34*w/max+"px";
+      bar.onclick=()=>{stop();show(i);};
+      return bar;
+    }));
+    show(rows.length-1);
+  }
+  play.onclick=()=>{
+    if(timer)return stop();
+    const next=()=>show((Number(slider.value)+1)%rows.length);
+    next();
+    if(reduced.matches||Number(slider.value)===rows.length-1)return;
+    play.textContent="Ⅱ 일시정지";
+    timer=setInterval(()=>{
+      next();
+      if(Number(slider.value)===rows.length-1)stop();
+    },1500);
+  };
+  reduced.addEventListener("change",stop);
+  slider.oninput=()=>{stop();show(Number(slider.value));};
+  $("archiveWind").onclick=()=>load(saved,"실측 저장본 · 관측 순서 (결측 제외)");
+  $("resetWind").onclick=()=>load([],"모의 · 관측 미적용");
+  $("queryWind").onclick=async()=>{
+    stop();
+    for(const b of panel.querySelectorAll("button,input"))b.disabled=true;
+    $("windStatus").textContent="NWS 조회 중…";
+    try{
+      const r=await fetch(endpoint,{referrerPolicy:"no-referrer",credentials:"omit",signal:AbortSignal.timeout(10000)});
+      if(!r.ok)throw Error();
+      const data=(await r.json()).features.map(f=>f.properties)
+        .filter(({windSpeed:w,timestamp:t})=>w?.unitCode==="wmoUnit:km_h-1"&&w.qualityControl==="V"&&
+          Number.isFinite(w.value)&&w.value>=0&&Number.isFinite(Date.parse(t))&&Date.parse(t)<=Date.now())
+        .map(p=>[Date.parse(p.timestamp),p.windSpeed.value]).sort((a,b)=>a[0]-b[0]);
+      if(!data.length)throw Error();
+      const now=Date.now(),age=now-data.at(-1)[0];
+      load(data,"API 실측 · 조회 "+stamp(now)+" · 최신 관측 "+Math.floor(age/60000)+"분 전"+
+        (age>=3*3600000?" (3시간 이상 지연)":""));
+    }catch{
+      load(saved,"연결 실패 또는 유효값 없음 · 실측 저장본 적용");
+    }finally{
+      for(const b of panel.querySelectorAll("button,input"))b.disabled=false;
+    }
+  };
+  load([],"모의 · 관측 미적용");
+}

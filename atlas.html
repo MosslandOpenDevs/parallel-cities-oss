@@ -34,6 +34,25 @@ p{color:var(--sub);line-height:1.65}
 .shoot{padding:0;max-width:none;overflow:hidden}
 .shoot main{position:fixed;inset:0;height:100vh;border-radius:0}
 .shoot main:after,.shoot main>:not(#map),.shoot>:not(main){display:none}
+#wind{background:var(--tile);padding:12px 16px;border-radius:14px;margin-bottom:12px;font-size:13px;color:var(--sub)}
+.wind-row,#windBars{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#wind button{font-size:13px;padding:7px 10px;border-radius:8px}
+#wind strong,#windValue{color:var(--mint)}
+#windResult{font-size:16px}
+#wind .wind-row:last-child{margin-top:8px}
+#windBars{height:58px;align-items:end;flex-wrap:nowrap;gap:4px;margin:0 0 8px}
+#windBars button{flex:1;border:none;padding:0;background:var(--mint);opacity:.52}
+#windBars button.gap{position:relative;margin-left:4px}
+#windBars button.gap:before{content:"";position:absolute;bottom:0;left:-5px;height:42px;border-left:2px dashed var(--gold)}
+#windGaps{margin-top:8px}
+#windSummary{color:var(--gold)}
+#windBars button.jump{position:relative;opacity:1}
+#windBars button.jump:after{content:"◆";position:absolute;bottom:100%;left:50%;transform:translateX(-50%);color:var(--gold);font-size:11px}
+#windChange{display:block;margin-bottom:6px}
+#windBars button.current,#windBars button:hover{background:var(--gold);opacity:1}
+#jumpNav:not([hidden]){display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0}
+#jumpNav button:disabled{opacity:.5;cursor:default}
+#jumpDelta{color:var(--gold)}
 </style>
 <header><a href="index.html">◩　Parallel Cities</a>
 <button id="london">런던 · Thames</button><button id="seoul">서울 · Han</button>

@@ -29,3 +29,19 @@ The lockfile identifies [Three.js](https://github.com/mrdoob/three.js/blob/dev/L
 여섯 도시의 지도는 © OpenStreetMap contributors의 자료를 변환한 ODbL 1.0 데이터베이스입니다. 위 파일에서 기계 판독 가능한 원본을 받을 수 있습니다. 지도·영상 공유 시 출처와 라이선스를 표시하고, 수정한 데이터베이스를 사용하는 경우 동일 조건 배포 및 데이터 제공 의무를 확인하세요. 지구본의 Natural Earth 육지 윤곽은 퍼블릭 도메인입니다.
 
 잠실 기본 지도는 OSM 자료로 생성했습니다. Open City는 선택적으로 파일을 불러오는 형식입니다. 별도 원본은 포함하지 않으며, 외부 파일의 사용·재배포 권한은 해당 제공처의 조건을 따릅니다.
+
+## Wind observations
+
+[NOAA National Weather Service, Central Park (KNYC)](https://api.weather.gov/stations/KNYC/observations?limit=24)
+supplies the wind speeds used by the New York panel. The snapshot in `ny-wind.js`
+contains ten UTC reports from 20–21 December 2026. The chart shows selected
+observations in km/h and skips missing values. The demo accepts only reports
+with quality code V and the expected unit. The API may delay reports or limit requests.
+
+The observations are US government public domain data under the
+[NWS use conditions](https://www.weather.gov/disclaimer) and
+[API guidance](https://www.weather.gov/documentation/services-web-api).
+The change thresholds, graphics and walking model are independent project work.
+NOAA and NWS have no role in the simulation and do not endorse it.
+
+풍속 관측값의 출처는 미국 기상청입니다. 급변 표식과 보행 시간은 프로젝트의 가상 실험 결과이며 공식 기상 경보나 예보가 아닙니다.

@@ -2,7 +2,7 @@
 
 ## [▶ Launch the live demo · 설치 없이 바로 체험하기](https://mosslandopendevs.github.io/parallel-cities-oss/)
 
-[Seoul · 한강 다리 우회](https://mosslandopendevs.github.io/parallel-cities-oss/earth.html#mini-seoul)　·　[Tokyo · 시부야의 두 세계](https://mosslandopendevs.github.io/parallel-cities-oss/earth.html#daily-tokyo)　·　[Bridge vote · 교량 투표](https://mosslandopendevs.github.io/parallel-cities-oss/ballot.html)
+[New York · 풍속과 보행 시간](https://mosslandopendevs.github.io/parallel-cities-oss/atlas.html#newyork)　·　[Seoul · 한강 다리 우회](https://mosslandopendevs.github.io/parallel-cities-oss/earth.html#mini-seoul)　·　[Tokyo · 시부야의 두 세계](https://mosslandopendevs.github.io/parallel-cities-oss/earth.html#daily-tokyo)　·　[Bridge vote · 교량 투표](https://mosslandopendevs.github.io/parallel-cities-oss/ballot.html)
 
 The 3D scenes require WebGL 2. If playback is paused, select **▶ 재생**. 3D 화면은 WebGL 2를 지원하는 브라우저에서 열어 주세요.
 
@@ -34,6 +34,18 @@ Open [Parallel Earth](http://127.0.0.1:8743/earth.html) after the local server s
 | [Tokyo · reclaim a crossing](http://127.0.0.1:8743/earth.html#daily-tokyo) | Follow the yellow marker. Select **같은 조건 보기** to match both views and **다른 선택 적용** to change B. |
 | [Jamsil · compare building layers](http://127.0.0.1:8743/seoul.html#jamsil) | Load an authorized local layer or use the bundled example. |
 | [Fictional city · change a vote](http://127.0.0.1:8743/index.html) | Compare plurality and runoff elections using the same nine ballots. |
+
+## [New York wind replay · 뉴욕 풍속 실험](https://mosslandopendevs.github.io/parallel-cities-oss/atlas.html#newyork)
+
+Choose **실측 저장본** for ten Central Park wind reports, then **다음 급변** to compare walking times before and after a change. Diamonds mark differences of at least 7 km/h within 90 minutes. Dashed lines separate longer gaps. Reports are equally spaced on screen. These thresholds are illustrative.
+
+**실측 저장본**에서 **이전 급변**과 **다음 급변**을 눌러 같은 240개 가상 통행의 평균 보행 시간을 비교하세요. 감속 계수를 0으로 바꾸면 모두 기본 속도인 5 km/h로 돌아갑니다. **최신 관측 조회**를 누르면 미국 기상청에 직접 요청하며, 연결 실패나 유효한 관측값이 없을 때는 저장본으로 전환합니다.
+
+[![Central Park wind reports and simulated walking times before and after a wind change](docs/newyork-wind.png)](https://mosslandopendevs.github.io/parallel-cities-oss/atlas.html#newyork)
+
+Only **최신 관측 조회** contacts the NWS. Failed or empty queries fall back to the snapshot. Only wind is observed. The scenario treats it as a headwind on every trip and uses `max(3, 5 − wind × coefficient)` km/h. 실제 보행 시간과 풍향은 반영하지 않습니다. [Source and terms · 관측 자료와 이용 조건](NOTICE.md#wind-observations)
+
+With the local server running, use `node tests/ny-wind-test.js` for offline checks. Add `--live` to test the public API.
 
 ## What is measured?
 
