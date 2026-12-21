@@ -135,6 +135,8 @@ try{
     await p.click("#queryWind");
     await p.waitForSelector("#queryWind:enabled");
     assert.ok((await p.innerText("#windStatus")).includes(reason));
+    if(response.status===429)assert.match(await p.innerText("#windRetry"),/서버 대기 시간 미확인/);
+    else assert.ok(await p.isHidden("#windRetry"));
     assert.ok(await p.isHidden("#windAudit"));
     assert.equal(await p.innerText("#mean"),windy);
     await p.unroute(api);
@@ -184,6 +186,30 @@ try{
   await p.clock.fastForward(120000);
   assert.match(await p.innerText("#windStatus"),/^실측 저장본/);
   assert.equal(requests,requestCount);
+  for(const [width,status] of [[390,429],[1280,503]]){
+    await p.setViewportSize({width,height:844});
+    const date=await p.evaluate(()=>new Date(Date.now()+60000).toUTCString());
+    const headers={"Retry-After":status===429?"60":date,
+      "Access-Control-Allow-Origin":"*","Access-Control-Expose-Headers":"Retry-After"};
+    await p.route(api,route=>route.fulfill({status,headers,body:""}));
+    const before=requests;
+    await p.click("#queryWind");
+    await p.waitForSelector("#windRetry");
+    assert.match(await p.innerText("#windRetry"),/재조회 가능 시각 .* UTC/);
+    assert.ok(await p.isDisabled("#queryWind"));
+    await p.click("#lastWind");
+    assert.match(await p.innerText("#windStatus"),/직전 성공 기록/);
+    await p.click("#archiveWind");
+    assert.ok(await p.isDisabled("#queryWind"));
+    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await p.clock.fastForward(61000);
+    assert.ok(await p.isEnabled("#queryWind"));
+    assert.match(await p.innerText("#windRetry"),/수동 재조회 가능/);
+    assert.equal(requests,before+1);
+    await p.unroute(api);
+  }
+  await queryReports([[0,3]]);
+  assert.ok(await p.isHidden("#windRetry"));
   assert.deepEqual(errors,[]);
   console.log("KNYC replay, reduced motion, fallback and reset passed",baseline,windy);
 }finally{await browser.close();}

@@ -34,6 +34,7 @@ export function windPanel(apply,meanTime){
       <button id="queryWind">최신 관측 조회</button><button id="archiveWind">실측 저장본</button>
       <button id="resetWind">기본 모의</button>
       <button id="lastWind" hidden>직전 성공 기록 보기</button>
+      <span id="windRetry" role="status" hidden></span>
       <span id="windStatus" role="status"></span>
     </div>
     <details id="windAudit" hidden>
@@ -178,7 +179,38 @@ export function windPanel(apply,meanTime){
   slider.oninput=()=>{stop();show(Number(slider.value));};
   $("archiveWind").onclick=()=>load(saved,"실측 저장본 · 관측 순서 (결측 제외)");
   $("resetWind").onclick=()=>load([],"모의 · 관측 미적용");
+  // Retry-After is optional and may be hidden by the API's CORS policy.
+  // Only the query button waits. No automatic requests are scheduled.
+  let retryAt=0,retryTimer;
+  function updateRetry(){
+    clearTimeout(retryTimer);
+    if(!retryAt)return;
+    const wait=retryAt-Date.now();
+    $("queryWind").disabled=wait>0;
+    if(wait<=0){
+      retryAt=0;
+      $("windRetry").textContent="서버 대기 시간 경과 · 수동 재조회 가능";
+      return;
+    }
+    const utc=new Date(Math.ceil(retryAt/1000)*1000).toISOString().slice(0,19).replace("T"," ");
+    $("windRetry").textContent="재조회 가능 시각 "+utc+" UTC";
+    retryTimer=setTimeout(updateRetry,Math.min(wait,2147483647));
+  }
+  function retryWindow(value){
+    const now=Date.now();
+    const until=/^\d+$/.test(value)?now+Number(value)*1000:
+      / GMT$/.test(value)?Date.parse(value):NaN;
+    $("windRetry").hidden=false;
+    if(!Number.isFinite(new Date(until).getTime())){
+      $("windRetry").textContent="서버 대기 시간 미확인 · 잠시 후 수동 재조회";
+      return;
+    }
+    retryAt=until>now?until:now;
+  }
+  document.addEventListener("visibilitychange",updateRetry);
+  window.addEventListener("pageshow",updateRetry);
   $("queryWind").onclick=async()=>{
+    $("windRetry").hidden=true;
     stop();
     for(const b of panel.querySelectorAll("button,input"))b.disabled=true;
     stopAge();
@@ -190,6 +222,7 @@ export function windPanel(apply,meanTime){
     }
     try{
       const r=await fetch(endpoint,{referrerPolicy:"no-referrer",credentials:"omit",signal:AbortSignal.timeout(10000)});
+      if(r.status===429||r.status===503)retryWindow(r.headers.get("Retry-After"));
       if(!r.ok)return fallback("HTTP "+r.status+(r.status===429?" 요청 한도 초과":""));
       const features=(await r.json())?.features;
       if(!Array.isArray(features))return fallback("관측 목록 형식 오류");
@@ -250,6 +283,7 @@ export function windPanel(apply,meanTime){
       fallback(error.name==="TimeoutError"?"10초 시간 초과":error.name==="SyntaxError"?"JSON 형식 오류":"네트워크 오류");
     }finally{
       for(const b of panel.querySelectorAll("button,input"))b.disabled=false;
+      updateRetry();
     }
   };
   load([],"모의 · 관측 미적용");
