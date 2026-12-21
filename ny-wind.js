@@ -33,6 +33,7 @@ export function windPanel(apply,meanTime){
     <div class="wind-row"><strong>센트럴파크 · 풍속</strong>
       <button id="queryWind">최신 관측 조회</button><button id="archiveWind">실측 저장본</button>
       <button id="resetWind">기본 모의</button>
+      <button id="lastWind" hidden>직전 성공 기록 보기</button>
       <span id="windStatus" role="status"></span>
     </div>
     <details id="windAudit" hidden>
@@ -98,7 +99,17 @@ export function windPanel(apply,meanTime){
     $("factorValue").textContent=Number(factor.value).toFixed(2)+(speed<=3?" · 최저 속도 적용":"");
     $("windResult").textContent=apply(speed);
   }
+  // Only validated reports from this page stay in memory.
+  let lastSuccess=null;
+  function showReports({data,received,quality,audit},replay){
+    const age=Date.now()-data.at(-1)[0];
+    const source=replay?"직전 성공 기록 · 재조회 아님":"API 실측";
+    load(data,source+" · 조회 "+stamp(received)+" · 최신 관측 "+Math.floor(age/60000)+"분 전"+
+      (age>=3*3600000?" (3시간 이상 지연)":"")+quality,audit);
+  }
+  $("lastWind").onclick=()=>showReports(lastSuccess,true);
   function load(data,label,audit=null){
+    $("lastWind").hidden=true;
     $("windAudit").hidden=!audit;
     $("auditSummary").textContent=audit?.summary??"";
     $("auditReasons").textContent=audit?.reason??"";
@@ -155,6 +166,7 @@ export function windPanel(apply,meanTime){
     $("windAudit").hidden=true;
     function fallback(reason){
       load(saved,"연결 실패 · "+reason+" · 실측 저장본 적용");
+      $("lastWind").hidden=!lastSuccess;
     }
     try{
       const r=await fetch(endpoint,{referrerPolicy:"no-referrer",credentials:"omit",signal:AbortSignal.timeout(10000)});
@@ -199,11 +211,11 @@ export function windPanel(apply,meanTime){
       };
       if(!data.length){
         load(saved,"유효 관측 없음"+quality+" · 실측 저장본 적용",audit);
+        $("lastWind").hidden=!lastSuccess;
         return;
       }
-      const age=now-data.at(-1)[0];
-      load(data,"API 실측 · 조회 "+stamp(now)+" · 최신 관측 "+Math.floor(age/60000)+"분 전"+
-        (age>=3*3600000?" (3시간 이상 지연)":"")+quality,audit);
+      lastSuccess={data,received:now,quality,audit};
+      showReports(lastSuccess,false);
     }catch(error){
       fallback(error.name==="TimeoutError"?"10초 시간 초과":error.name==="SyntaxError"?"JSON 형식 오류":"네트워크 오류");
     }finally{

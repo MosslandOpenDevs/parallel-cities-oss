@@ -73,9 +73,14 @@ try{
     assert.match(await p.innerText("#windSummary"),/급변 0건/);
     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   }
+  const priorAudit=await p.innerText("#auditSummary");
   await queryReports([[0,1],[0,10]]);
   assert.match(await p.innerText("#windStatus"),/유효 관측 없음.*불일치 1개 시각 제외.*저장본/);
   assert.equal(await p.innerText("#mean"),windy);
+  await p.click("#lastWind");
+  assert.equal(await p.innerText("#auditSummary"),priorAudit);
+  assert.equal(await p.locator("#windBars button").count(),2);
+  assert.equal(await p.innerText("#mean"),baseline);
   await p.setViewportSize({width:390,height:844});
   await p.route(api,route=>route.fulfill({json:{features:[{properties:{
     timestamp:new Date(Date.now()-181*60000).toISOString(),
@@ -120,11 +125,27 @@ try{
   await p.waitForSelector("#queryWind:enabled");
   assert.match(await p.innerText("#windStatus"),/연결 실패.*저장본/);
   assert.equal(await p.innerText("#mean"),windy);
+  await p.setViewportSize({width:390,height:844});
+  let requests=0;
+  p.on("request",r=>{if(r.url().startsWith("https://api.weather.gov/"))requests++;});
+  await p.clock.setFixedTime(new Date(Date.now()+4*3600000));
+  await p.click("#lastWind");
+  assert.match(await p.innerText("#windStatus"),/직전 성공 기록 · 재조회 아님.*3시간 이상 지연/);
+  assert.match(await p.innerText("#auditSummary"),/수신 3건 → 채택 1건/);
+  assert.equal(await p.innerText("#mean"),baseline);
+  assert.equal(requests,0);
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await p.click("#archiveWind");
   await p.emulateMedia({reducedMotion:"no-preference"});
   await p.click("#playWind");
   await p.waitForFunction(()=>document.querySelector("#windTime").value==="1",null,{timeout:5000});
   await p.click("#resetWind");
   assert.equal(await p.innerText("#mean"),baseline);
+  await p.reload();
+  await p.click("#queryWind");
+  await p.waitForSelector("#queryWind:enabled");
+  assert.match(await p.innerText("#windStatus"),/연결 실패/);
+  assert.ok(await p.isHidden("#lastWind"));
   assert.deepEqual(errors,[]);
   console.log("KNYC replay, reduced motion, fallback and reset passed",baseline,windy);
 }finally{await browser.close();}
