@@ -347,6 +347,27 @@ try{
   await queryReports([]);
   await queryReports([[0,1]]);
   assert.match(await p.innerText("#windRecovery"),/첫 유효 관측 수신.*누적 실패 1회/);
+  await p.click("#riskSummary");
+  assert.match(await p.innerText("#riskSummary"),/비교 가능 시점 없음/);
+  const series=Array.from({length:11},(_,i)=>[60*i,i>=2&&i<=7?40:0]);
+  for(const width of [390,1280]){
+    await p.setViewportSize({width,height:844});
+    await queryReports(series);
+    assert.match(await p.innerText("#riskSummary"),/최대 초과 10분 14초.*유보 0/);
+    const entries=await p.locator("#riskRows > div").allTextContents();
+    assert.equal(entries.length,6);
+    assert.match(entries[2],/^◆ .*34분 14초/);
+    assert.equal(entries.filter(t=>t.startsWith("◆")).length,1);
+    await p.locator("#walkLimit").fill("35");
+    assert.match(await p.innerText("#riskSummary"),/초과 없음/);
+    await p.locator("#walkLimit").fill("24");
+    await queryReports(series.map(([age])=>[age,40]));
+    assert.match(await p.innerText("#riskSummary"),/외 5곳/);
+    await queryReports(series.filter(([age])=>age!==120&&age!==180));
+    assert.doesNotMatch(await p.locator("#riskRows > div").nth(2).innerText(),/^◆/);
+    assert.match(await p.locator("#riskRows > div").nth(2).innerText(),/연속 결측/);
+    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  }
   assert.deepEqual(errors,[]);
   console.log("KNYC replay, reduced motion, fallback and reset passed",baseline,windy);
 }finally{await browser.close();}

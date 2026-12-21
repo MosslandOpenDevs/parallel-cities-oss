@@ -59,6 +59,11 @@ export function windPanel(apply,meanSeconds,duration){
           <span id="walkMargin"></span>
           <button id="tryLimit" hidden></button>
         </div>
+        <details id="riskHistory" style="margin-top:6px">
+          <summary id="riskSummary" style="cursor:pointer;color:var(--mint)"></summary>
+          <div>현재 자료로 재구성 · 각 시점 직전 6시간 · 모의 하한 초과 폭 비교</div>
+          <div id="riskRows"></div>
+        </details>
         <details id="windHistory" style="margin-top:6px">
           <summary id="windTransition" style="cursor:pointer;color:var(--mint)"></summary>
           <div id="priorWindow"></div>
@@ -122,7 +127,7 @@ export function windPanel(apply,meanSeconds,duration){
   function bucket(i){
     return 5-Math.floor((new Date(rows.at(-1)[0])-new Date(rows[i][0]))/hour);
   }
-  let hourly=[],prior=[];
+  let hourly=[],prior=[],windows=[];
   const pairButtons=[$("shiftOut"),$("shiftIn")];
   function markPair(i){
     pairButtons.forEach((button,j)=>{
@@ -164,7 +169,7 @@ export function windPanel(apply,meanSeconds,duration){
     const verdict=reasons.length?"판단 유보 · "+reasons.join(" · "):
       low>limit*60?"기준 초과":high<=limit*60?"기준 이내":"판단 유보 · 결측 가정에 따라 달라짐";
     const range=duration(low)+(low===high?"":" ~ "+duration(high));
-    return {missing,range,verdict,high,insufficient:reasons.length>0};
+    return {missing,range,verdict,low,high,insufficient:reasons.length>0};
   }
   let originalLimit=null;
   function endTrial(){
@@ -191,6 +196,28 @@ export function windPanel(apply,meanSeconds,duration){
       compareMissing();
     };
   }
+  function renderRisk(latest,limit,current,previous){
+    const results=windows.map((indices,i)=>i===0?current:i===1?previous:
+      evaluateWindow(indices,limit,latest-i*hour));
+    const excess=results.map(r=>r.insufficient?0:Math.max(0,r.low-limit*60));
+    const peak=Math.max(...excess);
+    const deferred=results.filter(r=>r.insufficient || (r.low<=limit*60 && r.high>limit*60)).length;
+    const winners=peak?excess.flatMap((x,i)=>x===peak?[i]:[]):[];
+    const headline=peak?"최대 초과 "+duration(peak)+" · "+stamp(latest-winners[0]*hour).slice(11)+
+      (winners.length>1?" 외 "+(winners.length-1)+"곳":""):
+      deferred===results.length?"비교 가능 시점 없음":"모의 하한 초과 없음";
+    $("riskSummary").textContent="6시점 · "+headline+" · 유보 "+deferred;
+    $("riskRows").replaceChildren(...results.map((r,i)=>{
+      const row=document.createElement("div");
+      row.style.cssText="padding:6px 0;border-top:1px solid #8885";
+      const winner=winners.includes(i);
+      if(winner)row.style.color="var(--gold)";
+      const time=stamp(latest-i*hour).slice(5);
+      const value=r.missing===6?"자료 없음":r.range+" · "+r.verdict;
+      row.textContent=(winner?"◆ ":"")+time+" · "+(6-r.missing)+"/6 · "+value;
+      return row;
+    }));
+  }
   function compareMissing(){
     if(!hourly.length)return;
     const limit=Number($("walkLimit").value);
@@ -202,6 +229,7 @@ export function windPanel(apply,meanSeconds,duration){
     }
     renderMargin(current,limit);
     const previous=evaluateWindow(prior,limit,latest-hour);
+    renderRisk(latest,limit,current,previous);
     const {missing,range,verdict}=current;
     $("limitMinutes").textContent=limit+"분";
     $("walkRange").textContent=range;
@@ -222,12 +250,13 @@ export function windPanel(apply,meanSeconds,duration){
   }
   $("walkLimit").oninput=()=>{originalLimit=null;compareMissing();};
   function renderHours(){
-    const slots=Array.from({length:6},()=>[]);
-    rows.forEach((_,i)=>slots[bucket(i)]?.push(i));
-    hourly=slots.map(indices=>indices.at(-1));
-    // The windows share five hours. Never use a report after the prior cutoff.
-    const outgoing=rows.findLastIndex((_,i)=>bucket(i)===-1);
-    prior=[outgoing<0?undefined:outgoing,...hourly.slice(0,-1)];
+    // Eleven hourly slots cover six overlapping windows without future reports.
+    const history=Array.from({length:11},()=>[]);
+    rows.forEach((_,i)=>history[bucket(i)+5]?.push(i));
+    const slots=history.slice(5);
+    const last=history.map(indices=>indices.at(-1));
+    windows=Array.from({length:6},(_,i)=>last.slice(5-i,11-i));
+    [hourly,prior]=windows;
     compareMissing();
     const latest=Number(new Date(rows.at(-1)[0]));
     $("windCoverage").textContent="관측 구간 "+slots.filter(s=>s.length).length+
