@@ -221,12 +221,30 @@ try{
     await queryReports([[0,0],[1,1],[59,2],[60,3],[61,4],[120,5,"X"],[359,6],[360,7]]);
     assert.match(await p.innerText("#windCoverage"),/3\/6/);
     assert.equal(await p.locator("#windHours span").count(),3);
+    assert.match(await p.innerText("#walkVerdict"),/판단 유보/);
+    const original=await p.innerText("#walkRange");
+    await p.locator("#walkLimit").fill("20");
+    assert.equal(await p.innerText("#walkVerdict"),"기준 초과");
+    await p.locator("#walkLimit").fill("35");
+    assert.equal(await p.innerText("#walkVerdict"),"기준 이내");
+    await p.locator("#walkLimit").fill("24");
+    await p.locator("#windFactor").fill("0");
+    assert.equal(await p.innerText("#walkRange"),baseline);
+    await p.locator("#windFactor").fill("0.05");
+    assert.equal(await p.innerText("#walkRange"),original);
     assert.match(await p.locator("#windHours button").last().innerText(),/3건/);
     await p.locator("#windHours button").nth(1).click();
     assert.match(await p.innerText("#windValue"),/3\.00 km/);
     assert.match(await p.locator('#windHours [aria-pressed="true"]').innerText(),/2건/);
     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   }
+  await queryReports([[0,0],[1,45],[60,0],[120,0],[180,0],[240,0],[300,0]]);
+  assert.equal(await p.innerText("#walkRange"),baseline);
+  assert.match(await p.innerText("#walkAssumption"),/결측 없음/);
+  await queryReports([[0,0],[60,0],[120,0],[180,0],[240,0],[300,0,"X"]]);
+  assert.equal(await p.innerText("#walkRange"),"20분 32초 ~ 22분 49초");
+  await p.locator("#walkLimit").fill("22");
+  assert.match(await p.innerText("#walkVerdict"),/판단 유보/);
   assert.deepEqual(errors,[]);
   console.log("KNYC replay, reduced motion, fallback and reset passed",baseline,windy);
 }finally{await browser.close();}

@@ -178,7 +178,7 @@ if(city.walk&&!cinema){
     paint();
     return "모의 도보 "+kmh.toFixed(2)+" km/h · 평균 "+$("mean").textContent+
       " (기본 대비 +"+duration(Math.floor(average*walkRatio/speed)-Math.floor(average*6/speed))+")";
-  },kmh=>duration(seconds(kmh)));
+  },seconds,duration);
 }
 let last=performance.now();
 function tick(now){

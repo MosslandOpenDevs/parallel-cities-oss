@@ -26,7 +26,8 @@ function compareReport(rows,i){
     " km/h ("+sign+(delta/100).toFixed(2)+" km/h)"};
 }
 
-export function windPanel(apply,meanTime){
+export function windPanel(apply,meanSeconds,duration){
+  const meanTime=kmh=>duration(meanSeconds(kmh));
   const panel=document.createElement("aside");
   panel.id="wind";
   panel.innerHTML=`
@@ -44,6 +45,16 @@ export function windPanel(apply,meanTime){
     <div id="windTrack" hidden>
       <div id="windCoverage" style="margin:10px 0 5px"></div>
       <div id="windHours" style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px"></div>
+      <div style="border-left:3px solid var(--mint);padding:5px 10px;margin:10px 0">
+        <label class="wind-row">모의 평균 도보 기준
+          <input type="range" min="20" max="35" value="24" id="walkLimit" step="1">
+          <output id="limitMinutes" for="walkLimit"></output>
+        </label>
+        <div class="wind-row" role="status">
+          <strong id="walkRange"></strong><b id="walkVerdict" style="color:var(--gold)"></b>
+        </div>
+        <div id="walkAssumption"></div>
+      </div>
       <div id="windGaps"></div>
       <div id="windSummary"></div>
       <div id="windBars"></div>
@@ -71,7 +82,7 @@ export function windPanel(apply,meanTime){
   const play=$("playWind"),slider=$("windTime"),bars=$("windBars");
   const factor=$("windFactor");
   let rows=[],timer,reports=[];
-  factor.oninput=()=>{stop();show(Number(slider.value));};
+  factor.oninput=()=>{stop();show(Number(slider.value));compareMissing();};
   function stop(){
     clearInterval(timer);
     timer=null;
@@ -93,9 +104,27 @@ export function windPanel(apply,meanTime){
   function bucket(i){
     return 5-Math.floor((new Date(rows.at(-1)[0])-new Date(rows[i][0]))/hour);
   }
+  let hourly=[];
+  function compareMissing(){
+    if(!hourly.length)return;
+    const limit=Number($("walkLimit").value);
+    const observed=hourly.filter(i=>i!==undefined);
+    const missing=hourly.length-observed.length;
+    const total=observed.reduce((sum,i)=>sum+meanSeconds(walkingSpeed(rows[i][1])),0);
+    const scenario=kmh=>Math.round((total+missing*meanSeconds(kmh))/hourly.length);
+    const low=scenario(5),high=scenario(Number(factor.value)===0?5:3);
+    $("limitMinutes").textContent=limit+"분";
+    $("walkRange").textContent=duration(low)+(low===high?"":" ~ "+duration(high));
+    $("walkVerdict").textContent=low>limit*60?"기준 초과":high<=limit*60?"기준 이내":"판단 유보 · 결측 가정에 따라 달라짐";
+    $("walkAssumption").textContent="6구간 균등 평균 · 구간별 마지막 관측 · "+
+      (!missing?"결측 없음":"빈 "+missing+"구간은 "+(Number(factor.value)===0?"감속 없이 5 km/h":"5 또는 3 km/h 가정"));
+  }
+  $("walkLimit").oninput=compareMissing;
   function renderHours(){
     const slots=Array.from({length:6},()=>[]);
     rows.forEach((_,i)=>slots[bucket(i)]?.push(i));
+    hourly=slots.map(indices=>indices.at(-1));
+    compareMissing();
     const latest=Number(new Date(rows.at(-1)[0]));
     $("windCoverage").textContent="관측 구간 "+slots.filter(s=>s.length).length+
       "/6 · 최신 관측 기준 1시간씩 · 종료 시각 UTC";
