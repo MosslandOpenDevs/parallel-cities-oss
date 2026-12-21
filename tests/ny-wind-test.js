@@ -183,7 +183,10 @@ try{
   const requestCount=requests;
   assert.match(await p.innerText("#windStatus"),/179분 전/);
   assert.equal(await p.innerText("#walkVerdict"),"기준 이내");
+  await p.click("#tryLimit");
   await p.clock.fastForward(60000);
+  assert.ok(await p.isHidden("#tryLimit"));
+  assert.equal(await p.inputValue("#walkLimit"),"24");
   assert.match(await p.innerText("#walkVerdict"),/판단 유보 · 관측 3시간 이상 지연/);
   assert.match(await p.innerText("#windTransition"),/기준 이내 → 판단 유보/);
   assert.match(await p.innerText("#windStatus"),/180분 전 .*3시간 이상 지연/);
@@ -249,8 +252,28 @@ try{
   assert.equal(await p.innerText("#walkRange"),"20분 32초 ~ 22분 49초");
   await p.locator("#walkLimit").fill("22");
   assert.match(await p.innerText("#walkVerdict"),/판단 유보/);
+  for(const width of [390,1280]){
+    await p.setViewportSize({width,height:844});
+    assert.match(await p.innerText("#walkMargin"),/49초 부족 · 최소 23분/);
+    await p.click("#tryLimit");
+    assert.equal(await p.inputValue("#walkLimit"),"23");
+    assert.match(await p.innerText("#walkMargin"),/11초 여유/);
+    assert.equal(await p.innerText("#walkVerdict"),"기준 이내");
+    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await p.click("#tryLimit");
+    assert.equal(await p.inputValue("#walkLimit"),"22");
+    assert.match(await p.innerText("#walkVerdict"),/판단 유보/);
+  }
+  await p.click("#tryLimit");
+  await p.locator("#windFactor").fill("0");
+  assert.equal(await p.inputValue("#walkLimit"),"22");
+  await p.locator("#windFactor").fill("0.05");
   await p.locator("#walkLimit").fill("35");
+  await p.click("#tryLimit");
   await queryReports([[0,0],[60,0],[240,0],[300,0]]);
+  assert.equal(await p.inputValue("#walkLimit"),"35");
+  assert.ok(await p.isHidden("#tryLimit"));
+  assert.match(await p.innerText("#walkMargin"),/관측 상태/);
   assert.equal(await p.innerText("#walkVerdict"),"판단 유보 · 2구간 이상 연속 결측");
   await queryReports([[0,0],[60,0],[180,0],[300,0]]);
   assert.equal(await p.innerText("#walkVerdict"),"기준 이내");

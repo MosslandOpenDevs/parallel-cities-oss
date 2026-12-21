@@ -54,6 +54,10 @@ export function windPanel(apply,meanSeconds,duration){
           <strong id="walkRange"></strong><b id="walkVerdict" style="color:var(--gold)"></b>
         </div>
         <div id="walkAssumption"></div>
+        <div class="wind-row" style="margin-top:6px">
+          <span id="walkMargin"></span>
+          <button id="tryLimit" hidden></button>
+        </div>
         <details id="windHistory" style="margin-top:6px">
           <summary id="windTransition" style="cursor:pointer;color:var(--mint)"></summary>
           <div id="priorWindow"></div>
@@ -95,7 +99,7 @@ export function windPanel(apply,meanSeconds,duration){
   const play=$("playWind"),slider=$("windTime"),bars=$("windBars");
   const factor=$("windFactor");
   let rows=[],timer,reports=[];
-  factor.oninput=()=>{stop();show(Number(slider.value));compareMissing();};
+  factor.oninput=()=>{endTrial();stop();show(Number(slider.value));compareMissing();};
   function stop(){
     clearInterval(timer);
     timer=null;
@@ -159,13 +163,43 @@ export function windPanel(apply,meanSeconds,duration){
     const verdict=reasons.length?"판단 유보 · "+reasons.join(" · "):
       low>limit*60?"기준 초과":high<=limit*60?"기준 이내":"판단 유보 · 결측 가정에 따라 달라짐";
     const range=duration(low)+(low===high?"":" ~ "+duration(high));
-    return {missing,range,verdict};
+    return {missing,range,verdict,high,insufficient:reasons.length>0};
+  }
+  let originalLimit=null;
+  function endTrial(){
+    if(originalLimit!==null)$("walkLimit").value=originalLimit;
+    originalLimit=null;
+  }
+  function renderMargin(current,limit){
+    const button=$("tryLimit"),margin=$("walkMargin");
+    const minimum=Math.ceil(current.high/60);
+    button.hidden=current.insufficient || (originalLimit===null && minimum===limit);
+    if(current.insufficient){
+      margin.textContent="기준 조정 전 관측 상태를 확인하세요.";
+      return;
+    }
+    const seconds=limit*60-current.high;
+    margin.textContent="모의 상한 대비 "+duration(Math.abs(seconds))+(seconds<0?" 부족":" 여유")+
+      " · 최소 "+minimum+"분 (분 단위)";
+    button.textContent=originalLimit===null?minimum+"분 기준 시험":originalLimit+"분으로 복원";
+    button.onclick=()=>{
+      if(originalLimit===null){
+        originalLimit=limit;
+        $("walkLimit").value=minimum;
+      }else endTrial();
+      compareMissing();
+    };
   }
   function compareMissing(){
     if(!hourly.length)return;
     const limit=Number($("walkLimit").value);
     const latest=Number(new Date(rows.at(-1)[0]));
     const current=evaluateWindow(hourly,limit,rows===saved?latest:Date.now());
+    if(current.insufficient && originalLimit!==null){
+      endTrial();
+      return compareMissing();
+    }
+    renderMargin(current,limit);
     const previous=evaluateWindow(prior,limit,latest-hour);
     const {missing,range,verdict}=current;
     $("limitMinutes").textContent=limit+"분";
@@ -185,7 +219,7 @@ export function windPanel(apply,meanSeconds,duration){
     $("walkAssumption").textContent="6구간 균등 평균 · 구간별 마지막 관측 · "+
       (!missing?"결측 없음":"빈 "+missing+"구간은 "+(Number(factor.value)===0?"감속 없이 5 km/h":"5 또는 3 km/h 가정"));
   }
-  $("walkLimit").oninput=compareMissing;
+  $("walkLimit").oninput=()=>{originalLimit=null;compareMissing();};
   function renderHours(){
     const slots=Array.from({length:6},()=>[]);
     rows.forEach((_,i)=>slots[bucket(i)]?.push(i));
@@ -265,6 +299,7 @@ export function windPanel(apply,meanSeconds,duration){
   }
   $("lastWind").onclick=()=>showReports(lastSuccess,"직전 성공 기록 · 재조회 아님");
   function load(data,label,audit=null){
+    endTrial();
     stopAge();
     $("lastWind").hidden=true;
     $("windAudit").hidden=!audit;
