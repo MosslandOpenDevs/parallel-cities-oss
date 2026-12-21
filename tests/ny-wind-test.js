@@ -49,10 +49,11 @@ try{
     console.log(await p.innerText("#wind"));
     assert.match(await p.innerText("#windStatus"),/^API 실측/);
   }
+  if(process.argv.includes("--live"))await p.reload();
   const api="https://api.weather.gov/**";
   const reports=[[0,0],[0,0],[60,16],[60,3],[120,11],[120,99,"X"],[180,2],[180,18]];
+  const now=Date.now();
   async function queryReports(rows){
-    const now=Date.now();
     await p.route(api,route=>route.fulfill({json:{features:rows.map(([age,value,qualityControl="V"])=>({
       properties:{timestamp:new Date(now-(age+1)*60000).toISOString(),
         windSpeed:{value,qualityControl,unitCode:"wmoUnit:km_h-1"}}
@@ -73,6 +74,22 @@ try{
     assert.match(await p.innerText("#windSummary"),/급변 0건/);
     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   }
+  for(const width of [390,1280]){
+    await p.setViewportSize({width,height:844});
+    const accepted=await p.innerText("#windValue");
+    await queryReports([[120,26],[0,15,"X"]]);
+    assert.match(await p.innerText("#windStatus"),/더 최근 기록 유지/);
+    assert.equal(await p.innerText("#windValue"),accepted);
+    assert.equal(await p.innerText("#mean"),baseline);
+    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  }
+  await queryReports([[0,8]]);
+  assert.match(await p.innerText("#windStatus"),/같은 시각 풍속 변경 0.00 → 8.00/);
+  assert.notEqual(await p.innerText("#mean"),baseline);
+  await queryReports(reports);
+  assert.match(await p.innerText("#windStatus"),/같은 시각 풍속 변경 8.00 → 0.00/);
+  await queryReports([[60,22]]);
+  assert.match(await p.innerText("#windStatus"),/더 최근 기록 유지/);
   const priorAudit=await p.innerText("#auditSummary");
   await queryReports([[0,1],[0,10]]);
   assert.match(await p.innerText("#windStatus"),/유효 관측 없음.*불일치 1개 시각 제외.*저장본/);
@@ -81,6 +98,7 @@ try{
   assert.equal(await p.innerText("#auditSummary"),priorAudit);
   assert.equal(await p.locator("#windBars button").count(),2);
   assert.equal(await p.innerText("#mean"),baseline);
+  await p.reload();
   await p.setViewportSize({width:390,height:844});
   await p.route(api,route=>route.fulfill({json:{features:[{properties:{
     timestamp:new Date(Date.now()-181*60000).toISOString(),
@@ -106,6 +124,7 @@ try{
   assert.match(await p.innerText("#windChange"),/급증 .*\+7.00/);
   await p.unroute(api);
   await queryReports([[-10,null,"X"],[10,null,"X"],[15,0]]);
+  await p.locator("#windAudit").evaluate(el=>el.open=true);
   assert.match(await p.innerText("#auditReasons"),/미래 시각 1건 · 풍속 누락·오류 1건$/);
   for(const [response,reason] of [
     [{status:429,body:"private detail"},"HTTP 429"],

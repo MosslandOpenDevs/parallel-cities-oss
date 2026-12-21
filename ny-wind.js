@@ -101,13 +101,12 @@ export function windPanel(apply,meanTime){
   }
   // Only validated reports from this page stay in memory.
   let lastSuccess=null;
-  function showReports({data,received,quality,audit},replay){
+  function showReports({data,received,quality,audit},source){
     const age=Date.now()-data.at(-1)[0];
-    const source=replay?"직전 성공 기록 · 재조회 아님":"API 실측";
     load(data,source+" · 조회 "+stamp(received)+" · 최신 관측 "+Math.floor(age/60000)+"분 전"+
       (age>=3*3600000?" (3시간 이상 지연)":"")+quality,audit);
   }
-  $("lastWind").onclick=()=>showReports(lastSuccess,true);
+  $("lastWind").onclick=()=>showReports(lastSuccess,"직전 성공 기록 · 재조회 아님");
   function load(data,label,audit=null){
     $("lastWind").hidden=true;
     $("windAudit").hidden=!audit;
@@ -214,8 +213,18 @@ export function windPanel(apply,meanTime){
         $("lastWind").hidden=!lastSuccess;
         return;
       }
+      // Compare observation times after filtering. A later request can return older data.
+      const [latest,wind]=data.at(-1);
+      const previous=lastSuccess?.data.at(-1);
+      if(previous && latest<previous[0]){
+        showReports(lastSuccess,"새 응답의 최신 관측 "+stamp(latest)+" · 더 최근 기록 유지 "+stamp(previous[0]));
+        return;
+      }
+      const revised=previous && latest===previous[0] && wind!==previous[1];
       lastSuccess={data,received:now,quality,audit};
-      showReports(lastSuccess,false);
+      showReports(lastSuccess,revised
+        ?"API 실측 · 같은 시각 풍속 변경 "+previous[1].toFixed(2)+" → "+wind.toFixed(2)+" km/h"
+        :"API 실측");
     }catch(error){
       fallback(error.name==="TimeoutError"?"10초 시간 초과":error.name==="SyntaxError"?"JSON 형식 오류":"네트워크 오류");
     }finally{
