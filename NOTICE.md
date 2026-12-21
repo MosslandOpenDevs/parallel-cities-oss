@@ -32,16 +32,5 @@ The lockfile identifies [Three.js](https://github.com/mrdoob/three.js/blob/dev/L
 
 ## Wind observations
 
-[NOAA National Weather Service, Central Park (KNYC)](https://api.weather.gov/stations/KNYC/observations?limit=24)
-supplies the wind speeds used by the New York panel. The snapshot in `ny-wind.js`
-contains ten UTC reports from 20–21 December 2026. The chart shows selected
-observations in km/h and skips missing values. The demo accepts only reports
-with quality code V and the expected unit. The API may delay reports or limit requests.
-
-The observations are US government public domain data under the
-[NWS use conditions](https://www.weather.gov/disclaimer) and
-[API guidance](https://www.weather.gov/documentation/services-web-api).
-The change thresholds, graphics and walking model are independent project work.
-NOAA and NWS have no role in the simulation and do not endorse it.
-
-풍속 관측값의 출처는 미국 기상청입니다. 급변 표식과 보행 시간은 프로젝트의 가상 실험 결과이며 공식 기상 경보나 예보가 아닙니다.
+- [NOAA National Weather Service · Central Park (KNYC)](https://api.weather.gov/stations/KNYC/observations?limit=24) · `ny-wind.js` · 2026-12-20 – 2026-12-21 UTC · km/h
+- [Public domain · National Weather Service Disclaimer](https://www.weather.gov/disclaimer) · [Web Service API](https://www.weather.gov/documentation/services-web-api)
