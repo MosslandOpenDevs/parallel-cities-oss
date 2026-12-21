@@ -317,6 +317,36 @@ try{
   assert.match(await p.innerText("#priorWindow"),/비교 불가/);
   assert.ok(await p.isHidden("#shiftPair"));
   assert.match(await p.innerText("#windowShift"),/직접 비교 불가/);
+  // Replaying saved data must not resolve a failed query.
+  await p.setViewportSize({width:390,height:844});
+  await p.route(api,route=>route.abort());
+  await p.click("#queryWind");
+  await p.waitForSelector("#queryWind:enabled");
+  await p.unroute(api);
+  await p.clock.fastForward(120000);
+  await queryReports([]);
+  const failed=await p.innerText("#windRecovery");
+  assert.match(failed,/연속 실패 2회.*2분 · 누적 실패 2회/);
+  await p.click("#lastWind");
+  assert.equal(await p.innerText("#windRecovery"),failed);
+  await p.click("#archiveWind");
+  assert.equal(await p.innerText("#windRecovery"),failed);
+  await queryReports([[240,6]]);
+  assert.match(await p.innerText("#windRecovery"),/3시간 이상 지연/);
+  await queryReports([[0,9]]);
+  assert.match(await p.innerText("#windRecovery"),/최신인 관측 없음/);
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await queryReports([]);
+  assert.match(await p.innerText("#windRecovery"),/연속 실패 1회.*누적 실패 3회/);
+  await queryReports([[-1,5]]);
+  assert.match(await p.innerText("#windRecovery"),/신규 관측 수신.*누적 실패 3회/);
+  assert.match(await p.innerText("#walkVerdict"),/판단 유보/);
+  await queryReports([[-1,5]]);
+  assert.ok(await p.isHidden("#windRecovery"));
+  await p.reload();
+  await queryReports([]);
+  await queryReports([[0,1]]);
+  assert.match(await p.innerText("#windRecovery"),/첫 유효 관측 수신.*누적 실패 1회/);
   assert.deepEqual(errors,[]);
   console.log("KNYC replay, reduced motion, fallback and reset passed",baseline,windy);
 }finally{await browser.close();}

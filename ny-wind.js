@@ -38,6 +38,7 @@ export function windPanel(apply,meanSeconds,duration){
       <span id="windRetry" role="status" hidden></span>
       <span id="windStatus" role="status"></span>
     </div>
+    <div id="windRecovery" role="status" hidden style="margin:6px 0;color:var(--gold)"></div>
     <details id="windAudit" hidden>
       <summary id="auditSummary" style="cursor:pointer"></summary>
       <div id="auditReasons"></div>
@@ -268,6 +269,40 @@ export function windPanel(apply,meanSeconds,duration){
   }
   // Only validated reports from this page stay in memory.
   let lastSuccess=null;
+  // Track manual query outcomes only. Elapsed time spans observed attempts,
+  // not the actual duration of an outage at the weather station.
+  let incident=null;
+  function recordQuery(latest=null){
+    const panel=$("windRecovery");
+    const now=Date.now();
+    if(latest===null){
+      incident??={start:now,baseline:lastSuccess?.data.at(-1)[0],failures:0,streak:0};
+      incident.failures++;
+      incident.streak++;
+    }
+    if(!incident){
+      panel.hidden=true;
+      panel.textContent="";
+      return;
+    }
+    const {start,baseline,failures}=incident;
+    const minutes=Math.max(0,Math.floor((now-start)/60000));
+    let status;
+    if(latest===null){
+      status="유효 조회 연속 실패 "+incident.streak+"회";
+    }else{
+      incident.streak=0;
+      if(now-latest>=3*hour)status="응답 수신 · 3시간 이상 지연";
+      else if(baseline!==undefined && latest<=baseline)
+        status="응답 수신 · 장애 전보다 최신인 관측 없음";
+      else{
+        status=baseline===undefined?"첫 유효 관측 수신":"신규 관측 수신";
+        incident=null;
+      }
+    }
+    panel.hidden=false;
+    panel.textContent=status+" · 첫 실패부터 이번 조회까지 "+minutes+"분 · 누적 실패 "+failures+"회";
+  }
   // Refresh only the age of the displayed observation, never the data or replay position.
   let displayed=null,ageTimer;
   function stopAge(){
@@ -390,6 +425,7 @@ export function windPanel(apply,meanSeconds,duration){
     $("windStatus").textContent="NWS 조회 중…";
     $("windAudit").hidden=true;
     function fallback(reason){
+      recordQuery();
       load(saved,"연결 실패 · "+reason+" · 실측 저장본 적용");
       $("lastWind").hidden=!lastSuccess;
     }
@@ -436,6 +472,7 @@ export function windPanel(apply,meanSeconds,duration){
           features.length?"제외된 관측 없음":"응답에 관측 기록이 없습니다."
       };
       if(!data.length){
+        recordQuery();
         load(saved,"유효 관측 없음"+quality+" · 실측 저장본 적용",audit);
         $("lastWind").hidden=!lastSuccess;
         return;
@@ -443,6 +480,7 @@ export function windPanel(apply,meanSeconds,duration){
       // Compare observation times after filtering. A later request can return older data.
       const [latest,wind]=data.at(-1);
       const previous=lastSuccess?.data.at(-1);
+      recordQuery(latest);
       if(previous && latest<previous[0]){
         showReports(lastSuccess,"새 응답의 최신 관측 "+stamp(latest)+" · 더 최근 기록 유지 "+stamp(previous[0]));
         return;
