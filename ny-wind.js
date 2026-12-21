@@ -59,6 +59,13 @@ export function windPanel(apply,meanSeconds,duration){
           <div id="priorWindow"></div>
           <div id="currentWindow"></div>
           <div id="windowShift"></div>
+          <div id="shiftPair" style="margin-top:6px">
+            <div class="wind-row">
+              <button id="shiftOut"></button>
+              <button id="shiftIn"></button>
+            </div>
+            <strong id="shiftEffect"></strong>
+          </div>
         </details>
       </div>
       <div id="windGaps"></div>
@@ -111,6 +118,32 @@ export function windPanel(apply,meanSeconds,duration){
     return 5-Math.floor((new Date(rows.at(-1)[0])-new Date(rows[i][0]))/hour);
   }
   let hourly=[],prior=[];
+  const pairButtons=[$("shiftOut"),$("shiftIn")];
+  function markPair(i){
+    pairButtons.forEach((button,j)=>{
+      const selected=i===(j===0?prior[0]:hourly.at(-1));
+      button.setAttribute("aria-pressed",String(selected));
+      button.classList.toggle("active",selected);
+    });
+  }
+  function renderPair(){
+    const pair=[prior[0],hourly.at(-1)];
+    $("shiftPair").hidden=pair.includes(undefined);
+    if($("shiftPair").hidden){
+      $("windowShift").textContent+=" · 두 관측 직접 비교 불가";
+      return;
+    }
+    const seconds=pair.map(i=>meanSeconds(walkingSpeed(rows[i][1])));
+    pairButtons.forEach((button,j)=>{
+      const i=pair[j];
+      button.textContent=(j===0?"제외":"추가")+" · "+stamp(rows[i][0]).slice(5)+" · "+duration(seconds[j]);
+      button.onclick=()=>{stop();show(i);};
+    });
+    const impact=Math.round(Math.abs(seconds[1]-seconds[0])/hourly.length);
+    $("shiftEffect").textContent="교체에 따른 6구간 평균 변화 (모의) · "+
+      (impact===0?"약 0초":"약 "+duration(impact)+(seconds[1]>seconds[0]?" 증가":" 감소"));
+    markPair(Number(slider.value));
+  }
   function evaluateWindow(indices,limit,asOf){
     const observed=indices.filter(i=>i!==undefined);
     const missing=indices.length-observed.length;
@@ -147,6 +180,7 @@ export function windPanel(apply,meanSeconds,duration){
     $("currentWindow").textContent=describe(latest,current);
     const reading=i=>i===undefined?"관측 없음":rows[i][1].toFixed(2)+" km/h";
     $("windowShift").textContent="현재 자료로 재구성 · 제외 "+reading(prior[0])+" · 추가 "+reading(hourly.at(-1));
+    renderPair();
     $("walkVerdict").textContent=(rows===saved?"저장본 모의 · ":"")+verdict;
     $("walkAssumption").textContent="6구간 균등 평균 · 구간별 마지막 관측 · "+
       (!missing?"결측 없음":"빈 "+missing+"구간은 "+(Number(factor.value)===0?"감속 없이 5 km/h":"5 또는 3 km/h 가정"));
@@ -178,6 +212,7 @@ export function windPanel(apply,meanSeconds,duration){
   }
   function show(i){
     slider.value=i;
+    markPair(i);
     const active=bucket(i);
     Array.from($("windHours").children).forEach((cell,j)=>{
       if(cell.tagName==="BUTTON"){
