@@ -148,14 +148,35 @@ export function windPanel(apply,meanTime){
     try{
       const r=await fetch(endpoint,{referrerPolicy:"no-referrer",credentials:"omit",signal:AbortSignal.timeout(10000)});
       if(!r.ok)throw Error();
-      const data=(await r.json()).features.map(f=>f.properties)
-        .filter(({windSpeed:w,timestamp:t})=>w?.unitCode==="wmoUnit:km_h-1"&&w.qualityControl==="V"&&
-          Number.isFinite(w.value)&&w.value>=0&&Number.isFinite(Date.parse(t))&&Date.parse(t)<=Date.now())
-        .map(p=>[Date.parse(p.timestamp),p.windSpeed.value]).sort((a,b)=>a[0]-b[0]);
-      if(!data.length)throw Error();
-      const now=Date.now(),age=now-data.at(-1)[0];
+      const {features}=await r.json();
+      const now=Date.now();
+      const grouped=new Map();
+      for(const feature of features){
+        const {timestamp,windSpeed:w}=feature?.properties??{};
+        const t=typeof timestamp==="string"?Date.parse(timestamp):NaN;
+        if(!Number.isFinite(t)||t>now||w?.unitCode!=="wmoUnit:km_h-1"||
+          w.qualityControl!=="V"||!Number.isFinite(w.value)||w.value<0)continue;
+        if(!grouped.has(t))grouped.set(t,[]);
+        grouped.get(t).push(w.value);
+      }
+      const data=[];
+      let duplicates=0,conflicts=0;
+      for(const [t,values] of grouped){
+        // A conflicting timestamp has no unambiguous observation, regardless of report order.
+        if(new Set(values).size!==1){conflicts++;continue;}
+        duplicates+=values.length-1;
+        data.push([t,values[0]]);
+      }
+      data.sort((a,b)=>a[0]-b[0]);
+      const quality=(duplicates?" · 중복 "+duplicates+"건 병합":"")+
+        (conflicts?" · 풍속 불일치 "+conflicts+"개 시각 제외":"");
+      if(!data.length){
+        load(saved,"유효 관측 없음"+quality+" · 실측 저장본 적용");
+        return;
+      }
+      const age=now-data.at(-1)[0];
       load(data,"API 실측 · 조회 "+stamp(now)+" · 최신 관측 "+Math.floor(age/60000)+"분 전"+
-        (age>=3*3600000?" (3시간 이상 지연)":""));
+        (age>=3*3600000?" (3시간 이상 지연)":"")+quality);
     }catch{
       load(saved,"연결 실패 또는 유효값 없음 · 실측 저장본 적용");
     }finally{
