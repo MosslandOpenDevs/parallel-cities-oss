@@ -35,6 +35,10 @@ export function windPanel(apply,meanTime){
       <button id="resetWind">기본 모의</button>
       <span id="windStatus" role="status"></span>
     </div>
+    <details id="windAudit" hidden>
+      <summary id="auditSummary" style="cursor:pointer"></summary>
+      <div id="auditReasons"></div>
+    </details>
     <div id="windTrack" hidden>
       <div id="windGaps"></div>
       <div id="windSummary"></div>
@@ -94,7 +98,10 @@ export function windPanel(apply,meanTime){
     $("factorValue").textContent=Number(factor.value).toFixed(2)+(speed<=3?" · 최저 속도 적용":"");
     $("windResult").textContent=apply(speed);
   }
-  function load(data,label){
+  function load(data,label,audit=null){
+    $("windAudit").hidden=!audit;
+    $("auditSummary").textContent=audit?.summary??"";
+    $("auditReasons").textContent=audit?.reason??"";
     stop();
     rows=data;
     $("windStatus").textContent=label;
@@ -145,17 +152,26 @@ export function windPanel(apply,meanTime){
     stop();
     for(const b of panel.querySelectorAll("button,input"))b.disabled=true;
     $("windStatus").textContent="NWS 조회 중…";
+    $("windAudit").hidden=true;
+    function fallback(reason){
+      load(saved,"연결 실패 · "+reason+" · 실측 저장본 적용");
+    }
     try{
       const r=await fetch(endpoint,{referrerPolicy:"no-referrer",credentials:"omit",signal:AbortSignal.timeout(10000)});
-      if(!r.ok)throw Error();
-      const {features}=await r.json();
+      if(!r.ok)return fallback("HTTP "+r.status+(r.status===429?" 요청 한도 초과":""));
+      const features=(await r.json())?.features;
+      if(!Array.isArray(features))return fallback("관측 목록 형식 오류");
+      const rejected={"시각 오류":0,"미래 시각":0,"풍속 누락·오류":0,"단위 불일치":0,"품질 코드 미충족":0,"동시각 값 충돌":0};
       const now=Date.now();
       const grouped=new Map();
       for(const feature of features){
         const {timestamp,windSpeed:w}=feature?.properties??{};
         const t=typeof timestamp==="string"?Date.parse(timestamp):NaN;
-        if(!Number.isFinite(t)||t>now||w?.unitCode!=="wmoUnit:km_h-1"||
-          w.qualityControl!=="V"||!Number.isFinite(w.value)||w.value<0)continue;
+        const reason=!Number.isFinite(t)?"시각 오류":t>now?"미래 시각":
+          !Number.isFinite(w?.value)||w.value<0?"풍속 누락·오류":
+          w.unitCode!=="wmoUnit:km_h-1"?"단위 불일치":
+          w.qualityControl!=="V"?"품질 코드 미충족":null;
+        if(reason){rejected[reason]++;continue;}
         if(!grouped.has(t))grouped.set(t,[]);
         grouped.get(t).push(w.value);
       }
@@ -163,22 +179,33 @@ export function windPanel(apply,meanTime){
       let duplicates=0,conflicts=0;
       for(const [t,values] of grouped){
         // A conflicting timestamp has no unambiguous observation, regardless of report order.
-        if(new Set(values).size!==1){conflicts++;continue;}
+        if(new Set(values).size!==1){
+          conflicts++;
+          rejected["동시각 값 충돌"]+=values.length;
+          continue;
+        }
         duplicates+=values.length-1;
         data.push([t,values[0]]);
       }
       data.sort((a,b)=>a[0]-b[0]);
       const quality=(duplicates?" · 중복 "+duplicates+"건 병합":"")+
         (conflicts?" · 풍속 불일치 "+conflicts+"개 시각 제외":"");
+      const reasons=Object.entries(rejected).filter(([,n])=>n);
+      const excluded=features.length-data.length-duplicates;
+      const audit={
+        summary:`조회 진단 · 수신 ${features.length}건 → 채택 ${data.length}건 · 병합 ${duplicates}건 · 제외 ${excluded}건`,
+        reason:excluded?"최초 제외 사유 · "+reasons.map(([name,n])=>name+" "+n+"건").join(" · "):
+          features.length?"제외된 관측 없음":"응답에 관측 기록이 없습니다."
+      };
       if(!data.length){
-        load(saved,"유효 관측 없음"+quality+" · 실측 저장본 적용");
+        load(saved,"유효 관측 없음"+quality+" · 실측 저장본 적용",audit);
         return;
       }
       const age=now-data.at(-1)[0];
       load(data,"API 실측 · 조회 "+stamp(now)+" · 최신 관측 "+Math.floor(age/60000)+"분 전"+
-        (age>=3*3600000?" (3시간 이상 지연)":"")+quality);
-    }catch{
-      load(saved,"연결 실패 또는 유효값 없음 · 실측 저장본 적용");
+        (age>=3*3600000?" (3시간 이상 지연)":"")+quality,audit);
+    }catch(error){
+      fallback(error.name==="TimeoutError"?"10초 시간 초과":error.name==="SyntaxError"?"JSON 형식 오류":"네트워크 오류");
     }finally{
       for(const b of panel.querySelectorAll("button,input"))b.disabled=false;
     }

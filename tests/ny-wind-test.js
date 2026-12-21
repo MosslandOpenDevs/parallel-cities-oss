@@ -65,6 +65,9 @@ try{
     await p.setViewportSize({width,height:844});
     await queryReports(width===390?reports:reports.slice().reverse());
     assert.match(await p.innerText("#windStatus"),/중복 1건 병합 · 풍속 불일치 2개 시각 제외/);
+    assert.match(await p.innerText("#auditSummary"),/수신 8건 → 채택 2건 · 병합 1건 · 제외 5건/);
+    await p.locator("#windAudit").evaluate(el=>el.open=true);
+    assert.equal(await p.innerText("#auditReasons"),"최초 제외 사유 · 품질 코드 미충족 1건 · 동시각 값 충돌 4건");
     assert.equal(await p.locator("#windBars button").count(),2);
     assert.match(await p.innerText("#windValue"),/0.00 km.h · 직전과 120분/);
     assert.match(await p.innerText("#windSummary"),/급변 0건/);
@@ -97,6 +100,21 @@ try{
   await p.locator("#windBars .jump").click();
   assert.match(await p.innerText("#windChange"),/급증 .*\+7.00/);
   await p.unroute(api);
+  await queryReports([[-10,null,"X"],[10,null,"X"],[15,0]]);
+  assert.match(await p.innerText("#auditReasons"),/미래 시각 1건 · 풍속 누락·오류 1건$/);
+  for(const [response,reason] of [
+    [{status:429,body:"private detail"},"HTTP 429"],
+    [{json:{features:null}},"관측 목록 형식 오류"],
+    [{body:"invalid"},"JSON 형식 오류"]
+  ]){
+    await p.route(api,route=>route.fulfill(response));
+    await p.click("#queryWind");
+    await p.waitForSelector("#queryWind:enabled");
+    assert.ok((await p.innerText("#windStatus")).includes(reason));
+    assert.ok(await p.isHidden("#windAudit"));
+    assert.equal(await p.innerText("#mean"),windy);
+    await p.unroute(api);
+  }
   await p.route(api,route=>route.abort());
   await p.click("#queryWind");
   await p.waitForSelector("#queryWind:enabled");
