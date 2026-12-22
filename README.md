@@ -60,3 +60,9 @@ Node.js 22 이상, npm, WebGL 2 지원 브라우저가 필요합니다. 저장�
 Original code, documentation and fictional examples use the [MIT License](LICENSE). The six city databases use [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Globe outlines are from Natural Earth. See [NOTICE.md](NOTICE.md) for the individual files, credits and terms.
 
 자체 코드·문서·가상 도시 예제에는 MIT, 여섯 도시의 지도 데이터에는 ODbL 1.0을 적용합니다. 지구본 윤곽은 Natural Earth 자료입니다. [자료별 출처와 조건](NOTICE.md)을 확인하세요.
+
+---
+
+작성 방식: **AI 보조 · 사람 검토** · [AI 생성 콘텐츠 표시 정책 v1.0](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)
+
+Authoring: **AI-assisted · human-reviewed** · [AI-Generated Content Labelling Policy v1.0](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)
