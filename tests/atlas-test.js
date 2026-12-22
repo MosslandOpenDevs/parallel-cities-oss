@@ -1,12 +1,22 @@
 import { cities,experiment,position,journeyMeters } from "../atlas-model.js";
 import {readFileSync} from "node:fs";
 import assert from "node:assert/strict";
+import {concentration} from "../effects-model.js";
 import {histogram,policyEffects} from "../scripts/policy-effects.js";
 
 assert.deepEqual(histogram([0,0.1,59.99,60,180,181],[60,180]),
   {total:6,unchanged:1,positiveBins:[2,1,2]});
 for(const invalid of [-1,NaN,Infinity])assert.throws(()=>histogram([invalid],[1]),RangeError);
 assert.throws(()=>histogram([0],[60,60]),RangeError);
+
+const sample=values=>concentration(values.map((value,id)=>({id,value})));
+const tied=sample([10,10,5,0,0]);
+assert.equal(tied.top,2);
+assert.equal(tied.share,.8);
+assert.deepEqual(tied.ranks.get(1),{first:1,last:2,index:1});
+assert.equal(sample([0,0]).share,0);
+assert.equal(sample([0,0]).top,0);
+assert.equal(sample([5,5-1e-10,3]).top,2);
 
 const {travel,heights}=policyEffects();
 assert.deepEqual(travel.boundaries,[60,180,300,600,1200]);
@@ -16,6 +26,19 @@ assert.deepEqual(heights.scenarios.map(s=>s.cap),[12,24,48,100]);
 
 // Cross-check disjoint bins against cumulative counts from the underlying routes or heights.
 function checkDistribution(row,values,cuts){
+  const sorted=values.slice().sort((a,b)=>b-a);
+  const result=sample(sorted);
+  const positive=sorted.filter(v=>v>0);
+  const limit=positive[Math.floor((positive.length-1)/10)];
+  const tail=positive.filter(v=>Number(v.toFixed(6))>=Number(limit.toFixed(6)));
+  assert.equal(result.top,tail.length);
+  const total=xs=>xs.reduce((a,b)=>a+b,0);
+  assert.ok(Math.abs(result.share-total(tail)/total(positive))<1e-10);
+  for(const [id,value] of sorted.entries()){
+    const {first,last}=result.ranks.get(id);
+    assert.ok(first<=id+1&&last>=id+1);
+    assert.ok(Math.abs(sorted[first-1]-value)<1e-6&&Math.abs(sorted[last-1]-value)<1e-6);
+  }
   assert.equal(row.total,values.length);
   assert.equal(row.unchanged,values.filter(x=>x===0).length);
   const sum=counts=>counts.reduce((a,b)=>a+b,0);

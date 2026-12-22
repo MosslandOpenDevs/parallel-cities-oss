@@ -24,3 +24,20 @@ export function histogram(values,cuts){
   for(const value of values)counts[bin(value,cuts)]++;
   return {total:values.length,unchanged:counts[0],positiveBins:counts.slice(1)};
 }
+
+// Input is sorted by descending effect. Group numerical noise below display precision.
+export function concentration(rows){
+  const key=r=>Math.round(r.value*1e6);
+  const affected=rows.filter(r=>r.value>0);
+  const cutoff=affected[Math.ceil(affected.length/10)-1];
+  const top=cutoff?affected.filter(r=>key(r)>=key(cutoff)):[];
+  const total=items=>items.reduce((sum,r)=>sum+r.value,0);
+  const ranks=new Map();
+  for(let start=0;start<rows.length;){
+    let end=start+1;
+    while(end<rows.length&&key(rows[end])===key(rows[start]))end++;
+    for(let i=start;i<end;i++)ranks.set(rows[i].id,{first:start+1,last:end,index:i});
+    start=end;
+  }
+  return {affected:affected.length,top:top.length,share:top.length?total(top)/total(rows):0,ranks};
+}

@@ -1,6 +1,9 @@
 import {chromium} from "playwright";
 import assert from "node:assert/strict";
 import {policyEffects} from "../scripts/policy-effects.js";
+import {cases,concentration} from "../effects-model.js";
+import {cities} from "../atlas-model.js";
+import {readFileSync} from "node:fs";
 const base=process.argv[2]||"http://127.0.0.1:8743/";
 const {travel,heights}=policyEffects();
 const browser=await chromium.launch({args:["--enable-unsafe-swiftshader"]});
@@ -21,6 +24,22 @@ try{
       const row=group.scenarios.filter(s=>s.city===key)[index];
       await p.selectOption("#scenario",id);
       await p.waitForSelector('main[data-scenario="'+id+'"]',{timeout:8000});
+      const rows=cases(JSON.parse(readFileSync(key+".json")),cities[key],Number(index))
+        .sort((a,b)=>b.value-a.value||a.id-b.id);
+      const {top,share,ranks}=concentration(rows);
+      assert.ok((await p.innerText("#share")).includes((share*100).toFixed(1)+"%"));
+      await p.click("#cutoff");
+      const edge=rows[top-1];
+      assert.ok((await p.innerText("#case")).endsWith("#"+edge.id));
+      assert.ok((await p.getAttribute("#caseLink","href")).endsWith(id+"/"+edge.id));
+      assert.equal(await p.inputValue("#position"),String(top-1));
+      assert.match(await p.innerText("#delta"),key==="dubai"?/ m$/:/ 초$/);
+      await p.locator("#position").fill(String(rows.length-1));
+      const tail=ranks.get(rows.at(-1).id);
+      if(tail.first!==tail.last)assert.ok((await p.innerText("#rank")).includes(tail.first+"–"+tail.last+"위 동률"));
+      assert.ok((await p.innerText("#case")).endsWith("#"+rows.at(-1).id));
+      assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      if(width===1440)console.log(id,top,(share*100).toFixed(1),edge.id);
       const counts=[row.unchanged,...row.positiveBins];
       assert.deepEqual((await p.locator("#bins strong").allTextContents()).map(Number),counts);
       for(const [i,n] of counts.entries()){
@@ -42,6 +61,12 @@ try{
       }
       assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     }
+    const link=await p.locator("#caseLink").evaluate(a=>a.href);
+    const watched=await p.innerText("#case");
+    await p.goto(link);
+    await p.reload();
+    await p.waitForSelector("main[data-scenario]");
+    assert.equal(await p.innerText("#case"),watched);
     assert.deepEqual(faults,[]);
     console.log(width,ids.length,"scenarios passed");
   }

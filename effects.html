@@ -30,6 +30,17 @@ canvas{width:100%;display:block;background:#081520;border-radius:14px;margin:16p
 [hidden]{display:none}
 @media(max-width:920px){main{grid-template-columns:1fr}body{max-width:730px}}
 @media(max-width:530px){body{padding:16px 12px}section{padding:13px}#bins button{grid-template-columns:78px 1fr 28px 48px;font-size:13px;gap:5px}#summary{gap:6px 12px;font-size:13px}#summary b{font-size:16px}#scenario{width:100%}#delta{font-size:20px}}
+#tail{border-top:1px solid #33475b;margin-top:16px;padding-top:14px}
+#tail button{font-size:13px;padding:8px}
+#share{color:#ffbd81;font-weight:bold;margin:9px 0}
+#profile{height:80px;position:relative;margin:8px 7px 2px;background:repeating-linear-gradient(0deg,#30415766 0 1px,transparent 1px 25%)}
+#profile svg{width:100%;height:100%;display:block}
+#position{position:absolute;inset:0 -7px;width:calc(100% + 14px);height:100%;margin:0;opacity:0;cursor:ew-resize}
+#profile:focus-within{outline:2px solid #93ebff}
+#rank{font-weight:700;color:#ffbd81}
+#rankLine{font-size:14px}
+#caseLink{font-size:13px}
+@media(max-width:530px){#rankLine{font-size:13px}#profile{height:64px}}
 </style>
 <header><a href="earth.html">◩　Parallel Cities　↗</a><em>합성 시뮬레이션</em></header>
 <div class="line"><h1>정책 효과 분포</h1><select id="scenario" aria-label="도시와 정책"></select></div>
@@ -37,10 +48,26 @@ canvas{width:100%;display:block;background:#081520;border-radius:14px;margin:16p
 <main hidden>
 <section><h2 id="metric"></h2><div id="bins"></div>
 <div class="note">막대 선택 · 시작값 포함 · 끝값 미포함 · 0은 미변경으로 별도 집계</div>
+<div id="tail">
+<div class="line"><h2>변경 사례 상위 10%</h2><button id="cutoff">경계 사례 보기 ↗</button></div>
+<div id="share"></div><div id="threshold" class="note"></div>
+</div>
 </section>
 <section id="detail">
 <div class="line"><h2 id="title"></h2><div id="nav"><button id="prev" aria-label="이전 사례">‹</button><span id="count"></span><button id="next" aria-label="다음 사례">›</button></div></div>
-<div id="selection" aria-live="polite"></div>
+<div class="line"><div id="selection" aria-live="polite"></div><a id="caseLink" target="_blank" rel="noopener">사례 링크 ↗</a></div>
+<div id="rankLine" class="line"><span id="rank"></span><span id="average"></span></div>
+<div id="profile">
+<svg viewBox="0 0 600 100" preserveAspectRatio="none" aria-hidden="true">
+<defs><linearGradient id="fade" x2="0" y2="1"><stop stop-color="#63ead1" stop-opacity=".55"/><stop offset="1" stop-color="#63ead1" stop-opacity=".06"/></linearGradient></defs>
+<path id="area" fill="url(#fade)"/><path id="curve" fill="none" stroke="#63ead1" stroke-width="2"/>
+<path id="topCurve" fill="none" stroke="#ffb472" stroke-width="4"/>
+<path id="avgLine" stroke="#c5d7ec" stroke-dasharray="6 5"/>
+<path id="needle" stroke="white" stroke-width="2"/><circle id="dot" r="5" fill="#fff"/>
+</svg>
+<input type="range" id="position" aria-label="영향이 큰 순서로 전체 사례 탐색" min="0" step="1">
+</div>
+<div class="line note"><span>최대 · <em>전체 분포</em></span><span>점선 평균 · 드래그로 선택</span><span>최소</span></div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:14px"><em id="before"></em><span id="after" style="color:#ffb472"></span></div>
 <canvas width="880" height="430" role="img"></canvas>
 <div style="font-size:11px;color:var(--sub,#a7bccf);margin-bottom:12px">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · ODbL · <a href="https://github.com/MosslandOpenDevs/parallel-cities-oss/blob/main/NOTICE.md">자료 출처</a></div>

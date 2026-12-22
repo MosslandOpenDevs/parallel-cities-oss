@@ -1,5 +1,5 @@
 import {cities} from "./atlas-model.js";
-import {cases,bin,timeCuts,heightCuts,caps} from "./effects-model.js";
+import {concentration,cases,bin,timeCuts,heightCuts,caps} from "./effects-model.js";
 
 const $=id=>document.getElementById(id);
 const menu=$("scenario"),main=document.querySelector("main"),canvas=document.querySelector("canvas");
@@ -19,7 +19,8 @@ const fmt=n=>Number(n.toFixed(2)).toLocaleString("ko");
 let revision=0;
 async function load(){
   const token=++revision;
-  menu.value=choices.has(location.hash.slice(1))?location.hash.slice(1):"seoul-0";
+  const [scenario,caseId]=location.hash.slice(1).split("/");
+  menu.value=choices.has(scenario)?scenario:"seoul-0";
   const {key,city,index,label}=choices.get(menu.value);
   main.hidden=true;
   $("summary").textContent="불러오는 중…";
@@ -46,12 +47,40 @@ async function load(){
   $("title").textContent=label;
   $("method").textContent=city.sky?"동일 건물 형상 · 높이 비례 모식도":
     (city.walk?"같은 도로망 · 자동차 30 km/h → 도보 5 km/h":"자동차 30 km/h · 혼잡 미반영")+" · 동일 축척 · A 출발 / B 도착";
+  const {affected,top,share,ranks}=concentration(rows);
+  const limit=rows[top-1];
+  $("cutoff").disabled=!top;
+  $("share").textContent=top?top+" / "+affected+"건 · "+(city.sky?"총 높이 감소량":"총 추가 시간")+"의 "+(share*100).toFixed(1)+"%":"변경 사례 없음";
+  $("threshold").textContent=top?"경계 "+value(limit.value)+" · 건수 올림 · 경계 동률 모두 포함":"";
+  const plotX=i=>600*i/(rows.length-1);
+  const plotY=v=>95-90*v/(rows[0].value||1);
+  const points=rows.map((r,i)=>plotX(i)+" "+plotY(r.value));
+  const path="M"+points.join(" L");
+  $("curve").setAttribute("d",path);
+  $("area").setAttribute("d",path+" L600 100 H0Z");
+  $("topCurve").setAttribute("d",top?"M"+points.slice(0,top).join(" L"):"");
+  $("avgLine").setAttribute("d","M0 "+plotY(mean)+"H600");
+  const slider=$("position");
+  slider.max=rows.length-1;
+  slider.oninput=()=>focusRow(rows[Number(slider.value)]);
+  $("cutoff").onclick=()=>focusRow(limit);
   let selected,at;
   function draw(){
     const group=groups[selected],row=group[at];
+    const {first,last,index:position}=ranks.get(row.id);
+    const rank=first===last?first+"위":first+"–"+last+"위 동률";
+    $("rank").textContent="전체 "+rows.length+"건 중 "+rank+(position<top?" · 상위군":"");
+    $("average").textContent="평균 대비 "+(row.value>=mean?"+":"−")+value(Math.abs(row.value-mean));
+    const px=plotX(position);
+    $("needle").setAttribute("d","M"+px+" 0V100");
+    $("dot").setAttribute("cx",px);
+    $("dot").setAttribute("cy",plotY(row.value));
+    slider.value=position;
+    slider.setAttribute("aria-valuetext",rank+" · "+value(row.value));
+    $("caseLink").href="#"+menu.value+"/"+row.id;
     $("count").textContent=(at+1)+" / "+group.length;
     $("prev").disabled=$("next").disabled=group.length===1;
-    $("selection").textContent=names[selected]+(selected?city.sky?" m":"분":"")+" · 변화량 내림차순";
+    $("selection").textContent=names[selected]+(selected?city.sky?" (m)":" (분)":"")+" · 변화량 내림차순";
     $("case").textContent=(city.sky?"건물 형상":"통행")+" #"+row.id;
     $("delta").textContent=(city.sky?"감소 ":"추가 ")+value(row.value);
     const sides=city.walk?["자동차","도보"]:["기존","변경"];
@@ -97,8 +126,12 @@ async function load(){
       ctx.restore();
     });
   }
-  function select(i){
-    selected=i;at=0;
+  function focusRow(row){
+    const i=bin(row.value,cuts);
+    select(i,groups[i].indexOf(row));
+  }
+  function select(i,offset=0){
+    selected=i;at=offset;
     buttons.forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));
     draw();
   }
@@ -113,12 +146,12 @@ async function load(){
   for(const [id,d] of [["prev",-1],["next",1]])$(id).onclick=()=>{
     at=(at+d+groups[selected].length)%groups[selected].length;draw();
   };
-  select(bin(rows[0].value,cuts));
+  focusRow(rows.find(r=>String(r.id)===caseId)??rows[0]);
   main.hidden=false;
   main.dataset.scenario=menu.value;
 }
 function refresh(){
-  load().catch(()=>{if(main.hidden)$("summary").textContent="자료 로드 실패 · 새로고침해 주세요";});
+  load().catch(error=>{console.error(error);if(main.hidden)$("summary").textContent="자료 로드 실패 · 새로고침해 주세요";});
 }
 menu.onchange=()=>{location.hash=menu.value;};
 window.onhashchange=refresh;
