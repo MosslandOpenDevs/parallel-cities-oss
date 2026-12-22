@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>정책 효과 분포 · Parallel Cities</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:28px 4vw;max-width:1360px;min-height:100vh;background:radial-gradient(ellipse at 85% 0,#14334a,transparent 60%),#07131f;color:#edf6ff;font:15px system-ui;font-variant-numeric:tabular-nums}
+a{color:inherit}header,.line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header a{text-decoration:none;font-weight:750}small,footer,.note{color:#a7bccf;font-size:13px}
+em{color:#69edd4;font-style:normal}h1{letter-spacing:-.05em;font-size:clamp(26px,4vw,46px);margin:22px 0 12px}
+main{display:grid;grid-template-columns:1fr 1.1fr;gap:18px;margin:18px 0}
+section{min-width:0;padding:22px;border:1px solid #30465c;border-radius:22px;background:#101f30}
+button,select{color:inherit;font:inherit;background:#182c42;border:1px solid #40536b;border-radius:11px;padding:11px;cursor:pointer;max-width:100%}
+select{font-weight:bold}button:hover:not(:disabled),button[aria-pressed=true]{border-color:#69edd4;background:#183d46}
+button:disabled{opacity:.55;cursor:default}
+#bins{display:grid;gap:6px;margin:16px 0}
+#bins button{display:grid;grid-template-columns:88px 1fr 34px 56px;align-items:center;text-align:right;gap:7px;padding:10px 8px;font-size:14px}
+#bins span{text-align:left}i{background:#071420;border-radius:6px;height:11px;overflow:hidden}
+i b{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#34bdb5,#89f8d8)}
+#bins button:first-child b{background:#748fa9}
+#bins button[aria-pressed=true] b{background:#ffb472}
+#bins small{font-size:12px}h2{font-size:18px;margin:0}
+canvas{width:100%;display:block;background:#081520;border-radius:14px;margin:16px 0 4px}
+#delta{font-size:25px;color:#ffb472}
+#summary{margin-top:10px;display:flex;gap:10px 24px;flex-wrap:wrap;color:#b7ccdf}
+#summary b{color:white;font-size:19px}
+#nav{display:flex;align-items:center;gap:8px}#nav button{padding:8px 15px}
+#selection{margin:12px 0;color:#ffbf86}footer{line-height:1.8}
+[hidden]{display:none}
+@media(max-width:920px){main{grid-template-columns:1fr}body{max-width:730px}}
+@media(max-width:530px){body{padding:16px 12px}section{padding:13px}#bins button{grid-template-columns:78px 1fr 28px 48px;font-size:13px;gap:5px}#summary{gap:6px 12px;font-size:13px}#summary b{font-size:16px}#scenario{width:100%}#delta{font-size:20px}}
+</style>
+<header><a href="earth.html">◩　Parallel Cities　↗</a><em>합성 시뮬레이션</em></header>
+<div class="line"><h1>정책 효과 분포</h1><select id="scenario" aria-label="도시와 정책"></select></div>
+<div id="summary" role="status"></div>
+<main hidden>
+<section><h2 id="metric"></h2><div id="bins"></div>
+<div class="note">막대 선택 · 시작값 포함 · 끝값 미포함 · 0은 미변경으로 별도 집계</div>
+</section>
+<section id="detail">
+<div class="line"><h2 id="title"></h2><div id="nav"><button id="prev" aria-label="이전 사례">‹</button><span id="count"></span><button id="next" aria-label="다음 사례">›</button></div></div>
+<div id="selection" aria-live="polite"></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:14px"><em id="before"></em><span id="after" style="color:#ffb472"></span></div>
+<canvas width="880" height="430" role="img"></canvas>
+<div style="font-size:11px;color:var(--sub,#a7bccf);margin-bottom:12px">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · ODbL · <a href="https://github.com/MosslandOpenDevs/parallel-cities-oss/blob/main/NOTICE.md">자료 출처</a></div>
+<div class="line"><span id="case"></span><strong id="delta"></strong></div>
+<p id="method" class="note"></p>
+</section></main>
+<footer>그룹별 비율은 해당 시나리오 전체 기준 · 실측 교통량 및 실제 정책 예측에 사용 불가<br>
+</footer>
+<script type="module" src="effects.js"></script>
+</html>
