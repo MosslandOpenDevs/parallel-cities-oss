@@ -1,5 +1,11 @@
 # Parallel Cities
 
+<!-- opendevs-badges:start -->
+[![Publish demo](https://github.com/MosslandOpenDevs/parallel-cities-oss/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/MosslandOpenDevs/parallel-cities-oss/actions/workflows/pages.yml?query=branch%3Amain)
+[![Website: parallel-cities-oss](https://img.shields.io/badge/Website-parallel--cities--oss-2563eb?style=flat)](https://mosslandopendevs.github.io/parallel-cities-oss/)
+[![License: mixed](https://img.shields.io/badge/License-mixed-64748b?style=flat)](https://github.com/MosslandOpenDevs/parallel-cities-oss/blob/main/NOTICE.md)
+<!-- opendevs-badges:end -->
+
 ## [▶ Launch the live demo · 설치 없이 바로 체험하기](https://mosslandopendevs.github.io/parallel-cities-oss/)
 
 [Seoul · 한강 다리 우회](https://mosslandopendevs.github.io/parallel-cities-oss/earth.html#mini-seoul)　·　[Tokyo · 시부야의 두 세계](https://mosslandopendevs.github.io/parallel-cities-oss/earth.html#daily-tokyo)　·　[Bridge vote · 교량 투표](https://mosslandopendevs.github.io/parallel-cities-oss/ballot.html)
@@ -66,3 +72,6 @@ Original code, documentation and fictional examples use the [MIT License](LICENS
 작성 방식: **AI 보조 · 사람 검토** · [AI 생성 콘텐츠 표시 정책 v1.0](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)
 
 Authoring: **AI-assisted · human-reviewed** · [AI-Generated Content Labelling Policy v1.0](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)
+
+> 초안 PR 변경분 (2026년 12월 배지 블록): **AI 보조 · 발행 전 사람 검토 예정** (사람 검토 완료 후 병합 전에 이 임시 초안 안내를 제거합니다).
+> Draft PR update (December 2026 badge block): **AI-assisted · human review pending before publication** (remove this temporary draft notice after human review and before merge).
