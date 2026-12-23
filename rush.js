@@ -1,6 +1,7 @@
 import { traffic } from "./rush-view.js";
 import { prepare, simulateRush, peak } from "./rush-model.js";
 import { crossings } from "./portal-model.js";
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = (id) => document.getElementById(id);
 const data = await (await fetch("seoul.json")).json();
 const drivers = prepare(data.nodes);
@@ -12,7 +13,7 @@ try {
   throw e;
 }
 let t = 350,
-  playing = true,
+  playing = !reducedMotion,
   day = false,
   end,
   pair,
@@ -107,7 +108,7 @@ function run() {
     const r = b.runs[max];
     view.follow(max);
     t = r.p.depart;
-    playing = true;
+    playing = !reducedMotion;
     $("auto").setAttribute("aria-pressed", false);
     $("hint").textContent =
       "#" +
@@ -174,7 +175,7 @@ $("graph").onclick = (e) => {
 };
 $("reset").onclick = () => {
   t = 0;
-  playing = true;
+  playing = !reducedMotion;
   overview();
 };
 for (const key of ["close", "cap", "route"]) $(key).onchange = run;

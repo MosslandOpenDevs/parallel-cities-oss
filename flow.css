@@ -335,6 +335,14 @@ footer {
   font-weight: 700;
   font-size: 15px;
 }
+#verdict:has(span) {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  font-size: clamp(12px, 2vw, 15px);
+  word-break: keep-all;
+}
+#verdict span + span { border-left: 1px solid var(--sub); }
+#verdict strong { display: block; font-size: 18px; font-variant-numeric: tabular-nums; }
 #filter {
   margin-top: 12px;
 }

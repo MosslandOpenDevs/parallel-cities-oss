@@ -1,6 +1,7 @@
 import { readJamsil } from "./open-city.js";
 import { commuters, demand, simulateStreet, signal, step } from "./street-model.js";
 import { boulevard } from "./street-view.js";
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = (id) => document.getElementById(id);
 import { aerial, ease } from "./descent.js";
 const data = await (await fetch("seoul.json")).json();
@@ -33,14 +34,14 @@ function startFlight() {
   $("board").classList.add("flying");
   $("cinema").hidden = $("horizon").hidden = false;
   flyover ??= aerial($("horizon"),data,runs,Boolean(cityLabel));
-  flight = {s:0,paused:matchMedia("(prefers-reduced-motion: reduce)").matches};
+  flight = {s:0,paused:reducedMotion};
   $("board").scrollIntoView({block:"center"});
   flyFrame();
 }
 function land() {
   t = targets[0].enter + 7;
   stopFlight();
-  running = true;
+  running = !reducedMotion;
   paint();
 }
 $("fly").onclick = startFlight;
@@ -102,7 +103,7 @@ try {
 }
 let dark = false,
   t = 472,
-  running = true,
+  running = !reducedMotion,
   mode = "cross",
   green,
   lanes,
@@ -281,7 +282,7 @@ $("time").oninput = () => {
 for (const k of ["red", "go"])
   $(k).onclick = () => {
     t = Math.round(485 / (green + 32)) * (green + 32) - (k === "red" ? 18 : 1);
-    running = true;
+    running = !reducedMotion;
     camera("cross");
   };
 $("green").onchange = $("lanes").onchange = run;

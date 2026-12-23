@@ -165,21 +165,21 @@ function table() {
     describe(selected === null ? rows[0] : rows.find((r) => r.i === selected));
   const left = rows.filter((r) => r.diff < -0.05).length,
     right = rows.filter((r) => r.diff > 0.05).length;
-  $("verdict").textContent =
-    selected !== null
-      ? message
-      : mode === "gain"
-        ? names[keys[0]] +
-          " 우세 " +
-          left +
-          "곳　 ·　 " +
-          names[keys[1]] +
-          " 우세 " +
-          right +
-          "곳　 ·　 동일 " +
-          (rows.length - left - right) +
-          "곳"
-        : "";
+  const verdict = $("verdict");
+  verdict.textContent = selected === null ? "" : message;
+  if (selected === null && mode === "gain") {
+    for (const [label, count] of [
+      [names[keys[0]] + " 우세", left],
+      [names[keys[1]] + " 우세", right],
+      ["동일", rows.length - left - right],
+    ]) {
+      const cell = document.createElement("span");
+      const total = document.createElement("strong");
+      total.textContent = count + "곳";
+      cell.append(label, total);
+      verdict.append(cell);
+    }
+  }
   $("summary").textContent = message;
   $("zones").replaceChildren(
     ...rows

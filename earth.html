@@ -126,6 +126,19 @@ footer{font-size:9px}#chapter{top:15%}#labels{top:17%}
  #pair:not([hidden])~#controls input{order:0;flex-basis:auto}
  #pair:not([hidden])~#controls :is(#split,#me){display:none}
 }
+#space:not([inert]) #newyork span{top:-26px}
+header a{min-height:34px;display:inline-flex;align-items:center;gap:6px}
+header a:first-child{font-size:clamp(14px,1.5vw,21px)}
+@media(max-width:640px){
+ header{flex-wrap:nowrap;white-space:nowrap;top:3%}
+ header a:first-child{min-width:34px;justify-content:center;background:var(--paper);border:1px solid var(--line);border-radius:18px}
+ header:has(#home:not([hidden])) a:first-child span+span{display:none}
+ header button{min-height:34px}
+}
+@media(max-width:380px){
+ header a:first-child span+span{display:none}
+ header button{padding-inline:5px}
+}
 </style>
 <main>
 <iframe id="city" title="도시 교량 실험" hidden></iframe>
@@ -143,7 +156,7 @@ footer{font-size:9px}#chapter{top:15%}#labels{top:17%}
 <div id="scene">
 <button id="life" hidden>도시의 하루</button>
 <button id="season" hidden title="가상 날씨와 기본 조명을 전환합니다"></button>
-<header><a href="index.html">◩　Parallel Cities</a><a style="font-size:12px;margin:0 4px;color:inherit" href="effects.html">효과 분포</a><button id="home" hidden>↶ 지구로</button><button id="mini" aria-pressed="false">미니어처</button><button id="style">☀ 종이 판화</button></header>
+<header><a href="index.html" aria-label="Parallel Cities 메뉴"><span>☰</span> <span>Parallel Cities</span></a><a style="font-size:12px;margin:0 4px;color:inherit" href="effects.html">효과 분포</a><button id="home" hidden>↶ 지구로</button><button id="mini" aria-pressed="false">미니어처</button><button id="style">☀ 종이 판화</button></header>
 <div id="intro"><h1>Parallel Earth</h1><p id="introText">도시를 선택하고 두 세계의 차이를 만나보세요.</p></div>
 <div id="choices"><button id="goSeoul"><small>한강 우회</small>서울 <b>↘</b></button><button id="goLondon"><small>템스강 우회</small>런던 <b>↘</b></button><button id="goNewyork"><small>차 없는 거리</small>뉴욕 <b>↘</b></button><button id="goTokyo"><small>보행자 광장</small>도쿄 <b>↘</b></button><button id="goParis"><small>센강 다리</small>파리 <b>↘</b></button><button id="goDubai"><small>높이 제한</small>두바이 <b>↘</b></button></div>
 <div id="pair" hidden>
