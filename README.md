@@ -1,5 +1,11 @@
 # Parallel Cities
 
+<!-- opendevs-badges:start -->
+[![Publish demo](https://github.com/MosslandOpenDevs/parallel-cities-oss/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/MosslandOpenDevs/parallel-cities-oss/actions/workflows/pages.yml?query=branch%3Amain)
+[![Website: parallel-cities-oss](https://img.shields.io/badge/Website-parallel--cities--oss-2563eb?style=flat)](https://mosslandopendevs.github.io/parallel-cities-oss/)
+[![License: mixed](https://img.shields.io/badge/License-mixed-64748b?style=flat)](https://github.com/MosslandOpenDevs/parallel-cities-oss/blob/main/NOTICE.md)
+<!-- opendevs-badges:end -->
+
 ## [▶ Launch the live demo · 설치 없이 바로 체험하기](https://mosslandopendevs.github.io/parallel-cities-oss/)
 
 [Seoul · 한강 다리 우회](https://mosslandopendevs.github.io/parallel-cities-oss/earth.html#mini-seoul)　·　[Tokyo · 시부야의 두 세계](https://mosslandopendevs.github.io/parallel-cities-oss/earth.html#daily-tokyo)　·　[Bridge vote · 교량 투표](https://mosslandopendevs.github.io/parallel-cities-oss/ballot.html)
