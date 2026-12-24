@@ -193,7 +193,7 @@ function words(){
     sideB:"● "+(city.walk?tr("도보 ","On foot, ","徒歩 ")+walk+" km/h":place==="crossing"?tr("차 없음","Car-free","車なし"):tr("닫힘","Closed","閉鎖")),
     factA:city.walk?tr("평균 자동차","Mean by car","車の平均"):tr("돌아가는 통행","Trips that detour","遠回りする移動"),
     factB:city.walk?tr("평균 도보","Mean on foot","徒歩の平均"):tr("240건 평균 우회","Mean detour of 240","240件の平均の遠回り"),
-    factC:tr("선택한 통행의 차이","The chosen trip","選んだ移動の差"),
+    factC:tr("선택한 통행의 차이","Chosen trip: difference","選んだ移動の差"),
     arrive:city.walk?tr("자동차 도착 순간","When the car arrives","車が着く瞬間"):tr("먼저 도착한 순간","When the first arrives","先に着く瞬間"),
     how:city.walk?tr("미드타운에서 같은 통행 240건을 자동차와 도보로 비교합니다. 처음에는 가장 긴 통행을 보여 줍니다.",
       "The same 240 trips in Midtown by car and on foot. The longest one opens first.",

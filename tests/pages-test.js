@@ -422,6 +422,15 @@ const checks = {
     await p.click("#one");
     await everywhere(p, "street, one driver", labels);
     await p.selectOption("#language", "en");
+    // On green nobody stands in the street while hundreds wait outside it.
+    await p.locator("#time").evaluate((e) => {
+      e.value = 660;
+      e.dispatchEvent(new Event("input"));
+    });
+    assert.match(
+      await plain(p, "#stats tr:nth-child(4)"),
+      /^Standing queue in the 180 m street\s+0\.0 m\s+0\.0 m$/,
+    );
     // The numbers of the model, as in the first version of the page.
     const text = await plain(p, "#answer");
     for (const amount of ["27", "472", "14:11", "27:22"])
@@ -576,6 +585,9 @@ const checks = {
     };
     const p = await visit();
     await everywhere(p, "wind", marks);
+    await p.selectOption("#language", "en");
+    assert.match(await plain(p, "#windLimits"), /direction is not used/);
+    assert.match(await plain(p, "#stats"), /Chosen trip: difference/);
     await p.click("#archiveWind");
     await unfold(p);
     await everywhere(p, "wind, saved reports", marks, {

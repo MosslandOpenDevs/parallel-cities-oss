@@ -64,7 +64,7 @@ header button{scroll-margin-top:100vh}
 #wind strong,#windValue{color:var(--mint)}
 #wind #windValue{white-space:normal}
 #windResult{font-size:16px}
-#wind .wind-row:last-child{margin-top:8px}
+#wind>.wind-row:not(:first-child){margin-top:8px}
 #windBars{height:58px;align-items:end;flex-wrap:nowrap;gap:4px;margin:0 0 8px}
 /* The whole height of a bar can be pressed, the filled part is the wind. */
 #windBars button{flex:1;min-width:0;height:100%;border:none;border-radius:0;padding:0;background:linear-gradient(var(--bar),var(--bar)) no-repeat bottom/100% var(--wind);opacity:.6;--bar:var(--mint)}

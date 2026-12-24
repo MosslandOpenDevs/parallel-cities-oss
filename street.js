@@ -121,9 +121,9 @@ function words() {
       "通勤時間のモデルから、この進入路に着く時刻を取り出し、まっすぐな180 mの通りに入れます。結果は街全体の経路には戻しません。実際の橋の車線、信号、停留所ではありません。",
     ),
     limits: tr(
-      "차는 앞차와 2 m 이상 떨어지고 빨간불에는 정지선 앞에 섭니다. 자리가 없으면 거리 밖에서 순서를 기다립니다. 시속 1.8 km보다 느린 차를 기다리는 차로 셉니다. 줄의 길이는 정지선에서 가장 뒤에 선 차까지입니다. 운전자의 도착은 거리의 끝을 벗어난 때입니다. 보행자는 신호에 맞춘 그림이며 차와 부딪히는지 계산하지 않습니다.",
-      "A car keeps at least 2 m to the one ahead and stops at the line on red. Without room it waits its turn outside the street. Cars slower than 1.8 km/h count as waiting. The queue reaches from the line to the last standing car. A driver arrives on leaving the end of the street. The people are drawn to the signal, without collisions.",
-      "車は前の車と2 m以上離れ、赤では停止線の前で止まります。空きがなければ通りの外で順番を待ちます。時速1.8 kmより遅い車を待っている車と数えます。列の長さは停止線から最後尾の止まった車までです。運転者の到着は通りの端を出た時です。歩行者は信号に合わせた絵で、車との衝突は計算しません。",
+      "차는 앞차와 2 m 이상 떨어지고 빨간불에는 정지선 앞에 섭니다. 자리가 없으면 거리 밖에서 순서를 기다립니다. 시속 1.8 km보다 느린 차를 기다리는 차로 셉니다. 거리 안에 선 줄은 정지선에서 가장 뒤에 선 차까지이고, 거리 밖에서 기다리는 차는 넣지 않습니다. 운전자의 도착은 거리의 끝을 벗어난 때입니다. 보행자는 신호에 맞춘 그림이며 차와 부딪히는지 계산하지 않습니다.",
+      "A car keeps at least 2 m to the one ahead and stops at the line on red. Without room it waits its turn outside the street. Cars slower than 1.8 km/h count as waiting. The standing queue reaches from the line to the last standing car in the street, without the cars that wait outside. A driver arrives on leaving the end of the street. The people are drawn to the signal, without collisions.",
+      "車は前の車と2 m以上離れ、赤では停止線の前で止まります。空きがなければ通りの外で順番を待ちます。時速1.8 kmより遅い車を待っている車と数えます。通りの停車列は停止線から最後尾の止まった車までで、通りの外で待つ車は含みません。運転者の到着は通りの端を出た時です。歩行者は信号に合わせた絵で、車との衝突は計算しません。",
     ),
     csv: tr("시간별 자료 CSV", "Data over time as CSV", "時間ごとのデータCSV"),
   };
@@ -613,7 +613,11 @@ function report() {
     tr("이번 초록불에 통과", "Crossed on this green", "今回の青で通過"),
     tr("지금까지 통과", "Crossed so far", "これまでの通過"),
     tr("거리 안의 차", "Cars in the street", "通りの中の車"),
-    tr("줄의 길이", "Length of the queue", "列の長さ"),
+    tr(
+      "180 m 거리 안에 선 줄",
+      "Standing queue in the 180 m street",
+      "180 mの通りの停車列",
+    ),
     tr("가장 많이 기다린 때", "Most cars waiting", "待つ車の最多"),
     tr("평균 대기", "Mean wait", "平均の待ち時間"),
   ].forEach((text, j) => (rows[j][0].textContent = text));

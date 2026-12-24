@@ -127,7 +127,8 @@ export function windPanel(apply,meanSeconds,duration){
     <div class="wind-row"><strong id="windResult"></strong>
       <span id="windFormula"></span>
       <a href="${endpoint}" rel="noreferrer">NOAA/NWS KNYC ↗</a>
-    </div>`;
+    </div>
+    <div id="windLimits"></div>`;
   document.getElementById("stats").after(panel);
   const $=id=>panel.querySelector("#"+id);
   for(const [id,...texts] of [
@@ -147,6 +148,9 @@ export function windPanel(apply,meanSeconds,duration){
     ["prevJump","‹ 이전 급변","‹ Previous jump","‹ 前の急変"],
     ["nextJump","다음 급변 ›","Next jump ›","次の急変 ›"],
     ["factorLabel","가상 맞바람 감속 계수","Slowing by a head wind (assumed)","向かい風の減速係数(仮定)"],
+    ["windLimits","관측소는 공원 안 한 곳입니다. 풍향은 쓰지 않고, 모든 통행이 맞바람을 받으며 걷는다고 가정합니다. 건물 사이 거리의 바람은 다를 수 있습니다.",
+      "One station in the park gives the wind. Its direction is not used, and every trip counts as a walk into the wind. The wind in the streets between buildings can differ.",
+      "風速は公園内の観測所一か所の値です。風向は使わず、すべての移動が向かい風の中を歩くと仮定します。建物の間の通りの風は違うことがあります。"],
     ["windFormula","모의 속도 = 5 − 풍속 × 계수 (최저 3 km/h)",
       "Simulated speed = 5 − wind speed × factor (at least 3 km/h)",
       "計算の速度 = 5 − 風速 × 係数(最低3 km/h)"],
