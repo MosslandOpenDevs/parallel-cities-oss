@@ -6,7 +6,7 @@ import {fileURLToPath} from "node:url";
 
 const root=fileURLToPath(new URL("../",import.meta.url));
 const types={".html":"text/html",".js":"text/javascript",".css":"text/css",".json":"application/json"};
-const data=new Set(["city","seoul","london","newyork","dubai","tokyo","paris","land","plurality","runoff"].map(k=>k+".json"));
+const data=new Set(["city","effects","seoul","london","newyork","dubai","tokyo","paris","land","plurality","runoff"].map(k=>k+".json"));
 function allowed(path){
   return data.has(path) || /^[a-z][a-z0-9-]*\.(?:html|css|js)$/.test(path) ||
     /^node_modules\/three\/(?:build|examples\/jsm)\/(?:[\w-]+\/)*[\w.-]+\.js$/.test(path);

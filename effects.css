@@ -1,0 +1,465 @@
+/* Colors of the delay classes, from no change to the longest delay. */
+.late-0 {
+  --color: var(--none);
+}
+.late-1 {
+  --color: var(--late-1);
+}
+.late-2 {
+  --color: var(--late-2);
+}
+.late-3 {
+  --color: var(--late-3);
+}
+.late-4 {
+  --color: var(--late-4);
+}
+.late-5 {
+  --color: var(--late-5);
+}
+.late-6 {
+  --color: var(--late-6);
+}
+.sooner {
+  --color: var(--open);
+}
+.head,
+.one,
+.key,
+.sides,
+#now {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+main {
+  display: grid;
+  grid-template:
+    "result detail" auto
+    "robust order" auto / minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px 48px;
+  margin-top: 20px;
+}
+#result {
+  grid-area: result;
+}
+#robust {
+  grid-area: robust;
+}
+#order {
+  grid-area: order;
+}
+#detail {
+  grid-area: detail;
+}
+#robust,
+#order {
+  padding-top: 20px;
+  border-top: 2px solid var(--ink);
+}
+#answer {
+  /* Room for the longest sentence, so the controls stay in place. */
+  min-height: 3.9em;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+#answer b {
+  font-weight: 750;
+}
+.key {
+  margin-top: 14px;
+}
+#bar,
+.stack {
+  display: flex;
+  gap: 2px;
+}
+#bar i,
+.stack i {
+  flex: 0 1 0;
+  min-width: 0;
+  background: var(--color);
+}
+#bar {
+  height: 40px;
+  margin-top: 4px;
+}
+#bar i {
+  cursor: pointer;
+}
+#bar i.on {
+  box-shadow: inset 0 -5px var(--ink);
+}
+.stack {
+  height: 14px;
+}
+#bins {
+  display: grid;
+  grid-template-columns: repeat(var(--cells), minmax(0, 1fr));
+  gap: 2px;
+  margin-top: 8px;
+}
+#bins button {
+  display: grid;
+  gap: 0;
+  padding: 6px 0 8px;
+  border: 0;
+  border-top: 5px solid var(--color);
+  border-radius: 0;
+  background: none;
+  font-weight: 500;
+  line-height: 1.35;
+}
+#bins button:hover:not(:disabled) {
+  background: var(--tint);
+}
+#bins span {
+  color: var(--quiet);
+  font-size: 13px;
+  white-space: nowrap;
+}
+#bins strong {
+  font-size: 18px;
+}
+#bins button[aria-pressed="true"] {
+  background: var(--tint);
+  box-shadow: inset 0 -3px var(--ink);
+}
+#bins button[aria-pressed="true"] span {
+  color: inherit;
+}
+#spread {
+  min-height: 4.5em;
+  margin-top: 8px;
+}
+#controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 28px;
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.control {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: start;
+  align-items: center;
+}
+.control > .choices,
+.control > button {
+  margin: 4px 0 8px;
+}
+.control > span {
+  font-size: 15px;
+  font-weight: 600;
+}
+.control output {
+  font-size: 15px;
+}
+.control > input,
+.control > .choices {
+  grid-column: 1 / -1;
+}
+.choices {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+}
+.choices button {
+  padding: 0 4px;
+  border-radius: 0;
+  font-weight: 500;
+}
+.choices button + button {
+  margin-left: -1px;
+}
+.choices button:first-child {
+  border-radius: 6px 0 0 6px;
+}
+.choices button:last-child {
+  border-radius: 0 6px 6px 0;
+}
+.choices button[aria-pressed="true"] {
+  position: relative;
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--page);
+}
+.control > button {
+  grid-column: 1 / -1;
+}
+#now {
+  min-height: 44px;
+  margin-top: 8px;
+}
+#reset:disabled {
+  visibility: hidden;
+}
+#nav {
+  display: flex;
+  align-items: center;
+}
+#nav button {
+  width: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 24px;
+  line-height: 1;
+}
+#count {
+  min-width: 64px;
+  text-align: center;
+  white-space: nowrap;
+}
+.sides {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  margin-top: 6px;
+  font-size: 15px;
+}
+.sides b {
+  display: block;
+}
+.sides span::before {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  height: 5px;
+  margin-right: 6px;
+  background: var(--open);
+  vertical-align: 3px;
+}
+.sides #after::before {
+  background: var(--shut);
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: 290px;
+  margin-top: 6px;
+}
+#credit {
+  margin-top: 4px;
+}
+.one {
+  min-height: 32px;
+}
+.one > :last-child {
+  text-align: right;
+}
+#delta {
+  font-size: 20px;
+}
+#profile {
+  position: relative;
+  height: 72px;
+  margin-top: 6px;
+  border-bottom: 1px solid var(--line);
+}
+#profile svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+#area {
+  fill: var(--late-2);
+  opacity: 0.45;
+}
+#topArea {
+  fill: var(--late-4);
+}
+#avgLine {
+  stroke: var(--quiet);
+  stroke-dasharray: 6 4;
+  stroke-width: 1.5;
+}
+#needle {
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+#position {
+  position: absolute;
+  inset: 0 -8px;
+  width: calc(100% + 16px);
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+}
+#profile:focus-within {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+#tail {
+  margin-top: 8px;
+}
+#cutoff {
+  flex: none;
+  font-size: 14px;
+}
+#caseLink {
+  display: inline-block;
+  line-height: 44px;
+}
+#verdict,
+#winner {
+  margin: 4px 0 12px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+th,
+td {
+  padding: 8px 0 8px 14px;
+  border-top: 1px solid var(--line);
+  text-align: right;
+  white-space: nowrap;
+}
+thead th {
+  border: 0;
+  color: var(--quiet);
+  font-size: 13px;
+  font-weight: 500;
+}
+th:first-child {
+  padding-left: 0;
+  text-align: left;
+}
+tbody th {
+  font-weight: 600;
+  overflow-wrap: break-word;
+}
+td.wide {
+  width: 45%;
+}
+td.wide + td {
+  min-width: 84px;
+}
+.mark {
+  color: var(--shut);
+  font-weight: 750;
+}
+.more {
+  font-weight: 750;
+}
+.less {
+  color: var(--quiet);
+}
+.first {
+  --color: var(--first);
+}
+.second {
+  --color: var(--second);
+}
+.dot::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--color);
+}
+#mark,
+#orderNote {
+  margin-top: 10px;
+}
+footer p + p {
+  margin-top: 8px;
+}
+@media (max-width: 959px) {
+  main {
+    display: block;
+  }
+  main > section + section {
+    margin-top: 36px;
+    padding-top: 20px;
+    border-top: 2px solid var(--ink);
+  }
+}
+@media (max-width: 759px) {
+  .head {
+    flex-wrap: wrap;
+  }
+  #scenario {
+    width: 100%;
+  }
+  #detail .head {
+    flex-wrap: nowrap;
+  }
+  main {
+    margin-top: 10px;
+  }
+  #answer {
+    font-size: 20px;
+  }
+  .key {
+    margin-top: 8px;
+  }
+  #bar {
+    height: 34px;
+  }
+  #controls {
+    grid-template-columns: 1fr;
+  }
+  canvas {
+    height: 210px;
+  }
+  /* The bar takes its own line under the name of the assumption. */
+  tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    padding: 8px 0;
+    border-top: 1px solid var(--line);
+  }
+  thead tr {
+    border: 0;
+  }
+  th,
+  td {
+    padding: 0;
+    border: 0;
+    white-space: normal;
+  }
+  th:nth-last-child(-n + 2),
+  td:nth-last-child(-n + 2) {
+    min-width: 76px;
+  }
+  tr {
+    column-gap: 14px;
+  }
+  #ranking tr {
+    grid-template-columns: minmax(0, 1fr) 104px 104px;
+  }
+  thead .wide {
+    display: none;
+  }
+  td.wide {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    width: auto;
+    padding-top: 6px;
+  }
+}
+@media (max-width: 359px) {
+  #bins {
+    gap: 0;
+  }
+  #ranking tr {
+    grid-template-columns: minmax(0, 1fr) 84px 84px;
+    column-gap: 8px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #bar i {
+    transition: flex-grow 0.15s;
+  }
+}

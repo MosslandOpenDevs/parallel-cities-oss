@@ -7,7 +7,7 @@ const out="output/pages";
 await rm(out,{recursive:true,force:true});
 await mkdir(out,{recursive:true});
 const tracked=execFileSync("git",["ls-files","-z"],{encoding:"utf8"}).split("\0");
-const data=new Set(["city","land","seoul","london","paris","dubai","tokyo","newyork","plurality","runoff"].map(k=>k+".json"));
+const data=new Set(["city","effects","land","seoul","london","paris","dubai","tokyo","newyork","plurality","runoff"].map(k=>k+".json"));
 for(const file of tracked){
   if(file.endsWith(".html")&&!file.includes("/")){
     const page=(await readFile(file,"utf8"))

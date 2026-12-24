@@ -18,6 +18,8 @@ Preserve attribution and license links when sharing maps. When redistributing a 
 
 The Shibuya previews in [docs](docs/) use [tokyo.json](tokyo.json). The scene layout and timing are illustrative. No real trip histories are included.
 
+[effects.json](effects.json) holds only counts and means that [scripts/effects-data.js](scripts/effects-data.js) computes from the city databases and synthetic trips. The policy effects previews use [london.json](london.json).
+
 ## Optional inputs and software
 
 The Jamsil importer accepts compatible Open City files supplied by the user. No separate Open City dataset is distributed here. Obtain permission for your own input and for any images or data you intend to redistribute. A valid file format says nothing about permission.

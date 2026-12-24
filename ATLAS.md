@@ -73,6 +73,39 @@ These are the largest route detours in the two initial samples. Use the traveler
 - **Paris · 센강** — 추출 범위에서 온전히 연결되는 두 차량 교량 중 퐁루아얄 또는 콩코르드교를 선택한다. Closing Pont Royal lengthens 233 sampled trips (mean across all trips 1,264 m). Closing Pont de la Concorde lengthens seven (mean 8 m). The small extract excludes many alternatives. This does not close half of all Paris bridges. The Seine uses joined outer ways 123374200 and 930786304.
 - **Dubai · 다운타운** — 같은 건물 윤곽의 높이를 12, 24, 48, 100m로 제한해 비교한다. At 24 m, 189 of 1,196 building or part records change. The original layer includes height-tagged parts around the tower in place of a single extruded shell. Overlapping parts and estimated heights preclude inference about usable floor area, occupants or actual planning effects. No travel model runs here.
 
+## 가정을 바꾸면 / When the assumptions move
+
+[정책 효과 / Policy effects](http://127.0.0.1:8743/effects.html)
+
+위의 결과는 통행 240건을 한 번 뽑아 자동차가 시속 30km로 달린다고 가정한 값이다. 정책 효과 화면은 같은 정책을 다른 가정으로 다시 계산한다. 모든 값은 합성 결과이며 실제 교통을 예측하지 않는다.
+
+- **표본** 같은 구역에서 출발지 12곳과 도착지 20곳을 1,000번 다시 뽑는다. 첫 번째가 위의 표본이고 나머지는 같은 난수열을 이어서 쓴다. 범위는 1,000번 중 가운데 90%다.
+- **모든 통행** 구역 안의 출발지와 도착지를 빠짐없이 짝지은 값이다. 가정을 비교하는 표는 이 값을 쓴다.
+- **구역** 출발·도착 구역의 가운데를 그대로 두고 가로와 세로를 0.75배, 1.25배로 바꾼다.
+- **속도** 자동차 10~60km/h, 뉴욕의 보행 3~7km/h. 자동차 속도는 같은 도시의 두 정책에 똑같이 적용되므로 순위를 바꾸지 않는다.
+- **정체** 서울에만 있는 별도 모형(rush-model.js)에서 차 510대와 2,040대가 다리 앞에서 차례를 기다린다.
+- **높이** 두바이 형상 1,196개 중 높이가 기록된 것은 242개다. 나머지는 층수나 건물 종류로 추정했으므로 추정한 높이만 0.5~3배로 바꾼다.
+
+"달라진다"는 표시(▲▼)는 통행 240건을 다시 뽑을 때 생기는 범위를 벗어났다는 뜻이다. 두바이에서는 추정 그대로일 때보다 10% 넘게 다르다는 뜻이다.
+
+The results above come from one draw of 240 trips with cars at 30 km/h. The policy effects page recomputes the same policies under other assumptions. Every value is synthetic. Origins and destinations are drawn 1,000 times from the same zones. The first draw is the published sample, later draws continue the same random sequence, and ranges cover the middle 90%. "All trips" pairs every origin node with every destination node in the zones, and the comparison table uses these shares. Zone sizes scale the sides of both rectangles around their centres. Car speed applies to both policies of a city alike and cannot change their order. The queue rows use the separate rush-hour model (Seoul only). In Dubai only the 954 estimated heights are scaled, never the 242 recorded ones. The marks ▲▼ show values outside the range of the 1,000 draws, or in Dubai values more than 10% away from those with the estimates as they are.
+
+| 차단 / Closure | 첫 표본 / First sample | 1,000번의 가운데 90% / Middle 90% of draws | 모든 통행 / All trips | 좁은 구역 / Smaller zones | 넓은 구역 / Larger zones |
+|---|---:|---:|---:|---:|---:|
+| Jamsil | 2 min 7 s | 1 min 50 s – 2 min 44 s | 2 min 17 s | 2 min 29 s | 2 min 6 s |
+| Jamsil railway bridge road corridor | 2.0 s | 0 – 2.0 s | 0.7 s | 0.1 s | 1.8 s |
+| Westminster | 53 s | 9.4 s – 1 min 3 s | 34 s | 58 s | 34 s |
+| Waterloo | 46 s | 20 s – 1 min 3 s | 41 s | 19 s | 51 s |
+| Pont Royal | 2 min 32 s | 2 min 22 s – 2 min 50 s | 2 min 37 s | 2 min 44 s | 2 min 7 s |
+| Pont de la Concorde | 0.9 s | 0 – 3.3 s | 0.5 s | 0 s | 7.4 s |
+| Shibuya crossing | 2.3 s | 1.7 – 5.8 s | 3.7 s | 5.9 s | 2.6 s |
+
+서울과 파리에서는 어떤 다리를 닫을 때 더 늦어지는지가 1,000번 모두 같다. 런던에서는 정해지지 않는다. 첫 표본에서는 웨스트민스터교가 더 늦지만 1,000번 중에서는 388번뿐이고 612번은 워털루교가 더 늦다. 구역을 좁히면 940번이 웨스트민스터교, 넓히면 715번이 워털루교다.
+
+In Seoul and Paris the same closure delays more in all 1,000 draws. In London the order is not settled: Westminster delays more in the first sample but in only 388 of the 1,000 draws. Smaller zones favour Westminster (940) and larger ones Waterloo (715).
+
+계산 결과는 effects.json에 저장한다. 모형이나 지도를 바꿨다면 `node scripts/effects-data.js --write`로 다시 만든다. 옵션 없이 실행하면 저장된 파일이 지금의 모형과 같은지 확인한다. The results are saved in effects.json. Run the script with `--write` after changing the model or a map, and without it to check that the file still matches.
+
 ### 재현 / Reproduction
 
 All four JSON snapshots are derivative databases under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Raw XML, user information and feature names are excluded. Each snapshot stores numeric geometry and graph indices plus attribution. Use the committed snapshots for offline experiments. Optional rebuilding uses the OpenStreetMap API v0.6 map extracts below. Run `python3 regions.py CITY output/first.xml` with the matching lowercase file stem. For Paris, append the second local XML path in the listed order. Rebuilding overwrites the snapshot. New extracts can require remapping edge indices. Coordinates are rounded to 0.1 m using approximate local east and south scales defined in regions.py.

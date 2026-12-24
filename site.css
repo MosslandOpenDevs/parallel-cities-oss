@@ -1,0 +1,229 @@
+/* Type, colors and controls shared by the pages. */
+:root {
+  color-scheme: light dark;
+  --page: #f8f6ef;
+  --panel: #ffffff;
+  --ink: #102d40;
+  --quiet: #4f6573;
+  --line: #d5dad8;
+  --edge: #8b9ba4;
+  --tint: #e9efec;
+  --accent: #00685e;
+  --on-accent: #ffffff;
+  --open: #00897b;
+  --shut: #c4551a;
+  --none: #c2cbd0;
+  --late-1: #eca667;
+  --late-2: #de863d;
+  --late-3: #cb661d;
+  --late-4: #b04d0f;
+  --late-5: #8e3811;
+  --late-6: #6a2813;
+  --first: #257de0;
+  --second: #c8417f;
+  --road: #b3c0c4;
+  --water: #c5dbe6;
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #07131f;
+    --panel: #0c1a28;
+    --ink: #edf6ff;
+    --quiet: #a7bccf;
+    --line: #26394c;
+    --edge: #5f768c;
+    --tint: #14283a;
+    --accent: #69edd4;
+    --on-accent: #07131f;
+    --open: #19b09c;
+    --shut: #e07b35;
+    --none: #465a6c;
+    --late-1: #854827;
+    --late-2: #a85a28;
+    --late-3: #c96e27;
+    --late-4: #e28933;
+    --late-5: #f1aa57;
+    --late-6: #facc83;
+    --first: #338ced;
+    --second: #e24d8b;
+    --road: #35516a;
+    --water: #0a2036;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 32px 48px;
+  background: var(--page);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+:lang(ja) body {
+  /* Japanese has no spaces to break at. */
+  word-break: normal;
+  word-break: auto-phrase;
+}
+.site {
+  display: flex;
+  align-items: center;
+  gap: 4px 24px;
+  border-bottom: 1px solid var(--line);
+}
+.site .home {
+  margin-right: auto;
+  color: inherit;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 44px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+#pages {
+  display: flex;
+  gap: 4px 24px;
+}
+#pages a {
+  min-width: 44px;
+  text-align: center;
+  border-bottom: 3px solid transparent;
+  color: var(--quiet);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 44px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+#pages a[aria-current] {
+  border-color: currentcolor;
+  color: var(--ink);
+}
+a {
+  color: var(--accent);
+}
+h1 {
+  margin: 24px 0 6px;
+  font-size: clamp(26px, 4vw, 44px);
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+h2 {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+p {
+  margin: 0;
+}
+button,
+select,
+input {
+  color: inherit;
+  font: inherit;
+}
+button,
+select {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  background: var(--panel);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+select {
+  max-width: 100%;
+  padding-right: 34px;
+  appearance: none;
+  background: var(--panel)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%237f929f' stroke-width='2'/%3E%3C/svg%3E")
+    no-repeat right 12px center;
+}
+button:hover:not(:disabled),
+select:hover {
+  border-color: var(--ink);
+}
+button:disabled {
+  border-color: var(--line);
+  color: var(--quiet);
+  opacity: 0.6;
+  cursor: default;
+}
+input[type="range"] {
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+summary {
+  width: fit-content;
+  color: var(--accent);
+  font-weight: 600;
+  line-height: 44px;
+  cursor: pointer;
+}
+.quiet {
+  color: var(--quiet);
+}
+.small {
+  font-size: 14px;
+}
+footer {
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--quiet);
+  font-size: 14px;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 759px) {
+  body {
+    padding: 8px 16px 40px;
+  }
+  .site {
+    flex-wrap: wrap;
+  }
+  .site select {
+    order: 1;
+  }
+  #pages {
+    order: 2;
+    justify-content: space-between;
+    width: 100%;
+    gap: 4px 12px;
+  }
+  /* Smaller type makes a phone zoom in when a menu opens. */
+  select,
+  input {
+    font-size: 16px;
+  }
+  h1 {
+    margin-top: 14px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    scroll-behavior: smooth;
+  }
+}

@@ -38,23 +38,37 @@ export const cities = {
     ]
   }
 };
-export function experiment(nodes,city,index) {
+const next=state=>(Math.imul(state,1664525)+1013904223)>>>0;
+// The start and end areas are assumptions. Size 1 keeps the published ones.
+export function inside(nodes,[left,top,right,bottom],size=1) {
+  const x=(left+right)/2,z=(top+bottom)/2;
+  if(size!==1)[left,top,right,bottom]=
+    [x+(left-x)*size,z+(top-z)*size,x+(right-x)*size,z+(bottom-z)*size];
+  return nodes.map((_,i)=>i).filter(i=>{
+    const [x,z]=nodes[i];
+    return left<=x && x<=right && top<=z && z<=bottom;
+  });
+}
+// Draw 1 is the published sample. Later draws continue the same number sequence.
+export function* draws(starts,ends) {
+  let state=1977;
+  const points=(all,count)=>{
+    const ids=all.slice();
+    if (ids.length<count)throw Error("Insufficient sample");
+    return Array.from({length:count},()=>{
+      state=next(state);
+      return ids.splice(Math.floor(state/4294967296*ids.length),1)[0];
+    });
+  };
+  while(true)yield [points(starts,12),points(ends,20)];
+}
+export function experiment(nodes,city,index,{size=1,draw=1}={}) {
   const edges = city.gates[index][1];
   const blocked = nodes.map(([x,z,...ids],a)=>[x,z,...ids.filter(b=>
     !edges.some(([u,v])=>a===u && b===v || b===u && a===v))]);
-  let state=1977;
-  function points([left,top,right,bottom],count) {
-    const ids = nodes.map((_,i)=>i).filter(i=>{
-      const [x,z]=nodes[i];
-      return left<=x && x<=right && top<=z && z<=bottom;
-    });
-    if (ids.length<count)throw Error("Insufficient sample");
-    return Array.from({length:count},()=>{
-      state=(Math.imul(state,1664525)+1013904223)>>>0;
-      return ids.splice(Math.floor(state/4294967296*ids.length),1)[0];
-    });
-  }
-  const origins=points(city.origins,12), ends=points(city.ends,20);
+  const samples=draws(inside(nodes,city.origins,size),inside(nodes,city.ends,size));
+  for(let i=1;i<draw;i++)samples.next();
+  const [origins,ends]=samples.next().value;
   let id=0;
   return origins.flatMap(a=>{
     const open=shortest(nodes,a), closed=shortest(blocked,a);

@@ -3,18 +3,37 @@ export const timeCuts=[60,180,300,600,1200],heightCuts=[12,24,50,100],caps=[12,2
 export function bin(value,cuts){
   if(!Number.isFinite(value)||value<0)throw new RangeError("Invalid policy effect");
   if(value===0)return 0;
-  return cuts.filter(c=>value>=c).length+1;
+  let i=0;
+  while(i<cuts.length&&value>=cuts[i])i++;
+  return i+1;
 }
-export function cases(data,city,index){
-  if(city.sky)return data.buildings.map(([before],i)=>{
-    const after=Math.min(before,caps[index]);
-    return {id:i+1,before,after,value:before-after};
-  });
-  return experiment(data.nodes,city,index).map(({id,paths,extra})=>{
-    const before=paths[0].meters*3.6/30;
-    const value=city.walk?paths[1].meters*3.6/5-before:extra*3.6/30;
+// What the model assumes, and the values a visitor can try instead.
+export const base={car:30,walk:5,size:1,draw:1,guess:1};
+export const tries={
+  car:[10,15,20,25,30,35,40,45,50,55,60],walk:[3,4,5,6,7],size:[.75,1,1.25],
+  draw:Array.from({length:1000},(_,i)=>i+1),guess:[.5,.75,1,1.1,1.25,1.5,2,2.5,3]
+};
+// Seconds of delay per extra metre, or per metre of the whole trip when it is walked.
+export const pace=(city,{car,walk})=>city.walk?3.6/walk-3.6/car:3.6/car;
+// Place of a speed in the lists of effects.json.
+export const speedIndex=(city,{car,walk})=>tries.car.indexOf(car)+
+  (city.walk?tries.walk.indexOf(walk)*tries.car.length:0);
+// Times of routed trips at the chosen speeds, in seconds.
+export function timed(trips,city,{car,walk}){
+  return trips.map(({id,paths,extra})=>{
+    const before=paths[0].meters*3.6/car;
+    const value=city.walk?paths[1].meters*3.6/walk-before:extra*3.6/car;
     return {id,paths,before,after:before+value,value};
   });
+}
+export function cases(data,city,index,options){
+  const {size,draw,guess,...speeds}={...base,...options};
+  if(city.sky)return data.buildings.map(([height,,source],i)=>{
+    // Source 0 is a recorded height. The others were estimated.
+    const before=source?height*guess:height,after=Math.min(before,caps[index]);
+    return {id:i+1,before,after,value:before-after};
+  });
+  return timed(experiment(data.nodes,city,index,{size,draw}),city,speeds);
 }
 // Zero is separate. Positive intervals include their lower boundary.
 export function histogram(values,cuts){

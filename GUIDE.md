@@ -49,6 +49,12 @@ Scrub to 3 seconds for the globe emblem, 8 for the architectural study and 19 fo
 
 Jump to Another Me and toggle 합성 정체 to compare a synthetic queue with constant speed. The last ten seconds use local demand from the selected trips. See [assumptions](ATLAS.md).
 
+[정책 효과 / Policy effects](http://127.0.0.1:8743/effects.html)
+
+정책 하나를 고르고 자동차 속도, 출발·도착 구역, 통행 표본을 바꾼다. 막대와 문장이 바로 다시 계산되고, 아래 표는 어떤 가정에서 결론이 달라지는지와 어느 다리를 닫을 때 더 늦어지는지를 보여 준다. 주소에는 고른 가정이 남는다. 예: [#london-0&car=20&draw=5](http://127.0.0.1:8743/effects.html#london-0&car=20&draw=5). [방법과 결과](ATLAS.md)
+
+Pick a policy, then move the car speed, the start and end areas or the sample of trips. The sentence and the bar are recomputed at once. The tables below show which assumptions change the conclusion and which closure delays more. The address keeps the chosen assumptions. See the [method and results](ATLAS.md).
+
 [런던 템스강 / London](http://127.0.0.1:8743/atlas.html#london) · [서울 한강 / Seoul](http://127.0.0.1:8743/atlas.html#seoul) · [지도 출처와 가정 / Atlas notes](ATLAS.md)
 
 각 도시의 교량 하나를 선택해 같은 240건의 합성 통행을 개방·차단 상태에서 비교한다. ‘개방 시 도착 순간’으로 두 경로의 차이를 확인한다.
