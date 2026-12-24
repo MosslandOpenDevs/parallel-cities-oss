@@ -5,7 +5,11 @@ const browser = await chromium.launch({
   args: ["--enable-unsafe-swiftshader"],
 });
 try {
-  const p = await browser.newPage({ viewport: { width: 1440, height: 990 } });
+  const p = await browser.newPage({
+    viewport: { width: 1440, height: 990 },
+    locale: "ko-KR",
+    colorScheme: "dark",
+  });
   await p.goto("http://127.0.0.1:8743/flow.html?render");
   await p.waitForFunction(() => window.seekFlow);
   await p.click("#peak");

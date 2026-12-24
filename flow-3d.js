@@ -80,7 +80,11 @@ export function sky(root, data, exp) {
     });
   }
   function reset() {
-    const factor = Math.max(1, (root.clientHeight * 2) / root.clientWidth);
+    // A phone shows the river and its banks rather than the whole width.
+    const factor = Math.min(
+      1.6,
+      Math.max(1, (root.clientHeight * 2) / root.clientWidth),
+    );
     control.target.set(-610, 0, 245);
     camera.position.set(540 * factor - 610, 3550 * factor, 2850 * factor + 245);
     control.maxDistance = 11500;

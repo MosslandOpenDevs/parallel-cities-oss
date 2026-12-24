@@ -1,9 +1,8 @@
 <!doctype html>
 <html lang="ko">
-  <meta charset="utf-8" /><meta
-    name="viewport"
-    content="width=device-width,initial-scale=1"
-  /><title>서울 교통 흐름 · Parallel Cities</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Parallel Cities</title>
   <script type="importmap">
     {
       "imports": {
@@ -12,93 +11,86 @@
       }
     }
   </script>
+  <link rel="stylesheet" href="site.css" />
+  <link rel="stylesheet" href="rush.css" />
   <link rel="stylesheet" href="flow.css" />
   <link rel="stylesheet" href="header.css" />
   <div class="site" role="banner">
     <a class="home" href="earth.html">Parallel Cities</a>
-    <nav aria-label="페이지">
-      <a href="earth.html">도시 여행</a>
-      <a href="effects.html">정책 효과</a>
-      <a href="index.html">다리 투표</a>
-      <a href="rush.html">출근길</a>
+    <nav id="pages">
+      <a href="earth.html"></a>
+      <a href="effects.html"></a>
+      <a href="index.html"></a>
+      <a href="rush.html"></a>
     </nav>
-    <a class="repo" href="https://github.com/MosslandOpenDevs/parallel-cities-oss">GitHub</a>
+    <a
+      class="repo"
+      href="https://github.com/MosslandOpenDevs/parallel-cities-oss"
+      >GitHub</a
+    >
+    <select id="language"></select>
   </div>
-  <header>
-    <small>SEOUL　 /　 HAN RIVER</small><a href="seoul.html">서울 3D ↗</a
-    ><button id="theme">☀ 라이트</button>
-  </header>
   <main>
-    <section>
-      <div>
-        <h1>한강, 두 도시의 출근길</h1>
-        <p id="subtitle">동일한 합성 수요로 경로를 계산하고 있습니다…</p>
-      </div>
-      <nav>
-        <button id="sky">3D 동시 이동</button><button id="flow">통행량</button
-        ><button id="live">실시간 밀도</button
-        ><button id="gain">지역별 수혜</button>
-      </nav>
-    </section>
+    <h1 id="question"></h1>
+    <p id="lede" class="quiet"></p>
+    <p id="answer" aria-live="polite"></p>
+    <div id="modes">
+      <button id="flow"></button><button id="live"></button
+      ><button id="gain"></button><button id="sky"></button>
+    </div>
     <div id="pair"></div>
     <div id="skyline" hidden></div>
-    <p id="warning" hidden></p>
-    <div id="verdict"></div>
-    <section class="legend">
-      <div id="scale"></div>
-      <span id="guide"></span
-      ><span
-        ><button id="minus" aria-label="축소">−</button
-        ><button id="center">전체 지도</button
-        ><button id="plus" aria-label="확대">＋</button></span
+    <p id="credit">
+      <a href="https://www.openstreetmap.org/copyright"
+        >© OpenStreetMap contributors · ODbL</a
       >
-    </section>
-    <section class="control">
-      <button id="play">일시정지</button><button id="peak">동시 이동</button
-      ><output id="clock"></output
-      ><input
-        type="range"
-        min="0"
-        step=".1"
-        aria-label="시뮬레이션 경과 시간"
-        id="time"
-      /><select id="rate" aria-label="재생 속도">
+    </p>
+    <div id="legend">
+      <p id="scale"><span>0</span><i></i><span id="cap"></span></p>
+      <p id="verdict" aria-live="polite"></p>
+    </div>
+    <div id="track">
+      <button id="play"></button>
+      <output id="clock"></output>
+      <input id="time" type="range" min="0" step=".1" />
+      <select id="rate">
         <option>5×</option>
         <option selected>20×</option>
         <option>40×</option>
-        <option>80×</option></select
-      ><button id="start">처음</button>
-    </section>
-    <article>
-      <section>
-        <h2>어느 지역에서 더 빨라질까요?</h2>
-        <button id="csv">지역별 CSV ↓</button>
-      </section>
-      <p>
-        기존 도로 대비 출발지별 1인 평균 절약 시간입니다. 한 행을 선택하면 두
-        지도의 같은 구역을 강조합니다.
-      </p>
-      <select aria-label="구역 필터" id="filter">
-        <option value="all">모든 구역</option>
-        <option value="left">첫 번째 도시 우세</option>
-        <option value="right">두 번째 도시 우세</option>
-        <option value="tie">차이 없음</option>
+        <option>80×</option>
       </select>
-      <div id="summary"></div>
+    </div>
+    <div id="views">
+      <div id="zoom">
+        <button id="minus">−</button><button id="plus">+</button>
+      </div>
+      <button id="center"></button><button id="peak"></button
+      ><button id="start"></button><button id="theme"></button>
+    </div>
+    <section>
+      <h2 id="where"></h2>
+      <p id="listNote" class="quiet small"></p>
+      <p id="summary"></p>
+      <div id="sort">
+        <select id="filter">
+          <option value="all"></option>
+          <option value="left"></option>
+          <option value="right"></option>
+          <option value="tie"></option>
+        </select>
+        <button id="csv"></button>
+      </div>
       <div id="zones"></div>
-    </article>
-    <footer>
-      <strong>모형과 한계</strong>
+      <p id="empty" class="quiet" hidden></p>
+      <button id="every" hidden></button>
+    </section>
+    <details>
+      <summary id="method"></summary>
       <p id="note"></p>
-      <p>
-        건물과 도로는
-        <a href="https://www.openstreetmap.org/copyright"
-          >© OpenStreetMap contributors · ODbL 1.0</a
-        >
-        자료입니다. 교량·시민·속도·출발 시각은 합성이며 실제 교통량이나 정체
-        예측이 아닙니다. 양방향 최단 거리 기준이며 신호, 혼잡, 회전 제한은
-        제외합니다.
-      </p>
+      <p id="limits"></p>
+    </details>
+    <footer>
+      <p id="more"></p>
     </footer>
   </main>
   <script type="module" src="flow.js"></script>

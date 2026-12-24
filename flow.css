@@ -1,352 +1,247 @@
-* {
-  box-sizing: border-box;
-}
-body {
-  --bg: #070e1a;
-  --card: #101e31;
-  --line: #26384c;
-  --fg: #f2f7ff;
-  --sub: #a4b7d0;
-  --mint: #53e7d7;
-  --orange: #ffaf69;
-  background: var(--bg);
-  color: var(--fg);
-  margin: 0 auto;
-  padding: 0 3vw 32px;
-  max-width: 1780px;
-  font:
-    14px system-ui,
-    sans-serif;
-  font-variant-numeric: tabular-nums;
-}
-body.day {
-  --bg: #eff4fa;
-  --card: white;
-  --line: #cedae5;
-  --fg: #102547;
-  --sub: #475c77;
-  --mint: #006459;
-  --orange: #b74600;
-}
-header,
-section,
-nav,
-.metrics,
-#scale {
+/* Two maps of the same crowd, one new bridge on each. The rest looks like the
+   rush hour. */
+#modes {
   display: flex;
-  gap: 10px;
-  align-items: center;
-  justify-content: space-between;
   flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0;
 }
-header {
-  height: 62px;
-  border-bottom: 1px solid var(--line);
-  gap: 20px;
-}
-a {
-  color: inherit;
-  text-decoration: none;
-  font-weight: 700;
-}
-header a:first-child {
-  font-size: 20px;
-  letter-spacing: -1px;
-}
-small {
-  margin-right: auto;
-  letter-spacing: 1px;
-  color: var(--mint);
-}
-main > section:first-child {
-  margin: 18px 0;
-}
-h1,
-h2,
-p {
-  margin: 0;
-}
-h1 {
-  font-size: clamp(26px, 2.5vw, 38px);
-  letter-spacing: -0.06em;
-}
-h2 {
-  font-size: 21px;
-}
-p,
-footer,
-.legend {
-  color: var(--sub);
-  line-height: 1.65;
-}
-p {
-  margin-top: 6px;
-}
-button,
-select {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  color: inherit;
-  font: 600 14px system-ui;
-  cursor: pointer;
-  padding: 9px 14px;
-}
-button:hover,
-select:hover {
-  border-color: var(--mint);
-}
-.active,
-#play {
-  background: var(--mint);
-  color: var(--bg);
+#modes [aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 #pair {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 14px;
-}
-.panel,
-.control,
-article {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  overflow: hidden;
+  gap: 8px 16px;
 }
 .panel {
   min-width: 0;
-  --color: var(--orange);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  --side: var(--shut);
 }
 .panel + .panel {
-  --color: var(--mint);
+  --side: var(--first);
 }
-.panel section,
-.metrics {
-  padding: 12px 16px;
+.panel header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 8px 12px;
+  border-top: 4px solid var(--side);
 }
-.panel select {
-  color: var(--color);
-  font-size: 17px;
-  padding: 6px 10px;
+.panel header p {
+  text-align: right;
+  line-height: 1.3;
 }
 .panel strong {
+  display: block;
   font-size: 18px;
-  color: var(--color);
 }
-canvas {
+.panel small {
+  color: var(--quiet);
+  font-size: 14px;
+}
+.panel canvas {
   display: block;
   width: 100%;
   aspect-ratio: 1.24;
+  object-fit: cover;
   cursor: grab;
   touch-action: pan-y;
 }
-canvas:active {
+.panel canvas:active {
   cursor: grabbing;
 }
-.metrics span {
-  color: var(--sub);
-  font-size: 13px;
+.gain .panel canvas {
+  cursor: pointer;
+}
+.metrics {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 8px 12px;
+  color: var(--quiet);
+  font-size: 14px;
 }
 .metrics b {
-  font-size: 17px;
-  color: var(--fg);
-  margin-left: 7px;
+  margin-left: 6px;
+  color: var(--ink);
 }
-.legend {
-  margin: 10px 0;
-  font-size: 13px;
+#skyline {
+  position: relative;
+  height: 440px;
+  margin-top: 8px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #071328;
 }
-.legend button {
-  padding: 5px 10px;
+#skyline::after {
+  position: absolute;
+  inset: 0 auto 0 50%;
+  border-left: 2px solid #b3cfe2;
+  content: "";
+  pointer-events: none;
+}
+#skyline canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.is3d .panel canvas {
+  display: none;
+}
+/* Below the maps instead of over one of them. */
+#credit {
+  position: static;
+  padding: 4px 0 0;
+  background: none;
+  color: var(--quiet);
+  text-align: right;
+}
+#legend {
+  display: flex;
+  align-items: center;
+  gap: 4px 24px;
+  margin-top: 4px;
+}
+#scale {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  white-space: nowrap;
 }
 #scale i {
   width: 120px;
-  height: 9px;
-  border-radius: 9px;
+  height: 10px;
+  border-radius: 5px;
 }
-.control,
-article {
-  padding: 16px;
-  gap: 14px;
+#cap {
+  min-width: 4em;
 }
-#time {
-  accent-color: var(--mint);
+#verdict {
   flex: 1;
-  min-width: 90px;
+  font-size: 15px;
 }
-#clock {
-  font: bold 18px monospace;
+#zoom {
+  display: flex;
+  gap: 8px;
 }
-article,
-footer {
-  margin-top: 18px;
+#zoom button {
+  min-width: 44px;
+  font-size: 18px;
 }
+#listNote,
 #summary {
-  margin: 16px 0;
-  color: var(--mint);
-  font-weight: bold;
+  margin-top: 4px;
 }
-#zones {
-  max-height: 330px;
-  overflow: auto;
+#sort {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 12px 0;
+}
+#sort select {
+  min-width: 0;
 }
 #zones button {
   display: grid;
-  grid-template-columns: 80px 1fr 80px 1fr 80px 110px;
+  grid-template-columns: 3em minmax(0, 1fr) 5em minmax(0, 1fr) 5em 11em;
+  gap: 4px 12px;
   align-items: center;
-  gap: 12px;
   width: 100%;
-  margin-bottom: 5px;
+  margin-bottom: 6px;
+  border-color: var(--line);
+  text-align: right;
+}
+#zones b {
+  text-align: left;
 }
 #zones i {
-  height: 9px;
-  border-radius: 3px;
-  background: var(--orange);
+  height: 8px;
+  border-radius: 2px;
+  background: var(--shut);
 }
-#zones i + i,
 #zones i:nth-of-type(2) {
-  background: var(--mint);
+  background: var(--first);
 }
 #zones [aria-pressed="true"] {
-  border-color: var(--mint);
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
 }
-@media (max-width: 940px) {
-  body {
-    padding: 0 2vw 20px;
+@media (max-width: 759px) {
+  #modes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin: 12px 0;
   }
-  .metrics,
-  .panel section {
-    padding: 8px;
-    gap: 6px;
-  }
-  .metrics b {
-    display: block;
-    margin: 0;
-  }
-  .metrics span {
-    font-size: 12px;
-  }
-  small {
-    display: none;
-  }
-  #zones button {
-    grid-template-columns: 44px 1fr 46px 1fr 46px 84px;
-    font-size: 12px;
-    gap: 4px;
-    padding: 8px 3px;
-  }
-}
-@media (max-width: 680px) {
-  header {
-    gap: 4px;
-  }
-  header a:first-child {
-    font-size: 16px;
-  }
-  nav {
-    gap: 5px;
-  }
-  button,
-  select {
-    font-size: 12px;
-    padding: 8px;
+  #modes button {
+    padding: 0 6px;
   }
   #pair {
     grid-template-columns: 1fr;
   }
-  .control {
-    gap: 8px;
-    padding: 8px;
+  .panel header {
+    padding: 4px 8px;
   }
-  #time {
-    order: 5;
-    flex-basis: 100%;
+  .panel canvas {
+    aspect-ratio: 1.55;
   }
-  #clock {
-    font-size: 15px;
+  .metrics {
+    padding: 4px 8px;
   }
-  .metrics b {
-    display: inline;
-    font-size: 14px;
-    margin-left: 4px;
-  }
-  .panel strong,
-  .panel select {
-    font-size: 15px;
-  }
-  .legend {
-    font-size: 12px;
-  }
-  article {
-    padding: 10px;
-  }
-}
-.is3d #pair canvas {
-  display: none;
-}
-#skyline {
-  height: clamp(440px, 57vh, 850px);
-  position: relative;
-  margin-top: 10px;
-  border-radius: 14px;
-  overflow: hidden;
-}
-#skyline:after {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 50%;
-  border-left: 2px solid #adc3df88;
-  pointer-events: none;
-}
-#skyline:before {
-  content: "© OpenStreetMap contributors · ODbL";
-  position: absolute;
-  bottom: 10px;
-  left: 12px;
-  color: white;
-  background: #07152ccc;
-  padding: 5px;
-  font-size: 11px;
-  pointer-events: none;
-}
-#skyline canvas {
-  height: 100%;
-  aspect-ratio: auto;
-}
-@media (max-width: 680px) {
   .is3d #pair {
     grid-template-columns: 1fr 1fr;
   }
-  .is3d #rule0,
-  .is3d #rule1 {
-    display: none;
+  .is3d .panel header {
+    display: block;
   }
-  .is3d #pair strong {
-    font-size: 12px;
+  .is3d .panel header select {
+    width: 100%;
   }
-  #skyline {
-    height: 330px;
+  .is3d .panel header p {
+    text-align: left;
+  }
+  .is3d .metrics {
+    display: grid;
+    gap: 0;
+  }
+  .is3d .metrics span {
+    display: flex;
+    justify-content: space-between;
+  }
+  #legend {
+    display: block;
+  }
+  #rate {
+    margin-left: auto;
+  }
+  #zoom button {
+    flex: 1;
+  }
+  #zones button {
+    grid-template-columns: minmax(0, 1fr) 4.4em minmax(0, 1fr) 4.4em;
+    padding: 6px 10px;
+  }
+  #zones b {
+    grid-column: 1;
+  }
+  #zones button :last-child {
+    grid-column: 2 / -1;
+    grid-row: 1;
   }
 }
-#verdict:not(:empty) {
-  padding: 12px 4px 0;
-  text-align: center;
-  font-weight: 700;
-  font-size: 15px;
-}
-#verdict:has(span) {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  font-size: clamp(12px, 2vw, 15px);
-  word-break: keep-all;
-}
-#verdict span + span { border-left: 1px solid var(--sub); }
-#verdict strong { display: block; font-size: 18px; font-variant-numeric: tabular-nums; }
-#filter {
-  margin-top: 12px;
-}
-#zones:empty:after {
-  content: "해당하는 구역이 없습니다.";
-  color: var(--sub);
+@media (max-width: 379px) {
+  /* Name over number, so that a longer number does not break the line. */
+  body:not(.is3d) .metrics b {
+    display: block;
+    margin: 0;
+  }
 }

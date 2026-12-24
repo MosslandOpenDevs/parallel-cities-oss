@@ -1,18 +1,267 @@
 import { experiment } from "./han-model.js";
 import { population, solve, measure, seed } from "./flow-model.js";
-import { W, H, basemap, layer, frame, ramps, projection } from "./flow-map.js";
+import {
+  W,
+  H,
+  basemap,
+  fit,
+  frame,
+  layer,
+  projection,
+  ramps,
+} from "./flow-map.js";
+import {
+  clock,
+  head,
+  hold,
+  languageMenu,
+  load,
+  number,
+  otherPages,
+  room,
+  seconds,
+  siteLinks,
+  touch,
+  tr,
+  write,
+} from "./site.js";
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = (id) => document.getElementById(id);
-const [d, city] = await Promise.all(
-  ["seoul", "city"].map((k) => fetch(k + ".json").then((r) => r.json())),
-).catch((e) => {
-  $("subtitle").textContent = "자료를 불러오지 못했습니다. 새로고침해 주세요.";
-  throw e;
+const everyone = 680;
+const people = (n) => tr(number(n) + "명", number(n), number(n) + "人");
+const minutes = (sum) => {
+  const text = number(sum / 60, 1);
+  return tr(text + "분", text + "\u00a0min", text + "分");
+};
+/** The new bridge of a city, or none. */
+const bridge = (key) =>
+  key === "base"
+    ? tr("새 다리 없음", "No new bridge", "新しい橋なし").replaceAll(" ", "\u00a0")
+    : tr(key + "\u00a0가상교", "Bridge\u00a0" + key, "橋" + key);
+const modes = ["flow", "live", "gain", "sky"];
+// On a phone the maps are lower. All areas still fit.
+const home = () => ({
+  x: -650,
+  y: 0,
+  zoom: matchMedia("(max-width: 759px)").matches ? 0.85 : 1,
 });
+let view = home(),
+  mode = "flow",
+  keys = ["A", "B"],
+  initial = keys,
+  zones = 34,
+  stats,
+  layers,
+  selected = null,
+  all = false,
+  t = 100,
+  running = !reducedMotion,
+  day = !matchMedia("(prefers-color-scheme: dark)").matches,
+  end,
+  request = 0,
+  sky = null;
+
+const panels = keys.map((_, i) => {
+  const panel = document.createElement("div");
+  panel.className = "panel";
+  panel.innerHTML = `<header><select></select><p><strong id="total${i}"></strong><small id="rule${i}"></small></p></header><canvas width="${2 * W}" height="${2 * H}" role="img"></canvas><p class="metrics">${["moving", "arrived", "gain"].map((id) => `<span><span id="${id}Label${i}"></span><b id="${id}${i}"></b></span>`).join("")}</p>`;
+  $("pair").append(panel);
+  panel.querySelector("select").onchange = (e) => {
+    keys[i] = e.target.value;
+    update();
+  };
+  return panel;
+});
+const canvases = panels.map((panel) => panel.querySelector("canvas"));
+
+/** Every text that does not depend on the bridges or the moment. */
+function words() {
+  const texts = {
+    question: tr(
+      "새 다리 하나로 누가 더 빨라질까?",
+      "One new bridge: who gets there sooner?",
+      "橋が一本増えると、誰が早く着く？",
+    ),
+    lede: tr(
+      "서울 잠실의 도로 위 가상 실험입니다. 예측이 아닙니다.",
+      "Simulated on real roads of Seoul. Not a forecast.",
+      "仮想実験です。交通の予測ではありません。",
+    ),
+    flow: tr("통행량", "Traffic volume", "通行量"),
+    live: tr("지금 몰린 곳", "Crowded now", "今混んでいる所"),
+    gain: tr("지역별 단축", "Time saved by area", "地区ごとの短縮"),
+    sky: tr("3D로 보기", "In 3D", "3Dで見る"),
+    center: tr("전체 지도", "Whole map", "地図全体"),
+    peak: tr("모두 이동 중", "All on the move", "全員が移動中"),
+    start: tr("처음부터", "From the start", "最初から"),
+    where: tr(
+      "어느 지역이 더 빨라질까?",
+      "Which areas gain more?",
+      "どの地区がより早くなる？",
+    ),
+    listNote: tr(
+      "출발지별 한 사람의 평균 단축 시간입니다. 누르면 두 지도에 표시합니다.",
+      "Mean time saved per person, by starting area. Press one to mark it on both maps.",
+      "出発地ごとの一人平均の短縮時間です。押すと二つの地図に示します。",
+    ),
+    csv: tr("지역별 CSV", "Areas as CSV", "地区別CSV"),
+    empty: tr(
+      "해당하는 지역이 없습니다.",
+      "No area fits.",
+      "当てはまる地区がありません。",
+    ),
+    method: tr("조건과 한계", "Assumptions and limits", "条件と限界"),
+    note: tr(
+      `한 변 500 m인 지역 ${zones}곳에서 가상 시민 20명씩, 모두 ${everyone}명이 출발합니다(시드 ${seed}). 90초 동안 차례로 나서 강 건너편까지 시속 22~38 km로 갑니다. 두 도시에서 출발지, 목적지, 시각, 속도가 같습니다. 지역 코드는 행정구역이 아닙니다. 처음의 A와 B는 시민 9명의 투표 예제에서 뽑힌 다리이고, 이 ${everyone}명은 투표하지 않습니다.`,
+      `20 synthetic people start in each of ${zones} areas of 500 m, ${everyone} in all (seed ${seed}). They leave within 90 seconds and cross the river at 22 to 38 km/h. Start, destination, time and speed are the same in both cities. The area codes are not districts. A and B, shown first, won the vote of nine residents. These ${everyone} people do not vote.`,
+      `一辺500 mの地区${zones}か所から仮想の市民が20人ずつ、合わせて${everyone}人が出発します(シード${seed})。90秒の間に順に出て、対岸まで時速22~38 kmで進みます。出発地、目的地、時刻、速度は両方の街で同じです。地区の番号は行政区ではありません。最初のAとBは市民9人の投票の例で選ばれた橋で、この${everyone}人は投票しません。`,
+    ),
+    limits: tr(
+      "건물과 도로는 OpenStreetMap 자료입니다. 새 다리, 시민, 속도, 출발 시각은 만든 값입니다. 모두 최단 거리로 가며 신호, 혼잡, 일방통행, 회전 제한은 넣지 않았습니다. 실제 교통량이나 정체를 예측하지 않습니다.",
+      "Buildings and roads come from OpenStreetMap. The new bridges, people, speeds and departures are made up. Everyone takes the shortest way. Signals, congestion, one-way streets and turn limits are left out. Not a forecast of traffic.",
+      "建物と道路はOpenStreetMapのデータです。新しい橋、市民、速度、出発時刻は作った値です。全員が最短距離を進み、信号、混雑、一方通行、右左折の制限は含みません。実際の交通量や渋滞の予測ではありません。",
+    ),
+  };
+  for (const [id, text] of Object.entries(texts)) $(id).textContent = text;
+  head(
+    tr("교통 흐름", "Traffic flow", "交通の流れ"),
+    texts.question + " " + texts.lede,
+  );
+  siteLinks($("pages"));
+  const names = {
+    minus: tr("축소", "Zoom out", "縮小"),
+    plus: tr("확대", "Zoom in", "拡大"),
+    time: tr("지난 시간", "Elapsed time", "経過時間"),
+    rate: tr("재생 속도", "Playback speed", "再生速度"),
+    filter: tr("보여 줄 지역", "Areas to show", "表示する地区"),
+  };
+  for (const [id, text] of Object.entries(names))
+    $(id).setAttribute("aria-label", text);
+  panels.forEach((panel, i) => {
+    const select = panel.querySelector("select");
+    select.replaceChildren(
+      ...["A", "B", "C", "base"].map((key) => new Option(bridge(key), key)),
+    );
+    select.value = keys[i];
+    select.setAttribute(
+      "aria-label",
+      i
+        ? tr("두 번째 도시의 다리", "Bridge of the second city", "二つ目の街の橋")
+        : tr("첫 번째 도시의 다리", "Bridge of the first city", "一つ目の街の橋"),
+    );
+    $("movingLabel" + i).textContent = tr("이동 중", "Moving", "移動中");
+    $("arrivedLabel" + i).textContent = tr("도착", "Arrived", "到着");
+    $("gainLabel" + i).textContent = tr("빨라짐", "Sooner", "早くなる");
+  });
+  otherPages($("more"));
+  playLabel();
+  themeLabel();
+}
+const themeLabel = () =>
+  ($("theme").textContent = day
+    ? tr("☾ 야경", "☾ Night", "☾ 夜")
+    : tr("☀ 주간", "☀ Day", "☀ 昼"));
+const playLabel = () =>
+  ($("play").textContent = running
+    ? tr("Ⅱ 정지", "Ⅱ Pause", "Ⅱ 停止")
+    : t >= end
+      ? tr("↻ 다시", "↻ Again", "↻ 再生")
+      : tr("▶ 재생", "▶ Play", "▶ 再生"));
+
+/** What both bridges save in all. */
+const sentence = ([a, b], [x, y]) =>
+  tr(
+    `${everyone}명이 줄이는 시간은 모두 합쳐 ${bridge(a)} **${minutes(x)}**, ${bridge(b)} **${minutes(y)}**입니다.`,
+    `In all, ${everyone} people save **${minutes(x)}** (${bridge(a)}) and **${minutes(y)}** (${bridge(b)}).`,
+    `${everyone}人が短縮する時間は合わせて、${bridge(a)}が**${minutes(x)}**、${bridge(b)}が**${minutes(y)}**です。`,
+  );
+const turn = () =>
+  touch
+    ? tr(
+        "두 손가락으로 두 도시를 함께 돌립니다.",
+        "Turn both cities with two fingers.",
+        "二本の指で二つの街を一緒に回します。",
+      )
+    : tr(
+        "끌면 두 도시가 함께 돕니다.",
+        "Drag to turn both cities.",
+        "ドラッグすると二つの街が一緒に回ります。",
+      );
+/** What the colours of the map mean, or the numbers of the chosen area. */
+function guide(mode, [left, right, same], area) {
+  if (area) return compared(area);
+  return {
+    sky: tr(
+      "길의 색은 지나간 사람 수, 흰 점은 이동 중인 시민입니다. ",
+      "The colour of a road is how many use it. White dots are people on the way. ",
+      "道の色は通る人数、白い点は移動中の市民です。",
+    ) + turn(),
+    flow: tr(
+      "길의 색은 지나가는 사람 수, 흰 점은 이동 중인 시민입니다.",
+      "The colour of a road is how many use it. White dots are people on the way.",
+      "道の色は通る人数、白い点は移動中の市民です。",
+    ),
+    live: tr(
+      "한 변 100 m인 칸마다 지금 이동 중인 사람 수입니다.",
+      "People on the way right now, in squares of 100 m.",
+      "一辺100 mのマスごとに、今移動中の人数です。",
+    ),
+    gain: tr(
+      `더 빠른 지역 수: ${bridge(keys[0])} ${left}, ${bridge(keys[1])} ${right}, 같음 ${same}. 지역을 눌러 보세요.`,
+      `Areas that gain more: ${bridge(keys[0])} ${left}, ${bridge(keys[1])} ${right}, equal ${same}. Press an area.`,
+      `より早い地区の数: ${bridge(keys[0])} ${left}、${bridge(keys[1])} ${right}、同じ ${same}。地区を押してください。`,
+    ),
+  }[mode];
+}
+const compared = ({ id, l, r }) =>
+  tr(
+    `${id}에서 출발하면 ${bridge(keys[0])} **${seconds(l, 1)}**, ${bridge(keys[1])} **${seconds(r, 1)}** 단축`,
+    `From ${id}: **${seconds(l, 1)}** saved with ${bridge(keys[0])}, **${seconds(r, 1)}** with ${bridge(keys[1])}`,
+    `${id}からは${bridge(keys[0])}で**${seconds(l, 1)}**、${bridge(keys[1])}で**${seconds(r, 1)}**短縮`,
+  );
+/** Room for every choice, so that the maps and the controls hold still. */
+function keep() {
+  room($("answer"), [
+    sentence(["base", "base"], [99999, 99999]),
+    working(),
+  ]);
+  room($("verdict"), [
+    ...modes.map((mode) => guide(mode, [34, 34, 34])),
+    compared({ id: "S21", l: 188.8, r: 188.8 }),
+  ]);
+}
+const working = () =>
+  tr(
+    `시민 ${everyone}명의 길을 계산하는 중…`,
+    `Working out the routes of ${everyone} people…`,
+    `市民${everyone}人の道を計算中…`,
+  );
+
+// The question and the labels do not wait for the map, the largest part.
+const release = hold("modes", "pair", "track", "views", "sort");
+words();
+keep();
+$("answer").textContent = working();
+languageMenu($("language"), () => {
+  words();
+  keep();
+  if (!stats) return ($("answer").textContent = working());
+  report();
+  table();
+  rebuild();
+});
+const [d, city] = await Promise.all(
+  ["seoul", "city"].map((k) => load(k + ".json", $("answer"), words)),
+);
+// Let the page show its question before the routes are solved.
+await new Promise((done) => setTimeout(done));
 const exp = experiment(d, city),
   { edges, votes } = exp,
-  keys = votes.map((v) => v.winner),
   pop = population(d.nodes),
   base = solve(d.nodes, pop.people);
+keys = votes.map((v) => v.winner);
+initial = keys.slice();
+zones = pop.zones.length;
 const cache = new Map();
 function get(key) {
   if (!cache.has(key))
@@ -26,52 +275,6 @@ function get(key) {
     );
   return cache.get(key);
 }
-const home = () => ({ x: -650, y: 0, zoom: 1 });
-let view = home(),
-  mode = "flow",
-  stats,
-  layers,
-  selected = null,
-  t = 100,
-  running = true,
-  day = false,
-  end,
-  request = 0;
-const count = pop.people.length;
-const names = {
-  A: "A 가상교",
-  B: "B 가상교",
-  C: "C 가상교",
-  base: "기존 도로",
-};
-$("subtitle").textContent =
-  "합성 시민 " +
-  count +
-  "명 · 같은 출발지와 목적지, 같은 시각에 두 도시에서 출발합니다.";
-$("note").textContent =
-  "시드 " +
-  seed +
-  " · 500m 출발 격자 " +
-  pop.zones.length +
-  "곳에 각 20명. 90초 동안 순차 출발하며 반대편 강변까지 시속 22~38km로 이동합니다. 지역 코드는 행정구역이 아닙니다. 9명의 투표 예제에서 뽑힌 A와 B를 기본으로 비교합니다. 시민 " +
-  count +
-  "명은 투표에 참여하지 않습니다.";
-const initial = keys.slice();
-const canvases = keys.map((key, i) => {
-  const panel = document.createElement("div");
-  panel.className = "panel";
-  panel.innerHTML = `<section><select aria-label="도시 ${i + 1}"></select><span id="rule${i}"></span><strong id="total${i}"></strong></section><canvas width="1240" height="1000" aria-label="도시 ${i + 1} 교통 지도"></canvas><div class="metrics"><span>이동 중<b id="moving${i}"></b></span><span>도착<b id="arrived${i}"></b></span><span>시간 단축<b id="gain${i}"></b></span></div>`;
-  $("pair").append(panel);
-  const s = panel.querySelector("select");
-  s.replaceChildren(...Object.entries(names).map(([k, v]) => new Option(v, k)));
-  s.value = key;
-  s.onchange = () => {
-    keys[i] = s.value;
-    update();
-  };
-  return panel.querySelector("canvas");
-});
-let sky = null;
 function paint() {
   const active3d = mode === "sky" ? sky.paint(t, true) : null;
   canvases.forEach((c, i) => {
@@ -88,26 +291,31 @@ function paint() {
           mode,
           selected,
           day,
+          fit(c),
         );
-    $("moving" + i).textContent = moving + "명";
-    $("arrived" + i).textContent = arrived + "명";
+    $("moving" + i).textContent = people(moving);
+    $("arrived" + i).textContent = people(arrived);
   });
-  $("clock").textContent = [Math.floor(t / 60), Math.floor(t % 60)]
-    .map((n) => String(n).padStart(2, "0"))
-    .join(":");
+  $("clock").textContent = clock(t);
   $("time").value = t;
-  $("play").textContent = running
-    ? "일시정지"
-    : t >= end
-      ? "다시 재생"
-      : "재생";
+  playLabel();
+}
+/** The two flat maps and the 3D one take the same height. */
+function size() {
+  if (mode !== "sky") return;
+  document.body.classList.remove("is3d");
+  const flat = $("pair").offsetHeight;
+  document.body.classList.add("is3d");
+  $("skyline").style.height =
+    Math.max(240, flat - $("pair").offsetHeight - 8) + "px";
 }
 function rebuild() {
   const show = mode === "sky";
   document.body.classList.toggle("is3d", show);
+  document.body.classList.toggle("gain", mode === "gain");
   $("skyline").hidden = !show;
+  size();
   if (show) sky.configure(stats, day);
-  const map = basemap(d, view, day);
   const cap =
     mode === "live"
       ? 12
@@ -119,20 +327,39 @@ function rebuild() {
             ),
           )
         : Math.max(...stats.map((r) => r.counts.at(-1).count));
-  if (!show)
+  if (!show) {
+    const map = basemap(d, view, day);
     layers = stats.map((r, i) =>
-      layer(map, d, r, edges[keys[i]], view, mode, cap, keys[i]),
+      layer(
+        map,
+        d,
+        r,
+        edges[keys[i]],
+        view,
+        mode,
+        cap,
+        bridge(keys[i]),
+        fit(canvases[i]),
+      ),
     );
-  $("scale").innerHTML =
-    `0 <i style="background:linear-gradient(90deg,${(ramps[mode] || ramps.flow).join(",")})"></i> ${cap}${mode === "live" ? "명+" : mode === "gain" ? "초" : "명"}`;
-  $("guide").textContent = {
-    sky: "통과 인원과 이동 중인 시민 · 드래그로 두 도시 동시 회전",
-    flow: "도로 구간별 전체 통과 인원 · 흰 점은 이동 중인 시민",
-    live: "지금 이동 중인 인원 · 100m 격자당 12명 이상은 빨강",
-    gain: "출발지별 평균 단축 시간 · 구역을 눌러 비교하세요",
-  }[mode];
-  for (const id of [...Object.keys(ramps), "sky"])
-    $(id).classList.toggle("active", id === mode);
+  }
+  $("scale").children[1].style.background =
+    `linear-gradient(90deg,${(ramps[mode] || ramps.flow).join(",")})`;
+  $("cap").textContent =
+    mode === "gain"
+      ? seconds(cap)
+      : tr(
+          number(cap) + "명",
+          number(cap) + " people",
+          number(cap) + "人",
+        ) + (mode === "live" ? "+" : "");
+  for (const id of modes) $(id).setAttribute("aria-pressed", id === mode);
+  canvases.forEach((c, i) =>
+    c.setAttribute(
+      "aria-label",
+      `${bridge(keys[i])}: ${$(mode === "sky" ? "flow" : mode).textContent}`,
+    ),
+  );
   paint();
 }
 function highlight(index) {
@@ -141,6 +368,7 @@ function highlight(index) {
   table();
   rebuild();
 }
+/** The areas, the largest difference first, and the text under the maps. */
 function table() {
   const [a, b] = stats;
   const rows = a.cells.map((c, i) => ({
@@ -152,75 +380,116 @@ function table() {
   }));
   const max = Math.max(1, ...rows.flatMap((r) => [r.l, r.r]));
   rows.sort((a, b) => Math.abs(b.diff) - Math.abs(a.diff));
-  const describe = (r) =>
-    r.id +
-    "  ·  " +
-    names[keys[0]] +
-    " " +
-    r.l.toFixed(1) +
-    "초 / " +
-    names[keys[1]] +
-    " " +
-    r.r.toFixed(1) +
-    "초 단축";
-  const message =
-    (selected === null ? "차이가 가장 큰 구역　" : "선택한 구역　") +
-    describe(selected === null ? rows[0] : rows.find((r) => r.i === selected));
-  const left = rows.filter((r) => r.diff < -0.05).length,
-    right = rows.filter((r) => r.diff > 0.05).length;
-  const verdict = $("verdict");
-  verdict.textContent = selected === null ? "" : message;
-  if (selected === null && mode === "gain") {
-    for (const [label, count] of [
-      [names[keys[0]] + " 우세", left],
-      [names[keys[1]] + " 우세", right],
-      ["동일", rows.length - left - right],
-    ]) {
-      const cell = document.createElement("span");
-      const total = document.createElement("strong");
-      total.textContent = count + "곳";
-      cell.append(label, total);
-      verdict.append(cell);
-    }
-  }
-  $("summary").textContent = message;
+  const side = (r) =>
+    r.diff < -0.05 ? "left" : r.diff > 0.05 ? "right" : "tie";
+  const count = (name) => rows.filter((r) => side(r) === name).length;
+  write(
+    $("verdict"),
+    guide(
+      mode,
+      ["left", "right", "tie"].map(count),
+      rows.find((r) => r.i === selected),
+    ),
+  );
+  write(
+    $("summary"),
+    tr("가장 큰 차이: ", "Largest difference: ", "一番大きな差: ") +
+      compared(rows[0]).replaceAll("**", ""),
+  );
+  const names = {
+    all: tr("모든 지역", "All areas", "すべての地区"),
+    left: tr("더 빠른 곳: ", "Gains more: ", "より早い所: ") + bridge(keys[0]),
+    right: tr("더 빠른 곳: ", "Gains more: ", "より早い所: ") + bridge(keys[1]),
+    tie: tr("같은 곳", "Equal", "同じ地区"),
+  };
+  for (const option of $("filter").options)
+    option.textContent = names[option.value];
+  const wanted = $("filter").value,
+    shown = rows.filter((r) => wanted === "all" || side(r) === wanted),
+    first = all ? shown : shown.slice(0, 8);
+  $("empty").hidden = shown.length > 0;
+  $("every").hidden = shown.length <= 8;
+  $("every").textContent = all
+    ? tr("처음 8곳만", "First 8 only", "最初の8か所だけ")
+    : tr(
+        `${shown.length}곳 모두 보기`,
+        `Show all ${shown.length}`,
+        `${shown.length}か所すべて表示`,
+      );
   $("zones").replaceChildren(
-    ...rows
-      .filter(
-        (r) =>
-          $("filter").value === "all" ||
-          $("filter").value ===
-            (r.diff < -0.05 ? "left" : r.diff > 0.05 ? "right" : "tie"),
-      )
-      .map((r) => {
-        const el = document.createElement("button");
-        el.setAttribute("aria-pressed", r.i === selected);
-        el.innerHTML = `<span>${r.id}</span><i style="width:${(100 * r.l) / max}%"></i><span>${r.l.toFixed(1)}초</span><i style="width:${(100 * r.r) / max}%"></i><span>${r.r.toFixed(1)}초</span><span>${Math.abs(r.diff) < 0.05 ? "동일" : (r.diff > 0 ? "② " : "① ") + Math.abs(r.diff).toFixed(1) + "초 유리"}</span>`;
-        el.onclick = () => {
-          highlight(r.i);
-          $("pair").scrollIntoView({ block: "center" });
-        };
-        return el;
-      }),
+    ...first.map((r) => {
+      const el = document.createElement("button");
+      el.setAttribute("aria-pressed", r.i === selected);
+      const id = document.createElement("b");
+      id.textContent = r.id;
+      const cells = [r.l, r.r].flatMap((value) => {
+        const bar = document.createElement("i"),
+          text = document.createElement("span");
+        bar.style.width = (100 * value) / max + "%";
+        text.textContent = seconds(value, 1);
+        return [bar, text];
+      });
+      const better = document.createElement("span"),
+        gap = seconds(Math.abs(r.diff), 1),
+        winner = bridge(keys[r.diff > 0 ? 1 : 0]);
+      better.textContent =
+        side(r) === "tie"
+          ? tr("같음", "Equal", "同じ")
+          : tr(
+              `${winner} ${gap} 유리`,
+              `${winner} by ${gap}`,
+              `${winner}が${gap}有利`,
+            );
+      el.append(id, ...cells, better);
+      el.onclick = () => {
+        highlight(r.i);
+        $("pair").scrollIntoView({ block: "center" });
+      };
+      return el;
+    }),
   );
 }
+$("every").onclick = () => {
+  all = !all;
+  table();
+};
 $("filter").onchange = () => {
   selected = null;
   table();
   paint();
 };
+/** The sums of both cities. */
+function report() {
+  write(
+    $("answer"),
+    sentence(
+      keys,
+      stats.map((r) => r.sum),
+    ),
+  );
+  stats.forEach((r, i) => {
+    $("rule" + i).textContent =
+      keys[i] !== initial[i]
+        ? tr("직접 선택", "Your choice", "自分で選択")
+        : i
+          ? tr("결선 투표", "Runoff", "決選投票")
+          : tr("최다 득표", "Plurality", "最多得票");
+    const saved = minutes(r.sum);
+    $("total" + i).textContent = tr(
+      saved + " 단축",
+      saved + " saved",
+      saved + "短縮",
+    );
+    $("gain" + i).textContent = people(r.gain);
+  });
+}
 function update() {
   $("filter").value = "all";
   stats = keys.map(get);
   end = Math.max(...stats.flatMap((s) => s.routes.map((r) => r.at.at(-1))));
   $("time").max = end;
   t = Math.min(t, end);
-  stats.forEach((r, i) => {
-    $("rule" + i).textContent =
-      keys[i] === initial[i] ? (i ? "결선" : "최다 득표") : "직접 선택";
-    $("total" + i).textContent = "총 " + (r.sum / 60).toFixed(1) + "분 단축";
-    $("gain" + i).textContent = r.gain + "명";
-  });
+  report();
   table();
   rebuild();
 }
@@ -238,11 +507,14 @@ $("sky").onclick = async () => {
     sky.reset();
     paint();
   } catch (e) {
-    $("warning").hidden = false;
-    $("warning").textContent =
-      "3D 모드에는 WebGL 2와 Three.js 설치가 필요합니다.";
     mode = "flow";
+    table();
     rebuild();
+    $("verdict").textContent = tr(
+      "이 브라우저에서는 3D 지도를 열 수 없습니다.",
+      "This browser cannot open the 3D map.",
+      "このブラウザーでは3D地図を開けません。",
+    );
     console.error(e);
   } finally {
     $("sky").disabled = false;
@@ -257,8 +529,7 @@ for (const id of Object.keys(ramps))
   };
 $("theme").onclick = () => {
   day = !day;
-  document.body.classList.toggle("day", day);
-  $("theme").textContent = day ? "☾ 다크" : "☀ 라이트";
+  themeLabel();
   rebuild();
 };
 $("time").oninput = () => {
@@ -278,7 +549,7 @@ $("peak").onclick = () => {
 };
 $("start").onclick = () => {
   t = 0;
-  running = true;
+  running = !reducedMotion;
   paint();
 };
 $("center").onclick = () => {
@@ -342,9 +613,10 @@ for (const canvas of canvases) {
       Math.hypot(e.clientX - drag[0], e.clientY - drag[1]) < 4 &&
       mode === "gain"
     ) {
-      const s = projection(view).s,
-        x = view.x + ((e.offsetX / canvas.clientWidth - 0.5) * W) / s,
-        y = view.y + ((e.offsetY / canvas.clientHeight - 0.5) * H) / s;
+      // The map may be cut off above and below, but its scale is the same.
+      const s = projection(view).s * (canvas.clientWidth / W),
+        x = view.x + (e.offsetX - canvas.clientWidth / 2) / s,
+        y = view.y + (e.offsetY - canvas.clientHeight / 2) / s;
       const index = pop.zones.findIndex(
         (c) => x >= c.x && x < c.x + 500 && y >= c.y && y < c.y + 500,
       );
@@ -381,7 +653,15 @@ $("csv").onclick = () => {
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 500);
 };
+words();
 update();
+keep();
+release();
+window.addEventListener("resize", () => {
+  keep();
+  rebuild();
+  if (mode === "sky") sky.reset();
+});
 let last = performance.now();
 function tick(now) {
   if (running && now - last > 32) {
@@ -394,12 +674,13 @@ function tick(now) {
   requestAnimationFrame(tick);
 }
 requestAnimationFrame(tick);
-if (location.search === "?render")
+if (new URLSearchParams(location.search).has("render"))
   window.seekFlow = (time, layer) => {
     running = false;
     t = time;
     if (layer !== mode) {
       mode = layer;
+      table();
       rebuild();
     } else paint();
   };

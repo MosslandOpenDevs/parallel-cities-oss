@@ -1,4 +1,6 @@
 import { position } from "./flow-model.js";
+import { number, seconds, titled, tr } from "./site.js";
+import { crossings } from "./words.js";
 export const ramps = {
   flow: ["#23548b", "#00aaef", "#2cf4db", "#ffe26b", "#ff793f", "#ff3656"],
   live: ["#184695", "#008ad4", "#00d7eb", "#fada43", "#ff662c", "#ff2761"],
@@ -24,18 +26,46 @@ function path(g, p, x, y) {
   g.beginPath();
   for (let j = 0; j < p.length; j += 2) g.lineTo(x(p[j]), y(p[j + 1]));
 }
-function text(g, str, u, v, color, bg, size = 12) {
-  g.font = "700 " + size + "px system-ui";
-  g.textAlign = "center";
+/**
+ * Write a label. `side` is where the text lies from its point: -1 left of it,
+ * 1 right of it, 0 around it. Labels that would cover one in `placed` are left
+ * out. Returns whether the label was written.
+ */
+function text(g, str, u, v, color, bg, size = 12, side = 0, placed) {
+  g.font = "700 " + size + "px system-ui, sans-serif";
+  g.textAlign = "left";
+  const pad = size * 0.5,
+    w = g.measureText(str).width;
+  let left = u + (side ? (side > 0 ? pad : -w - pad) : -w / 2);
+  left = Math.max(pad + 2, Math.min(W - w - pad - 2, left));
+  const box = [left - pad, v - size * 1.2, w + 2 * pad, size * 1.7];
+  if (placed) {
+    const [x, y, bw, bh] = box;
+    if (
+      placed.some(
+        ([a, b, c, d]) => x < a + c && a < x + bw && y < b + d && b < y + bh,
+      )
+    )
+      return false;
+    placed.push(box);
+  }
   if (bg) {
-    const w = g.measureText(str).width + 14;
     g.fillStyle = bg;
     g.beginPath();
-    g.roundRect(u - w / 2, v - size - 4, w, size + 10, 5);
+    g.roundRect(...box, 5);
     g.fill();
   }
   g.fillStyle = color;
-  g.fillText(str, u, v);
+  g.fillText(str, left, v);
+  return true;
+}
+/** How many units of the drawing are one pixel on the screen, and its edge. */
+export function fit(canvas) {
+  const unit = W / (canvas.clientWidth || W);
+  return {
+    unit,
+    bottom: H / 2 + Math.min(H, (canvas.clientHeight || H) * unit) / 2,
+  };
 }
 export function basemap(d, view, day) {
   const canvas = surface(),
@@ -93,7 +123,17 @@ export function valueColor(v, cap, mode) {
     ")"
   );
 }
-export function layer(map, d, stat, edge, view, mode, cap, name) {
+export function layer(
+  map,
+  d,
+  stat,
+  edge,
+  view,
+  mode,
+  cap,
+  name,
+  { unit },
+) {
   const canvas = surface(),
     g = canvas.getContext("2d"),
     { x, y, s } = projection(view);
@@ -138,49 +178,45 @@ export function layer(map, d, stat, edge, view, mode, cap, name) {
       g.roundRect(u, v, w, w, 6);
       g.fill();
       g.globalAlpha = 1;
-      const ink = c.saved > cap * 0.33 ? "#09233b" : "white";
-      text(g, c.id, u + w / 2, v + w / 2 - 6, ink, null, 10);
-      text(
-        g,
-        Math.round(c.saved) + "초",
-        u + w / 2,
-        v + w / 2 + 14,
-        ink,
-        null,
-        14,
-      );
+      const ink = c.saved > cap * 0.33 ? "#09233b" : "white",
+        size = 12 * unit;
+      // On a phone a square has room for one number. The scale has its unit.
+      if (w < 52 * unit)
+        text(g, number(c.saved), u + w / 2, v + w / 2 + size * 0.36, ink, null, size);
+      else {
+        text(g, c.id, u + w / 2, v + w / 2 - size * 0.3, ink, null, size);
+        text(g, seconds(c.saved), u + w / 2, v + w / 2 + size, ink, null, size);
+      }
     }
   }
-  const labels = [
-    ["잠실대교", -740, 220],
-    ["올림픽대교", 310, -787],
-    ["한   강", -1400, 315],
-  ];
+  const size = 12 * unit,
+    placed = [];
   if (edge) {
     const [u, v] = edge.map((i) => d.nodes[i]);
-    labels.push([
-      name + " 가상교",
-      (u[0] + v[0]) / 2 - 95,
-      (u[1] + v[1]) / 2 - 60,
-    ]);
-  }
-  for (const [str, a, b] of labels) {
-    if (str.includes("가상")) continue;
-    if (mode === "gain" && str.includes("올림픽")) continue;
     text(
       g,
-      str,
-      x(a),
-      y(b),
-      str.includes("강") ? "#a4efff" : "#ebf7ff",
-      str.includes("강") ? null : "#081e35cb",
-      11,
+      name,
+      x((u[0] + v[0]) / 2) - size,
+      y((u[1] + v[1]) / 2 - 60),
+      "white",
+      "#6151bb",
+      size,
+      -1,
+      placed,
     );
   }
-  if (edge) {
-    const [str, a, b] = labels.at(-1);
-    text(g, str, x(a) - 18, y(b), "white", "#6151bb", 12);
+  if (mode !== "gain") {
+    text(g, titled(crossings[0]), x(-740), y(220), "#ebf7ff", "#081e35cb", size, 1, placed);
+    text(g, titled(crossings[2]), x(310), y(-787), "#ebf7ff", "#081e35cb", size, 1, placed);
   }
+  // The river has room in several places. Take the first one that is free.
+  [
+    [-1400, 330],
+    [-2300, 480],
+    [-150, -270],
+  ].some(([a, b]) =>
+    text(g, tr("한강", "Han River", "漢江"), x(a), y(b), "#a4efff", null, size, 0, placed),
+  );
   return canvas;
 }
 export function frame(
@@ -194,6 +230,7 @@ export function frame(
   mode,
   selected,
   day,
+  { unit, bottom },
 ) {
   const g = canvas.getContext("2d"),
     { x, y, s } = projection(view);
@@ -265,20 +302,11 @@ export function frame(
       g.stroke();
     }
   }
-  text(
-    g,
-    "© OpenStreetMap contributors · ODbL",
-    112,
-    H - 12,
-    "#edf6ff",
-    "#0a1a2ddd",
-    10,
-  );
-  g.fillStyle = "#0a1a2ddd";
-  g.fillRect(W - 90, H - 29, 86, 25);
+  const meters = s > 0.16 ? 200 : 500,
+    size = 12 * unit,
+    end = W - 8 * unit;
+  text(g, meters + " m", end, bottom - 14 * unit, "white", "#0a1a2ddd", size, -1);
   g.fillStyle = "white";
-  const len = (s > 0.16 ? 200 : 500) * s;
-  g.fillRect(W - 47 - len / 2, H - 10, len, 2);
-  text(g, s > 0.16 ? "200 m" : "500 m", W - 47, H - 14, "white", null, 10);
+  g.fillRect(end - meters * s, bottom - 6 * unit, meters * s, 2 * unit);
   return { moving: active.length, arrived };
 }
