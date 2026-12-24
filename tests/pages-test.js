@@ -1,13 +1,15 @@
-// The city ride, the rush hour, the bridges and the vote: languages, widths,
-// sizes, and what a visitor does on them.
-//   node tests/pages-test.js [ride] [trip] [rush] [portal] [early] [past]
-//     [missing] [vote]
+// Every page but the policy effects: languages, widths, sizes, and what a
+// visitor does on them.
+//   node tests/pages-test.js [ride] [trip] [rush] [portal] [street] [flow]
+//     [seoul] [wind] [drawn] [early] [past] [missing] [vote]
 //   BROWSER=webkit node tests/pages-test.js
 import * as playwright from "playwright";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { cities } from "../atlas-model.js";
 import { address, base as standard, cases } from "../effects-model.js";
+import { population, solve } from "../flow-model.js";
+import { experiment } from "../han-model.js";
 import { compare, simulate, vote } from "../model.js";
 import { studio } from "../portal-model.js";
 import { peak, prepare, simulateRush } from "../rush-model.js";
@@ -46,7 +48,7 @@ async function open(path, options) {
  * Check one state of a page at every width and in every language. `frame` is a
  * map inside the page, `slider` the one that must not move anything.
  */
-async function everywhere(page, state, labels, { frame, slider } = {}) {
+async function everywhere(page, state, labels, { frame, slider, bars } = {}) {
   for (const [width, height] of widths) {
     await page.setViewportSize({ width, height });
     // Let the page draw for the new width before the labels are collected.
@@ -56,7 +58,7 @@ async function everywhere(page, state, labels, { frame, slider } = {}) {
         await part.evaluate(() => window.drawn?.clear());
       await page.selectOption("#language", lang);
       await page.waitForTimeout(120);
-      const options = { labels, type: width < 760 ? 14 : 13 },
+      const options = { labels, bars, type: width < 760 ? 14 : 13 },
         label = `${state} ${width} ${lang}`;
       for (const [part, name] of [
         [page, label],
@@ -137,20 +139,25 @@ async function language(path, texts) {
   await other.context().close();
 }
 
-/** The links to the other experiments: two in every language, four in Korean. */
+/** The links to the other experiments, all in the language of the page. */
 async function others(page) {
-  assert.match(await page.innerText("#more"), /in Korean only/);
+  assert.doesNotMatch(await page.innerText("#more"), /Korean/);
   const links = await page
     .locator("#more a")
-    .evaluateAll((a) => a.map((e) => [e.getAttribute("href"), e.hreflang]));
-  for (const [href, language] of links)
-    assert.equal(
-      language,
-      /^(atlas|portal)\.html/.test(href) ? "" : "ko",
-      href,
-    );
-  assert.ok(links.length >= 5);
+    .evaluateAll((a) => a.map((e) => e.getAttribute("href")));
+  assert.ok(links.length >= 4, String(links));
+  for (const href of links) {
+    const next = await page.request.get(new URL(href, page.url()).href);
+    assert.equal(next.status(), 200, href);
+  }
 }
+/** The text of a part, with ordinary spaces. */
+const plain = async (page, id) =>
+  (await page.innerText(id)).replaceAll("\u00a0", " ");
+const unfold = (page) =>
+  page.evaluate(() =>
+    document.querySelectorAll("details").forEach((d) => (d.open = true)),
+  );
 
 const checks = {
   async ride() {
@@ -332,7 +339,6 @@ const checks = {
     await p.click("#peak");
     assert.equal(await p.innerText("#clock"), "11:59");
     assert.match(await p.locator("#overlay").innerText(), /541 cars/);
-    // The pages that exist in Korean only say so.
     await others(p);
     await p.context().close();
   },
@@ -401,6 +407,242 @@ const checks = {
     await others(p);
     await p.context().close();
   },
+  /** The street behind one signal, and the flight from the river to a car. */
+  async street() {
+    await language("street.html", {
+      ko: "신호 한 번에 몇 대가 건널까?",
+      en: "How many cars cross on one green?",
+      ja: "青信号一回で何台渡れる？",
+    });
+    const labels = "#board",
+      p = await open("street.html");
+    await p.waitForSelector("#load", { state: "hidden" });
+    await unfold(p);
+    await everywhere(p, "street", labels, { slider: "#time" });
+    await p.click("#me");
+    await everywhere(p, "street, one driver", labels);
+    await p.selectOption("#language", "en");
+    // The numbers of the model, as in the first version of the page.
+    const text = await plain(p, "#answer");
+    for (const amount of ["27", "472", "14:11", "27:22"])
+      assert.ok(text.includes(amount), `${amount}: ${text}`);
+    assert.match(await plain(p, "#gap"), /15 min 12\.2 s/);
+    assert.equal(await p.inputValue("#person"), "1276");
+    await still(p, "street, view", ["#road", "#board", "#track", "#views"], [
+      ["crossing", () => p.click("#cross")],
+      ["air", () => p.click("#air")],
+      ["car", () => p.click("#driver")],
+      ["driver", () => p.click("#me")],
+    ]);
+    await others(p);
+    await p.context().close();
+    const q = await open("street.html?lang=en#fly");
+    await q.waitForSelector("#cinema");
+    await everywhere(q, "flight", labels, { slider: "#seek" });
+    await q.click("#skip");
+    assert.equal(await q.isVisible("#cinema"), false);
+    await q.context().close();
+  },
+  /** 680 people and one new bridge. */
+  async flow() {
+    await language("flow.html", {
+      ko: "새 다리 하나로 누가 더 빨라질까?",
+      en: "One new bridge: who gets there sooner?",
+      ja: "橋が一本増えると、誰が早く着く？",
+    });
+    const p = await open("flow.html");
+    await p.waitForSelector("#zones button");
+    await p.waitForFunction(() => !document.querySelector("[inert]"));
+    await unfold(p);
+    for (const layer of ["flow", "live", "gain"]) {
+      await p.click("#" + layer);
+      await everywhere(
+        p,
+        "flow, " + layer,
+        "#pair, .credit, #credit",
+        layer === "flow" && { slider: "#time" },
+      );
+    }
+    await p.click("#sky");
+    await p.waitForSelector(".is3d");
+    await everywhere(p, "flow, 3D", "#pair, .credit, #credit");
+    await p.click("#flow");
+    await p.selectOption("#language", "en");
+    // The minutes come from the model.
+    const nodes = read("seoul").nodes,
+      { people } = population(nodes),
+      { edges } = experiment(read("seoul"), read("city")),
+      total = (edge) =>
+        solve(nodes, people, edge).reduce((sum, r) => sum + r.seconds, 0) / 60,
+      saved = (key) => total() - total(edges[key]);
+    for (const [i, key] of ["A", "B"].entries())
+      assert.ok(
+        (await plain(p, "#total" + i)).startsWith(saved(key).toFixed(1)),
+        `${await plain(p, "#total" + i)} / ${saved(key)}`,
+      );
+    await still(p, "flow, layer", ["#pair", "#track"], [
+      ["volume", () => p.click("#flow")],
+      ["crowded", () => p.click("#live")],
+    ]);
+    await others(p);
+    await p.context().close();
+  },
+  /** Two new bridges and other buildings, on the map in 3D. */
+  async seoul() {
+    await language("seoul.html", {
+      ko: "한강에 새 다리 하나, 어디가 더 빠를까?",
+      en: "One new Han River bridge: which site is faster?",
+      ja: "漢江に橋を一本。どこが速い？",
+    });
+    const p = await open("seoul.html");
+    const ready = (page) => page.waitForSelector("#loading", { state: "detached" });
+    await ready(p);
+    await everywhere(p, "seoul", "#map", { slider: "#time" });
+    await p.click("#split");
+    await everywhere(p, "seoul, side by side", "#map");
+    await p.click("#split");
+    await p.selectOption("#language", "en");
+    // Every trip gets the sentence of the model.
+    const { trips } = experiment(read("seoul"), read("city"));
+    for (const [i, trip] of trips.entries()) {
+      await p.selectOption("#person", { index: i });
+      const [a, b] = [trip.A.meters, trip.B.meters],
+        minutes = (m) => ((m * 0.06) / 30).toFixed(1) + " min",
+        text = await plain(p, "#diff");
+      if (Math.abs(a - b) < 0.01)
+        assert.equal(text, `Both routes are equally long: ${minutes(a)}.`);
+      else
+        assert.ok(
+          text.startsWith(
+            `Bridge ${a < b ? "A" : "B"}: ${Math.round(Math.abs(a - b)).toLocaleString("en")} m shorter. It takes ${minutes(Math.min(a, b))},`,
+          ),
+          `${text} / ${a} ${b}`,
+        );
+    }
+    await still(
+      p,
+      "seoul, trip",
+      ["#choose", "#routes", "#map", "#track"],
+      trips.map((_, i) => [
+        "trip " + (i + 1),
+        () => p.selectOption("#person", { index: i }),
+      ]),
+    );
+    await others(p);
+    await p.context().close();
+    // The buildings, the cars they bring and a file that cannot be read.
+    const q = await open("seoul.html#demand");
+    await ready(q);
+    await q.waitForSelector("#outcome:not([hidden])", { timeout: 20000 });
+    await q.setInputFiles("#cityFile", {
+      name: "wrong.json",
+      mimeType: "application/json",
+      buffer: Buffer.from("{}"),
+    });
+    await q.waitForSelector("#layerError:not(:empty)");
+    await unfold(q);
+    await everywhere(q, "seoul, buildings", "#map", { slider: "#cut" });
+    await q.selectOption("#language", "en");
+    assert.match(await plain(q, "#metrics"), /174 → 348 cars/);
+    // The flight opens in the language of the page.
+    await q.click("#flightCity");
+    const frame = q.frameLocator("#cityFrame");
+    await frame
+      .locator("#alt")
+      .filter({ hasText: "Synthetic 200%" })
+      .waitFor({ timeout: 20000 });
+    assert.equal(await frame.locator("html").getAttribute("lang"), "en");
+    await q.context().close();
+  },
+  /** The wind in New York: saved reports, no connection and a wrong reply. */
+  async wind() {
+    const marks = "#pin, #credit, #windHours";
+    const visit = async () => {
+      const p = await open("atlas.html#newyork");
+      await p.waitForSelector("#wind");
+      await p.waitForFunction(() => !document.querySelector("[inert]"));
+      return p;
+    };
+    const p = await visit();
+    await everywhere(p, "wind", marks);
+    await p.click("#archiveWind");
+    await unfold(p);
+    await everywhere(p, "wind, saved reports", marks, {
+      slider: "#windTime",
+      bars: "#windBars",
+    });
+    await p.selectOption("#language", "en");
+    // Another language keeps the report, the factor and the walk.
+    const before = await plain(p, "#windResult");
+    assert.match(before, /4\.17 km\/h · mean 24 min 37 s \(\+4 min 5 s/);
+    await p.selectOption("#language", "ja");
+    await p.selectOption("#language", "en");
+    assert.equal(await plain(p, "#windResult"), before);
+    await p.context().close();
+    for (const [name, reply] of [
+      ["no connection", (route) => route.fulfill({ status: 429, body: "" })],
+      [
+        "wrong reports",
+        (route) =>
+          route.fulfill({
+            json: {
+              features: [
+                {
+                  properties: { timestamp: "?", windSpeed: { value: 1 } },
+                },
+              ],
+            },
+          }),
+      ],
+    ]) {
+      const q = await visit();
+      await q.route("**api.weather.gov/**", reply);
+      await q.selectOption("#language", "en");
+      await q.click("#queryWind");
+      await q.getByText(/saved reports in use/).first().waitFor();
+      await everywhere(q, "wind, " + name, marks, { bars: "#windBars" });
+      await q.context().close();
+    }
+    // The requests were answered with a fault on purpose.
+    faults.length = 0;
+  },
+  /** No page shows words of another language before its own. */
+  async drawn() {
+    for (const path of ["street.html", "street.html#fly", "flow.html", "seoul.html", "atlas.html#newyork"])
+      for (const [lang, foreign] of [
+        ["en", /[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]/],
+        ["ja", /[\uac00-\ud7af]/],
+      ]) {
+        const p = await open("effects.html", { locale: lang });
+        await p.addInitScript(() => {
+          window.shown = new Set();
+          new MutationObserver(() => {
+            for (const e of document.querySelectorAll("title, body *"))
+              if (!e.closest("script, style, #language"))
+                for (const n of e.childNodes)
+                  if (n.nodeType === 3 && n.data.trim()) window.shown.add(n.data);
+          }).observe(document, {
+            childList: true,
+            subtree: true,
+            characterData: true,
+          });
+        });
+        await p.goto(base + path);
+        await p.waitForFunction(() => document.querySelector("h1")?.textContent);
+        await p.waitForTimeout(2500);
+        const shown = await p.evaluate(() => [...window.shown]);
+        assert.ok(shown.length > 20, path);
+        assert.deepEqual(
+          shown.filter((text) => foreign.test(text)),
+          [],
+          `${path} ${lang}`,
+        );
+        assert.ok(
+          (await p.getAttribute('meta[name="description"]', "content")).length > 20,
+        );
+        await p.context().close();
+      }
+  },
   /**
    * The question, the labels and the language menu do not wait for the 3D
    * library, and nothing moves when the map appears.
@@ -422,6 +664,9 @@ const checks = {
       "atlas.html",
       "atlas.html#newyork",
       "atlas.html#dubai",
+      "street.html",
+      "flow.html",
+      "seoul.html",
     ])
       for (const [width, height] of [
         [390, 844],
@@ -535,6 +780,7 @@ const checks = {
       ["effects.html", "effects"],
       ["flow.html", "city"],
       ["street.html", "seoul"],
+      ["seoul.html", "seoul"],
     ]) {
       const p = await open("effects.html");
       await p.route(`**/${file}.json`, (route) =>
@@ -545,12 +791,12 @@ const checks = {
         p.getByText(texts[lang]).first().waitFor({ timeout: 15000 });
       await say("ko");
       // No button without a name is left over.
-      if (!/^(earth|effects|flow|street)/.test(path))
+      if (!/^(earth|effects)/.test(path))
         assert.equal(await p.locator("button:visible").count(), 0, path);
       // The page of the city stays out of sight behind the globe.
       if (path.startsWith("earth"))
         assert.equal(await p.isVisible("#city"), false);
-      else if (!/^(flow|street)/.test(path))
+      else
         for (const lang of ["en", "ja"]) {
           await p.selectOption("#language", lang);
           await say(lang);

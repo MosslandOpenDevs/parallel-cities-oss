@@ -3,10 +3,11 @@ import assert from "node:assert/strict";
 
 /**
  * `labels` names the parts that are labels of a picture. They may be smaller
- * than the text to read, but never below 12 pixels.
+ * than the text to read, but never below 12 pixels. `bars` names charts whose
+ * bars can be pressed.
  */
-export async function layout(page, lang, label, { labels, type = 13 } = {}) {
-  const check = ({ lang, labels, type }) => {
+export async function layout(page, lang, label, { labels, type = 13, bars } = {}) {
+  const check = ({ lang, labels, type, bars }) => {
     const problems = [],
       root = document.documentElement,
       edge = parseFloat(getComputedStyle(document.body).paddingRight),
@@ -25,9 +26,14 @@ export async function layout(page, lang, label, { labels, type = 13 } = {}) {
       // Half the handle of a slider may reach into the margin.
       if (e.type !== "range" && right > limit + 1.5)
         problems.push(`${name(e)} ends ${right - limit}px past the margin`);
-      if (e.matches("a, button, select, input, summary") && !e.closest("p, td"))
-        if (width < 40 || height < 40)
-          problems.push(`${name(e)} is ${width}x${height}`);
+      if (e.matches("a, button, select, input, summary") && !e.closest("p, td")) {
+        // A box to tick is pressed anywhere on its label.
+        const area = e.matches("[type=checkbox]") ? (e.closest("label") ?? e) : e,
+          size = area.getBoundingClientRect();
+        // The bars of a chart are narrow, but a slider beside it does the same.
+        if ((size.width < 40 && !(bars && e.closest(bars))) || size.height < 40)
+          problems.push(`${name(e)} is ${size.width}x${size.height}`);
+      }
       if (e.matches("button:not(.pin)") && e.scrollWidth > e.clientWidth + 1)
         problems.push(
           `${name(e)} holds ${e.scrollWidth}px in ${e.clientWidth}px`,
@@ -60,7 +66,7 @@ export async function layout(page, lang, label, { labels, type = 13 } = {}) {
       if (foreign.test(text)) problems.push(`"${text.trim()}" is not ${lang}`);
     return problems;
   };
-  const problems = await page.evaluate(check, { lang, labels, type });
+  const problems = await page.evaluate(check, { lang, labels, type, bars });
   assert.deepEqual([...new Set(problems)], [], label);
 }
 
