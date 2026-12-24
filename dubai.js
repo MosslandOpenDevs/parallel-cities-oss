@@ -54,7 +54,7 @@ cap();theme();reset();
 const smooth=t=>{t=Math.max(0,Math.min(t,1));return t*t*(3-2*t);};
 const cinema=location.search==="?earth"&&parent!==window;
 if(cinema){
-  document.body.classList.add("shoot");
+  document.body.classList.add("shoot","embedded");
   control.enabled=false;
   window.travelers=[];
   const {scene,group}=view.trafficContext();

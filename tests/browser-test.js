@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 
 const browser = await chromium.launch({args:["--enable-unsafe-swiftshader"]});
 try {
-  const p = await browser.newPage({reducedMotion:"reduce"});
+  const p = await browser.newPage({reducedMotion:"reduce",locale:"ko-KR"});
   const errors = [];
   p.on("pageerror", e => errors.push(e.message));
   p.on("response", r => { if (!r.ok() && r.status() !== 304) errors.push(r.url()); });
@@ -25,8 +25,56 @@ try {
   await p.click("#me");
   await p.waitForSelector("#who");
   assert.match(await p.innerText("#who"), /ANOTHER ME/);
+  // The ride says what it showed. The link opens the same trip among all 240.
+  const seek=t=>p.locator("#seek").evaluate((el,t)=>{el.value=t;el.dispatchEvent(new Event("input"));},t);
+  await p.goto(base+"#mini-seoul");
+  await p.locator('#city[src$="#seoul"]').waitFor();
+  await p.locator("#controls").waitFor();
+  assert.equal(await p.locator("#stage").textContent(),"SEOUL　/　한강　·　01 · 지구");
+  await seek(19);
+  assert.equal(await p.locator("#outcome").isVisible(),false);
+  await seek(25);
+  assert.equal(await p.innerText("#outcome"),"3분 26초 늦게 도착합니다 · 240건 모두 보기 ›");
+  // The way back never covers the controls of the map.
+  await p.click("#enter");
+  const map=await p.locator("#city").boundingBox(),back=await p.locator("#back").boundingBox();
+  assert.ok(back.y>=map.y+map.height);
+  await p.click("#back");
+  await p.click("#goSeoul");
+  await p.locator("#controls").waitFor();
+  await seek(25);
+  await p.click("#outcome");
+  await p.waitForSelector("main[data-scenario='seoul-0']");
+  assert.match(await p.innerText("#case"),/#213$/);
+  // One header and one page edge on every page.
+  const root=base.replace("earth.html","");
+  for(const width of [390,1440]){
+    await p.setViewportSize({width,height:844});
+    const places=new Set();
+    for(const file of ["earth","effects","index","rush","atlas","portal","flow","seoul","street"]){
+      await p.goto(root+file+".html");
+      const head=await p.evaluate(()=>{
+        const box=q=>{const r=document.querySelector(q).getBoundingClientRect();return [r.left,r.top].map(Math.round);};
+        return {
+          name:document.querySelector(".site .home").textContent,
+          at:box(".site .home"),
+          links:[...document.querySelectorAll(".site nav a")].map(a=>a.getAttribute("href")),
+          source:document.querySelector(".site .repo").href,
+          current:document.querySelector(".site [aria-current]")?.getAttribute("href")??null,
+          low:[...document.querySelectorAll(".site a")].filter(a=>a.getBoundingClientRect().height<44).length,
+          wide:document.documentElement.scrollWidth-innerWidth
+        };
+      });
+      assert.equal(head.current,["earth","effects","index","rush"].includes(file)?file+".html":null);
+      assert.equal(head.low,0);
+      assert.equal(head.wide,0,file);
+      delete head.current;
+      places.add(JSON.stringify(head));
+    }
+    assert.equal(places.size,1,[...places].join("\n"));
+  }
   assert.deepEqual(errors,[]);
-  console.log("Fragment navigation, map credit and traveler replay passed");
+  console.log("Fragment navigation, map credit, traveler replay, outcome and shared header passed");
 } finally {
   await browser.close();
 }

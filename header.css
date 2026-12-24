@@ -1,0 +1,82 @@
+/* The header and the page edge that every page shares. Colours come from the page. */
+body:has(> .site) {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 14px 32px 48px;
+}
+.site {
+  display: flex;
+  align-items: center;
+  gap: 4px 24px;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid color-mix(in srgb, currentcolor 18%, transparent);
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+}
+.site a {
+  min-width: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: color-mix(in srgb, currentcolor 78%, transparent);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: normal;
+  line-height: 44px;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.site a:hover {
+  text-decoration: underline;
+}
+.site a:focus-visible {
+  outline: 3px solid currentcolor;
+  outline-offset: -3px;
+}
+.site .home {
+  margin-right: auto;
+  color: inherit;
+  font-size: 16px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+.site nav {
+  position: static;
+  display: flex;
+  flex-flow: row nowrap;
+  gap: 4px 24px;
+  width: auto;
+  margin: 0;
+  padding: 0;
+}
+.site a[aria-current] {
+  border-color: currentcolor;
+  color: inherit;
+}
+/* What is left of the older headers: controls and links of one page. */
+.site ~ header > :first-child {
+  margin-right: auto;
+}
+header > #theme {
+  margin-left: auto;
+}
+@media (max-width: 759px) {
+  body:has(> .site) {
+    padding: 8px 16px 40px;
+  }
+  .site {
+    flex-wrap: wrap;
+  }
+  .site nav {
+    order: 2;
+    justify-content: space-between;
+    width: 100%;
+    gap: 4px 12px;
+  }
+}

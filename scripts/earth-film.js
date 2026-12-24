@@ -13,14 +13,14 @@ try {
     await p.goto("http://127.0.0.1:8743/earth.html");
     await p.waitForSelector("#space canvas");
     await p.addStyleTag({content:`
-      #controls, header button, #traveler, #traffic {display:none!important}
+      #controls, header button, #traveler, #traffic, .site :not(.home) {display:none!important}
       footer {font-size:14px}
       #chapter {top:12%}
       #labels {top:10%}
     `});
     if(street||city==="london")await p.evaluate(()=>document.querySelector("#mini").click());
     if(street)await p.evaluate(city=>{
-      document.querySelector("header a").textContent="Parallel Cities　/　"+(city==="seoul"?"서울 · 잠실대교":"런던 · 웨스트민스터교");
+      document.querySelector(".site .home").textContent="Parallel Cities　/　"+(city==="seoul"?"서울 · 잠실대교":"런던 · 웨스트민스터교");
       document.querySelector("footer span").textContent="합성 교통 · 신호 대기 실험";
     },city);
     const snap=()=>p.screenshot({type:"jpeg",quality:95});

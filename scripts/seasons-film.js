@@ -19,14 +19,14 @@ try{
     if(daily)await p.click("#life");
     await p.addStyleTag({content:`
       #mirror,#life,#controls,#who,#labels,#chapter,header button,#focus{display:none!important}
-      header{justify-content:center}header a{font-size:30px}
+      header{justify-content:center}.site .home{font-size:30px!important}.site :not(.home){display:none!important}
       #pair article{top:15%;font-size:19px}#pair article+article{top:53%}#pair aside{font-size:14px}#pair small{font-size:14px}
       #season{font-size:16px;padding:9px 16px;top:10%}
       footer{font-size:13px;display:block;text-align:center;font-weight:700}
       footer a, footer span{display:block}
     `});
     await p.evaluate(([n,story])=>{
-      document.querySelector("header a").textContent=n+"　·　Parallel Earth";
+      document.querySelector(".site .home").textContent=n+"　·　Parallel Earth";
       if(story)document.querySelector("footer span").textContent="가상 일상　/　"+document.querySelector("#caption").textContent;
     },[name,daily]);
     for(let i=0;i<(daily?36:24);i++){

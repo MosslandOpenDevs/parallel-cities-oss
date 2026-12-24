@@ -7,8 +7,12 @@
 *{box-sizing:border-box}
 body{margin:0;background:#040e20;color:#f4fbff;--paper:#071931df;--line:#a0d8ff47;--accent:#6afce6;--gold:#ffb36a;font:15px system-ui}
 body.day{--paper:#fffaf0ed;--line:#18496440;--accent:#00685e;--gold:#b54913;color:#102d40;background:#f8f4e9}
-main,#space,iframe,#scene,#flare{position:fixed;inset:0;width:100%;height:100%;border:0}
-main{overflow:hidden}
+body:has(>.site){display:flex;flex-direction:column;height:100dvh;max-width:none!important;padding:0!important}
+.site{width:100%;max-width:1200px;margin:0 auto!important;padding:14px 32px 0!important;border:0!important}
+@media(max-width:759px){.site{padding:8px 16px 0!important}}
+main{position:relative;flex:1;min-height:0;overflow:hidden}
+#space,iframe,#scene,#flare{position:absolute;inset:0;width:100%;height:100%;border:0}
+main:has(#back:not([hidden])) iframe{height:calc(100% - 60px)}
 #space{background:radial-gradient(ellipse at center,#0b3454,#061529 55%,#020714);overflow:hidden;touch-action:none;cursor:grab}
 .day #space{background:radial-gradient(circle,#a1caca,#eee8d6 60%,#fffcf3)}
 canvas{display:block;width:100%;height:100%}
@@ -19,6 +23,7 @@ button{padding:10px 15px;border-radius:50px;border:1px solid var(--line);backgro
 button:hover,button:focus-visible{border-color:var(--accent);color:var(--accent)}
 header,footer,#choices,#controls,#labels{display:flex;align-items:center;gap:10px}
 header,footer{position:absolute;left:4%;right:4%;top:4%;z-index:3}
+header{justify-content:flex-end}
 header a{margin-right:auto;letter-spacing:-.04em;font-size:21px;font-weight:750}
 footer{top:auto;bottom:2%;font-size:11px;opacity:.85;justify-content:space-between}
 #intro{position:absolute;text-align:center;top:6%;width:100%}
@@ -44,7 +49,7 @@ h2{font-size:clamp(20px,2.5vw,36px);letter-spacing:-.04em;margin:4px 0 0}
 #labels b+b{color:var(--gold)}
 #seam{position:absolute;left:50%;top:0;height:100%;width:2px;background:#d4ffff;box-shadow:0 0 24px 5px #5beeff8c}
 #flare{pointer-events:none;background:radial-gradient(circle,#e6fffc,#68e7ff84 34%,transparent 70%);opacity:0}
-#back{position:fixed;right:4%;bottom:4%;z-index:5}
+#back{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);min-height:44px;white-space:nowrap;z-index:5}
 [hidden]{display:none!important}
 @media(max-width:640px){
 header a{font-size:16px}header{gap:4px}button{font-size:12px;padding:9px}
@@ -54,7 +59,7 @@ footer{font-size:9px}#chapter{top:15%}#labels{top:17%}
 }
 @media(prefers-reduced-motion:reduce){.pin i:after{animation:none}}
 #mini[aria-pressed=true]{color:#122a33;background:#ffda8a}
-#focus{position:fixed;inset:0;pointer-events:none;backdrop-filter:blur(5px);mask-image:linear-gradient(black,transparent 34%,transparent 66%,black);background:linear-gradient(#fff3d733,transparent 40%,transparent 65%,#28453426)}
+#focus{position:absolute;inset:0;pointer-events:none;backdrop-filter:blur(5px);mask-image:linear-gradient(black,transparent 34%,transparent 66%,black);background:linear-gradient(#fff3d733,transparent 40%,transparent 65%,#28453426)}
 #who{position:absolute;bottom:19%;left:50%;transform:translateX(-50%);text-align:center;padding:10px 18px;background:var(--paper);border-radius:16px;white-space:nowrap;font-weight:700}
 #who small{display:block;color:var(--accent);margin-bottom:4px;letter-spacing:1px}
 #labels b{box-shadow:0 4px 24px #04172b29}
@@ -93,7 +98,7 @@ footer{font-size:9px}#chapter{top:15%}#labels{top:17%}
 #space[inert] .pin svg{display:block;position:absolute;width:82px;bottom:25px;left:50%;transform:translateX(-50%);filter:drop-shadow(0 6px 12px #102b4255)}
 #space[inert] .pin span{top:28px}
 @media(max-width:680px){#choices svg{width:20px}}
-#air{position:fixed;inset:0;pointer-events:none}
+#air{position:absolute;inset:0;pointer-events:none}
 #season{position:absolute;top:4%;left:36%;transform:translateX(-50%);background:#142139df;color:white;font-size:12px;letter-spacing:.04em}
 @media(max-width:920px){#season{left:50%;top:9.4%;font-size:10px;padding:5px 10px;white-space:nowrap}}
 @media(max-height:540px){#season{top:auto;bottom:19%;left:15%}}
@@ -139,7 +144,26 @@ header a:first-child{font-size:clamp(14px,1.5vw,21px)}
  header a:first-child span+span{display:none}
  header button{padding-inline:5px}
 }
+#outcome{display:block;margin-top:8px;padding:0 14px;border-radius:22px;background:var(--accent);color:#081d2e;font-size:15px;line-height:44px}
+.day #outcome{color:white}
+@media(max-width:640px){
+ #season,#life{top:52px!important}
+ #labels,#chapter{top:92px}
+ #controls{bottom:36px!important}
+ #who{bottom:124px}
+}
 </style>
+<link rel="stylesheet" href="header.css">
+<div class="site" role="banner">
+<a class="home" href="earth.html">Parallel Cities</a>
+<nav aria-label="페이지">
+<a href="earth.html" aria-current="page">도시 여행</a>
+<a href="effects.html">정책 효과</a>
+<a href="index.html">다리 투표</a>
+<a href="rush.html">출근길</a>
+</nav>
+<a class="repo" href="https://github.com/MosslandOpenDevs/parallel-cities-oss">GitHub</a>
+</div>
 <main>
 <iframe id="city" title="도시 교량 실험" hidden></iframe>
 <div id="space">
@@ -156,7 +180,7 @@ header a:first-child{font-size:clamp(14px,1.5vw,21px)}
 <div id="scene">
 <button id="life" hidden>도시의 하루</button>
 <button id="season" hidden title="가상 날씨와 기본 조명을 전환합니다"></button>
-<header><a href="index.html" aria-label="Parallel Cities 메뉴"><span>☰</span> <span>Parallel Cities</span></a><a style="font-size:12px;margin:0 4px;color:inherit" href="effects.html">효과 분포</a><button id="home" hidden>↶ 지구로</button><button id="mini" aria-pressed="false">미니어처</button><button id="style">☀ 종이 판화</button></header>
+<header><button id="home" hidden>↶ 지구로</button><button id="mini" aria-pressed="false">미니어처</button><button id="style">☀ 종이 판화</button></header>
 <div id="intro"><h1>Parallel Earth</h1><p id="introText">도시를 선택하고 두 세계의 차이를 만나보세요.</p></div>
 <div id="choices"><button id="goSeoul"><small>한강 우회</small>서울 <b>↘</b></button><button id="goLondon"><small>템스강 우회</small>런던 <b>↘</b></button><button id="goNewyork"><small>차 없는 거리</small>뉴욕 <b>↘</b></button><button id="goTokyo"><small>보행자 광장</small>도쿄 <b>↘</b></button><button id="goParis"><small>센강 다리</small>파리 <b>↘</b></button><button id="goDubai"><small>높이 제한</small>두바이 <b>↘</b></button></div>
 <div id="pair" hidden>
@@ -165,7 +189,7 @@ header a:first-child{font-size:clamp(14px,1.5vw,21px)}
 <div id="seam" hidden></div>
 <div id="chapter" hidden><small id="stage"></small><h2 id="caption"></h2></div>
 <div id="labels" hidden><b></b><b></b></div>
-<div id="who" hidden><small></small><button id="traffic" title="선택한 도로의 이용 건수로 만든 신호 대기열입니다. 눌러서 정속 주행과 비교하세요." aria-pressed="true">합성 정체 ✓</button><select aria-label="시민 선택 · 우회 거리순" id="traveler"></select><span></span></div>
+<div id="who" hidden><small></small><button id="traffic" title="선택한 도로의 이용 건수로 만든 신호 대기열입니다. 눌러서 정속 주행과 비교하세요." aria-pressed="true">합성 정체 ✓</button><select aria-label="시민 선택 · 우회 거리순" id="traveler"></select><span></span><a id="outcome" hidden></a></div>
 <div id="controls" hidden><button id="play">Ⅱ 정지</button><input id="seek" type="range" min="0" max="25" step=".01" aria-label="비행 시점"><button id="split">분기 순간</button><button id="me">Another Me</button><button id="enter">직접 비교 ↗</button></div>
 <footer><span>Natural Earth · 합성 통행</span><a id="credits" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener"></a></footer>
 </div>

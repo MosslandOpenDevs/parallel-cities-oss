@@ -9,6 +9,7 @@ A small reproducible change is welcome. Describe what changed, why it matters, a
 | Synthetic elections | `model.js`, `run.js`, `tests/test.js` |
 | Trips and queues | `atlas-model.js`, `block-model.js`, `rush-model.js` |
 | Policy effects | `effects-model.js`, `effects.js`, `scripts/effects-data.js` |
+| Header and page edge of every page | `header.css` |
 | Paired rendering | `earth.js`, `atlas.js`, `han-view.js`, `daily.js` |
 | Data conversion | `extract.py`, `london.py`, `regions.py`, [source notes](NOTICE.md) |
 | Browser checks and media | `tests/`, `scripts/`, [experiment guide](GUIDE.md) |

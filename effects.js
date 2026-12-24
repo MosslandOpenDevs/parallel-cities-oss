@@ -954,11 +954,6 @@ function words() {
       "この画面のリンクをコピー",
     ),
     sources: tr("자료와 방법", "Data and method", "データと方法"),
-    repo: tr(
-      "GitHub에서 소스 보기",
-      "Source on GitHub",
-      "GitHubでソースを見る",
-    ),
   };
   for (const [id, text] of Object.entries(texts)) $(id).textContent = text;
   const names = {

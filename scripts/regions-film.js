@@ -18,11 +18,11 @@ try {
     await p.waitForSelector("#controls");
     await p.addStyleTag({content:`
       button,#controls,#chapter,#traveler{display:none!important}
-      header a{font-size:30px} #labels{top:15%} #labels b{font-size:21px}
+      .site .home{font-size:30px!important}.site :not(.home){display:none!important} #labels{top:15%} #labels b{font-size:21px}
       #who{bottom:12%;font-size:19px} footer{font-size:15px}
       .pin{display:none}
     `});
-    await p.evaluate(title=>document.querySelector("header a").textContent=title,title);
+    await p.evaluate(title=>document.querySelector(".site .home").textContent=title,title);
     for(let i=0;i<48;i++){
       await p.evaluate(s=>{
         const el=document.getElementById("seek");

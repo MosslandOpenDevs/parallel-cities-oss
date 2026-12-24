@@ -61,9 +61,7 @@ html {
   text-size-adjust: 100%;
 }
 body {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 14px 32px 48px;
+  margin: 0;
   background: var(--page);
   color: var(--ink);
   font-variant-numeric: tabular-nums;
@@ -74,40 +72,6 @@ body {
   /* Japanese has no spaces to break at. */
   word-break: normal;
   word-break: auto-phrase;
-}
-.site {
-  display: flex;
-  align-items: center;
-  gap: 4px 24px;
-  border-bottom: 1px solid var(--line);
-}
-.site .home {
-  margin-right: auto;
-  color: inherit;
-  font-weight: 750;
-  letter-spacing: -0.02em;
-  line-height: 44px;
-  text-decoration: none;
-  white-space: nowrap;
-}
-#pages {
-  display: flex;
-  gap: 4px 24px;
-}
-#pages a {
-  min-width: 44px;
-  text-align: center;
-  border-bottom: 3px solid transparent;
-  color: var(--quiet);
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 44px;
-  text-decoration: none;
-  white-space: nowrap;
-}
-#pages a[aria-current] {
-  border-color: currentcolor;
-  color: var(--ink);
 }
 a {
   color: var(--accent);
@@ -198,21 +162,6 @@ footer {
   display: none !important;
 }
 @media (max-width: 759px) {
-  body {
-    padding: 8px 16px 40px;
-  }
-  .site {
-    flex-wrap: wrap;
-  }
-  .site select {
-    order: 1;
-  }
-  #pages {
-    order: 2;
-    justify-content: space-between;
-    width: 100%;
-    gap: 4px 12px;
-  }
   /* Smaller type makes a phone zoom in when a menu opens. */
   select,
   input {

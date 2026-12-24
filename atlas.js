@@ -194,7 +194,7 @@ function tick(now){
 requestAnimationFrame(tick);
 
 if (cinema) {
-  document.body.classList.add("shoot");
+  document.body.classList.add("shoot","embedded");
   view.trafficContext().mat.uniforms.printStyle.value=1;
   running=false;
   control.enabled=false;
@@ -302,7 +302,7 @@ if (cinema) {
     });
     paint();
     return {question:city.question,title:city.gates[0][0],trip:selected.id,extra:km(selected.extra), maximum:selected===trips[0],
-      states,remaining:selected.paths.map((r,i)=>Math.max(0,r.meters-progress[i])),delay:duration((city.walk?base*5:selected.extra)/speed),
+      states,remaining:selected.paths.map((r,i)=>Math.max(0,r.meters-progress[i])),delay:duration((city.walk?base*5:selected.extra)/speed),late:(city.walk?base*5:selected.extra)/speed,
       distances:selected.paths.map(p=>km(p.meters)),split};
   };
   window.explore = () => {

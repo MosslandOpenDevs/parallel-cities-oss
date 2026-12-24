@@ -24,6 +24,10 @@ const stories={
   newyork:["차량 진입 허용","옥상 주차장으로","차 없는 거리 · 옥상 재활용","빙판에서 스케이트 타기"],
   dubai:["고층 건축 허용","전망대에서 관람","높이 상한 24 m · 수변 데크","물가에서 관람"]
 };
+const late=seconds=>{
+  const total=Math.round(seconds),m=Math.floor(total/60);
+  return (m?m+"분 ":"")+total%60+"초";
+};
 let s=0,last=0,drag=null,from,revision=0;
 const frame=$("city");
 function draw(){
@@ -59,7 +63,7 @@ function draw(){
   $("flare").style.opacity=.72*Math.sin(Math.PI*fade)**3;
   if(s<3.8){
     $("credits").textContent="© OpenStreetMap contributors · ODbL";
-    $("stage").textContent=label+"　/　"+river+"　·　01 ꞏ 지구";
+    $("stage").textContent=label+"　/　"+river+"　·　01 · 지구";
     $("caption").textContent=name+"으로";
     $("chapter").hidden=false;
     $("seam").hidden=$("labels").hidden=true;
@@ -68,7 +72,7 @@ function draw(){
     return;
   }
   const info=frame.contentWindow.sceneAt(s,day||mini,mini,traffic,weather,moment,identical);
-  $("stage").textContent=label+"　/　"+river+"　·　"+(s<4?"01 ꞏ 지구":s<8.5?"02 ꞏ 진입":"03 ꞏ 분기");
+  $("stage").textContent=label+"　/　"+river+"　·　"+(s<4?"01 · 지구":s<8.5?"02 · 진입":"03 · 분기");
   $("caption").textContent=s<4?name+"으로":s<8.5?(info.question||info.title+"를 건널 수 없다면?"):(sky?"같은 도시, 두 스카이라인":walking?"같은 거리, 다른 속도":"한 사람, 두 개의 경로");
   $("chapter").hidden=s>10.2;
   $("seam").hidden=s<8.5;
@@ -97,12 +101,16 @@ function draw(){
   }
   if(!sky){
   $("who").firstElementChild.textContent="ANOTHER ME　/　시민 #"+info.trip;
-  $("who").lastElementChild.textContent=s<15?"같은 시각, 두 세계의 나":info.remaining[0]>0?"차량 추적 · 가상 거리":info.delay==="0분 0초"?"도착 차이 1초 미만":"도착 시간 차이 "+info.delay;
+  $("who").children[3].textContent=s<15?"같은 시각, 두 세계의 나":info.remaining[0]>0?"차량 추적 · 가상 거리":info.delay==="0분 0초"?"도착 차이 1초 미만":"도착 시간 차이 "+info.delay;
   if(traffic&&!walking&&s>=15&&!sky){
     const moved=info.states.map(q=>Math.round(q.traveled));
-    $("who").lastElementChild.textContent=(s<20?"적색 "+Math.ceil(20-s)+"초":"녹색")+" · "+Math.floor(s-15)+"초간 "+moved.join("m / ")+"m";
+    $("who").children[3].textContent=(s<20?"적색 "+Math.ceil(20-s)+"초":"녹색")+" · "+Math.floor(s-15)+"초간 "+moved.join("m / ")+"m";
   }
-  if(walking)$("who").lastElementChild.textContent="30 vs 5 km/h · 도착 차이 "+info.delay;
+  if(walking)$("who").children[3].textContent="30 vs 5 km/h · 도착 차이 "+info.delay;
+  // The ride ends with what it showed, and leads to the other 239 trips.
+  $("outcome").hidden=s<25;
+  $("outcome").textContent=(walking?"걸으면 ":"")+(info.late<1?"도착 시간이 같습니다":late(info.late)+" 늦게 도착합니다")+" · 240건 모두 보기 ›";
+  $("outcome").href="effects.html#"+city+"-0/"+info.trip;
   }
   $("credits").textContent=(s>10.2&&!walking&&!sky?"#"+info.trip+(info.maximum?" · 최대 우회 +":" · 우회 +")+info.extra+"　":"")+"© OpenStreetMap contributors · ODbL";
   if(s>=15)$("credits").textContent="가상 거리 · "+$("credits").textContent;

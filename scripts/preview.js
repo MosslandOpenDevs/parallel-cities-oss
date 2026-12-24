@@ -10,7 +10,7 @@ try {
   await p.goto("http://127.0.0.1:8743/earth.html#daily-tokyo");
   await p.waitForSelector("#pair");
   await p.addStyleTag({content:`
-    header,#controls,#season,#life,#pair aside,#focus{display:none!important}
+    .site,header,#controls,#season,#life,#pair aside,#focus{display:none!important}
     #pair article{top:5%;font-size:22px}
     footer{bottom:2%;font-size:14px;background:#fff9eadd;padding:6px 14px;border-radius:14px}
   `});

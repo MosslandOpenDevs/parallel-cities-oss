@@ -31,9 +31,10 @@ article strong{display:block;font-size:clamp(20px,2.2vw,34px);color:var(--fg);ma
 #extra{color:var(--gold)}
 p{color:var(--sub);line-height:1.65}
 @media(max-width:700px){button,select{font-size:12px;padding:9px}header a{width:100%}.card{left:5px;top:8px;padding:8px;font-size:11px}#after{left:calc(50% + 5px)}.card b{font-size:18px}article{padding:9px;font-size:11px}#pin{bottom:44px}#credit{font-size:9px;left:4px}footer input{order:4;flex-basis:100%}#stats{gap:5px}}
-.shoot{padding:0;max-width:none;overflow:hidden}
+body.embedded>.site{display:none}
+.shoot{padding:0!important;max-width:none;overflow:hidden}
 .shoot main{position:fixed;inset:0;height:100vh;border-radius:0}
-.shoot main:after,.shoot main>:not(#map),.shoot>:not(main){display:none}
+.shoot main:after,.shoot main>:not(#map),.shoot>:not(main){display:none!important}
 #wind{background:var(--tile);padding:12px 16px;border-radius:14px;margin-bottom:12px;font-size:13px;color:var(--sub)}
 .wind-row,#windBars{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 #wind button{font-size:13px;padding:7px 10px;border-radius:8px}
@@ -54,7 +55,18 @@ p{color:var(--sub);line-height:1.65}
 #jumpNav button:disabled{opacity:.5;cursor:default}
 #jumpDelta{color:var(--gold)}
 </style>
-<header><a href="index.html">◩　Parallel Cities</a>
+<link rel="stylesheet" href="header.css" />
+  <div class="site" role="banner">
+    <a class="home" href="earth.html">Parallel Cities</a>
+    <nav aria-label="페이지">
+      <a href="earth.html">도시 여행</a>
+      <a href="effects.html">정책 효과</a>
+      <a href="index.html">다리 투표</a>
+      <a href="rush.html">출근길</a>
+    </nav>
+    <a class="repo" href="https://github.com/MosslandOpenDevs/parallel-cities-oss">GitHub</a>
+  </div>
+  <header>
 <button id="london">런던 · Thames</button><button id="seoul">서울 · Han</button>
 <button id="newyork">뉴욕</button><button id="tokyo">도쿄</button><button id="paris">파리</button><button id="dubai">두바이</button><button id="theme">☀ 주간</button></header>
 <section><div><small id="label">RIVER ATLAS</small><h1 id="title">도로망을 불러오는 중…</h1></div>
