@@ -86,6 +86,28 @@ body:has(> .site) {
   border-color: currentcolor;
   color: inherit;
 }
+/* Safari may draw the track of a slider too dark to see on a dark page. */
+@supports (font: -apple-system-body) {
+  input[type="range"] {
+    min-height: 24px;
+    appearance: none;
+    background: none;
+    color: inherit;
+  }
+  input[type="range"]::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 3px;
+    background: color-mix(in srgb, currentcolor 35%, transparent);
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    width: 20px;
+    height: 20px;
+    margin-top: -7px;
+    border-radius: 50%;
+    background: var(--accent, var(--mint, currentcolor));
+    appearance: none;
+  }
+}
 /* What is left of the older headers: controls and links of one page. */
 .site ~ header > :first-child {
   margin-right: auto;

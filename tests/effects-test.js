@@ -15,7 +15,7 @@ import {
   tries,
 } from "../effects-model.js";
 import { cities } from "../atlas-model.js";
-import { layout } from "./layout.js";
+import { layout, steady } from "./layout.js";
 const base = process.argv[2] || "http://127.0.0.1:8743/";
 const { travel, heights } = policyEffects();
 const files = {};
@@ -367,6 +367,15 @@ try {
           if (await button.isEnabled()) await button.click();
         }
         await layout(p, lang, `${lang} ${width} ${id}`);
+        for (const text of await p.locator("th").allInnerTexts())
+          assert.ok(!text.startsWith("the "), text);
+        // The slider of the trips must not move under the finger.
+        await p.locator("#bins button:enabled").last().click();
+        assert.deepEqual(
+          await p.evaluate(steady, { slider: "#position" }),
+          [],
+          `${lang} ${width} ${id}`,
+        );
       }
       await p.context().close();
     }

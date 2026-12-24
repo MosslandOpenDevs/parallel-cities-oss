@@ -20,7 +20,9 @@ import {
   local,
   number,
   siteLinks,
+  titled,
   tr,
+  write,
 } from "./site.js";
 import { cityNames, policies } from "./words.js";
 
@@ -56,15 +58,6 @@ function element(tag, text, name) {
   node.textContent = text;
   if (name) node.className = name;
   return node;
-}
-/** Write text in which **two stars** mark what stands out. */
-function write(node, text) {
-  node.replaceChildren(
-    ...text
-      .split("**")
-      .map((part, i) => (i % 2 ? element("b", part) : part))
-      .filter((part) => part !== ""),
-  );
 }
 
 // The policy, the assumptions, the class of delays and the trip on screen.
@@ -310,6 +303,8 @@ function detail() {
             amount + "遅れる移動",
           );
   $("count").textContent = `${at + 1} / ${chosen.length}`;
+  // As wide as the largest group could need, so that the arrows stay in place.
+  $("count").style.minWidth = 2 * String(view.list.length).length + 2 + "ch";
   $("prev").disabled = $("next").disabled = chosen.length < 2;
   const sides = sky
     ? [tr("지금", "Now", "今"), tr("제한 후", "With the limit", "制限後")]
@@ -805,7 +800,11 @@ function order() {
       ]);
   table(
     $("ranking"),
-    [tr("평균 지연", "Mean delay", "平均の遅れ"), "", ...names],
+    [
+      tr("평균 지연", "Mean delay", "平均の遅れ"),
+      "",
+      ...policies[key].map(({ name }) => titled(name)),
+    ],
     lines,
   );
   $("ranking")

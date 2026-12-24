@@ -38,6 +38,21 @@ export function duration(seconds) {
   return parts.join(tr("\u00a0", "\u00a0", ""));
 }
 
+/** A name as a title: "Jamsil Railway Bridge road", without the article. */
+export const titled = (name) =>
+  tr(...name).replace(/^the ./, (start) => start.at(-1).toUpperCase());
+/** Write text in which **two stars** mark what stands out. */
+export const write = (node, text) =>
+  node.replaceChildren(
+    ...text.split("**").flatMap((part, i) => {
+      if (!part) return [];
+      if (!(i % 2)) return [part];
+      const bold = document.createElement("b");
+      bold.textContent = part;
+      return [bold];
+    }),
+  );
+
 /** Change the language of this page, and of the next ones. */
 export function setLanguage(code) {
   lang = known(code) ?? lang;
@@ -90,4 +105,50 @@ export function siteLinks(nav) {
     link.href = local(page);
   }
   document.querySelector(".site .home").href = local("earth.html");
+}
+
+/** The other experiments on real maps. The older ones exist in Korean only. */
+export function otherPages(node) {
+  const here = location.pathname.split("/").at(-1);
+  const list = (pages, korean) =>
+    pages
+      .filter(([href]) => href !== here)
+      .flatMap(([href, text], i) => {
+        const link = document.createElement("a");
+        link.textContent = text;
+        link.href = korean ? href : local(href);
+        if (korean) link.hreflang = "ko";
+        return [i ? " · " : "", link];
+      });
+  node.replaceChildren(
+    tr("실제 지도 위의 실험: ", "On real maps: ", "実際の地図の実験: "),
+    ...list([
+      ["atlas.html", tr("여섯 도시 비교", "Six cities", "六つの街")],
+      [
+        "portal.html",
+        tr(
+          "한강 다리가 사라진다면",
+          "Without the bridges",
+          "漢江の橋が消えたら",
+        ),
+      ],
+    ]),
+    tr(
+      ". 서울 더 보기: ",
+      ". More about Seoul, in Korean only: ",
+      "。ソウルをもっと(韓国語のみ): ",
+    ),
+    ...list(
+      [
+        ["street.html", tr("거리 걷기", "Walk the streets", "街を歩く")],
+        [
+          "street.html#fly",
+          tr("한강에서 내 차까지", "From the river to a car", "漢江から車まで"),
+        ],
+        ["flow.html", tr("교통 흐름", "Traffic flow", "交通の流れ")],
+        ["seoul.html", tr("한강 3D", "Han River in 3D", "漢江3D")],
+      ],
+      true,
+    ),
+  );
 }

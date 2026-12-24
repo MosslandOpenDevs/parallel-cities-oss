@@ -198,6 +198,11 @@ main {
 #reset:disabled {
   visibility: hidden;
 }
+/* Room for two lines, so that nothing moves under a finger on the slider. */
+#title {
+  min-height: 2lh;
+  align-content: center;
+}
 #nav {
   display: flex;
   align-items: center;
@@ -211,7 +216,6 @@ main {
   line-height: 1;
 }
 #count {
-  min-width: 64px;
   text-align: center;
   white-space: nowrap;
 }
@@ -452,9 +456,40 @@ footer p + p {
     padding-top: 6px;
   }
 }
+@media (max-width: 429px) {
+  /* The title takes a line of its own and the arrows the next one. */
+  #detail .head {
+    flex-wrap: wrap;
+  }
+  #title {
+    width: 100%;
+    min-height: 1lh;
+    font-size: 18px;
+  }
+  #nav {
+    justify-content: space-between;
+    width: 100%;
+  }
+  #place {
+    display: block;
+  }
+  #place span {
+    display: block;
+    text-align: left;
+  }
+}
+@media (max-width: 379px) {
+  #title {
+    min-height: 2lh;
+  }
+}
 @media (max-width: 359px) {
   #bins {
     gap: 0;
+  }
+  .sides {
+    align-items: start;
+    min-height: 3lh;
   }
   #ranking tr {
     grid-template-columns: minmax(0, 1fr) 84px 84px;

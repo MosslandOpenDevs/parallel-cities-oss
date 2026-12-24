@@ -60,6 +60,50 @@ export async function layout(page, lang, label, { labels, type = 13 } = {}) {
   assert.deepEqual([...new Set(problems)], [], label);
 }
 
+/**
+ * Move a slider from its start to its end: every control and every picture
+ * must stay where it is. Returns what moved, as "#time at 40%: #play by 0,54".
+ * `ignore` names the parts that are meant to move, such as marks on a globe.
+ */
+export const steady = ({ slider, ignore }) => {
+  const input = document.querySelector(slider),
+    [low, high] = [Number(input.min || 0), Number(input.max || 100)];
+  const parts = [
+    ...document.querySelectorAll("button, select, input, canvas"),
+  ].filter((e) => !ignore || !e.closest(ignore));
+  // Some sliders are transparent and lie over a picture: they count as well.
+  const place = (e) => {
+    const { left, top, width, height } = e.getBoundingClientRect();
+    return e.checkVisibility() && width && height
+      ? [left + scrollX, top + scrollY, width, height]
+      : null;
+  };
+  const go = (part) => {
+    input.value = low + (high - low) * part;
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  };
+  const before = input.value,
+    first = new Map(),
+    moved = [];
+  for (const part of [0, 0.05, 0.2, 0.4, 0.6, 0.8, 0.95, 1, 0]) {
+    go(part);
+    for (const e of parts) {
+      const now = place(e),
+        then = first.get(e);
+      // A button may appear on the way, but from then on it stays.
+      if (now && !then) first.set(e, now);
+      const by = now && then && now.map((v, i) => Math.round(v - then[i]));
+      if (by?.some((v) => Math.abs(v) > 1))
+        moved.push(
+          `${slider} at ${part * 100}%: ${e.tagName} ${e.id} by ${by}`,
+        );
+    }
+  }
+  input.value = before;
+  input.dispatchEvent(new Event("input", { bubbles: true }));
+  return moved;
+};
+
 /** Keep what a page writes on its canvases, for the check of its language. */
 export const canvasText = () => {
   window.drawn = new Set();

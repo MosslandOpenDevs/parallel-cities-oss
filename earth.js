@@ -47,7 +47,7 @@ const trip=()=>travelers[+$("traveler").value]?.id??null;
 const here=()=>address(city+"-"+gate,trip(),assumptions);
 function playLabel(ended){
   $("play").textContent=playing?tr("Ⅱ 정지","Ⅱ Pause","Ⅱ 停止"):
-    ended?tr("↻ 다시","↻ Again","↻ もう一度"):tr("▶ 재생","▶ Play","▶ 再生");
+    ended?tr("↻ 다시","↻ Again","↻ 再生"):tr("▶ 재생","▶ Play","▶ 再生");
 }
 /** What the two people do at this moment, or how the ride ended. */
 function status(info,walking){
@@ -61,7 +61,7 @@ function status(info,walking){
   if(s>=15&&traffic){
     const [a,b]=info.states.map(q=>Math.round(q.traveled)+" m"),t=Math.floor(s-15);
     return (s<20?tr("빨간불","Red light","赤信号"):tr("파란불","Green light","青信号"))+" · "+
-      tr(`${t}초간 ${a}와 ${b} 이동`,`moved ${a} and ${b} in ${t} s`,`${t}秒で${a}と${b}進行`);
+      tr(`${t}초간 ${a}와 ${b} 이동`,`${a} and ${b} in ${t} s`,`${t}秒で${a}と${b}進行`);
   }
   if(info.late<1)return tr("같은 길입니다","The same way","同じ道です");
   return tr(info.extra+" 더 멉니다",info.extra+" farther",info.extra+"遠くなります")+

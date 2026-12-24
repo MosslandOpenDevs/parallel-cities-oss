@@ -25,13 +25,14 @@ main:after{content:"";position:absolute;left:50%;inset-block:0;width:2px;backgro
 #credit{top:auto;bottom:10px;font-size:12px;color:white;padding:6px 10px;pointer-events:auto}
 #credit a{display:block;margin:-14px 0;padding:14px 0}
 #pin{top:auto;left:auto;bottom:10px;right:12px;padding:8px;color:white;font-size:12px}
-footer{margin:12px 0}input{flex:1;min-width:100px;height:44px;margin:0;accent-color:var(--mint)}
+footer{margin:12px 0}#play{min-width:104px}#clock{min-width:88px;white-space:nowrap}input{flex:1;min-width:100px;height:44px;margin:0;accent-color:var(--mint)}
 #stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 article{padding:16px;background:var(--tile);border-radius:14px;color:var(--sub)}
 article strong{display:block;font-size:clamp(20px,2.2vw,34px);color:var(--fg);margin-top:5px}
 #extra{color:var(--gold)}
 p{color:var(--sub);line-height:1.65}
 button,select{min-height:44px}
+select{padding-right:34px;appearance:none;background:var(--tile) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%237f929f' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center}
 main:lang(ko),main:lang(en){word-break:keep-all}
 @media(max-width:700px){
 select{font-size:16px}button{padding:9px 12px}
@@ -39,7 +40,7 @@ section{margin:12px 0}section nav{width:100%}#gate{flex:1;min-width:0}
 main{height:clamp(320px,52vh,560px)}
 .card{left:6px;top:8px;padding:8px 10px;font-size:14px}#after{left:calc(50% + 6px)}.card b{font-size:18px}
 article{font-size:14px;padding:10px 12px}#pin{bottom:34px;font-size:12px}#credit{font-size:12px;left:4px;bottom:4px}
-footer input{order:4;flex-basis:100%}#person{flex:1;min-width:0}
+footer{display:grid;grid-template-columns:auto 1fr auto}footer input,#person{order:4;grid-column:1/-1;min-width:0}
 #stats{grid-template-columns:1fr;gap:6px}article strong{display:inline;margin:0 0 0 8px;font-size:18px}
 }
 body.embedded>.site{display:none}
