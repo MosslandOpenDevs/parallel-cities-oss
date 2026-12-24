@@ -43,7 +43,8 @@ Open [Parallel Earth](http://127.0.0.1:8743/earth.html) after the local server s
 | [Seoul · close a bridge at rush hour](http://127.0.0.1:8743/rush.html) | Where 2,040 synthetic cars queue and how much later they arrive. |
 | [Seoul · take the bridges away](http://127.0.0.1:8743/portal.html) | Drag the border between a city with every bridge and one with only the bridges you open. |
 | [Fictional city · change a vote](http://127.0.0.1:8743/index.html) | The same nine ballots under two voting rules. Change one resident's second choice and the bridge moves. |
-| [Older Seoul experiments, in Korean](http://127.0.0.1:8743/seoul.html) | The Han River in 3D, [traffic flow](http://127.0.0.1:8743/flow.html) and [one street](http://127.0.0.1:8743/street.html). |
+| [Seoul · add a bridge](http://127.0.0.1:8743/seoul.html) | Which of two new Han River bridges is faster for one trip, in 3D. [Traffic flow](http://127.0.0.1:8743/flow.html) shows who gains from them. |
+| [Seoul · wait at one signal](http://127.0.0.1:8743/street.html) | How many cars cross on one green when Jamsil Bridge is open or closed. |
 
 ## What is measured?
 
@@ -70,6 +71,7 @@ Node.js 22 이상, npm, WebGL 2 지원 브라우저가 필요합니다. 저장�
 - [정책 효과](http://127.0.0.1:8743/effects.html)에서 자동차 속도, 통행 표본, 구역을 바꿔 결론이 그대로인지 확인하세요. 런던에서는 [어느 다리를 닫을 때 더 늦어지는지](docs/effects-ko.png)가 표본에 따라 바뀝니다.
 - [출근길](http://127.0.0.1:8743/rush.html)에서는 다리 하나를 닫을 때 가상 차량 2,040대가 어디에 줄을 서는지, [한강 다리](http://127.0.0.1:8743/portal.html)에서는 남긴 다리로 몇 명이 강을 건너는지 볼 수 있습니다.
 - [다리 투표](http://127.0.0.1:8743/index.html)에서 한 사람의 2순위를 바꿔 출근길이 달라지는지 보세요.
+- [한강 3D](http://127.0.0.1:8743/seoul.html)에서는 새 다리 두 곳 가운데 어디가 더 빠른지, [교통 흐름](http://127.0.0.1:8743/flow.html)에서는 누가 빨라지는지, [거리의 신호](http://127.0.0.1:8743/street.html)에서는 초록불 한 번에 몇 대가 건너는지 볼 수 있습니다.
 - [잠실 건물 비교](http://127.0.0.1:8743/seoul.html#jamsil)에서는 예제 파일이나 사용 권한이 있는 Open City 파일을 로컬에서 불러올 수 있습니다.
 
 경로 거리는 단순화한 도로망과 합성 통행을 바탕으로 계산합니다. 대기열은 별도 모형입니다. 일상 장면의 통근선 운항이나 옥상 활용은 가정한 선택이며 실제 정책 효과나 교통량을 예측하지 않습니다.

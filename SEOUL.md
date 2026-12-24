@@ -12,9 +12,9 @@ npm test
 npm start
 ```
 
-서울 화면은 설치한 Three.js(MIT)와 저장소에 포함된 지도만 사용한다. 실행 중 지도 서버나 별도 프로젝트에 연결하지 않는다. ‘비행’으로 타워에서 강으로 이동하거나 ‘두 도시 나란히’에서 같은 시각과 시점으로 비교한다. 가상 통행 01과 04를 번갈아 선택하면 유리한 경로가 달라진다. 두 경로를 겹칠 때는 가독성을 위해 중심선을 약간 옆으로 옮긴다.
+서울 화면은 설치한 Three.js(MIT)와 저장소에 포함된 지도만 사용한다. 실행 중 지도 서버나 별도 프로젝트에 연결하지 않는다. ‘비행’으로 타워에서 강으로 이동하거나 ‘두 도시 나란히’에서 같은 시각과 시점으로 비교한다. 통행 1과 4를 번갈아 선택하면 유리한 경로가 달라진다. 두 경로를 겹칠 때는 가독성을 위해 중심선을 약간 옆으로 옮긴다.
 
-The Seoul page uses installed Three.js (MIT) and a bundled map with no runtime map service or sibling checkout. Use 비행 for the flyover and 두 도시 나란히 for synchronized comparison. Try trips 01 and 04. Overlay mode offsets route lines slightly. Drag to orbit, right-drag to pan, scroll to zoom. The original synthetic model remains independent.
+The Seoul page uses installed Three.js (MIT) and a bundled map with no runtime map service or sibling checkout. Use **Fly** for the flyover and **Side by side** for synchronized comparison. Try trips 1 and 4. Overlay mode offsets route lines slightly. Drag to orbit, right-drag to pan, scroll to zoom. The original synthetic model remains independent.
 
 With the local server running, install the Playwright browser as described in README and run npm run seoul. FFmpeg with libx264 and a Korean font are required. The renderer produces five local stills and output/han-short.mp4. Its captions and flight are authored for the default trip and must be updated if the dataset changes. To generate the shorter preview:
 
@@ -63,16 +63,16 @@ python3 extract.py output/jamsil.osm output/han.osm output/west.osm output/north
 
 ## 서울 교통 흐름 · 680명 / Paired flow study
 
-[통행량](http://127.0.0.1:8743/flow.html) · [3D 동시 이동](http://127.0.0.1:8743/flow.html?layer=sky) · [실시간 밀도](http://127.0.0.1:8743/flow.html?layer=live) · [지역별 수혜](http://127.0.0.1:8743/flow.html?layer=gain)
+[통행량](http://127.0.0.1:8743/flow.html) · [3D로 보기](http://127.0.0.1:8743/flow.html?layer=sky) · [지금 몰린 곳](http://127.0.0.1:8743/flow.html?layer=live) · [지역별 단축](http://127.0.0.1:8743/flow.html?layer=gain)
 
 고정 시드 1977로 양안의 500m 격자 중 도로 후보 지점이 12개 이상인 34곳을 고른다. 각 격자에서 출발 후보 세 곳을 복원추출하고 시민 20명을 배정한다. 각 시민은 반대편으로 분류한 구역과 구역 안의 목적지를 차례로 균등 추출한다. N·S 구역은 근사 좌표로 나눈 실험 격자이며 행정구역이나 실제 인구 비중이 아니다. 9개 투표는 A와 B를 선택하는 용도로만 쓴다. 서울의 9개 예시 통행과도 다른 표본이다.
 
 Seed 1977 fixes 680 agents in 34 synthetic origin cells. A coordinate mask approximates the banks. Each eligible 500 m cell has at least 12 road nodes, three origin draws with replacement and 20 commuters. Destination cells on the opposite side and then nodes within them are sampled uniformly. Neither the nine ballots nor the original nine Seoul trips represent this new population.
 
-- 통행량 / Volume — 각 구간을 양방향으로 통과하는 전체 인원. The static layer counts full-trip traversals in either direction. Width and color use square-root scaling and a shared maximum across both maps. Moving dots indicate current positions.
-- 실시간 밀도 / Live density — 100m 격자 안에서 현재 이동 중인 인원. Red saturates at 12 people per cell, with a visual halo. This is simulated occupancy, not measured congestion.
-- 지역별 수혜 / Origin benefit — 기존 도로만 있을 때와 비교한 1인 평균 절약 초. Mean travel seconds saved per origin cell, including unchanged trips. Both maps share a scale. Select a cell to highlight its moving members. Differences below 0.05 seconds count as ties in the display. CSV contains all cells regardless of filtering.
-- 3D 동시 이동 / 3D — WebGL 2 and npm ci required. Rotate, zoom and pan both cameras together. The other flow layers use Canvas without Three.js.
+- 통행량 / Traffic volume — 각 구간을 양방향으로 통과하는 전체 인원. The static layer counts full-trip traversals in either direction. Width and color use square-root scaling and a shared maximum across both maps. Moving dots indicate current positions.
+- 지금 몰린 곳 / Crowded now — 100m 격자 안에서 현재 이동 중인 인원. Red saturates at 12 people per cell, with a visual halo. This is simulated occupancy, not measured congestion.
+- 지역별 단축 / Time saved by area — 기존 도로만 있을 때와 비교한 1인 평균 절약 초. Mean travel seconds saved per origin cell, including unchanged trips. Both maps share a scale. Select a cell to highlight its moving members. Differences below 0.05 seconds count as ties in the display. CSV contains all cells regardless of filtering.
+- 3D로 보기 / In 3D — WebGL 2 and npm ci required. Rotate, zoom and pan both cameras together. The other flow layers use Canvas without Three.js.
 
 각 시민은 0~90초에 출발하며 고정 속도는 시속 22~38km다. 출발지·목적지·속도·시간은 두 도시에서 일치한다. 각 신규 교량은 따로 추가하며 이동 인원에 따라 속도가 변하지 않는다. 정체·수요 변화·실제 정책 효과를 추정하는 모형이 아니다.
 
@@ -137,7 +137,7 @@ Each directed edge is a FIFO point queue. Minimum entry intervals in seconds are
 
 Run npm test and, with the server running, npm run rush for browser checks, local captures and the 20-second short. Film captions assume the default experiment. Files are output/rush.png, output/queue.png, output/rush-me.png, output/rush-short.mp4 and output/rush.gif.
 
-## Living City · 잠실철교 구간 북행 / Northbound approach
+## 거리의 신호 · 잠실철교 구간 북행 / Northbound approach
 
 [거리 체험 / Street experiment](http://127.0.0.1:8743/street.html)
 
@@ -161,7 +161,7 @@ At each 0.2 s step, update leaders first, limiting progress to the available gap
 
 Run npm test for all 12 combinations. With the server and media dependencies ready, npm run street verifies browser controls and writes output/street.png, output/aerial.png, output/wheel.png, output/street-night.png, output/street-short.mp4 and output/street.gif.
 
-### Another Me × Living City
+### 한 운전자 비교 / Compare one driver
 
 동일 ID와 출발 시각을 대조합니다. 두 세계에서 모두 이 구간을 이용한 120명 중 버스 6대를 제외합니다. 기본 두 차로, 녹색 38초에서 최대 차이 사례인 #1276은 실험 시작 665.4초와 1577.6초에 각각 출구를 지납니다. 출발부터 진입점까지는 도시 모형의 시간, 이후에는 진입 대기와 거리 모형의 주행 시간을 포함합니다. 구간 밖에서는 입구 또는 출구를 보여 주며 차량 위치를 추정하지 않습니다. 이 표본으로 전체 시민의 지연을 추정할 수 없습니다.
 
@@ -179,7 +179,7 @@ To refresh only the editable district on the pinned road network, run `python3 e
 
 ### Open City 파일로 잠실 건물 교체 / Jamsil building import
 
-[잠실 비교 화면](http://127.0.0.1:8743/seoul.html#jamsil)에서 색으로 강조한 기본 형상 128개를 숨기거나 표시한다. ‘예제 JSON ↓’은 저장된 형상을 잠실 로컬 좌표로 역변환한다. 원본 ID와 이름은 복원하지 않는다. ‘잠실 sel.json 열기’는 이 화면의 두 세계에 동일한 건물 묶음을 교체한다. 지도의 다른 건물, 교통망, 통행 결과는 유지한다. 기본값 복원 또는 새로고침으로 취소한다. 원점이 다른 파일은 좌표 범위 검사만으로 구별할 수 없으므로 잠실 파일만 사용한다.
+[잠실 비교 화면](http://127.0.0.1:8743/seoul.html#jamsil)에서 색으로 강조한 기본 형상 128개를 숨기거나 표시한다. ‘예제 파일 받기’는 저장된 형상을 잠실 로컬 좌표로 역변환한다. 원본 ID와 이름은 복원하지 않는다. ‘파일 열기’는 이 화면의 두 세계에 동일한 건물 묶음을 교체한다. 지도의 다른 건물, 교통망, 통행 결과는 유지한다. 기본값 복원 또는 새로고침으로 취소한다. 원점이 다른 파일은 좌표 범위 검사만으로 구별할 수 없으므로 잠실 파일만 사용한다.
 
 The browser reads a local file in the Jamsil Open City layout documented below. The selected building layer appears here and in the aerial flight opened from this view. There is no upload, persistence, live sync or automatic alignment. Pages opened separately use the bundled snapshot. The example reconstructs geometry from rounded coordinates and uses placeholder metadata. It is not the original dataset. Other extracts may overlap the fixed OSM context.
 

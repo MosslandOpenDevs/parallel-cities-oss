@@ -67,13 +67,13 @@ Select a crossing and compare 240 synthetic trips within either city. The arriva
 
 With two lanes and 38 seconds of green, the median exit delay among 114 drivers using this approach in both worlds is 450.6 seconds. The first selection (#1276) has the largest delay. Try #1055 for a simultaneous arrival.
 
-[Living City · 신호와 대기열 / Street experiment](http://127.0.0.1:8743/street.html) · [실험 조건 / Model](SEOUL.md)
+[거리의 신호와 대기열 / Street experiment](http://127.0.0.1:8743/street.html) · [실험 조건 / Model](SEOUL.md)
 
 [교량 하나를 닫으면? · 2,040대 / Rush hour](http://127.0.0.1:8743/rush.html) · [모형과 한계 / Model](SEOUL.md)
 
 [한강 다리가 사라진다면? / What if the bridges vanished?](http://127.0.0.1:8743/portal.html) · [20초 체험 / 20 s tour](http://127.0.0.1:8743/portal.html?demo)
 
-[서울 교통 흐름 · 680명 / Seoul flow](http://127.0.0.1:8743/flow.html) · [지역별 수혜 / Benefits](http://127.0.0.1:8743/flow.html?layer=gain)
+[서울 교통 흐름 · 680명 / Seoul flow](http://127.0.0.1:8743/flow.html) · [지역별 단축 / Time saved by area](http://127.0.0.1:8743/flow.html?layer=gain)
 
 [잠실 규모와 출근 수요 / Synthetic demand](http://127.0.0.1:8743/seoul.html#demand) · [잠실 스카이라인 비교 / Skyline slider](http://127.0.0.1:8743/seoul.html#compare) · [잠실 건물 비교 / Inspect Jamsil buildings](http://127.0.0.1:8743/seoul.html#jamsil) · [서울 한강 3D](http://127.0.0.1:8743/seoul.html) · [서울 실험 출처와 실행법 / Seoul guide](SEOUL.md) · [가상 도시](http://127.0.0.1:8743/)
 
@@ -192,10 +192,10 @@ Use the chart or slider to move every destination by the same number of position
 
 At zero shift, switching from B to C saves one minute overall. Three residents gain time, four lose time and two see no change. This synthetic exercise does not forecast real demand. The renderer captures output/impact.png.
 
-### Another Me × Living City
+### 한 운전자 비교 / Compare one driver
 
 [같은 운전자의 두 출근길 비교 / Follow the same driver](http://127.0.0.1:8743/street.html#me)
 
-두 세계에서 잠실철교 북행을 이용하는 합성 승용차 운전자 114명을 출구 도착 지연순으로 비교합니다. 기본 선택은 지연이 가장 큰 사례입니다. ‘내 차 따라가기’는 기존 도시의 구간 진입 시점부터 시작합니다.
+두 세계에서 잠실철교 북행을 이용하는 합성 승용차 운전자 114명을 출구 도착 지연순으로 비교합니다. 기본 선택은 지연이 가장 큰 사례입니다. ‘진입로 달리기’는 기존 도시의 구간 진입 시점부터 시작합니다.
 
 Compare 114 synthetic car drivers using this approach in both worlds. The largest exit delay appears first. Arrival means leaving the simulated street. Outside the street, the camera shows the entrance or exit while the card reports the driver's state. See [model notes](SEOUL.md).
