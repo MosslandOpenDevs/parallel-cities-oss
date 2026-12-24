@@ -109,6 +109,11 @@ export async function load(name, node, words) {
       node.style.marginTop = "24px";
       document.body.append(node);
     }
+    // Controls without a map to control would only be empty boxes.
+    for (const part of document.querySelectorAll(
+      "main > :not(h1, #lede, #answer, footer)",
+    ))
+      if (!part.contains(node)) part.style.display = "none";
     node.setAttribute("role", "alert");
     const say = () => {
       words?.();

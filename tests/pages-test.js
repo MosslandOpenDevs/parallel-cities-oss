@@ -426,6 +426,9 @@ const checks = {
       const say = (lang) =>
         p.getByText(texts[lang]).first().waitFor({ timeout: 15000 });
       await say("ko");
+      // No button without a name is left over.
+      if (!/^(earth|effects|flow|street)/.test(path))
+        assert.equal(await p.locator("button:visible").count(), 0, path);
       // The page of the city stays out of sight behind the globe.
       if (path.startsWith("earth"))
         assert.equal(await p.isVisible("#city"), false);
