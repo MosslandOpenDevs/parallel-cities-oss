@@ -163,12 +163,12 @@ function chart() {
   const max = Math.max(...pair.map((r) => Math.max(...r.series)), 1);
   g.font = "26px system-ui";
   g.fillStyle = color("quiet");
-  for (let x = 0; x < end; x += w < 1100 ? 600 : 300)
-    g.fillText(
-      tr(x / 60 + "분", x / 60 + " min", x / 60 + "分"),
-      (x / end) * w,
-      h - 4,
-    );
+  for (let x = 0; x < end; x += w < 1100 ? 600 : 300) {
+    const label = tr(x / 60 + "분", x / 60 + " min", x / 60 + "分"),
+      left = (x / end) * w;
+    // The last minute is written only where it fits.
+    if (left + g.measureText(label).width <= w) g.fillText(label, left, h - 4);
+  }
   for (let i = 1; i >= 0; i--) {
     const s = pair[i].series;
     g.beginPath();
