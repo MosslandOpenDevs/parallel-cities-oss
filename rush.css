@@ -1,6 +1,7 @@
 /* Rush hour: one closure, its queues on the map and over time. */
-/* Nothing is drawn, and nothing jumps, before the texts are there. */
-main:has(> h1:empty) {
+/* Nothing is drawn, and nothing jumps, before the texts are there. site.js
+   sets the attribute: Safari keeps the result of :has(> h1:empty). */
+html:not([data-ready]) main {
   visibility: hidden;
 }
 #answer {

@@ -90,8 +90,12 @@ export function setLanguage(code) {
   url.searchParams.set("lang", lang);
   history.replaceState(history.state, "", url);
 }
-/** Fill the language menu and call back when a visitor picks another one. */
+/**
+ * Fill the language menu and call back when a visitor picks another one. The
+ * page has its texts by now and may show itself.
+ */
 export function languageMenu(select, changed) {
+  document.documentElement.dataset.ready = "";
   select.replaceChildren(
     ...Object.entries(languages).map(
       ([code, name]) => new Option(name, code, false, code === lang),
