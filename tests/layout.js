@@ -28,6 +28,10 @@ export async function layout(page, lang, label, { labels, type = 13 } = {}) {
       if (e.matches("a, button, select, input, summary") && !e.closest("p, td"))
         if (width < 40 || height < 40)
           problems.push(`${name(e)} is ${width}x${height}`);
+      if (e.matches("button:not(.pin)") && e.scrollWidth > e.clientWidth + 1)
+        problems.push(
+          `${name(e)} holds ${e.scrollWidth}px in ${e.clientWidth}px`,
+        );
       const text = [...e.childNodes].some(
         (n) => n.nodeType === 3 && n.textContent.trim(),
       );

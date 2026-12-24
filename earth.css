@@ -739,6 +739,13 @@ h2 {
     align-self: end;
   }
 }
+@media (max-width: 374px) {
+  /* Room for the longest name, ニューヨーク, in a third of the width. */
+  #choices button {
+    padding-inline: 2px;
+    font-size: 14px;
+  }
+}
 @media (max-width: 359px) {
   h1 {
     font-size: 23px;
