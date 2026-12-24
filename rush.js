@@ -3,6 +3,7 @@ import { prepare, simulateRush, peak } from "./rush-model.js";
 import {
   duration,
   languageMenu,
+  load,
   number,
   otherPages,
   siteLinks,
@@ -103,7 +104,7 @@ const themeLabel = () =>
     : tr("☀ 주간", "☀ Day", "☀ 昼"));
 words();
 
-const data = await (await fetch("seoul.json")).json();
+const data = await load("seoul.json", $("load"), words);
 const drivers = prepare(data.nodes);
 let view;
 try {

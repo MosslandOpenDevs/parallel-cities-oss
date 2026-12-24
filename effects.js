@@ -18,6 +18,7 @@ import {
   duration,
   languageMenu,
   local,
+  missing,
   number,
   siteLinks,
   titled,
@@ -1057,11 +1058,7 @@ async function refresh() {
   } catch (error) {
     if (token !== revision) return;
     console.error(error);
-    $("state").textContent = tr(
-      "자료를 불러오지 못했습니다. 새로고침해 주세요.",
-      "The data did not load. Please reload the page.",
-      "データを読み込めませんでした。再読み込みしてください。",
-    );
+    $("state").textContent = missing();
   }
 }
 menu.onchange = () => {
@@ -1112,6 +1109,7 @@ state = read();
 languageMenu($("language"), () => {
   words();
   if (view?.row) open();
+  else refresh();
 });
 words();
 refresh();

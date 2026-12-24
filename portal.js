@@ -3,6 +3,7 @@ import { portalView } from "./portal-view.js";
 import {
   duration,
   languageMenu,
+  load,
   number,
   otherPages,
   siteLinks,
@@ -124,7 +125,7 @@ function words() {
 }
 let model, original, solo, best, view;
 words();
-const data = await (await fetch("seoul.json")).json();
+const data = await load("seoul.json", $("load"), words);
 model = studio(data.nodes);
 original = model.run(15);
 solo = crossings.map((_, i) => model.run(1 << i));

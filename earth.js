@@ -17,7 +17,7 @@ function apologize(){
   const link=document.createElement("a");
   link.href=local("effects.html");
   link.textContent=tr("정책 효과는 지도 두 장으로 볼 수 있습니다 ›","The policy effects need no 3D ›","政策効果は3Dなしで見られます ›");
-  $("introText").replaceChildren(tr("이 브라우저에서는 3D 지도를 열 수 없습니다. ","This browser cannot open the 3D map. ","このブラウザーでは3D地図を開けません。"),link);
+  $("introText").replaceChildren(tr("3D 지도를 열지 못했습니다. ","The 3D map did not open. ","3D地図を開けませんでした。"),link);
   $("choices").hidden=$("space").hidden=true;
 }
 let lon=63,lat=48,day=false,mini=false,traffic=true,city=null,ready=false,playing=false,exploring=false;
@@ -188,15 +188,18 @@ function start(key,{dailyView=false,index=0,wanted=null,chosen=base}={}){
   $("space").style.pointerEvents="none";
   frame.inert=true;
   frame.style.pointerEvents="none";
+  // The page in it shows its own header until the map is there.
+  frame.style.visibility="hidden";
   frame.hidden=false;
   const deadline=performance.now()+18000;
   function waitForMap(){
     if(revision!==token||exploring)return;
     if(!frame.contentWindow.sceneAt){
-      if(performance.now()<deadline){setTimeout(waitForMap,60);return;}
+      if(!frame.contentWindow.failed&&performance.now()<deadline){setTimeout(waitForMap,60);return;}
       $("caption").textContent=tr("지도를 불러오지 못했습니다. 지구로 돌아가 다시 시도하세요.","The map did not load. Go back to the globe and try again.","地図を読み込めませんでした。地球に戻ってもう一度お試しください。");
       return;
     }
+    frame.style.visibility="";
     travelers=frame.contentWindow.travelers;
     $("traveler").replaceChildren(...travelers.map(({id,delta},i)=>
       new Option("#"+id+(key==="newyork"?" · ":" · +")+delta+" m",i)));

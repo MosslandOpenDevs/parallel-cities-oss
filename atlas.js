@@ -8,7 +8,7 @@ import * as T from "three";
 import { createView } from "./han-view.js";
 import { cities, experiment, position, journeyMeters } from "./atlas-model.js";
 import { base as standard,parse } from "./effects-model.js";
-import { duration,lang,languageMenu,local,setLanguage,siteLinks,tr } from "./site.js";
+import { duration,lang,languageMenu,load,local,setLanguage,siteLinks,tr } from "./site.js";
 import { areas,cityNames,policies } from "./words.js";
 const $ = id=>document.getElementById(id);
 const framed = window.parent !== window;
@@ -18,7 +18,7 @@ const {scenario,trip:wanted,assumptions}=parse(location.hash);
 const [asked,gate="0"]=scenario.split("-");
 const key = Object.hasOwn(cities,asked)?asked:"london";
 const city=cities[key];
-const data=await (await fetch(key+".json")).json();
+const data=await load(key+".json");
 if(key==="london") data.buildings=data.buildings.filter(([h,,,p])=>!(h===136.5 && p[0]===-276.3));
 const replaced=cinema?data.buildings.filter(([h,,,p])=>
   (key==="paris"&&h===21.6&&p[0]===454.2)||

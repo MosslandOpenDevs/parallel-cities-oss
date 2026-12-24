@@ -3,7 +3,14 @@ import { explore, place, refresh } from "./explorer.js";
 import { compare, simulate, vote } from "./model.js";
 import { panorama, trace } from "./panorama.js";
 import { terrain } from "./scenery.js";
-import { languageMenu, otherPages, siteLinks, tr, write } from "./site.js";
+import {
+  languageMenu,
+  load,
+  otherPages,
+  siteLinks,
+  tr,
+  write,
+} from "./site.js";
 const $ = (id) => document.getElementById(id),
   person = $("person"),
   mode = $("mode"),
@@ -11,7 +18,7 @@ const $ = (id) => document.getElementById(id),
   scene = $("scene"),
   stage = $("stage");
 const maps = [...document.querySelectorAll("#pair canvas")];
-let base = await (await fetch("city.json")).json(),
+let base = await load("city.json"),
   city,
   results,
   analysis,

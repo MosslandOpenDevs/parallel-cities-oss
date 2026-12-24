@@ -370,6 +370,6 @@ async function init() {
 }
 init().catch((e) => {
   $("loading").textContent =
-    "서울 장면을 열 수 없습니다. WebGL 2 지원과 설치 상태를 확인하세요.";
+    "서울 장면을 열지 못했습니다. 새로고침해 주세요. 계속 안 열리면 WebGL 2 지원을 확인하세요.";
   console.error(e);
 });

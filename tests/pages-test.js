@@ -1,6 +1,6 @@
 // The city ride, the rush hour, the bridges and the vote: languages, widths,
 // sizes, and what a visitor does on them.
-//   node tests/pages-test.js [ride] [trip] [rush] [portal] [vote]
+//   node tests/pages-test.js [ride] [trip] [rush] [portal] [vote] [missing]
 //   BROWSER=webkit node tests/pages-test.js
 import * as playwright from "playwright";
 import assert from "node:assert/strict";
@@ -333,6 +333,45 @@ const checks = {
     assert.match(await text("#answer"), /two cities are the same/);
     await others(p);
     await p.context().close();
+  },
+  /** A data file that does not arrive: the page says so in every language. */
+  async missing() {
+    const texts = {
+      ko: /불러오지 못했습니다/,
+      en: /did not load/,
+      ja: /読み込めませんでした/,
+    };
+    for (const [path, file] of [
+      ["rush.html", "seoul"],
+      ["portal.html", "seoul"],
+      ["index.html", "city"],
+      ["atlas.html", "london"],
+      ["atlas.html#dubai-0", "dubai"],
+      ["earth.html#seoul-0", "seoul"],
+      ["effects.html", "effects"],
+      ["flow.html", "city"],
+      ["street.html", "seoul"],
+    ]) {
+      const p = await open("effects.html");
+      await p.route(`**/${file}.json`, (route) =>
+        route.fulfill({ status: 503, body: "" }),
+      );
+      await p.goto(base + path);
+      const say = (lang) =>
+        p.getByText(texts[lang]).first().waitFor({ timeout: 15000 });
+      await say("ko");
+      // The page of the city stays out of sight behind the globe.
+      if (path.startsWith("earth"))
+        assert.equal(await p.isVisible("#city"), false);
+      else if (!/^(flow|street)/.test(path))
+        for (const lang of ["en", "ja"]) {
+          await p.selectOption("#language", lang);
+          await say(lang);
+        }
+      await p.context().close();
+    }
+    // These faults were asked for.
+    faults.length = 0;
   },
   async vote() {
     await language("index.html", {

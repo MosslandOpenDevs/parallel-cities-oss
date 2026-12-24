@@ -4,7 +4,10 @@ import { W, H, basemap, layer, frame, ramps, projection } from "./flow-map.js";
 const $ = (id) => document.getElementById(id);
 const [d, city] = await Promise.all(
   ["seoul", "city"].map((k) => fetch(k + ".json").then((r) => r.json())),
-);
+).catch((e) => {
+  $("subtitle").textContent = "자료를 불러오지 못했습니다. 새로고침해 주세요.";
+  throw e;
+});
 const exp = experiment(d, city),
   { edges, votes } = exp,
   keys = votes.map((v) => v.winner),

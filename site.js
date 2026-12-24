@@ -81,6 +81,46 @@ export function languageMenu(select, changed) {
   };
 }
 
+/** What a page says when its data did not arrive. */
+export const missing = () =>
+  tr(
+    "자료를 불러오지 못했습니다. 새로고침해 주세요.",
+    "The data did not load. Please reload the page.",
+    "データを読み込めませんでした。再読み込みしてください。",
+  );
+/**
+ * Read the data of a page. If it does not arrive, say so in `node`, or in place
+ * of the page when it has no words yet. `words` writes the other texts again.
+ */
+export async function load(name, node, words) {
+  try {
+    const response = await fetch(name);
+    if (!response.ok) throw Error(name + " " + response.status);
+    return await response.json();
+  } catch (error) {
+    // The map in the city ride has no page of its own to say so.
+    window.failed = true;
+    if (!node) {
+      node = document.createElement("p");
+      for (const part of document.querySelectorAll(
+        "body > :not(.site, script, style, link)",
+      ))
+        part.remove();
+      node.style.marginTop = "24px";
+      document.body.append(node);
+    }
+    node.setAttribute("role", "alert");
+    const say = () => {
+      words?.();
+      siteLinks(document.getElementById("pages"));
+      node.textContent = missing();
+    };
+    languageMenu(document.getElementById("language"), say);
+    say();
+    throw error;
+  }
+}
+
 /** A link that keeps the language of the address, if the address names one. */
 export const local = (href) => {
   const [page, hash] = href.split("#");

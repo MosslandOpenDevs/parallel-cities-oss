@@ -4,7 +4,10 @@ import { boulevard } from "./street-view.js";
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = (id) => document.getElementById(id);
 import { aerial, ease } from "./descent.js";
-const data = await (await fetch("seoul.json")).json();
+const data = await fetch("seoul.json").then(r => r.json()).catch(e => {
+  $("load").textContent = "자료를 불러오지 못했습니다. 새로고침해 주세요.";
+  throw e;
+});
 let runs, flyover, flight, cityLabel = "";
 const flows = demand(data.nodes, r => runs = r);
 
