@@ -29,7 +29,7 @@ Use the committed london.json snapshot for reproduction. SHA-256 is 4b74b0fdcaf0
 
 [지구본 열기 / Open the globe](http://127.0.0.1:8743/earth.html)
 
-지구본을 드래그해 회전하거나 도시 버튼을 누른다. 25초 동안 지구가 돌아가고 해안선에서 도시 지도로 전환된 뒤, 같은 카메라가 두 화면으로 갈라진다. 첫 사례는 각 도시의 기본 교량에서 우회 거리가 가장 긴 가상 통행이다. 재생 막대는 연출 시간이다. 개방 쪽이 도착할 때까지 두 경로에 같은 이동 거리를 적용한다. ‘직접 비교’에서 모형 시계와 다른 표본을 확인할 수 있다.
+지구본을 드래그해 회전하거나 도시 버튼을 누른다. 25초 동안 지구가 돌아가고 해안선에서 도시 지도로 전환된 뒤, 같은 카메라가 두 화면으로 갈라진다. 첫 사례는 각 도시의 기본 교량에서 우회 거리가 가장 긴 가상 통행이다. 재생 막대는 연출 시간이다. 개방 쪽이 도착할 때까지 두 경로에 같은 이동 거리를 적용한다. ‘지도 조작’에서 모형 시계와 다른 표본을 확인할 수 있다.
 
 The globe and local street maps use separate coordinate systems. The transition between scales is an artistic dissolve. The camera visits a landmark, then splits the same view into two synchronized perspectives. The 25-second sequence follows both travelers on one simulation clock. The interactive atlas provides a separate simulation clock.
 
@@ -43,11 +43,11 @@ Globe land outlines use [Natural Earth 1:110m land](https://www.naturalearthdata
 
 With the local server running, run `node scripts/earth-capture.js` for interaction checks and stills. Run `node scripts/earth-film.js` with FFmpeg and libx264 for sequential 26-second exports (one second on the globe and 25 seconds of motion) in output/another-earth-seoul.mp4 and output/another-earth-london.mp4.
 
-### Another Me · 미니어처 / Miniature
+### 거리에서 · 미니어처 / Street level and miniature
 
-‘Another Me’를 누르면 두 카메라가 같은 시민의 개방·차단 경로를 따라 내려간다. 움직임 줄이기를 켜면 차량 장면에서 멈춘다. 시민 선택 메뉴는 도시별 240건을 우회 거리순으로 정렬한다. ‘미니어처’는 따뜻한 색의 지붕, 단순한 나무와 자동차, 화면 위아래의 초점 흐림을 사용한다. 도로 폭, 가로등, 가로수, 도착선, 차량은 연출용이다. 시야 확보를 위해 차량 주변 건물을 일부 숨기고 도착선 너머로 도로를 짧게 연장해 그린다.
+‘거리에서’를 누르면 두 카메라가 같은 시민의 개방·차단 경로를 따라 내려간다. 움직임 줄이기를 켜면 차량 장면에서 멈춘다. 시민 선택 메뉴는 도시별 240건을 우회 거리순으로 정렬한다. ‘미니어처’는 따뜻한 색의 지붕, 단순한 나무와 자동차, 화면 위아래의 초점 흐림을 사용한다. 도로 폭, 가로등, 가로수, 도착선, 차량은 연출용이다. 시야 확보를 위해 차량 주변 건물을 일부 숨기고 도착선 너머로 도로를 짧게 연장해 그린다.
 
-The two cameras track the same synthetic Atlas traveler, independently following the open and closed paths. Motion is accelerated until 15 seconds. The last ten seconds use a local queue by default or constant 30 km/h when toggled off. The camera approaches the last 64 metres of the open trip (or 75% of a shorter trip). Each car stops at its own endpoint. Only the constant-speed mode reports a time difference from the full trip distances, rounded down to seconds. The miniature is an illustrative cutaway with a shallow-focus effect and synthetic street furniture. No geometry beyond an endpoint affects the calculation. This does not use the separate Living City signal model or its driver IDs.
+The two cameras track the same synthetic Atlas traveler, independently following the open and closed paths. Motion is accelerated until 15 seconds. The last ten seconds use a local queue by default or constant 30 km/h when toggled off. The camera approaches the last 64 metres of the open trip (or 75% of a shorter trip). Each car stops at its own endpoint. The closing sentence gives the time difference from the full trip distances at the chosen car speed. It leaves the local queue out. The miniature is an illustrative cutaway with a shallow-focus effect and synthetic street furniture. No geometry beyond an endpoint affects the calculation. This does not use the separate Living City signal model or its driver IDs.
 
 ### 거리에서 보이는 정체 / Local queues
 

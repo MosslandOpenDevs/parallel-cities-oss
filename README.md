@@ -10,7 +10,7 @@
 
 [Seoul · 한강 다리 우회](https://mosslandopendevs.github.io/parallel-cities-oss/earth.html#mini-seoul)　·　[Tokyo · 시부야의 두 세계](https://mosslandopendevs.github.io/parallel-cities-oss/earth.html#daily-tokyo)　·　[Bridge vote · 교량 투표](https://mosslandopendevs.github.io/parallel-cities-oss/ballot.html)
 
-The 3D scenes require WebGL 2. If playback is paused, select **▶ 재생**. 3D 화면은 WebGL 2를 지원하는 브라우저에서 열어 주세요.
+In Korean, English and Japanese. The 3D scenes require WebGL 2. If playback is paused, select **▶ Play**. 한국어·영어·일본어로 볼 수 있습니다. 3D 화면은 WebGL 2를 지원하는 브라우저에서 열어 주세요.
 
 **What changes when the same city makes a different choice?**
 
@@ -20,7 +20,7 @@ Follow one commuter across two versions of Seoul, or watch a Shibuya crossing tu
 
 [![Shibuya in two scenarios. Pedestrians cross at a signal on the left and gather around a concert on the right.](docs/shibuya.jpg)](https://mosslandopendevs.github.io/parallel-cities-oss/earth.html#daily-tokyo)
 
-*An imagined use of the same intersection. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The preview uses English captions. The interactive controls are in Korean.*
+*An imagined use of the same intersection. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). People and events are illustrated.*
 
 ## Run locally
 
@@ -32,15 +32,18 @@ npm test
 npm start
 ```
 
-Open [Parallel Earth](http://127.0.0.1:8743/earth.html) after the local server starts. Stop it with Ctrl+C. If your system uses reduced motion, press **재생** to play.
+Open [Parallel Earth](http://127.0.0.1:8743/earth.html) after the local server starts. Stop it with Ctrl+C. If your system uses reduced motion, press **Play**. The menu at the top right changes the language. `?lang=en`, `?lang=ko` or `?lang=ja` in the address does the same.
 
 | Try locally | What to look for |
 | --- | --- |
-| [Seoul · close a bridge](http://127.0.0.1:8743/earth.html#mini-seoul) | Select **Another Me** to follow the same synthetic trip on two road networks. |
-| [Tokyo · reclaim a crossing](http://127.0.0.1:8743/earth.html#daily-tokyo) | Follow the yellow marker. Select **같은 조건 보기** to match both views and **다른 선택 적용** to change B. |
+| [Seoul · close a bridge](http://127.0.0.1:8743/earth.html#mini-seoul) | Select **Street level** to follow the same synthetic trip on two road networks, then **Compare all 240 trips** to see how usual its delay is. |
+| [Tokyo · reclaim a crossing](http://127.0.0.1:8743/earth.html#daily-tokyo) | Follow the yellow marker. **Give B the same conditions as A** matches both views. Press it again to change B. |
 | [Jamsil · compare building layers](http://127.0.0.1:8743/seoul.html#jamsil) | Load an authorized local layer or use the bundled example. |
 | [Policy effects · change the assumptions](http://127.0.0.1:8743/effects.html) | See whether a result such as “closing Jamsil Bridge delays 72 of 240 trips by 3 to 5 minutes” still holds at another speed, for other trips or with queues. |
-| [Fictional city · change a vote](http://127.0.0.1:8743/index.html) | Compare plurality and runoff elections using the same nine ballots. |
+| [Seoul · close a bridge at rush hour](http://127.0.0.1:8743/rush.html) | Where 2,040 synthetic cars queue and how much later they arrive. |
+| [Seoul · take the bridges away](http://127.0.0.1:8743/portal.html) | Drag the border between a city with every bridge and one with only the bridges you open. |
+| [Fictional city · change a vote](http://127.0.0.1:8743/index.html) | The same nine ballots under two voting rules. Change one resident's second choice and the bridge moves. |
+| [Older Seoul experiments, in Korean](http://127.0.0.1:8743/seoul.html) | The Han River in 3D, [traffic flow](http://127.0.0.1:8743/flow.html) and [one street](http://127.0.0.1:8743/street.html). |
 
 ## What is measured?
 
@@ -62,9 +65,11 @@ The trips are one random sample. [Policy effects](https://mosslandopendevs.githu
 
 Node.js 22 이상, npm, WebGL 2 지원 브라우저가 필요합니다. 저장소 루트에서 위 명령을 순서대로 실행한 뒤 [지구본](http://127.0.0.1:8743/earth.html)을 여세요. 별도 지도 키나 다른 프로젝트가 필요하지 않습니다.
 
-- [서울 한강](http://127.0.0.1:8743/earth.html#mini-seoul)에서 **Another Me**를 눌러 한 시민의 두 경로를 따라가세요.
-- [도시의 하루](http://127.0.0.1:8743/earth.html#daily-tokyo)에서 **같은 조건 보기**와 **다른 선택 적용**을 번갈아 눌러 보세요. 노란 표시는 두 세계의 같은 가상 시민입니다.
+- [서울 한강](http://127.0.0.1:8743/earth.html#mini-seoul)에서 **거리에서**를 눌러 한 시민의 두 경로를 따라가고, **240건과 비교**에서 그 지연이 흔한지 확인하세요.
+- [도시의 하루](http://127.0.0.1:8743/earth.html#daily-tokyo)에서 **B도 A와 같은 조건으로**를 켜고 꺼 보세요. 노란 표시는 두 세계의 같은 가상 시민입니다.
 - [정책 효과](http://127.0.0.1:8743/effects.html)에서 자동차 속도, 통행 표본, 구역을 바꿔 결론이 그대로인지 확인하세요. 런던에서는 [어느 다리를 닫을 때 더 늦어지는지](docs/effects-ko.png)가 표본에 따라 바뀝니다.
+- [출근길](http://127.0.0.1:8743/rush.html)에서는 다리 하나를 닫을 때 가상 차량 2,040대가 어디에 줄을 서는지, [한강 다리](http://127.0.0.1:8743/portal.html)에서는 남긴 다리로 몇 명이 강을 건너는지 볼 수 있습니다.
+- [다리 투표](http://127.0.0.1:8743/index.html)에서 한 사람의 2순위를 바꿔 출근길이 달라지는지 보세요.
 - [잠실 건물 비교](http://127.0.0.1:8743/seoul.html#jamsil)에서는 예제 파일이나 사용 권한이 있는 Open City 파일을 로컬에서 불러올 수 있습니다.
 
 경로 거리는 단순화한 도로망과 합성 통행을 바탕으로 계산합니다. 대기열은 별도 모형입니다. 일상 장면의 통근선 운항이나 옥상 활용은 가정한 선택이며 실제 정책 효과나 교통량을 예측하지 않습니다.

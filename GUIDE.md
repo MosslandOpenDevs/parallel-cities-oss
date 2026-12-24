@@ -6,9 +6,9 @@
 
 #### 도시의 하루 / Daily life
 
-**도시의 하루**에서 노란 표시로 같은 가상 시민을 따라간다. 가로 화면에서는 왼쪽이 A, 세로 화면에서는 위쪽이 A다. **같은 조건 보기**로 두 장면을 A에 맞춘 후 **다른 선택 적용**을 눌러 B만 바꿀 수 있다. 6초 장면을 멈추거나 되감아 살펴보고 **비교로**를 누르면 이전 시점으로 돌아간다. 움직임 줄이기 설정에서는 중간에 멈춘 채 시작한다.
+**도시의 하루**에서 노란 표시로 같은 가상 시민을 따라간다. 가로 화면에서는 왼쪽이 A, 세로 화면에서는 위쪽이 A다. **B도 A와 같은 조건으로**를 켜면 두 장면이 같아지고, 끄면 B만 바뀐다. 6초 장면을 멈추거나 되감아 살펴보고 **도시의 하루**를 다시 누르면 이전 시점으로 돌아간다. 움직임 줄이기 설정에서는 중간에 멈춘 채 시작한다.
 
-In **도시의 하루**, follow the yellow marker in both worlds. A is on the left in landscape and on top in portrait. Select **같은 조건 보기** to mirror A, then **다른 선택 적용** to change B at the same point in the scene. Scrub or replay the six-second scene. **비교로** returns to the previous comparison time. Reduced motion opens a paused midpoint.
+In **One day**, follow the yellow marker in both worlds. A is on the left in landscape and on top in portrait. Turn on **Give B the same conditions as A** to mirror A, and off again to change B at the same point in the scene. Scrub or replay the six-second scene. **One day** returns to the previous comparison time. Reduced motion opens a paused midpoint.
 
 | 도시 / City | A | B |
 |---|---|---|
@@ -45,19 +45,19 @@ Scrub to 3 seconds for the globe emblem, 8 for the architectural study and 19 fo
 
 [서울 미니어처 / Seoul traffic](http://127.0.0.1:8743/earth.html#mini-seoul) · [런던 미니어처 / London traffic](http://127.0.0.1:8743/earth.html#mini-london)
 
-‘Another Me’를 눌러 거리로 내려간다. ‘합성 정체’를 끄면 같은 시점의 정속 주행을 볼 수 있다. 구간 이용 건수는 240건 중 같은 방향의 도로를 이용한 통행 수다. 정지는 현재 대기열의 차량 수를 뜻한다. [모형과 가정](ATLAS.md)
+‘거리에서’를 눌러 거리로 내려간다. ‘가상 정체’를 끄면 같은 시점의 정속 주행을 볼 수 있다. ‘240건과 비교’는 같은 통행을 정책 효과 화면에서 연다. 구간 이용 건수는 240건 중 같은 방향의 도로를 이용한 통행 수다. 정지는 현재 대기열의 차량 수를 뜻한다. [모형과 가정](ATLAS.md)
 
-Jump to Another Me and toggle 합성 정체 to compare a synthetic queue with constant speed. The last ten seconds use local demand from the selected trips. See [assumptions](ATLAS.md).
+Jump to **Street level** and toggle **Synthetic queue** to compare a queue with constant speed. **Compare all 240 trips** opens the same trip on the policy effects page. The last ten seconds use local demand from the selected trips. See [assumptions](ATLAS.md).
 
 [정책 효과 / Policy effects](http://127.0.0.1:8743/effects.html)
 
-정책 하나를 고르고 자동차 속도, 출발·도착 구역, 통행 표본을 바꾼다. 막대와 문장이 바로 다시 계산되고, 아래 표는 어떤 가정에서 결론이 달라지는지와 어느 다리를 닫을 때 더 늦어지는지를 보여 준다. 주소에는 고른 가정이 남는다. 예: [#london-0&car=20&draw=5](http://127.0.0.1:8743/effects.html#london-0&car=20&draw=5). [방법과 결과](ATLAS.md)
+정책 하나를 고르고 자동차 속도, 출발·도착 구역, 통행 표본을 바꾼다. 막대와 문장이 바로 다시 계산되고, 아래 표는 어떤 가정에서 결론이 달라지는지와 어느 다리를 닫을 때 더 늦어지는지를 보여 준다. 주소에는 고른 가정과 통행이 남고, ‘이 통행을 도시에서 보기’가 같은 조건으로 도시 여행을 연다. 예: [#london-0&car=20&draw=5](http://127.0.0.1:8743/effects.html#london-0&car=20&draw=5). [방법과 결과](ATLAS.md)
 
-Pick a policy, then move the car speed, the start and end areas or the sample of trips. The sentence and the bar are recomputed at once. The tables below show which assumptions change the conclusion and which closure delays more. The address keeps the chosen assumptions. See the [method and results](ATLAS.md).
+Pick a policy, then move the car speed, the start and end areas or the sample of trips. The sentence and the bar are recomputed at once. The tables below show which assumptions change the conclusion and which closure delays more. The address keeps the chosen assumptions and the trip. The city ride opens the same trip with them. See the [method and results](ATLAS.md).
 
 [런던 템스강 / London](http://127.0.0.1:8743/atlas.html#london) · [서울 한강 / Seoul](http://127.0.0.1:8743/atlas.html#seoul) · [지도 출처와 가정 / Atlas notes](ATLAS.md)
 
-각 도시의 교량 하나를 선택해 같은 240건의 합성 통행을 개방·차단 상태에서 비교한다. ‘개방 시 도착 순간’으로 두 경로의 차이를 확인한다.
+각 도시의 교량 하나를 선택해 같은 240건의 합성 통행을 개방·차단 상태에서 비교한다. ‘먼저 도착한 순간’으로 두 경로의 차이를 확인한다.
 
 Select a crossing and compare 240 synthetic trips within either city. The arrival button freezes both views when the selected baseline trip ends. London uses © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0.
 
@@ -71,7 +71,7 @@ With two lanes and 38 seconds of green, the median exit delay among 114 drivers 
 
 [교량 하나를 닫으면? · 2,040대 / Rush hour](http://127.0.0.1:8743/rush.html) · [모형과 한계 / Model](SEOUL.md)
 
-[한강 다리가 사라진다면? / Parallel Portal](http://127.0.0.1:8743/portal.html) · [20초 체험 / Another Me](http://127.0.0.1:8743/portal.html?demo)
+[한강 다리가 사라진다면? / What if the bridges vanished?](http://127.0.0.1:8743/portal.html) · [20초 체험 / 20 s tour](http://127.0.0.1:8743/portal.html?demo)
 
 [서울 교통 흐름 · 680명 / Seoul flow](http://127.0.0.1:8743/flow.html) · [지역별 수혜 / Benefits](http://127.0.0.1:8743/flow.html?layer=gain)
 
@@ -109,9 +109,9 @@ node run.js city.json runoff.json
 npm start
 ```
 
-주민과 실험 조건을 선택하고 시간 막대를 움직인다. 흰 점은 주민, 주황과 민트 선은 경로다. 하단에서 도시와 좌우 투표 파일을 불러온다. 결과 JSON에는 두 도시의 투표, 지출, 잔액, 개별 통행, 거주지별 절약 시간이 들어간다.
+주민을 고르고 시간 막대를 움직인다. 흰 점은 주민, 주황과 민트 선은 경로다. 투표 방식과 도로 시간은 ‘도시와 투표 바꾸기’에, 도시와 좌우 투표 파일은 ‘조건과 자료’에 접혀 있다. 결과 JSON에는 두 도시의 투표, 지출, 잔액, 개별 통행, 거주지별 절약 시간이 들어간다.
 
-Choose a resident and scenario, then scrub the clock. White dots track commuters on orange and mint routes. Expand the panel to import city or election files. Export JSON for both elections, costs, balances, trips and district savings.
+Choose a resident, then scrub the clock. White dots track commuters on orange and mint routes. **Change the city and the vote** holds the rules and road times, **Assumptions and data** the city and election files. Export JSON for both elections, costs, balances, trips and district savings.
 
 ## 교환 규격 / Interface
 
@@ -158,19 +158,19 @@ The renderer also writes output/analysis.png and checks manual placement, filter
 
 ## 한 장면으로 비교하기 / Shared panorama
 
-상단 지도는 두 도시의 출근 경로를 겹쳐 보여 준다. 색이 다른 두 다리는 각각 별도의 시나리오에 속하며 한 도시에서 동시에 건설되지 않는다. 맨 왼쪽은 기존 다리다. ‘먼저 도착한 순간’을 누르면 기본 주민의 B 경로가 끝나는 13분에 멈춘다. A 경로는 15분이 남는다. 주민 8의 순위를 C>B>A에서 C>A>B로 바꾸면 1차 득표는 그대로지만 결선은 A 5표, B 4표가 되어 두 도시의 통행시간이 일치한다. 배경 건물과 강의 폭은 설명용이며 실제 축척과 무관하다.
+상단 지도는 두 도시의 출근 경로를 겹쳐 보여 준다. 색이 다른 두 다리는 각각 별도의 시나리오에 속하며 한 도시에서 동시에 건설되지 않는다. 맨 왼쪽은 기존 다리다. ‘먼저 도착한 순간’을 누르면 기본 주민의 B 경로가 끝나는 13분에 멈춘다. A 경로는 15분이 남는다. 질문 아래의 버튼으로 주민 8의 순위를 C>B>A에서 C>A>B로 바꾸면 1차 득표는 그대로지만 결선은 A 5표, B 4표가 되어 두 도시의 통행시간이 일치한다. 배경 건물과 강의 폭은 설명용이며 실제 축척과 무관하다.
 
-The panorama overlays alternative routes. Each colored bridge belongs to its own scenario. The far-left crossing is the original bridge. Jump to first arrival to see 15 minutes remaining on A when resident 1 reaches the shop via B at minute 13. Changing resident 8 from C>B>A to C>A>B preserves all first choices but flips the runoff to A 5–4. Both cities then have identical trips. The skyline and river are schematic and not to scale.
+The panorama overlays alternative routes. Each colored bridge belongs to its own scenario. The far-left crossing is the original bridge. Jump to first arrival to see 15 minutes remaining on A when resident 1 reaches the shop via B at minute 13. The button under the question changes resident 8 from C>B>A to C>A>B. It preserves all first choices but flips the runoff to A 5–4. Both cities then have identical trips. The skyline and river are schematic and not to scale.
 
 ## 도시 설계와 입체 지도 / City studio
 
-라이트 테마로 시작하며 선택한 테마를 이 브라우저에 기억한다. 지도를 드래그하면 각도와 기울기가 바뀐다. 항공뷰는 위에서 내려다보고 노을은 고정된 파노라마로 전환한다. 모든 주민은 선택한 주민 외의 경로에도 작은 점을 표시한다. 움직임은 선택한 주민의 비교가 끝날 때 멈춘다. 확대하거나 회전하면 일부 지점이 화면 밖에 있을 수 있다. 초기화로 복귀한다.
+기기의 밝은·어두운 화면 설정으로 시작하며 직접 고른 테마를 이 브라우저에 기억한다. 지도를 드래그하면 각도와 기울기가 바뀐다. 항공뷰는 위에서 내려다보고 노을은 고정된 파노라마로 전환한다. 모든 주민은 선택한 주민 외의 경로에도 작은 점을 표시한다. 움직임은 선택한 주민의 비교가 끝날 때 멈춘다. 확대하거나 회전하면 일부 지점이 화면 밖에 있을 수 있다. 초기화로 복귀한다.
 
-The light theme is the default. Theme preference persists locally. Drag the orthographic map to rotate and tilt, switch to overhead or sunset view, zoom, or reset the camera. The crowd overlay adds other commuters as small dots until the selected comparison ends. Sunset uses a fixed panorama. Camera changes may move endpoints out of frame. Buildings, shadows and street details are illustrative. Only the two modeled roads and crossings enter the routing calculation.
+The theme follows the device until you choose one, which persists locally. Drag the orthographic map to rotate and tilt, switch to overhead or sunset view, zoom, or reset the camera. The crowd overlay adds other commuters as small dots until the selected comparison ends. Sunset uses a fixed panorama. Camera changes may move endpoints out of frame. Buildings, shadows and street details are illustrative. Only the two modeled roads and crossings enter the routing calculation.
 
-후보지 버튼은 오른쪽 다리를 바꾸고 양쪽을 수동 비교로 전환한다. 기본 도시에서 A, B, C의 절약 시간은 각각 80, 143, 144분이다. 도시 설계에서 선택 주민 선호, 구간별 소요 시간, 예산과 수요를 바꾼 후 재투표한다. 동쪽·서쪽 집중은 모든 주민의 직장을 맞은편 끝 상점으로 바꾼다. 예산 초과 시 기존 결과를 유지한다. 저장은 브라우저 로컬 저장소 한 칸을 덮어쓰며 현재 적용된 도시, 표결, 주민과 시각을 보존한다. 민감한 데이터를 입력하지 않는다.
+후보지 버튼은 오른쪽 다리만 바꾼다. 왼쪽 도시에는 투표 결과가 남는다. 기본 도시에서 A, B, C의 절약 시간은 각각 80, 143, 144분이다. 도시 설계에서 선택 주민 선호, 구간별 소요 시간, 예산과 수요를 바꾼 후 재투표한다. 동쪽·서쪽 집중은 모든 주민의 직장을 맞은편 끝 상점으로 바꾼다. 예산 초과 시 기존 결과를 유지한다. 저장은 브라우저 로컬 저장소 한 칸을 덮어쓰며 현재 적용된 도시, 표결, 주민과 시각을 보존한다. 민감한 데이터를 입력하지 않는다.
 
-Candidate selection switches both sides to manual comparison and changes the right bridge. Default aggregate savings for A/B/C are 80/143/144 minutes. Edit the selected resident's ranking, segment times, budget or destinations and rerun both votes. East/west demand assigns all workplaces to the extreme shop on the opposite bank. Over-budget winners leave prior results intact. Save overwrites one local browser slot with applied inputs, elections, resident and simulation time. Avoid sensitive inputs.
+Candidate selection changes the right bridge only. The left city keeps its vote. Default aggregate savings for A/B/C are 80/143/144 minutes. Edit the selected resident's ranking, segment times, budget or destinations and rerun both votes. East/west demand assigns all workplaces to the extreme shop on the opposite bank. Over-budget winners leave prior results intact. Save overwrites one local browser slot with applied inputs, elections, resident and simulation time. Avoid sensitive inputs.
 
 Run node scripts/tour.js alongside the local server after installing the rendering dependencies to create output/tour.gif. The standard renderer also captures output/dark.png and output/top.png. The map PNG export includes the synthetic-data label.
 

@@ -16,7 +16,7 @@ A small reproducible change is welcome. Describe what changed, why it matters, a
 
 ## Local checks
 
-From the repository root, run `npm ci` and `npm test`. Install Chromium with `npx playwright install chromium` and run `npm start`. In another terminal run `npm run test:browser`. The browser suite uses port 8743, renders sequentially and writes to ignored `output/`. Use a WebGL 2 capable browser. Install a Korean font for representative screenshots.
+From the repository root, run `npm ci` and `npm test`. Install Chromium with `npx playwright install chromium` and run `npm start`. In another terminal run `npm run test:browser`. The browser suite uses port 8743, renders sequentially and writes to ignored `output/`. `node tests/pages-test.js vote` checks one page, and `BROWSER=webkit` in front of it uses WebKit if Playwright has it installed. Use a WebGL 2 capable browser. Install a Korean font for representative screenshots.
 
 After changing a map or the route model, run `node scripts/effects-data.js --write` to refresh `effects.json`. `npm test` fails when the file no longer matches the model. With the server running, `node scripts/effects-capture.js` redraws the pictures of that page.
 
@@ -31,4 +31,4 @@ To refresh the Shibuya previews, install FFmpeg and run `node scripts/preview.js
 
 ## 한국어
 
-변경한 동작과 이유, 실행한 검사를 적어 주세요. 화면 변경은 도시·화면 크기·재생 시점을 함께 남기면 검토자가 같은 장면을 다시 볼 수 있습니다. 모델 변경은 가정과 결과를 문서화하고, 지도 변경은 출처와 재배포 권한을 확인합니다. 지도나 경로 모형을 바꿨다면 `node scripts/effects-data.js --write`로 `effects.json`을 다시 만듭니다. 원본 XML, 로컬 입력, 계정 정보와 개인 이동 기록은 커밋하지 않습니다.
+변경한 동작과 이유, 실행한 검사를 적어 주세요. 화면 문구는 한국어·영어·일본어를 함께 고칩니다. `node tests/pages-test.js vote`처럼 한 화면만 검사할 수 있습니다. 화면 변경은 도시·화면 크기·재생 시점을 함께 남기면 검토자가 같은 장면을 다시 볼 수 있습니다. 모델 변경은 가정과 결과를 문서화하고, 지도 변경은 출처와 재배포 권한을 확인합니다. 지도나 경로 모형을 바꿨다면 `node scripts/effects-data.js --write`로 `effects.json`을 다시 만듭니다. 원본 XML, 로컬 입력, 계정 정보와 개인 이동 기록은 커밋하지 않습니다.

@@ -90,9 +90,9 @@ Run npm test for model checks. With the server, Playwright and FFmpeg ready, npm
 
 [포털 / Portal](http://127.0.0.1:8743/portal.html) · [20초 체험 / Guided replay](http://127.0.0.1:8743/portal.html?demo)
 
-빛의 경계를 끌면 같은 시각·같은 시점에서 기존 도시와 평행 도시를 비교한다. 처음에는 평행 도시의 네 구간이 모두 닫혀 있다. 아래 버튼으로 구간을 복구하고 Another Me에서 시민을 고르거나 ‘두 지점 찍기’로 출발지와 목적지를 고른다. ‘나를 따라가기’에서는 두 카메라가 각 세계의 시민을 추적한다. 재생 중 복구 조건 변경은 출발 시점부터 새 경로로 다시 계산한 결과다.
+빛의 경계를 끌면 같은 시각·같은 시점에서 기존 도시와 평행 도시를 비교한다. 처음에는 평행 도시의 네 구간이 모두 닫혀 있다. 지도 위의 버튼으로 구간을 열고 ‘한 사람 비교’에서 시민을 고르거나 ‘두 지점 직접 찍기’로 출발지와 목적지를 고른다. ‘따라가기’에서는 두 카메라가 각 세계의 시민을 추적한다. 재생 중 복구 조건 변경은 출발 시점부터 새 경로로 다시 계산한 결과다.
 
-Swipe the divider to reveal two views of the same moment. The original network stays intact. Four buttons independently restore crossing groups in the alternative network. Another Me compares paths for the same citizen. Follow mode tracks each traveler independently. Changing the network recomputes the trip from departure, without modeling construction or rerouting in progress.
+Swipe the divider to reveal two views of the same moment. The original network stays intact. Four buttons independently restore crossing groups in the alternative network. One person compares paths for the same citizen. Follow mode tracks each traveler independently. Changing the network recomputes the trip from departure, without modeling construction or rerouting in progress.
 
 네 구간은 지도 평면 좌표 x(동쪽), z(남쪽)에 대해 z = min(375, −x−510)인 경계를 가로지르는 도로 연결을 중점의 x로 묶었다. 8개 무방향 연결을 2·1·2·3개로 분류한다. 동쪽 경계는 지도 끝의 도로 묶음이다. 화면에서 제거한 교량 범위는 근사치이며 교량 진입로 일부는 남는다. 철도, 보행자 통행, 지도 밖 우회, 교량 용량 및 정체는 반영하지 않는다. 직접 선택한 지점은 화면상 34픽셀 안의 가장 가까운 도로 노드로 맞춘다. 선택 경로는 즉시 출발, 시속 30km를 가정하고 680명 집계에 넣지 않는다. 좌표는 페이지 메모리에서만 유지한다.
 
