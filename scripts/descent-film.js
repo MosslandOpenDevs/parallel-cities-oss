@@ -5,7 +5,7 @@ import { once } from "node:events";
 mkdirSync("output",{recursive:true});
 const browser = await chromium.launch({args:["--enable-unsafe-swiftshader"]});
 try {
-  const page = await browser.newPage({viewport:{width:720,height:1280},reducedMotion:"reduce"});
+  const page = await browser.newPage({viewport:{width:720,height:1280},reducedMotion:"reduce",locale:"ko-KR"});
   await page.goto("http://127.0.0.1:8743/street.html#fly");
   await page.waitForSelector("#cinema");
   await page.addStyleTag({content:`

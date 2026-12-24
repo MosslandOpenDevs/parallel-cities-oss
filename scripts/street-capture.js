@@ -4,7 +4,10 @@ mkdirSync("output", { recursive: true });
 import assert from "node:assert/strict";
 const b = await chromium.launch({ args: ["--enable-unsafe-swiftshader"] });
 try {
-  const p = await b.newPage({ viewport: { width: 1480, height: 1020 } });
+  const p = await b.newPage({
+    viewport: { width: 1480, height: 1020 },
+    locale: "ko-KR",
+  });
   const errors = [];
   p.on("pageerror", (e) => errors.push(e.message));
   await p.goto("http://127.0.0.1:8743/street.html?render");
@@ -44,6 +47,7 @@ try {
   assert.match(await p.innerText("#phase"), /진행/);
   await p.click("#plot");
   const download = p.waitForEvent("download");
+  await p.click("#method");
   await p.click("#csv");
   const dl = await download;
   assert.equal(dl.suggestedFilename(), "street.csv");

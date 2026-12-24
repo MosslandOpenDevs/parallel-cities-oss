@@ -16,6 +16,8 @@ export let lang =
   "en";
 document.documentElement.lang = lang;
 
+/** A finger points here: one scrolls the page, two move a drawing. */
+export const touch = matchMedia("(pointer: coarse)").matches;
 /** The text of the chosen language. Texts come as Korean, English, Japanese. */
 export const tr = (...texts) => texts[Object.keys(languages).indexOf(lang)];
 export const number = (value, digits = 0) =>
@@ -38,6 +40,16 @@ export function duration(seconds) {
   return parts.join(tr("\u00a0", "\u00a0", ""));
 }
 
+/** 12.2 as "12.2초", "12.2 s" or "12.2秒", kept on one line. */
+export const seconds = (value, digits = 0) => {
+  const text = number(value, digits);
+  return tr(text + "초", text + "\u00a0s", text + "秒");
+};
+/** 492 seconds on a clock: "08:12". */
+export const clock = (value) =>
+  [Math.floor(value / 60), Math.floor(value % 60)]
+    .map((n) => String(n).padStart(2, "0"))
+    .join(":");
 /** A name as a title: "Jamsil Railway Bridge road", without the article. */
 export const titled = (name) =>
   tr(...name).replace(/^the ./, (start) => start.at(-1).toUpperCase());
@@ -52,6 +64,18 @@ export const write = (node, text) =>
       return [bold];
     }),
   );
+
+/** Title and description of the page, for tabs, bookmarks and searches. */
+export function head(title, description) {
+  document.title = title + " · Parallel Cities";
+  let meta = document.querySelector('meta[name="description"]');
+  if (!meta) {
+    meta = document.createElement("meta");
+    meta.name = "description";
+    document.head.append(meta);
+  }
+  meta.content = description;
+}
 
 /** Change the language of this page, and of the next ones. */
 export function setLanguage(code) {
@@ -182,48 +206,30 @@ export function siteLinks(nav) {
   document.querySelector(".site .home").href = local("earth.html");
 }
 
-/** The other experiments on real maps. The older ones exist in Korean only. */
+/** The other experiments on real maps. */
 export function otherPages(node) {
   const here = location.pathname.split("/").at(-1);
-  const list = (pages, korean) =>
-    pages
-      .filter(([href]) => href !== here)
-      .flatMap(([href, text], i) => {
-        const link = document.createElement("a");
-        link.textContent = text;
-        link.href = korean ? href : local(href);
-        if (korean) link.hreflang = "ko";
-        return [i ? " · " : "", link];
-      });
+  const pages = [
+    ["atlas.html", tr("여섯 도시 비교", "Six cities", "六つの街")],
+    [
+      "portal.html",
+      tr("한강 다리가 사라진다면", "Without the bridges", "漢江の橋が消えたら"),
+    ],
+    ["seoul.html", tr("한강 3D", "Han River in 3D", "漢江3D")],
+    ["flow.html", tr("교통 흐름", "Traffic flow", "交通の流れ")],
+    ["street.html", tr("거리의 신호", "One street signal", "通りの信号")],
+    [
+      "street.html#fly",
+      tr("한강에서 내 차까지", "From the river to a car", "漢江から車まで"),
+    ],
+  ].filter(([href]) => href.split("#")[0] !== here);
   node.replaceChildren(
     tr("실제 지도 위의 실험: ", "On real maps: ", "実際の地図の実験: "),
-    ...list([
-      ["atlas.html", tr("여섯 도시 비교", "Six cities", "六つの街")],
-      [
-        "portal.html",
-        tr(
-          "한강 다리가 사라진다면",
-          "Without the bridges",
-          "漢江の橋が消えたら",
-        ),
-      ],
-    ]),
-    tr(
-      ". 서울 더 보기: ",
-      ". More about Seoul, in Korean only: ",
-      "。ソウルをもっと(韓国語のみ): ",
-    ),
-    ...list(
-      [
-        ["street.html", tr("거리 걷기", "Walk the streets", "街を歩く")],
-        [
-          "street.html#fly",
-          tr("한강에서 내 차까지", "From the river to a car", "漢江から車まで"),
-        ],
-        ["flow.html", tr("교통 흐름", "Traffic flow", "交通の流れ")],
-        ["seoul.html", tr("한강 3D", "Han River in 3D", "漢江3D")],
-      ],
-      true,
-    ),
+    ...pages.flatMap(([href, text], i) => {
+      const link = document.createElement("a");
+      link.textContent = text;
+      link.href = local(href);
+      return [i ? " · " : "", link];
+    }),
   );
 }

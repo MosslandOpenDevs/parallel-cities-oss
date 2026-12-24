@@ -22,7 +22,7 @@
 #road select {
   width: 100%;
 }
-#arena {
+:is(#arena, #board, #map) {
   position: relative;
   height: clamp(390px, 51vh, 740px);
   overflow: hidden;
@@ -32,11 +32,11 @@
 }
 #world,
 #overlay,
-#load {
+:is(#load, #loading) {
   position: absolute;
   inset: 0;
 }
-#world canvas {
+:is(#world, #board) canvas {
   display: block;
   width: 100%;
   height: 100%;
@@ -164,7 +164,7 @@
 #credit a {
   color: inherit;
 }
-#load {
+:is(#load, #loading) {
   display: grid;
   place-items: center;
   padding: 24px;
@@ -298,7 +298,7 @@ details p {
   #road label:first-child {
     grid-column: 1 / -1;
   }
-  #arena {
+  :is(#arena, #board, #map) {
     height: clamp(320px, 41vh, 420px);
   }
   #cards {

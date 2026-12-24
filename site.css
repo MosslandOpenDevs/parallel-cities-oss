@@ -68,11 +68,6 @@ body {
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
-:lang(ja) body {
-  /* Japanese has no spaces to break at. */
-  word-break: normal;
-  word-break: auto-phrase;
-}
 a {
   color: var(--accent);
 }
@@ -142,7 +137,8 @@ summary {
   width: fit-content;
   color: var(--accent);
   font-weight: 600;
-  line-height: 44px;
+  padding: 11px 0;
+  line-height: 22px;
   cursor: pointer;
 }
 .quiet {

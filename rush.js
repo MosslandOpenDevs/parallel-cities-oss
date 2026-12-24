@@ -10,6 +10,7 @@ import {
   room,
   siteLinks,
   titled,
+  touch,
   tr,
   write,
 } from "./site.js";
@@ -48,9 +49,9 @@ function words() {
     fixed: tr("항상 최단 거리", "Always the shortest", "いつも最短距離"),
     base: tr("모두 열림", "All open", "すべて開通"),
     hint: tr(
-      "빨간 차는 줄을 선 차입니다. 끌면 두 도시가 함께 돕니다.",
-      "Red cars wait in a queue. Drag to turn both cities.",
-      "赤い車は列で待っています。ドラッグすると二つの街が一緒に回ります。",
+      `빨간 차는 줄을 선 차입니다. ${touch ? "두 손가락으로 두 도시를 함께 돌립니다." : "끌면 두 도시가 함께 돕니다."}`,
+      `Red cars wait in a queue. ${touch ? "Turn both cities with two fingers." : "Drag to turn both cities."}`,
+      `赤い車は列で待っています。${touch ? "二本の指で二つの街を一緒に回します。" : "ドラッグすると二つの街が一緒に回ります。"}`,
     ),
     load: tr(
       "차 2,040대의 길과 대기 시간을 계산하는 중…",

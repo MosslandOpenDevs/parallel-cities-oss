@@ -1,11 +1,8 @@
 <!doctype html>
 <html lang="ko">
-  <meta charset="utf-8" /><meta
-    name="viewport"
-    content="width=device-width,initial-scale=1"
-  />
-  <title>Living City · 한강 진입로</title
-  ><link rel="stylesheet" href="portal.css" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Parallel Cities</title>
   <script type="importmap">
     {
       "imports": {
@@ -14,298 +11,131 @@
       }
     }
   </script>
-  <style>
-    #board {
-      height: clamp(480px, 60vh, 850px);
-      position: relative;
-      overflow: hidden;
-      border-radius: 18px;
-      background: #101929;
-    }
-    #plot {
-      cursor: crosshair;
-      width: 100%;
-      height: 100px;
-      margin: 4px 0 12px;
-      background: var(--tile);
-      border-radius: 10px;
-    }
-    #plotTitle span {
-      color: var(--a);
-    }
-    canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-    #board:after {
-      position: absolute;
-      content: "";
-      left: 50%;
-      top: 0;
-      height: 100%;
-      border-left: 2px solid #ffffff9c;
-      pointer-events: none;
-    }
-    #cards {
-      align-items: start;
-      z-index: 2;
-    }
-    #cards strong {
-      font-size: 24px;
-    }
-    #phase {
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      top: 18px;
-      z-index: 3;
-      text-align: center;
-      background: #081624eb;
-      color: white;
-      border-radius: 16px;
-      padding: 10px 17px;
-      pointer-events: none;
-    }
-    #phase b {
-      display: block;
-      font-size: 18px;
-    }
-    #stamp {
-      position: absolute;
-      left: 10px;
-      bottom: 8px;
-      background: #081624dd;
-      padding: 6px 10px;
-      font-size: 11px;
-      color: white;
-      border-radius: 8px;
-    }
-    #stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    #stats div,
-    #lab {
-      background: var(--tile);
-      border-radius: 15px;
-      padding: 15px;
-    }
-    #stats div {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    #stats b {
-      display: block;
-      font-size: 20px;
-      color: var(--fg);
-    }
-    #stats span,
-    label {
-      color: var(--sub);
-      font-size: 13px;
-    }
-    #lab {
-      margin: 14px 0;
-    }
-    #lab p {
-      margin-bottom: 0;
-      color: var(--sub);
-      line-height: 1.6;
-    }
-    #load[hidden] {
-      display: none;
-    }
-    @media (max-width: 760px) {
-      #cards {
-        top: 8px;
-        inset-inline: 5px;
-      }
-      #cards div {
-        min-width: 0;
-        padding: 8px;
-      }
-      #cards strong {
-        font-size: 16px;
-      }
-      #cards span {
-        font-size: 10px;
-      }
-      #phase {
-        top: auto;
-        bottom: 35px;
-        white-space: nowrap;
-        font-size: 11px;
-      }
-      #phase b {
-        font-size: 13px;
-      }
-      #stats div {
-        grid-template-columns: 1fr;
-      }
-      #stamp {
-        font-size: 9px;
-      }
-      #stats b {
-        font-size: 16px;
-      }
-    }
-    #story {background:var(--tile);padding:12px 16px;border-radius:14px;margin-bottom:10px}
-    #story section {gap:6px}
-    #gap {color:var(--b);font-size:18px}
-    #rails {display:grid;grid-template-columns:auto 1fr auto;gap:6px 14px;align-items:center;margin-top:10px;font-size:13px}
-    #rails div {position:relative;background:var(--line);height:8px;border-radius:8px}
-    #rails i {position:absolute;height:100%;border-radius:8px;background:currentColor}
-    #rails em {position:absolute;top:-3px;width:4px;height:14px;background:var(--fg)}
-    #rails b {color:var(--a)}
-    #rails b:nth-of-type(2) {color:var(--b)}
-    #me {border-color:var(--a)}
-    @media(max-width:760px){#story {padding:9px} #rails {gap:6px;font-size:11px} #gap{font-size:15px}}
-    #horizon, #cinema {position:absolute;inset:0;pointer-events:none}
-    #horizon {z-index:3}
-    #cinema {z-index:4;color:white;background:linear-gradient(#061427b8,transparent 25%,transparent 67%,#031023e8);padding:clamp(14px,3vw,40px)}
-    #cinema small {color:#61ffe0}
-    #caption {font-size:clamp(19px,2vw,32px);font-weight:750;letter-spacing:-.04em;margin-top:6px;text-shadow:0 2px 12px #000}
-    #cinema footer {position:absolute;left:4%;right:4%;bottom:15px;font-size:11px;display:block}
-    #cinema nav {pointer-events:auto;flex-wrap:nowrap;gap:7px;margin-bottom:10px}
-    #cinema input {min-width:40px;flex:1;accent-color:#50ffdd}
-    #cinema button {background:#112338cc;color:white;border:1px solid #ffffff52;white-space:nowrap}
-    #board.flying:after,#board.flying #cards,#board.flying #phase,#board.flying #stamp {display:none}
-    #fly {background:var(--a);color:var(--bg)}
-    #board.flying {height: min(84svh,960px)}
-  </style>
-
-<style>
-  #cards strong {
-    color: #fff;
-  }
-  #cards small {
-    color: #65f6e4;
-  }
-  #cards div + div small {
-    color: #ffbf7b;
-  }
-</style>
-<link rel="stylesheet" href="header.css" />
+  <link rel="stylesheet" href="site.css" />
+  <link rel="stylesheet" href="rush.css" />
+  <link rel="stylesheet" href="street.css" />
+  <link rel="stylesheet" href="header.css" />
   <div class="site" role="banner">
     <a class="home" href="earth.html">Parallel Cities</a>
-    <nav aria-label="페이지">
-      <a href="earth.html">도시 여행</a>
-      <a href="effects.html">정책 효과</a>
-      <a href="index.html">다리 투표</a>
-      <a href="rush.html">출근길</a>
+    <nav id="pages">
+      <a href="earth.html"></a>
+      <a href="effects.html"></a>
+      <a href="index.html"></a>
+      <a href="rush.html"></a>
     </nav>
-    <a class="repo" href="https://github.com/MosslandOpenDevs/parallel-cities-oss">GitHub</a>
+    <a
+      class="repo"
+      href="https://github.com/MosslandOpenDevs/parallel-cities-oss"
+      >GitHub</a
+    >
+    <select id="language"></select>
   </div>
-  <header>
-    <small>SEOUL　 /　 LIVING CITY</small><button id="theme">☾ 야경</button>
-  </header>
   <main>
-    <section>
-      <div>
-        <small>잠실철교 구간 북행 · 합성 거리 실험</small>
-        <h1>신호 한 번에 몇 대가 건널까?</h1>
-      </div>
-      <nav>
-        <button id="cross">횡단보도</button><button id="air">대기열 전경</button
-        ><button id="driver">차량 추적</button><button id="me">Another Me</button>
-      </nav>
-    </section>
-    <div id="story" hidden>
-      <section>
-        <label>도착 지연순 <select id="person" aria-label="가상 운전자 선택"></select></label>
-        <strong id="gap"></strong>
-        <nav><button id="fly">▶ 한강에서 내 차까지</button><button id="begin">출발</button><button id="ride">내 차 따라가기</button><button id="split">먼저 도착한 순간</button><button id="finish">둘 다 도착</button></nav>
-      </section>
-      <div id="rails"></div><span id="cohort" style="font-size:12px;color:var(--sub)"></span>
+    <h1 id="question"></h1>
+    <p id="lede" class="quiet"></p>
+    <p id="answer" aria-live="polite"></p>
+    <div id="road">
+      <label
+        ><span id="personLabel"></span
+        ><select id="person"></select
+      ></label>
+      <label
+        ><span id="greenLabel"></span
+        ><select id="green">
+          <option value="24"></option>
+          <option value="38" selected></option>
+          <option value="55"></option></select
+      ></label>
+      <label
+        ><span id="lanesLabel"></span
+        ><select id="lanes">
+          <option value="1"></option>
+          <option value="2" selected></option></select
+      ></label>
     </div>
     <div id="board">
       <div id="horizon" hidden></div>
       <div id="cinema" hidden>
-        <small id="alt"></small><div id="caption"></div>
-        <footer><nav><button id="hold">Ⅱ 정지</button>
-          <input id="seek" type="range" min="0" max="13" step=".01" aria-label="비행 장면 이동">
-          <button id="skip">거리로 ↓</button></nav>
-          합성 통행 · © OpenStreetMap contributors · ODbL
-        </footer>
+        <small id="alt"></small>
+        <div id="caption"></div>
+        <div id="flight">
+          <button id="hold"></button>
+          <input id="seek" type="range" min="0" max="13" step=".01" />
+          <button id="skip"></button>
+        </div>
       </div>
       <div id="cards">
-        <div><small>기존 도시</small><strong></strong><span></span></div>
-        <div><small>잠실대교 차단</small><strong></strong><span></span></div>
+        <div><small id="base"></small><strong></strong><span></span></div>
+        <div><small id="name"></small><strong></strong><span></span></div>
       </div>
-      <div id="phase"></div>
-      <div id="stamp">
-        가상 거리 · 실제 진입로와 다름　|　수요 기반 지도 © OpenStreetMap
-        contributors · ODbL
-      </div>
-      <div id="load">
-        2,040대의 경로에서 북행 도착 수요를 추출하고 있습니다…
-      </div>
+      <div id="phase"><b></b><span></span></div>
+      <p id="hint"></p>
+      <p id="credit">
+        <a href="https://www.openstreetmap.org/copyright"
+          >© OpenStreetMap contributors · ODbL</a
+        >
+      </p>
+      <div id="load"></div>
     </div>
-    <section id="track">
-      <button id="play">Ⅱ 정지</button><button id="red">보행 신호</button
-      ><button id="go">출발 순간</button><output id="clock"></output
-      ><input
-        type="range"
-        id="time"
-        min="0"
-        step=".05"
-        aria-label="경과 시간"
-      /><select id="speed" aria-label="배속">
+    <div id="track">
+      <button id="play"></button>
+      <output id="clock"></output>
+      <input id="time" type="range" min="0" step=".05" />
+      <select id="speed">
         <option>0.5×</option>
         <option>1×</option>
         <option selected>2×</option>
         <option>10×</option>
         <option>30×</option>
       </select>
-    </section>
-    <section id="plotTitle">
-      <b>시간별 대기 차량</b
-      ><span
-        >● 기존 도시　<span style="color: var(--b)">● 잠실대교 차단</span></span
-      >
-    </section>
-    <canvas id="plot" aria-label="두 도시의 대기 대수 그래프"></canvas>
-    <div id="stats"></div>
-    <div id="lab">
-      <section>
-        <h2>두 도시의 신호를 바꿔 보세요</h2>
-        <label
-          >차량 녹색
-          <select id="green">
-            <option>24</option>
-            <option selected>38</option>
-            <option>55</option>
-          </select>
-          초</label
-        ><label
-          >진입
-          <select id="lanes">
-            <option>1</option>
-            <option selected>2</option>
-          </select>
-          차로</label
-        ><button id="csv">시간별 CSV ↓</button>
-      </section>
-      <p id="result"></p>
     </div>
-    <details open>
-      <summary>거리 실험은 어떻게 계산하나요?</summary>
-      <p>
-        기존 교통 모형의 북행 진입점 도착 시각을 가져와 가상의 직선 180m 구간에
-        다시 입력합니다. 이 실험 결과는 도시 전체 경로로 되돌려 보내지 않습니다.
-        실제 교량 차로·신호·정류장을 재현한 장면이 아닙니다.
-      </p>
-      <p>
-        차량은 앞차와 최소 2m를 유지하고 빨간불에 정지선 앞에서 멈춥니다. 진입
-        공간이 부족하면 도로 밖에서 순서를 기다립니다. 도로 안의 대기는 시속
-        1.8km 미만인 차량이며 대기 길이는 정지선에서 가장 뒤의 정지
-        차량까지입니다. 보행자는 합성 애니메이션으로 신호에 맞춰 이동하며 차량과
-        개별 충돌을 계산하지 않습니다.
-      </p>
+    <div id="views">
+      <button id="cross"></button><button id="air"></button
+      ><button id="driver"></button><button id="me"></button
+      ><button id="red"></button><button id="go"></button
+      ><button id="theme"></button>
+    </div>
+    <section id="story">
+      <div class="head">
+        <h2 id="same"></h2>
+        <p id="cohort" class="quiet small"></p>
+      </div>
+      <p id="gap"></p>
+      <div id="rails"></div>
+      <div id="moments">
+        <button id="fly"></button><button id="begin"></button
+        ><button id="ride"></button><button id="split"></button
+        ><button id="finish"></button>
+      </div>
+    </section>
+    <section>
+      <div class="head">
+        <h2 id="waiting"></h2>
+        <p class="key"><span id="lineA"></span><span id="lineB"></span></p>
+      </div>
+      <canvas id="plot" role="img"></canvas>
+    </section>
+    <section>
+      <table>
+        <thead>
+          <tr>
+            <th id="now" scope="col"></th>
+            <th id="open" scope="col"></th>
+            <th id="shut" scope="col"></th>
+          </tr>
+        </thead>
+        <tbody id="stats"></tbody>
+      </table>
+    </section>
+    <details>
+      <summary id="method"></summary>
+      <p id="model"></p>
+      <p id="limits"></p>
+      <button id="csv"></button>
     </details>
+    <footer>
+      <p id="more"></p>
+    </footer>
   </main>
   <script type="module" src="street.js"></script>
 </html>

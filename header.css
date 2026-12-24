@@ -139,3 +139,8 @@ body:lang(ko) {
   word-break: keep-all;
   overflow-wrap: break-word;
 }
+/* Japanese has no spaces to break at. */
+body:lang(ja) {
+  word-break: normal;
+  word-break: auto-phrase;
+}

@@ -1,0 +1,270 @@
+/* One street signal in two cities: the flight to a car, one driver and the
+   numbers of the signal. The rest looks like the rush hour. */
+#board::after {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 100%;
+  border-left: 2px solid #ffffff9c;
+  content: "";
+  pointer-events: none;
+}
+#cards,
+#phase,
+#hint,
+#credit {
+  z-index: 1;
+}
+#load {
+  z-index: 5;
+}
+#phase {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  min-width: 170px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: #081624eb;
+  font-size: 14px;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+#phase b {
+  display: block;
+  color: #57ffc4;
+  font-size: 17px;
+}
+#phase.red b {
+  color: #ff9a9a;
+}
+#plot {
+  display: block;
+  width: 100%;
+  height: 140px;
+  margin-top: 10px;
+  cursor: crosshair;
+}
+#story .head {
+  display: block;
+}
+#gap {
+  margin-top: 6px;
+  color: var(--shut);
+  font-size: 18px;
+  font-weight: 700;
+}
+#rails {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: 22px 22px;
+  gap: 6px 14px;
+  align-items: center;
+  margin: 10px 0 14px;
+  font-size: 14px;
+}
+#rails div {
+  position: relative;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--line);
+}
+#rails i {
+  position: absolute;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--open);
+}
+#rails div:nth-of-type(2) i {
+  background: var(--shut);
+}
+#rails em {
+  position: absolute;
+  top: -4px;
+  width: 4px;
+  height: 16px;
+  margin-left: -2px;
+  background: var(--ink);
+}
+#moments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#fly {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th,
+td {
+  padding: 8px 0 8px 16px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+th:first-child {
+  padding-left: 0;
+  text-align: left;
+}
+thead th {
+  font-size: 15px;
+}
+thead th:first-child {
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+thead th:nth-child(2) {
+  color: var(--open);
+}
+thead th:nth-child(3) {
+  color: var(--shut);
+}
+tbody th {
+  color: var(--quiet);
+  font-size: 15px;
+  font-weight: 400;
+}
+td {
+  font-weight: 700;
+  white-space: nowrap;
+}
+/* The flight from the river down to the car fills the same frame. */
+#horizon,
+#cinema {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#horizon {
+  z-index: 3;
+}
+#horizon canvas {
+  touch-action: pan-y;
+}
+#cinema {
+  z-index: 4;
+  padding: 14px 18px;
+  background: linear-gradient(
+    #061427c8,
+    transparent 40%,
+    transparent 70%,
+    #031023e8
+  );
+}
+#alt {
+  color: #61ffe0;
+  font-size: 14px;
+  font-weight: 650;
+}
+#caption {
+  margin-top: 2px;
+  font-size: clamp(20px, 2vw, 30px);
+  font-weight: 750;
+  line-height: 1.3;
+  text-shadow: 0 2px 12px #000000;
+}
+#flight {
+  position: absolute;
+  right: 18px;
+  bottom: 40px;
+  left: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+}
+#flight input {
+  flex: 1;
+  min-width: 40px;
+  accent-color: #50ffdd;
+}
+#flight button {
+  border-color: #ffffff80;
+  background: #112338e0;
+  color: #ffffff;
+  white-space: nowrap;
+}
+#hold {
+  min-width: 92px;
+}
+.flying::after,
+.flying > :is(#cards, #phase, #hint) {
+  display: none;
+}
+.flying #credit {
+  z-index: 5;
+}
+/* Opened over the Han River in 3D, only the street itself is of use. */
+.framed > .site,
+.framed footer {
+  display: none;
+}
+.framed #board.flying {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  height: 100%;
+  border-radius: 0;
+}
+@media (max-width: 759px) {
+  #phase {
+    top: auto;
+    bottom: 40px;
+    padding: 5px 12px;
+  }
+  #phase b {
+    font-size: 15px;
+  }
+  #cinema {
+    padding: 10px 12px;
+  }
+  #flight {
+    right: 10px;
+    left: 10px;
+  }
+  #flight button {
+    padding: 0 10px;
+  }
+  #moments {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  #moments button {
+    padding: 0 6px;
+  }
+  #fly {
+    grid-column: 1 / -1;
+  }
+  th,
+  td {
+    padding-left: 10px;
+  }
+}
+@media (max-width: 379px) {
+  #flight button {
+    padding: 0 5px;
+  }
+  /* The numbers of the running street change their length, the rows do not. */
+  table {
+    table-layout: fixed;
+  }
+  th:first-child {
+    width: 38%;
+  }
+  th,
+  td {
+    padding-left: 6px;
+  }
+  td {
+    font-size: 14px;
+  }
+  thead th:first-child {
+    font-size: 17px;
+  }
+}
