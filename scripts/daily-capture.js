@@ -15,11 +15,13 @@ try{
       const canvas=document.querySelector("#city").contentDocument.querySelector("#map canvas");
       const off=document.createElement("canvas");
       const vertical=canvas.height>canvas.width;
-      const w=off.width=vertical?canvas.width:canvas.width/2;
-      const h=off.height=vertical?canvas.height/2:canvas.height;
+      // The second view starts at a whole pixel, also when the height is odd.
+      const start=Math.ceil((vertical?canvas.height:canvas.width)/2);
+      const w=off.width=vertical?canvas.width:canvas.width-start;
+      const h=off.height=vertical?canvas.height-start:canvas.height;
       const ctx=off.getContext("2d");
       const pixels=[0,1].map(side=>{
-        ctx.drawImage(canvas,vertical?0:-w*side,vertical?-h*side:0);
+        ctx.drawImage(canvas,vertical?0:-start*side,vertical?-start*side:0);
         return ctx.getImageData(0,0,w,h).data;
       });
       let total=0;
@@ -39,7 +41,8 @@ try{
     }
     await checkChoice();
     await p.screenshot({path:"output/paired-"+key+".png"});
-    const style=await p.addStyleTag({content:"#scene,#focus,#air{visibility:hidden}"});
+    // Compare the scene alone. The controls over it are blended a little differently each time.
+    const style=await p.addStyleTag({content:"#scene,#focus,#air,#dock{visibility:hidden}"});
     await seek(6);
     const first=await p.screenshot();
     await seek(12.5);

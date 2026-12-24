@@ -147,7 +147,8 @@ const checks = {
       }, s);
     for (const s of [9, 25]) {
       await seek(s);
-      await everywhere(p, "ride " + s, labels, { slider: "#seek" });
+      // The whole ride is walked once. Each step draws two cities.
+      await everywhere(p, "ride " + s, labels, s === 25 && { slider: "#seek" });
     }
     await p.click("#enter");
     await p.waitForTimeout(500);
