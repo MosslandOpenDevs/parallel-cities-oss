@@ -187,8 +187,15 @@ $("update").onclick = () => {
       row[3] = ($("demand").value === "east" ? Math.max : Math.min)(...c.shops);
   try {
     setup(c, 0);
-    $("notice").textContent = "재투표 완료";
-    $("story").scrollIntoView();
+    // The outcome stays beside the button that asked for it.
+    const names = { plurality: "최다 득표", runoff: "결선 투표" };
+    $("notice").textContent =
+      "재투표 완료 · " +
+      results
+        .map(({ election: { rule, winner } }) => names[rule] + " " + winner)
+        .join(", ") +
+      " 당선 · " +
+      $("story").textContent;
   } catch {
     $("notice").textContent =
       "당선 후보의 건설비를 충당할 수 있는 예산을 입력하세요.";

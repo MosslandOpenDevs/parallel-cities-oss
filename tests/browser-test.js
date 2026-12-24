@@ -73,8 +73,20 @@ try {
     }
     assert.equal(places.size,1,[...places].join("\n"));
   }
+  // A new vote reports its winners beside the button, without moving the page.
+  await p.setViewportSize({width:390,height:844});
+  await p.goto(root+"index.html");
+  await p.locator("#update").scrollIntoViewIfNeeded();
+  await p.selectOption("#pref","CBA");
+  const spot=()=>p.evaluate(()=>["#update","#editor"].map(id=>Math.round(document.querySelector(id).getBoundingClientRect().top)));
+  const before=await spot();
+  await p.click("#update");
+  assert.match(await p.innerText("#notice"),/^재투표 완료 · 최다 득표 [ABC], 결선 투표 [ABC] 당선 · /);
+  assert.deepEqual(await spot(),before);
+  const [asked,told]=await Promise.all(["#update","#notice"].map(id=>p.locator(id).boundingBox()));
+  assert.ok(told.y-asked.y<120);
   assert.deepEqual(errors,[]);
-  console.log("Fragment navigation, map credit, traveler replay, outcome and shared header passed");
+  console.log("Fragment navigation, map credit, traveler replay, outcome, shared header and new vote passed");
 } finally {
   await browser.close();
 }
