@@ -135,3 +135,7 @@ header > #theme {
     gap: 4px 12px;
   }
 }
+body:lang(ko) {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
