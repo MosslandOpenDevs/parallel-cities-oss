@@ -13,6 +13,21 @@ export const tries={
   car:[10,15,20,25,30,35,40,45,50,55,60],walk:[3,4,5,6,7],size:[.75,1,1.25],
   draw:Array.from({length:1000},(_,i)=>i+1),guess:[.5,.75,1,1.1,1.25,1.5,2,2.5,3]
 };
+// "#london-1/13&car=20" is one trip of a policy and what differs from the base.
+// The policy effects and the city ride read and write the same address.
+export function parse(hash){
+  const [place,...options]=hash.slice(1).split("&");
+  const [scenario,trip]=place.split("/");
+  const assumptions={...base};
+  for(const option of options){
+    const [name,value]=option.split("=");
+    if(Object.hasOwn(tries,name)&&tries[name].includes(Number(value)))assumptions[name]=Number(value);
+  }
+  return {scenario,trip:Number(trip)||null,assumptions};
+}
+export const address=(scenario,trip,assumptions,names=Object.keys(base))=>
+  "#"+scenario+(trip?"/"+trip:"")+names.filter(name=>assumptions[name]!==base[name])
+    .map(name=>`&${name}=${assumptions[name]}`).join("");
 // Seconds of delay per extra metre, or per metre of the whole trip when it is walked.
 export const pace=(city,{car,walk})=>city.walk?3.6/walk-3.6/car:3.6/car;
 // Place of a speed in the lists of effects.json.

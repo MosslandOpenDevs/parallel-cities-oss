@@ -16,7 +16,9 @@ body:has(> .site) {
     sans-serif;
 }
 .site a {
+  /* The row keeps its height before the names of the pages arrive. */
   min-width: 44px;
+  min-height: 47px;
   margin: 0;
   padding: 0;
   border: 0;
@@ -46,6 +48,31 @@ body:has(> .site) {
   font-weight: 750;
   letter-spacing: -0.02em;
 }
+.site select {
+  min-height: 44px;
+  max-width: 100%;
+  margin: 0;
+  padding: 0 34px 0 14px;
+  appearance: none;
+  border: 1px solid #8b9ba4;
+  border-radius: 6px;
+  background: transparent
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%237f929f' stroke-width='2'/%3E%3C/svg%3E")
+    no-repeat right 12px center;
+  color: inherit;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.site option {
+  background: #ffffff;
+  color: #102d40;
+}
+.site select:focus-visible {
+  outline: 3px solid currentcolor;
+  outline-offset: 2px;
+}
 .site nav {
   position: static;
   display: flex;
@@ -72,6 +99,12 @@ header > #theme {
   }
   .site {
     flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+  /* Smaller type makes a phone zoom in when the menu opens. */
+  .site select {
+    padding-left: 12px;
+    font-size: 16px;
   }
   .site nav {
     order: 2;

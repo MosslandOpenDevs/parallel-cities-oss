@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 
 const browser=await chromium.launch({args:["--enable-unsafe-swiftshader"]});
 try{
-  const p=await browser.newPage({reducedMotion:"reduce",viewport:{width:390,height:844}});
+  const p=await browser.newPage({reducedMotion:"reduce",locale:"ko-KR",viewport:{width:390,height:844}});
   const errors=[];
   p.on("pageerror",e=>errors.push(e.message));
   await p.goto("http://127.0.0.1:8743/atlas.html#newyork");

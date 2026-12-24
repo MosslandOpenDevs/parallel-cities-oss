@@ -1,0 +1,759 @@
+/* The city ride: a stage with the globe and the cities, and a dock of controls. */
+* {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  --page: #040e20;
+  --paper: #071931e8;
+  --line: #a0d8ff47;
+  --accent: #6afce6;
+  --on-accent: #081d2e;
+  --gold: #ffb36a;
+  margin: 0;
+  background: var(--page);
+  color: #f4fbff;
+  font:
+    15px/1.4 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+:lang(ja) body {
+  /* Japanese has no spaces to break at. */
+  word-break: normal;
+  word-break: auto-phrase;
+}
+body.day {
+  --page: #f8f4e9;
+  --paper: #fffaf0f0;
+  --line: #18496455;
+  --accent: #00685e;
+  --on-accent: #ffffff;
+  --gold: #a8430c;
+  color: #102d40;
+}
+/* The stage reaches both edges of the window. The header keeps the page edge. */
+body:has(> #ride) {
+  display: flex;
+  flex-direction: column;
+  max-width: none;
+  height: 100dvh;
+  padding: 0;
+}
+body:has(> #ride) > .site {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 32px 0;
+  border: 0;
+}
+#ride {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+#view {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+#city,
+#space,
+#focus,
+#air,
+#flare,
+#scene,
+#pair {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+#focus,
+#air,
+#flare,
+#scene,
+#pair {
+  pointer-events: none;
+}
+#space {
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+}
+#view {
+  background: radial-gradient(ellipse at center, #0b3454, #061529 55%, #020714);
+}
+.day #view {
+  background: radial-gradient(circle, #a1caca, #eee8d6 60%, #fffcf3);
+}
+#space canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#scene {
+  background: linear-gradient(
+    #031123ac,
+    transparent 24%,
+    transparent 78%,
+    #031123df
+  );
+}
+.day #scene {
+  background: linear-gradient(
+    #fff9eae3,
+    transparent 24%,
+    transparent 78%,
+    #fff9eae3
+  );
+}
+#flare {
+  background: radial-gradient(circle, #e6fffc, #68e7ff84 34%, transparent 70%);
+  opacity: 0;
+}
+#focus {
+  background: linear-gradient(
+    #fff3d733,
+    transparent 40%,
+    transparent 65%,
+    #28453426
+  );
+  backdrop-filter: blur(5px);
+  mask-image: linear-gradient(black, transparent 34%, transparent 66%, black);
+}
+[hidden] {
+  display: none !important;
+}
+
+button,
+#traveler,
+#outcome {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--paper);
+  color: inherit;
+  font: inherit;
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+}
+button:hover,
+#traveler:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+#traveler option {
+  background: #ffffff;
+  color: #102d40;
+}
+
+/* The question over the globe, and the six cities under it. */
+#intro {
+  position: absolute;
+  top: 24px;
+  left: 16px;
+  right: 16px;
+  text-align: center;
+}
+h1 {
+  margin: 0;
+  font-size: clamp(26px, min(3.6vw, 6vh), 48px);
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+#intro p {
+  margin: 8px 0 0;
+  font-size: 17px;
+}
+#choices {
+  position: absolute;
+  bottom: 68px;
+  left: 50%;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  width: min(100% - 64px, 1136px);
+  transform: translateX(-50%);
+}
+#choices button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  font-size: 17px;
+  line-height: 1.25;
+  text-align: left;
+}
+#choices small {
+  color: var(--accent);
+  font-size: 13px;
+  white-space: normal;
+}
+#choices svg {
+  grid-row: 1 / 3;
+  width: 38px;
+}
+.pin {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  transform: translate(-50%, -50%);
+}
+.pin i {
+  display: block;
+  width: 14px;
+  height: 14px;
+  margin: auto;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 16px var(--accent);
+}
+.pin i::after {
+  position: absolute;
+  inset: 8px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  content: "";
+  animation: pulse 2.6s infinite;
+}
+@keyframes pulse {
+  from {
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+.pin span {
+  position: absolute;
+  top: 34px;
+  left: 50%;
+  padding: 3px 9px;
+  border-radius: 12px;
+  background: var(--paper);
+  font-size: 13px;
+  transform: translateX(-50%);
+}
+/* Neighbours on the globe: London over Paris, Tokyo over Seoul. */
+#london span,
+#tokyo span,
+#newyork span {
+  top: -12px;
+}
+.pin svg {
+  display: none;
+}
+#space[inert] .pin svg {
+  position: absolute;
+  bottom: 34px;
+  left: 50%;
+  display: block;
+  width: 82px;
+  filter: drop-shadow(0 6px 12px #102b4255);
+  transform: translateX(-50%);
+}
+#space[inert] .pin span {
+  top: 38px;
+}
+
+/* On the stage: a row of buttons, then the question or the two cities. */
+#scene header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 32px;
+  z-index: 1;
+}
+#intro ~ header {
+  pointer-events: none;
+}
+#scene:has(#intro:not([hidden])) header {
+  top: auto;
+  right: auto;
+  bottom: 0;
+  padding: 8px 32px;
+}
+#home {
+  margin-right: auto;
+}
+#chapter,
+#labels {
+  position: absolute;
+  top: 68px;
+  left: 32px;
+  right: 32px;
+}
+#chapter {
+  right: auto;
+  max-width: calc(100% - 64px);
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: var(--paper);
+}
+#stage {
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 650;
+}
+h2 {
+  margin: 0;
+  font-size: clamp(20px, 2.4vw, 32px);
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+}
+#labels {
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  justify-items: center;
+}
+#labels b {
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--paper);
+  box-shadow: 0 4px 24px #04172b29;
+  color: var(--accent);
+  font-size: clamp(15px, 1.8vw, 24px);
+}
+#labels b + b {
+  color: var(--gold);
+}
+#labels small,
+#labels em {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 600;
+}
+#labels i {
+  display: block;
+  height: 5px;
+  margin-top: 8px;
+  border-radius: 5px;
+  background: linear-gradient(
+    to right,
+    #ff5438 var(--level),
+    #899aa54d var(--level)
+  );
+}
+#seam {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 100%;
+  background: #d4ffff;
+  box-shadow: 0 0 24px 5px #5beeff8c;
+}
+#pair {
+  background: linear-gradient(
+    90deg,
+    transparent 49.84%,
+    #fff9de 50%,
+    transparent 50.16%
+  );
+}
+#pair article {
+  position: absolute;
+  top: 68px;
+  left: 25%;
+  max-width: 46%;
+  padding: 9px 16px;
+  border: 1px solid #ffffff52;
+  border-radius: 12px;
+  background: #0c2738eb;
+  color: white;
+  font-size: clamp(15px, 1.65vw, 22px);
+  font-weight: 750;
+  text-align: center;
+  transform: translateX(-50%);
+}
+#pair article + article {
+  left: 75%;
+}
+#pair small {
+  display: block;
+  margin-bottom: 2px;
+  color: #73f0cf;
+  font-size: 14px;
+}
+#pair article + article small {
+  color: #ffb566;
+}
+#scene footer {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 8px 32px;
+  font-size: 13px;
+  text-align: right;
+}
+#scene footer p {
+  display: inline-block;
+  margin: 0;
+  padding: 2px 10px;
+  border-radius: 8px;
+  background: var(--paper);
+}
+#scene footer a {
+  color: inherit;
+  pointer-events: auto;
+}
+
+/* The dock floats over a wide stage and stands under a narrow one. */
+#dock {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  width: min(100% - 64px, 780px);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+#facts {
+  display: grid;
+  justify-items: center;
+}
+#who,
+#same {
+  display: flex;
+  grid-area: 1 / 1;
+  flex-wrap: wrap;
+  align-items: center;
+  align-self: end;
+  justify-content: center;
+  gap: 8px;
+  max-width: 100%;
+  margin-bottom: 10px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: var(--paper);
+  text-align: center;
+}
+#who p,
+#same p {
+  margin: 0;
+  font-weight: 650;
+}
+#who {
+  display: grid;
+  grid-template-columns: auto auto auto;
+}
+#who:has(#traveler[hidden]) {
+  display: block;
+}
+#status {
+  grid-column: 1 / -1;
+  order: -1;
+  font-size: 16px;
+}
+#outcome {
+  display: inline-block;
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  line-height: 42px;
+  text-decoration: none;
+}
+#traffic[aria-pressed="false"] {
+  text-decoration: line-through;
+}
+#controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background: var(--paper);
+  pointer-events: auto;
+}
+#play {
+  min-width: 96px;
+}
+#seek {
+  flex: 1;
+  min-width: 60px;
+  height: 44px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+#back {
+  flex: none;
+  align-self: center;
+  margin: 8px;
+}
+@media (max-width: 1023px) {
+  #choices {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 759px), (max-height: 559px) {
+  #ride:has(#dock:not([hidden])) #scene {
+    background: none;
+  }
+  #dock {
+    position: static;
+    flex: none;
+    width: 100%;
+    padding: 10px 16px 14px;
+    border-top: 1px solid var(--line);
+    background: var(--page);
+    transform: none;
+  }
+  /* The rows keep their place before the ride fills them. */
+  #who[hidden],
+  #same[hidden],
+  #controls[hidden] {
+    display: flex !important;
+    visibility: hidden;
+  }
+  #who,
+  #same {
+    align-content: start;
+    align-self: stretch;
+    width: 100%;
+    margin: 0 0 8px;
+    padding: 0;
+    background: none;
+  }
+  #who {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  #who button,
+  #traveler {
+    width: 100%;
+    padding: 0 10px;
+  }
+  #who[hidden] {
+    display: grid !important;
+  }
+  #who:has(#traveler[hidden]) #outcome {
+    display: block;
+  }
+  /* Without a queue to switch, the trip takes the row. */
+  #traveler:has(+ [hidden]) {
+    grid-column: 1 / -1;
+  }
+  #status {
+    order: 0;
+    min-height: 1.4em;
+  }
+  #outcome {
+    grid-column: 1 / -1;
+  }
+  #controls,
+  #controls[hidden] {
+    display: grid !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+  #controls button {
+    grid-column: span 2;
+    min-width: 0;
+    padding: 0 4px;
+  }
+  #controls:has(#me[hidden]) button:not(#play) {
+    grid-column: span 3;
+  }
+  #seek {
+    grid-column: span 4;
+  }
+}
+@media (max-width: 759px) {
+  body:has(> #ride) > .site {
+    padding: 8px 16px 0;
+  }
+  #intro {
+    top: 20px;
+  }
+  #intro p {
+    font-size: 16px;
+  }
+  #choices {
+    bottom: 88px;
+    gap: 8px;
+    width: calc(100% - 32px);
+  }
+  #choices button {
+    display: block;
+    padding: 9px 8px;
+    font-size: 16px;
+    text-align: center;
+  }
+  #choices svg {
+    display: none;
+  }
+  #choices small {
+    display: block;
+    font-size: 12px;
+  }
+  /* The globe stands between the question and the cities. */
+  #ride:has(#intro:not([hidden])) #space {
+    top: 104px;
+    height: calc(100% - 104px - 228px);
+  }
+  #scene header {
+    justify-content: flex-start;
+    gap: 5px;
+    padding: 8px 16px;
+    overflow-x: auto;
+    pointer-events: auto;
+    scrollbar-width: none;
+  }
+  #scene:has(#intro:not([hidden])) header {
+    right: 0;
+    bottom: 28px;
+    justify-content: center;
+    padding: 8px 16px;
+  }
+  #scene header button {
+    flex: none;
+    padding: 0 10px;
+    font-size: 14px;
+  }
+  #chapter,
+  #labels {
+    top: 60px;
+  }
+  #chapter {
+    left: 16px;
+    max-width: calc(100% - 32px);
+  }
+  #labels b {
+    max-width: calc(100% - 12px);
+    padding: 8px 10px;
+  }
+  #labels small,
+  #labels em {
+    font-size: 13px;
+  }
+  #scene footer {
+    padding: 4px 16px;
+    font-size: 12px;
+    text-align: center;
+  }
+}
+/* Tall stages put the two days above each other. */
+@media (orientation: portrait) {
+  #pair {
+    background: linear-gradient(
+      transparent 49.84%,
+      #fff9de 50%,
+      transparent 50.16%
+    );
+  }
+  #pair article,
+  #pair article + article {
+    top: 60px;
+    left: 16px;
+    max-width: calc(100% - 32px);
+    font-size: 16px;
+    text-align: left;
+    transform: none;
+  }
+  #pair article + article {
+    top: calc(50% + 12px);
+  }
+}
+/* A phone on its side: the dock stands beside the stage. */
+@media (min-width: 560px) and (max-height: 559px) {
+  #ride {
+    flex-direction: row;
+  }
+  #dock {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 340px;
+    padding: 8px 16px;
+    overflow-y: auto;
+    font-size: 14px;
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+  #choices {
+    bottom: 36px;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  #choices svg,
+  #intro p {
+    display: none;
+  }
+  #back {
+    align-self: end;
+  }
+}
+@media (max-width: 359px) {
+  h1 {
+    font-size: 23px;
+  }
+  #scene header {
+    gap: 4px;
+  }
+  #scene header button {
+    padding: 0 8px;
+  }
+  #controls {
+    gap: 8px 6px;
+  }
+  #controls button,
+  #traveler {
+    font-size: 14px;
+  }
+  #traveler {
+    padding: 0 0 0 8px;
+  }
+  .pin span {
+    padding: 3px 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pin i::after {
+    animation: none;
+  }
+}

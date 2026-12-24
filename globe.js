@@ -1,12 +1,12 @@
 import * as T from "three";
 const rad = Math.PI / 180;
 export const places = {
-  newyork: [-73.986,40.757,"뉴욕","NEW YORK","미드타운"],
-  tokyo: [139.7015,35.6595,"도쿄","TOKYO","시부야"],
-  paris: [2.3295,48.860,"파리","PARIS","센강"],
-  dubai: [55.274,25.197,"두바이","DUBAI","다운타운"],
-  london: [-.1155,51.504,"런던","LONDON","템스강"],
-  seoul: [127.101,37.526,"서울","SEOUL","한강"]
+  newyork: [-73.986,40.757],
+  tokyo: [139.7015,35.6595],
+  paris: [2.3295,48.860],
+  dubai: [55.274,25.197],
+  london: [-.1155,51.504],
+  seoul: [127.101,37.526]
 };
 function vector(lon,lat) {
   return new T.Vector3(Math.sin(lon*rad)*Math.cos(lat*rad),Math.sin(lat*rad),Math.cos(lon*rad)*Math.cos(lat*rad));

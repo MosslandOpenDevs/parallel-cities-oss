@@ -4,7 +4,7 @@ import {mkdirSync} from "node:fs";
 mkdirSync("output",{recursive:true});
 const browser=await chromium.launch({args:["--enable-unsafe-swiftshader"]});
 try {
-  const p=await browser.newPage({viewport:{width:1440,height:980},reducedMotion:"reduce"});
+  const p=await browser.newPage({viewport:{width:1440,height:980},reducedMotion:"reduce",locale:"ko-KR"});
   const errors=[];
   p.on("pageerror",e=>errors.push(e.message));
   p.on("console",m=>{if(m.text().includes("WebGLProgram"))errors.push(m.text())});

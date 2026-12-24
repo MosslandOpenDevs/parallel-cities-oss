@@ -18,7 +18,7 @@
     "street": "node scripts/street-capture.js && node scripts/street-film.js",
     "effects": "node scripts/effects-data.js --write && node scripts/effects-capture.js",
     "start": "node scripts/serve.js",
-    "test:browser": "node tests/browser-test.js && node tests/effects-test.js && node scripts/daily-capture.js && node scripts/open-city-capture.js && node tests/descent-test.js",
+    "test:browser": "node tests/browser-test.js && node tests/pages-test.js && node tests/effects-test.js && node scripts/daily-capture.js && node scripts/open-city-capture.js && node tests/descent-test.js",
     "film:daily": "node scripts/seasons-film.js --daily"
   },
   "devDependencies": {

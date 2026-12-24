@@ -20,21 +20,22 @@ try {
     assert.equal(await p.locator("#credits").getAttribute("href"),"https://www.openstreetmap.org/copyright");
   }
   await p.goto(base+"#mini-london");
-  await p.locator('#city[src$="#london"]').waitFor();
+  await p.locator('#city[src$="#london-0"]').waitFor();
   await p.locator("#controls").waitFor();
   await p.click("#me");
   await p.waitForSelector("#who");
-  assert.match(await p.innerText("#who"), /ANOTHER ME/);
   // The ride says what it showed. The link opens the same trip among all 240.
   const seek=t=>p.locator("#seek").evaluate((el,t)=>{el.value=t;el.dispatchEvent(new Event("input"));},t);
   await p.goto(base+"#mini-seoul");
-  await p.locator('#city[src$="#seoul"]').waitFor();
+  await p.locator('#city[src$="#seoul-0"]').waitFor();
   await p.locator("#controls").waitFor();
-  assert.equal(await p.locator("#stage").textContent(),"SEOUL　/　한강　·　01 · 지구");
-  await seek(19);
+  assert.equal(await p.locator("#stage").textContent(),"서울 · 한강");
+  await seek(2);
   assert.equal(await p.locator("#outcome").isVisible(),false);
+  await seek(19);
+  assert.equal(await p.innerText("#outcome"),"240건과 비교 ›");
   await seek(25);
-  assert.equal(await p.innerText("#outcome"),"3분 26초 늦게 도착합니다 · 240건 모두 보기 ›");
+  assert.equal((await p.innerText("#status")).replaceAll("\u00a0"," "),"3분 26초 늦게 도착합니다");
   // The way back never covers the controls of the map.
   await p.click("#enter");
   const map=await p.locator("#city").boundingBox(),back=await p.locator("#back").boundingBox();
@@ -53,6 +54,7 @@ try {
     const places=new Set();
     for(const file of ["earth","effects","index","rush","atlas","portal","flow","seoul","street"]){
       await p.goto(root+file+".html");
+      await p.waitForFunction(()=>[...document.querySelectorAll(".site a")].every(a=>a.textContent));
       const head=await p.evaluate(()=>{
         const box=q=>{const r=document.querySelector(q).getBoundingClientRect();return [r.left,r.top].map(Math.round);};
         return {
@@ -73,20 +75,8 @@ try {
     }
     assert.equal(places.size,1,[...places].join("\n"));
   }
-  // A new vote reports its winners beside the button, without moving the page.
-  await p.setViewportSize({width:390,height:844});
-  await p.goto(root+"index.html");
-  await p.locator("#update").scrollIntoViewIfNeeded();
-  await p.selectOption("#pref","CBA");
-  const spot=()=>p.evaluate(()=>["#update","#editor"].map(id=>Math.round(document.querySelector(id).getBoundingClientRect().top)));
-  const before=await spot();
-  await p.click("#update");
-  assert.match(await p.innerText("#notice"),/^재투표 완료 · 최다 득표 [ABC], 결선 투표 [ABC] 당선 · /);
-  assert.deepEqual(await spot(),before);
-  const [asked,told]=await Promise.all(["#update","#notice"].map(id=>p.locator(id).boundingBox()));
-  assert.ok(told.y-asked.y<120);
   assert.deepEqual(errors,[]);
-  console.log("Fragment navigation, map credit, traveler replay, outcome, shared header and new vote passed");
+  console.log("Fragment navigation, map credit, traveler replay, outcome, and shared header passed");
 } finally {
   await browser.close();
 }

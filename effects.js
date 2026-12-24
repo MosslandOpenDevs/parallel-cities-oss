@@ -1,5 +1,6 @@
 import { cities, experiment } from "./atlas-model.js";
 import {
+  address,
   base,
   bin,
   caps,
@@ -7,12 +8,20 @@ import {
   concentration,
   heightCuts,
   pace,
+  parse,
   speedIndex,
   timeCuts,
   timed,
   tries,
 } from "./effects-model.js";
-import { duration, languageMenu, number, siteLinks, tr } from "./site.js";
+import {
+  duration,
+  languageMenu,
+  local,
+  number,
+  siteLinks,
+  tr,
+} from "./site.js";
 import { cityNames, policies } from "./words.js";
 
 const $ = (id) => document.getElementById(id);
@@ -69,26 +78,14 @@ const changed = () =>
   uses(view.city).filter((name) => state[name] !== base[name]);
 
 function read() {
-  const [place = "", ...options] = location.hash.slice(1).split("&");
-  const [scenario, trip] = place.split("/");
-  const next = { ...base, scenario, trip, group: null };
+  const { scenario, trip, assumptions } = parse(location.hash);
+  const next = { ...assumptions, scenario, trip, group: null };
   if (!choices.has(scenario))
     Object.assign(next, { scenario: "seoul-0", trip: null });
-  for (const option of options) {
-    const [name, value] = option.split("=");
-    if (Object.hasOwn(tries, name) && tries[name].includes(Number(value)))
-      next[name] = Number(value);
-  }
   return next;
 }
-const address = (scenario, trip) =>
-  "#" +
-  scenario +
-  (trip ? "/" + trip : "") +
-  uses(choices.get(scenario).city)
-    .filter((name) => state[name] !== base[name])
-    .map((name) => `&${name}=${state[name]}`)
-    .join("");
+const here = (scenario, trip) =>
+  address(scenario, trip, state, uses(choices.get(scenario).city));
 
 /** Rows of the open policy, the largest effect first. */
 function rows(options) {
@@ -379,7 +376,10 @@ function detail() {
   $("needle").setAttribute("d", `M${x} 0V100`);
   $("position").value = index;
   $("position").setAttribute("aria-valuetext", `${rank}, ${late}`);
-  $("caseLink").href = address(state.scenario, row.id);
+  const link = here(state.scenario, row.id);
+  $("caseLink").href = link;
+  $("ride").hidden = Boolean(sky);
+  $("ride").href = local("earth.html" + link);
   draw();
 }
 /** The curve of all rows, from the largest effect to the smallest. */
@@ -914,7 +914,7 @@ function update() {
   profile();
   render();
   if (view.city.sky) order();
-  history.replaceState(null, "", address(state.scenario, state.trip));
+  history.replaceState(null, "", here(state.scenario, state.trip));
 }
 /** Show one row and the class it belongs to. */
 function pick(row) {
@@ -924,7 +924,7 @@ function pick(row) {
   Object.assign(state, { trip: row.id, group });
   render();
   if (moved) robust();
-  history.replaceState(null, "", address(state.scenario, state.trip));
+  history.replaceState(null, "", here(state.scenario, state.trip));
 }
 
 /** Words that stay the same while a policy is open. */
@@ -948,11 +948,12 @@ function words() {
     ),
     reset: tr("기본으로", "Reset", "標準に戻す"),
     cutoff: tr("10% 경계 보기", "Show the 10% mark", "10%の境目を見る"),
-    caseLink: tr(
-      "이 화면의 링크 복사",
-      "Copy link to this view",
-      "この画面のリンクをコピー",
+    ride: tr(
+      "이 통행을 도시에서 보기 ›",
+      "Follow this trip in the city ›",
+      "この移動を街で見る ›",
     ),
+    caseLink: tr("링크 복사", "Copy link", "リンクをコピー"),
     sources: tr("자료와 방법", "Data and method", "データと方法"),
   };
   for (const [id, text] of Object.entries(texts)) $(id).textContent = text;

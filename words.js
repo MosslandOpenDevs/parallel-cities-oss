@@ -1,4 +1,9 @@
 // Names of the cities and their policies, in Korean, English and Japanese.
+export const skyQuestion = [
+  "다운타운 건물 높이를 24 m로 제한하면?",
+  "What if Downtown buildings stopped at 24 m?",
+  "ダウンタウンの建物を高さ24 mまでにすると？",
+];
 export const cityNames = {
   seoul: ["서울", "Seoul", "ソウル"],
   london: ["런던", "London", "ロンドン"],
@@ -7,9 +12,23 @@ export const cityNames = {
   newyork: ["뉴욕", "New York", "ニューヨーク"],
   dubai: ["두바이", "Dubai", "ドバイ"],
 };
+// The part of the city on the map.
+export const areas = {
+  seoul: ["한강", "Han River", "漢江"],
+  london: ["템스강", "Thames", "テムズ川"],
+  paris: ["센강", "Seine", "セーヌ川"],
+  tokyo: ["시부야", "Shibuya", "渋谷"],
+  newyork: ["미드타운", "Midtown", "ミッドタウン"],
+  dubai: ["다운타운", "Downtown", "ダウンタウン"],
+};
 const closed = (place, name, object = name[0] + "를") => ({
   place,
   name,
+  question: [
+    object + " 닫으면?",
+    `What if ${name[1]} closes?`,
+    name[2] + "を閉じると？",
+  ],
   title: [name[0] + " 차단", "close " + name[1], name[2] + "を閉鎖"],
   doing: [object + " 닫으면", "Closing " + name[1], name[2] + "を閉じると"],
 });
@@ -39,6 +58,11 @@ export const policies = {
     {
       place: "crossing",
       name: ["시부야 교차로", "Shibuya Crossing", "渋谷の交差点"],
+      question: [
+        "시부야 교차로에 차가 못 들어가면?",
+        "What if cars could not enter Shibuya Crossing?",
+        "渋谷の交差点に車が入れないと？",
+      ],
       title: [
         "차 없는 시부야 교차로",
         "car-free Shibuya Crossing",
@@ -55,6 +79,11 @@ export const policies = {
     {
       place: "walk",
       name: ["미드타운", "Midtown", "ミッドタウン"],
+      question: [
+        "미드타운에서 차 대신 걸으면?",
+        "What if you walked through Midtown instead of driving?",
+        "ミッドタウンで車の代わりに歩くと？",
+      ],
       title: [
         "자동차 없는 미드타운",
         "car-free Midtown",

@@ -1,14 +1,14 @@
 // Art direction only. Time is the film clock, independent of wall time and trip data.
 export const seasons={
-  seoul:  ["초가을 · 한강 노을","18:32",0xff8045,0xb594eb,3.5,1.28,"#ff7836","#742954"],
-  london: ["늦가을 · 소나기","16:10",0xa2c3ea,0xa1c5ff,1.12,1.36,"#88bcea","#10294e"],
-  tokyo:  ["봄 · 꽃비","09:15",0xffe7ed,0xffd3e5,2.7,2.15,"#ffbedb","#b73a88"],
-  paris:  ["초겨울 · 아침 안개","08:05",0xffd6a1,0xc5dfeb,2.1,1.85,"#fff4d0","#7c9da6"],
-  newyork:["한겨울 · 눈","20:40",0x7d9ffc,0x8891f3,1.52,1.17,"#6d83fb","#0b1042"],
-  dubai:  ["한여름 · 모래바람","14:25",0xffca7c,0xffecbf,3.4,1.8,"#ffdc85","#a2441c"]
+  seoul:  [["초가을 노을","autumn sunset","初秋の夕焼け"],0xff8045,0xb594eb,3.5,1.28,"#ff7836","#742954"],
+  london: [["늦가을 소나기","autumn showers","晩秋のにわか雨"],0xa2c3ea,0xa1c5ff,1.12,1.36,"#88bcea","#10294e"],
+  tokyo:  [["봄 꽃비","spring petals","春の花吹雪"],0xffe7ed,0xffd3e5,2.7,2.15,"#ffbedb","#b73a88"],
+  paris:  [["초겨울 안개","winter mist","初冬の霧"],0xffd6a1,0xc5dfeb,2.1,1.85,"#fff4d0","#7c9da6"],
+  newyork:[["한겨울 눈","winter snow","真冬の雪"],0x7d9ffc,0x8891f3,1.52,1.17,"#6d83fb","#0b1042"],
+  dubai:  [["한여름 모래바람","summer sandstorm","真夏の砂ぼこり"],0xffca7c,0xffecbf,3.4,1.8,"#ffdc85","#a2441c"]
 };
 export function illuminate(key,mat,sun,fill,t,enabled){
-  const [, ,direct,ambient,power,bounce]=seasons[key];
+  const [,direct,ambient,power,bounce]=seasons[key];
   mat.uniforms.season.value=enabled?Object.keys(seasons).indexOf(key)+1:0;
   mat.uniforms.filmTime.value=t;
   sun.color.setHex(enabled?direct:0xfff1cd);
@@ -25,7 +25,7 @@ export function atmosphere(canvas,key,t,split,stack=false){
   const w=innerWidth,h=stack?innerHeight/2:innerHeight;
   if(canvas.width!==w||canvas.height!==innerHeight){canvas.width=w;canvas.height=innerHeight;}
   ctx.clearRect(0,0,w,innerHeight);
-  const [, , , , , ,glow,shade]=seasons[key];
+  const [, , , , ,glow,shade]=seasons[key];
   const rain=key==="london",snow=key==="newyork",blossom=key==="tokyo";
   const sunset=key==="seoul",dust=key==="dubai",fog=key==="paris";
   const width=stack?w:w*(1-split*.5);

@@ -4,6 +4,8 @@ import * as T from "three";
 import {companion} from "./companion.js";
 import { cities } from "./atlas-model.js";
 import { createView } from "./han-view.js";
+import {languageMenu,local,number,setLanguage,siteLinks,tr} from "./site.js";
+import {areas,cityNames,skyQuestion} from "./words.js";
 const $=id=>document.getElementById(id);
 const data=await (await fetch("dubai.json")).json();
 data.variantCount=data.buildings.length;
@@ -15,8 +17,8 @@ function cap(){
   limit=Number($("gate").value);
   view.alternative(data.buildings.map(([h,b,c,p])=>[Math.min(h,limit),b,c,p]));
   $("right").textContent=limit+" m";
-  $("affected").textContent=data.buildings.length.toLocaleString();
-  $("mean").textContent=data.buildings.filter(b=>b[0]>limit).length;
+  $("affected").textContent=number(data.buildings.length);
+  $("mean").textContent=number(data.buildings.filter(b=>b[0]>limit).length);
   $("extra").textContent=(peak-limit).toFixed(1)+" m";
 }
 function reset(){
@@ -27,23 +29,43 @@ function reset(){
 function theme(){
   view.theme(!light);
   document.body.classList.toggle("light",light);
-  $("theme").textContent=light?"☾ 야경":"☀ 주간";
+  $("theme").textContent=light?tr("☾ 야경","☾ Night","☾ 夜"):tr("☀ 주간","☀ Day","☀ 昼");
 }
-$("title").textContent="두바이 다운타운의 높이를 제한하면?";
-$("label").textContent="DUBAI　/　건물 높이 실험";
-$("gate").replaceChildren(...[12,24,48,100].map(h=>new Option(h+" m 제한",h,false,h===24)));
-$("gate").setAttribute("aria-label","높이 제한");
-$("gate").onchange=cap;
+function words(){
+  document.title=tr("도시 지도 비교","Compare city maps","都市の地図を比べる")+" · Parallel Cities";
+  siteLinks($("pages"));
+  for(const [id,name] of Object.entries(cityNames))$(id).textContent=tr(...name);
+  $("gate").replaceChildren(...[12,24,48,100].map(h=>
+    new Option(tr(h+" m 제한",h+" m limit","高さ"+h+" mまで"),h,false,h===limit)));
+  $("gate").setAttribute("aria-label",tr("높이 제한","Height limit","高さ制限"));
+  const texts={
+    title:tr(...skyQuestion).replace("24",limit),
+    label:tr(...cityNames.dubai)+" · "+tr(...areas.dubai)+" · "+tr("가상 실험","Simulation","仮想実験"),
+    reset:tr("시점 복원","Reset view","視点を戻す"),
+    pin:tr("같은 건물 윤곽, 높이만 다름","Same outlines, other heights","同じ輪郭、高さだけ変更"),
+    sideA:tr("● 지도 최고 높이","● Tallest on the map","● 地図上の最高"),
+    sideB:tr("● 가상 상한","● Simulated limit","● 仮想の上限"),
+    factA:tr("전체 형상","All shapes","すべての形"),
+    factB:tr("높이가 바뀌는 형상","Shapes lowered","低くなる形"),
+    factC:tr("최고 높이 차이","Cut from the tallest","最高の高さの差"),
+    how:tr("높이 상한을 바꾸고 두 도시를 끌어 같은 각도에서 비교하세요. 건물의 위치와 바닥 윤곽은 그대로입니다.",
+      "Change the limit and drag the two cities to compare them from one angle. Places and outlines stay the same.",
+      "高さの上限を変え、二つの街をドラッグして同じ角度から比べてください。建物の位置と輪郭は変わりません。"),
+    limits:tr("지도에는 추정한 높이와 빠진 부분이 있습니다. 실제 건물 높이나 도시계획의 효과로 볼 수 없습니다.",
+      "Some heights are estimates and some parts are missing. This shows neither real heights nor the effect of a plan.",
+      "地図には推定した高さや欠けた部分があります。実際の高さや都市計画の効果を示すものではありません。")
+  };
+  for(const [id,text] of Object.entries(texts))$(id).textContent=text;
+  theme();
+}
+$("gate").onchange=()=>{cap();words();};
 $("reset").onclick=reset;
 $("theme").onclick=()=>{light=!light;theme();};
-$("pin").textContent="같은 건물 윤곽 · 높이만 변경";
 document.querySelector("footer").remove();
-document.querySelector(".card").firstChild.data="● 지도 최고 높이";
-$("after").firstChild.data="● 가상 상한";
 $("left").textContent=peak+" m";
-document.querySelectorAll("article").forEach((a,i)=>a.firstChild.data=["전체 형상","높이 변경 형상","최고 높이 차이"][i]);
-document.querySelectorAll("p")[0].textContent="높이 상한을 바꾸고 드래그로 두 도시를 같은 각도에서 관찰하세요. 건물의 위치와 바닥 윤곽은 유지합니다.";
-document.querySelectorAll("p")[1].textContent="지도에는 추정 높이와 누락된 건물 부분이 있습니다. 최고 높이는 추출한 형상의 값입니다. 실제 건축물 높이나 도시계획 효과로 해석할 수 없습니다.";
+words();
+languageMenu($("language"),words);
+window.speak=code=>{setLanguage(code);words();};
 for(const key of Object.keys(cities)){
   $(key).classList.toggle("active",key==="dubai");
   $(key).onclick=()=>location.hash=key;
@@ -52,9 +74,10 @@ window.onhashchange=()=>location.reload();
 view.compare(true);
 cap();theme();reset();
 const smooth=t=>{t=Math.max(0,Math.min(t,1));return t*t*(3-2*t);};
-const cinema=location.search==="?earth"&&parent!==window;
+const framed=parent!==window,cinema=framed&&new URLSearchParams(location.search).has("earth");
+if(framed)document.body.classList.add("embedded");
 if(cinema){
-  document.body.classList.add("shoot","embedded");
+  document.body.classList.add("shoot");
   control.enabled=false;
   window.travelers=[];
   const {scene,group}=view.trafficContext();
@@ -100,12 +123,12 @@ if(cinema){
       cut.set(0,p.z,256*smooth((s-14)/2)*(1-gaze));
     });
     view.draw(0,true);
-    return {question:cities.dubai.question,labels:["지도 최고 "+peak+" m","상한 "+limit+" m"]};
+    return {peak,limit,late:0};
   };
   window.explore=()=>{
     life(camera,25);
     mat.uniforms.season.value=0;
-    history.replaceState(null,"",location.pathname+location.hash);
+    history.replaceState(null,"",local(location.pathname)+location.hash);
     document.body.classList.remove("shoot");
     view.follow(null);
     for(const ride of rides)group.remove(ride.root);

@@ -8,12 +8,12 @@ const browser=await chromium.launch({args:["--enable-unsafe-swiftshader"]});
 try {
   for(const city of ["seoul","london"]){
     if(process.argv[2] && process.argv[2]!=="--street" && process.argv[2]!==city)continue;
-    const p=await browser.newPage({viewport:{width:1080,height:720},reducedMotion:"reduce"});
+    const p=await browser.newPage({viewport:{width:1080,height:720},reducedMotion:"reduce",locale:"ko-KR"});
     p.on("pageerror",e=>console.error(e.message));
     await p.goto("http://127.0.0.1:8743/earth.html");
     await p.waitForSelector("#space canvas");
     await p.addStyleTag({content:`
-      #controls, header button, #traveler, #traffic, .site :not(.home) {display:none!important}
+      #controls, header button, #traveler, #traffic, #outcome, .site :not(.home) {display:none!important}
       footer {font-size:14px}
       #chapter {top:12%}
       #labels {top:10%}

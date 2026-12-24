@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 mkdirSync("output",{recursive:true});
 const b=await chromium.launch({args:["--enable-unsafe-swiftshader"]});
 try {
- const p=await b.newPage({viewport:{width:1280,height:820},reducedMotion:"reduce"});
+ const p=await b.newPage({viewport:{width:1280,height:820},reducedMotion:"reduce",locale:"ko-KR"});
  const errors=[];
  p.on("pageerror",e=>{errors.push(e.message);console.error(e.message)});
  await p.goto("http://127.0.0.1:8743/earth.html");

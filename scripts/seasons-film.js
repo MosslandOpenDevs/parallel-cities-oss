@@ -13,14 +13,14 @@ try{
     ["seoul","서울",6.4],["london","런던",20.8],["tokyo","도쿄",18.1],
     ["paris","파리",6.4],["newyork","뉴욕",18.1],["dubai","두바이",22.4]
   ]){
-    const p=await browser.newPage({viewport:{width:540,height:960},reducedMotion:"reduce"});
+    const p=await browser.newPage({viewport:{width:540,height:960},reducedMotion:"reduce",locale:"ko-KR"});
     await p.goto("http://127.0.0.1:8743/earth.html#mini-"+key);
     await p.waitForSelector("#controls");
     if(daily)await p.click("#life");
     await p.addStyleTag({content:`
-      #mirror,#life,#controls,#who,#labels,#chapter,header button,#focus{display:none!important}
+      #dock,#life,#labels,#chapter,header button,#focus{display:none!important}
       header{justify-content:center}.site .home{font-size:30px!important}.site :not(.home){display:none!important}
-      #pair article{top:15%;font-size:19px}#pair article+article{top:53%}#pair aside{font-size:14px}#pair small{font-size:14px}
+      #pair article{top:15%;font-size:19px}#pair article+article{top:53%}#pair small{font-size:14px}
       #season{font-size:16px;padding:9px 16px;top:10%}
       footer{font-size:13px;display:block;text-align:center;font-weight:700}
       footer a, footer span{display:block}

@@ -4,7 +4,7 @@ import { mkdirSync } from "node:fs";
 mkdirSync("output",{recursive:true});
 const browser=await chromium.launch({args:["--enable-unsafe-swiftshader"]});
 try {
- const page=await browser.newPage({viewport:{width:1280,height:820},reducedMotion:"reduce"});
+ const page=await browser.newPage({viewport:{width:1280,height:820},reducedMotion:"reduce",locale:"ko-KR"});
  const errors=[];
  page.on("pageerror",e=>{errors.push(e.message);console.error(e.message)});
  page.on("console",m=>{if(m.type()==="error")console.log(m.text().slice(0,500))});
@@ -19,7 +19,6 @@ try {
    assert.equal(await page.innerText("#play"),"▶ 재생");
    await page.click("#mini");
    await page.click("#me");
-   assert.match(await page.innerText("#who"),/ANOTHER ME/);
    for(const s of [3,5,8,10,15,16,19,22,25]){
      await page.locator("#seek").evaluate((el,t)=>{el.value=t;el.dispatchEvent(new Event("input"))},s);
      if(s===19){
@@ -27,17 +26,18 @@ try {
        assert.match(cards[0],/30 km.h · 정지 0대/);
        assert.ok(cards[1].includes(key==="seoul"?"168건":"100건"));
        assert.doesNotMatch(cards[1],/정지 0대/);
+       assert.match(await page.innerText("#status"),/초간 [0-9]+ m와 [0-9]+ m 이동/);
      }
      await snap(key+s);
    }
    assert.match(await page.innerText("#labels"),/도착/);
-   assert.match(await page.innerText("#who"),/10초간 64m/);
+   assert.match(await page.innerText("#status"),/늦게 도착합니다/);
    await page.click("#mini");
    await snap(key+"-ride");
    await page.click("#traffic");
    await page.selectOption("#traveler","239");
    await page.locator("#seek").evaluate(el=>{el.value=25;el.dispatchEvent(new Event("input"))});
-   assert.match(await page.innerText("#who"),/1초 미만/);
+   assert.match(await page.innerText("#who"),/도착 시간이 같습니다/);
    await page.click("#traffic");
    await page.click("#enter");
    await page.frameLocator("#city").locator("#arrive").click({timeout:5000});

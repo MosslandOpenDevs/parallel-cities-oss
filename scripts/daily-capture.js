@@ -5,7 +5,7 @@ mkdirSync("output",{recursive:true});
 const browser=await chromium.launch({args:["--enable-unsafe-swiftshader"]});
 try{
   for(const key of ["seoul","london","tokyo","paris","newyork","dubai"]){
-    const p=await browser.newPage({viewport:{width:960,height:640},reducedMotion:"reduce"});
+    const p=await browser.newPage({viewport:{width:960,height:640},reducedMotion:"reduce",locale:"ko-KR"});
     const errors=[];
     p.on("pageerror",e=>{errors.push(e.message);console.error(e.message);});
     await p.goto("http://127.0.0.1:8743/earth.html#daily-"+key);

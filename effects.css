@@ -302,9 +302,12 @@ canvas {
   flex: none;
   font-size: 14px;
 }
-#caseLink {
-  display: inline-block;
+#links {
   line-height: 44px;
+}
+#ride {
+  font-size: 16px;
+  font-weight: 600;
 }
 #verdict,
 #winner {

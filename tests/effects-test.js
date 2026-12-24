@@ -153,6 +153,27 @@ try {
       await p.context().close();
     }
 
+  // On a phone the two maps follow the bar and its controls, before the tables.
+  // A wide window keeps the maps beside the bar.
+  const tops = (p) =>
+    p.evaluate(() =>
+      ["result", "detail", "robust", "order"].map(
+        (id) => document.getElementById(id).getBoundingClientRect().top,
+      ),
+    );
+  const small = await open("effects.html#seoul-0");
+  await ready(small, "seoul-0");
+  const [result, detail, robust, order] = await tops(small);
+  assert.ok(result < detail && detail < robust && robust < order);
+  await small.context().close();
+  const large = await open("effects.html#seoul-0", {
+    viewport: { width: 1440, height: 920 },
+  });
+  await ready(large, "seoul-0");
+  const [left, right, below] = await tops(large);
+  assert.ok(Math.abs(left - right) < 40 && below > left);
+  await large.context().close();
+
   // Every assumption moves the numbers the way the model does, and nothing on
   // the page changes its place meanwhile.
   let p = await open("effects.html");

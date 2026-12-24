@@ -6,20 +6,14 @@ mkdirSync("docs",{recursive:true});
 mkdirSync("output",{recursive:true});
 const browser=await chromium.launch({args:["--enable-unsafe-swiftshader"]});
 try {
-  const p=await browser.newPage({viewport:{width:1240,height:760},reducedMotion:"reduce"});
+  const p=await browser.newPage({viewport:{width:1240,height:760},reducedMotion:"reduce",locale:"en-US"});
   await p.goto("http://127.0.0.1:8743/earth.html#daily-tokyo");
   await p.waitForSelector("#pair");
   await p.addStyleTag({content:`
-    .site,header,#controls,#season,#life,#pair aside,#focus{display:none!important}
+    .site,header,#dock,#focus{display:none!important}
     #pair article{top:5%;font-size:22px}
-    footer{bottom:2%;font-size:14px;background:#fff9eadd;padding:6px 14px;border-radius:14px}
+    #scene footer{font-size:14px;text-align:center}
   `});
-  await p.evaluate(()=>{
-    const cards=document.querySelectorAll("#pair article");
-    cards[0].innerHTML="<small>SHIBUYA　/　A</small>Cross on green";
-    cards[1].innerHTML="<small>SHIBUYA　/　B</small>Stay for a concert";
-    document.querySelector("footer span").textContent="Parallel Cities　·　Illustrative scenario";
-  });
   await p.screenshot({path:"docs/shibuya.jpg",quality:89});
   await p.setViewportSize({width:760,height:464});
   await p.waitForFunction(()=>document.querySelector("#air").width===760);

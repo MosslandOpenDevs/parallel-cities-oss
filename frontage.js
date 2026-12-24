@@ -1,7 +1,10 @@
 import * as T from "three";
+import {tr} from "./site.js";
 
+// Two characters stand above each other. Longer words lie across the shop.
+const word=words=>words.split(" ")[0].length;
 const styles={
-  seoul:[0xdce5e2,0x83a9bf,0xee632f,"약국 분식 서점 꽃집"],
+  seoul:[0xdce5e2,0x83a9bf,0xee632f,tr("약국 분식 서점 꽃집","CAFE NOODLES BOOKS FLOWERS","薬局 軽食 書店 花屋")],
   london:[0x983e32,0xb65e39,0xbc152a,"PUB TEA BOOKS BAKERY"],
   newyork:[0x944333,0x695452,0xffb300,"DELI PIZZA JAZZ BAGEL"],
   tokyo:[0x8792ad,0xd9cabc,0xff245f,"寿司 本屋 喫茶 旅館"],
@@ -14,7 +17,7 @@ export function frontage(key){
   const [a,b,accent,words]=styles[key];
   const stone=0xfff0ce, iron=0x243347, glass=0x214862;
   const london=key==="london", paris=key==="paris", ny=key==="newyork";
-  const tokyo=key==="tokyo", vertical=tokyo||key==="seoul", gulf=key==="dubai";
+  const tokyo=key==="tokyo", vertical=tokyo||(key==="seoul"&&word(words)<3), gulf=key==="dubai";
   const variants=words.split(" ").map((word,i)=>{
     const pieces=[],root=new T.Group();
     function box(color,x,y,z,w,h,d,angle=0){

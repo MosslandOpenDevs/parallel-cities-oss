@@ -1,28 +1,26 @@
 import { shortest, dist } from "./han-model.js";
 export const cities = {
   newyork:{
-    name:"뉴욕",label:"NEW YORK",river:"미드타운",span:1840,walk:true,
+    name:"뉴욕",label:"NEW YORK",span:1840,walk:true,
     center:[0,0],origins:[-850,-620,-390,640],ends:[350,-630,810,600],
-    gates:[["자동차 없는 미드타운",[]]], question:"미드타운에서 차 대신 걷는다면?"
+    gates:[["자동차 없는 미드타운",[]]]
   },
   tokyo:{
-    name:"도쿄",label:"TOKYO",river:"시부야",span:1580,
+    name:"도쿄",label:"TOKYO",span:1580,
     center:[-70,0],origins:[-680,-550,-260,560],ends:[180,-570,640,560],
-    gates:[["시부야 교차로",[578,876,877,878,1264,1312].map(n=>[1705,n])]],
-    question:"시부야 교차로가 보행자 전용이라면?"
+    gates:[["시부야 교차로",[578,876,877,878,1264,1312].map(n=>[1705,n])]]
   },
   paris:{
-    name:"파리",label:"PARIS",river:"센강",span:1770,
+    name:"파리",label:"PARIS",span:1770,
     center:[0,-30],origins:[-590,-596,730,-315],ends:[-720,340,510,590],
-    gates:[["퐁루아얄",[[654,656]]],["콩코르드교",[[254,1343]]]],
-    question:"센강의 두 다리 중 하나가 닫힌다면?"
+    gates:[["퐁루아얄",[[654,656]]],["콩코르드교",[[254,1343]]]]
   },
   dubai:{
-    name:"두바이",label:"DUBAI",river:"다운타운",span:2370,sky:true,
-    center:[0,0],question:"다운타운 건물 높이를 24m로 제한하면?"
+    name:"두바이",label:"DUBAI",span:2370,sky:true,
+    center:[0,0]
   },
   london: {
-    name:"런던", river:"템스강", label:"LONDON", span:1700,
+    name:"런던", label:"LONDON", span:1700,
     center:[0,0], origins:[-665,-735,-235,700], ends:[85,-120,720,720],
     gates:[
       ["웨스트민스터교",[[1656,3687]]],
@@ -30,7 +28,7 @@ export const cities = {
     ]
   },
   seoul: {
-    name:"서울", river:"한강", label:"SEOUL", span:4400,
+    name:"서울", label:"SEOUL", span:4400,
     center:[-700,0], origins:[-2350,-1920,-730,-910], ends:[-1800,910,1050,1900],
     gates:[
       ["잠실대교",[[7304,9350],[8383,9352]]],

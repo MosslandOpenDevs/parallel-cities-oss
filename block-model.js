@@ -8,11 +8,11 @@ export function volume(trips, selected, i) {
     id===a && t.paths[i].ids[k+1]===b)).length;
 }
 
-const cruise=30/3.6, pitch=6.8, dt=.05;
+const pitch=6.8, dt=.05;
 export const greenAt=5, stopLine=60;
 
 // A synthetic local queue, independent of the free-flow route clock.
-export function block(count) {
+export function block(count,cruise=30/3.6) {
   const queued=Math.floor((count-1)*12/180);
   const ahead=Math.min(8,queued);
   const cars=Array.from({length:queued},(_,j)=>({

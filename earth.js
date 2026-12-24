@@ -3,150 +3,186 @@ window.addEventListener("hashchange",()=>location.reload());
 
 import {seasons,atmosphere} from "./seasons.js";
 import {stamps} from "./emblems.js";
+import {globe,places} from "./globe.js";
+import {address,base,parse} from "./effects-model.js";
+import {duration,lang,languageMenu,local,tr} from "./site.js";
+import {areas,cityNames,policies,skyQuestion} from "./words.js";
+import {stories,words} from "./ride-words.js";
 stamps();
-import {globe, places} from "./globe.js";
 const $=id=>document.getElementById(id);
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-let render;
+let render,failed=false;
+function apologize(){
+  if(!failed)return;
+  const link=document.createElement("a");
+  link.href=local("effects.html");
+  link.textContent=tr("정책 효과는 지도 두 장으로 볼 수 있습니다 ›","The policy effects need no 3D ›","政策効果は3Dなしで見られます ›");
+  $("introText").replaceChildren(tr("이 브라우저에서는 3D 지도를 열 수 없습니다. ","This browser cannot open the 3D map. ","このブラウザーでは3D地図を開けません。"),link);
+  $("choices").hidden=$("space").hidden=true;
+}
+let lon=63,lat=48,day=false,mini=false,traffic=true,city=null,ready=false,playing=false,exploring=false;
+let gate=0,assumptions=base,travelers=[];
+let identical=false,weather=true,moment=null,resume=0,wasPlaying=false;
+let s=0,last=0,drag=null,from,revision=0;
+const frame=$("city");
+languageMenu($("language"),()=>{
+  words();
+  frame.contentWindow?.speak?.(lang);
+  apologize();
+  if(render)draw();
+});
 try {render=await globe($("space"));}
 catch {
-  $("introText").innerHTML='<a href="atlas.html">지구 화면을 열 수 없습니다. 도시 비교로 이동 ↗</a>';
+  failed=true;
+  apologize();
   throw Error("Globe unavailable");
 }
 const ease=t=>{t=Math.min(1,Math.max(0,t));return t*t*(3-2*t);};
-let lon=63,lat=48,day=false,mini=false,traffic=true,city=null,ready=false,playing=false,exploring=false;
-let identical=false,weather=true,moment=null,resume=0,wasPlaying=false;
-const stories={
-  seoul:["잠실대교 개방","유람선에서 쉬기","잠실대교 폐쇄 · 통근선 운항","배로 출근하기"],
-  london:["웨스트민스터교 개방","강변을 따라 걷기","교량 폐쇄 · 입구 통제","우회 안내 기다리기"],
-  tokyo:["차량과 신호 공유","신호에 맞춰 건너기","보행 전용 · 거리 공연","광장에 머물기"],
-  paris:["퐁루아얄 개방","광장 산책하기","교량 폐쇄 · 자전거 우회로","자전거로 돌아가기"],
-  newyork:["차량 진입 허용","옥상 주차장으로","차 없는 거리 · 옥상 재활용","빙판에서 스케이트 타기"],
-  dubai:["고층 건축 허용","전망대에서 관람","높이 상한 24 m · 수변 데크","물가에서 관람"]
-};
-const late=seconds=>{
-  const total=Math.round(seconds),m=Math.floor(total/60);
-  return (m?m+"분 ":"")+total%60+"초";
-};
-let s=0,last=0,drag=null,from,revision=0;
-const frame=$("city");
+/** "서울로", but "런던으로": the particle follows the last sound of the name. */
+function toward(name){
+  const end=(name.charCodeAt(name.length-1)-0xac00)%28;
+  return tr(name+(end&&end!==8?"으로":"로"),"To "+name,name+"へ");
+}
+const trip=()=>travelers[+$("traveler").value]?.id??null;
+const here=()=>address(city+"-"+gate,trip(),assumptions);
+function playLabel(ended){
+  $("play").textContent=playing?tr("Ⅱ 정지","Ⅱ Pause","Ⅱ 停止"):
+    ended?tr("↻ 다시","↻ Again","↻ もう一度"):tr("▶ 재생","▶ Play","▶ 再生");
+}
+/** What the two people do at this moment, or how the ride ended. */
+function status(info,walking){
+  const late=duration(info.late);
+  if(s>=25){
+    if(info.late<1)return tr("도착 시간이 같습니다","Both arrive at the same time","到着は同じ時刻です");
+    return walking?tr("걸으면 "+late+" 더 걸립니다","Walking takes "+late+" longer","歩くと"+late+"長くかかります"):
+      tr(late+" 늦게 도착합니다","Arrives "+late+" later",late+"遅れて着きます");
+  }
+  if(walking)return tr("같은 길을 차와 도보로","The same way by car and on foot","同じ道を車と徒歩で");
+  if(s>=15&&traffic){
+    const [a,b]=info.states.map(q=>Math.round(q.traveled)+" m"),t=Math.floor(s-15);
+    return (s<20?tr("빨간불","Red light","赤信号"):tr("파란불","Green light","青信号"))+" · "+
+      tr(`${t}초간 ${a}와 ${b} 이동`,`moved ${a} and ${b} in ${t} s`,`${t}秒で${a}と${b}進行`);
+  }
+  if(info.late<1)return tr("같은 길입니다","The same way","同じ道です");
+  return tr(info.extra+" 더 멉니다",info.extra+" farther",info.extra+"遠くなります")+
+    (info.maximum?tr(" · 240건 중 최대"," · the most of 240"," · 240件中で最大"):"");
+}
 function draw(){
   if(exploring)return;
-  $("pair").hidden=moment===null;
+  const daily=moment!==null,sky=city==="dubai",walking=city==="newyork";
+  $("pair").hidden=$("same").hidden=!daily;
   $("focus").hidden=!mini||!city||s<5;
-  $("life").hidden=!city||!ready;
-  $("life").textContent=moment===null?"도시의 하루":"↩ 비교로";
-  $("life").setAttribute("aria-pressed",moment!==null);
+  // The day is drawn around the first policy of a city.
+  $("life").hidden=!city||!ready||(gate>0&&!sky);
+  $("life").textContent=tr("도시의 하루","One day","街の一日");
+  $("life").setAttribute("aria-pressed",daily);
+  $("style").textContent=day?tr("밤 지도","Night","夜の地図"):tr("종이 지도","Paper","紙の地図");
   const active=mini&&city&&ready;
   $("season").hidden=!active;
   $("air").hidden=!active||!weather||s<3.9;
   if(active){
-    const [name,time]=seasons[city];
-    $("season").textContent=weather?"가상 "+time+"　"+name:"날씨 켜기";
+    const name=tr(...seasons[city][0]);
+    $("season").textContent=tr("가상 날씨: ","Made-up weather: ","仮想の天気: ")+name;
     $("season").setAttribute("aria-pressed",weather);
     if(!$("air").hidden){
       $("air").style.opacity=ease((s-3.9)/2);
-      atmosphere($("air"),city,moment??s,moment===null?ease((s-8.5)/3.2):1,moment!==null&&innerHeight>=innerWidth);
+      atmosphere($("air"),city,moment??s,daily?1:ease((s-8.5)/3.2),daily&&innerHeight>=innerWidth);
     }
   }
-  const sky=city==="dubai", walking=city==="newyork";
-  $("me").hidden=sky;
-  $("traffic").hidden=!city||s<12.4||sky||walking;
-  $("who").hidden=!city||s<12.4||sky;
+  $("traveler").hidden=$("status").hidden=$("me").hidden=sky;
+  $("traffic").hidden=sky||walking;
+  $("who").hidden=!city||!ready||daily||s<8.5;
   $("mini").setAttribute("aria-pressed",mini);
+  $("land").hidden=Boolean(city);
+  $("credits").hidden=!city;
   if(!city||!ready){render(lon,lat,3.8,day||mini);return;}
-  const [x,y,name,label,river]=places[city];
+  const [x,y]=places[city],name=tr(...cityNames[city]);
   const focus=ease(s/3.4),zoom=ease((s-1.6)/4.4),fade=ease((s-3.9)/2.0);
   const turn=((x-from[0]+540)%360+360)%360-180;
   if(fade<1)render(from[0]+focus*turn,from[1]+focus*(y-from[1]),3.8*Math.exp(-4.45*zoom),day||mini);
   $("space").style.opacity=1-fade;
   $("flare").style.opacity=.72*Math.sin(Math.PI*fade)**3;
+  const policy=policies[city]?.[gate];
+  $("stage").textContent=name+" · "+tr(...areas[city]);
   if(s<3.8){
-    $("credits").textContent="© OpenStreetMap contributors · ODbL";
-    $("stage").textContent=label+"　/　"+river+"　·　01 · 지구";
-    $("caption").textContent=name+"으로";
+    $("caption").textContent=toward(name);
     $("chapter").hidden=false;
     $("seam").hidden=$("labels").hidden=true;
     $("seek").value=s;
-    $("play").textContent=playing?"Ⅱ 정지":"▶ 재생";
+    playLabel();
     return;
   }
   const info=frame.contentWindow.sceneAt(s,day||mini,mini,traffic,weather,moment,identical);
-  $("stage").textContent=label+"　/　"+river+"　·　"+(s<4?"01 · 지구":s<8.5?"02 · 진입":"03 · 분기");
-  $("caption").textContent=s<4?name+"으로":s<8.5?(info.question||info.title+"를 건널 수 없다면?"):(sky?"같은 도시, 두 스카이라인":walking?"같은 거리, 다른 속도":"한 사람, 두 개의 경로");
-  $("chapter").hidden=s>10.2;
-  $("seam").hidden=s<8.5;
+  $("caption").textContent=s<4?toward(name):s<8.5?tr(...(policy?.question??skyQuestion)):
+    sky?tr("같은 도시, 두 스카이라인","One city, two skylines","同じ街、二つのスカイライン"):
+    walking?tr("같은 거리, 다른 속도","Same streets, different speeds","同じ通り、違う速さ"):
+    tr("한 사람, 두 개의 경로","One person, two routes","一人に二つの経路");
+  $("chapter").hidden=s>10.2||daily;
+  $("seam").hidden=s<8.5||daily;
   $("seam").style.opacity=ease((s-8.5)/.7);
-  $("labels").hidden=s<=10.2;
+  $("labels").hidden=s<=10.2||daily;
+  const sides={
+    bridge:[tr("열림","Open","開通"),tr("닫힘","Closed","閉鎖")],
+    crossing:[tr("차가 다님","With cars","車あり"),tr("차 없음","Car-free","車なし")],
+    walk:[tr("자동차","By car","車"),tr("도보","On foot","徒歩")]
+  }[policy?.place];
   for(let i=0;i<2;i++){
+    const card=$("labels").children[i];
     if(sky){
-      $("labels").children[i].textContent=info.labels[i];
+      card.textContent=i?tr("상한 ","Limit ","上限 ")+info.limit+" m":tr("지도 최고 ","Tallest on the map ","地図上の最高 ")+info.peak+" m";
       continue;
     }
     const left=info.remaining[i];
-    const distance=left<.01?"도착 ✓":(left<1000?Math.ceil(left)+" m":(left/1000).toFixed(2)+" km")+" 남음";
-    const card=$("labels").children[i];
-    card.textContent=(walking?(i?"도보 · ":"자동차 · "):(i?"차단 · ":"개방 · "))+(s>=15?distance:info.distances[i]);
+    const distance=left<1000?Math.ceil(left)+" m":(left/1000).toFixed(2)+" km";
+    card.textContent=sides[i]+" · "+(s<15?info.distances[i]:left<.01?tr("도착 ✓","Arrived ✓","到着 ✓"):
+      tr(distance+" 남음",distance+" left","残り"+distance));
     if(s>=15 && traffic && !walking){
       const state=info.states[i];
       const speed=left<.01?0:Math.round(state.hero.v*3.6);
       const sub=document.createElement("small");
-      sub.textContent=speed+" km/h · 정지 "+state.stopped+"대";
+      sub.textContent=speed+" km/h · "+tr("정지 "+state.stopped+"대",state.stopped+" stopped","停止"+state.stopped+"台");
       const bar=document.createElement("i");
       bar.style.setProperty("--level",Math.min(100,state.stopped*9)+"%");
       const detail=document.createElement("em");
-      detail.textContent="구간 이용 "+state.count+"건";
+      detail.textContent=tr("이 길을 쓰는 통행 "+state.count+"건",state.count+" trips use this road","この道を使う移動"+state.count+"件");
       card.append(sub,bar,detail);
     }
   }
-  if(!sky){
-  $("who").firstElementChild.textContent="ANOTHER ME　/　시민 #"+info.trip;
-  $("who").children[3].textContent=s<15?"같은 시각, 두 세계의 나":info.remaining[0]>0?"차량 추적 · 가상 거리":info.delay==="0분 0초"?"도착 차이 1초 미만":"도착 시간 차이 "+info.delay;
-  if(traffic&&!walking&&s>=15&&!sky){
-    const moved=info.states.map(q=>Math.round(q.traveled));
-    $("who").children[3].textContent=(s<20?"적색 "+Math.ceil(20-s)+"초":"녹색")+" · "+Math.floor(s-15)+"초간 "+moved.join("m / ")+"m";
-  }
-  if(walking)$("who").children[3].textContent="30 vs 5 km/h · 도착 차이 "+info.delay;
-  // The ride ends with what it showed, and leads to the other 239 trips.
-  $("outcome").hidden=s<25;
-  $("outcome").textContent=(walking?"걸으면 ":"")+(info.late<1?"도착 시간이 같습니다":late(info.late)+" 늦게 도착합니다")+" · 240건 모두 보기 ›";
-  $("outcome").href="effects.html#"+city+"-0/"+info.trip;
-  }
-  $("credits").textContent=(s>10.2&&!walking&&!sky?"#"+info.trip+(info.maximum?" · 최대 우회 +":" · 우회 +")+info.extra+"　":"")+"© OpenStreetMap contributors · ODbL";
-  if(s>=15)$("credits").textContent="가상 거리 · "+$("credits").textContent;
-  if(moment!==null){
-    $("stage").textContent=label+"　/　가상 일상";
-    $("chapter").hidden=true;
-    $("caption").textContent=stories[city][1]+" → "+stories[city][3];
-    const pair=$("pair");
-    const mode=city+identical;
-    if(pair.dataset.mode!==mode){
-      pair.dataset.mode=mode;
-      $("mirror").textContent=identical?"다른 선택 적용":"같은 조건 보기";
-      $("mirror").setAttribute("aria-pressed",identical);
-      for(const i of [0,1]){
-        const card=pair.children[i],j=identical?0:i;
-        card.firstElementChild.textContent=(i?"B　":"A　")+stories[city][2*j];
-        card.lastElementChild.textContent=stories[city][2*j+1];
-      }
-    }
+  if(!sky)$("status").textContent=status(info,walking);
+  // The ride leads to the other trips of the policy, and back to where it came from.
+  $("outcome").textContent=sky?tr("낮아지는 건물 모두 보기 ›","See every building it lowers ›","低くなる建物をすべて見る ›"):
+    tr("240건과 비교 ›","Compare all 240 trips ›","240件と比べる ›");
+  $("outcome").href=local("effects.html"+here());
+  if(daily){
+    const [before,person,after,other]=stories[city].map(text=>tr(...text));
+    $("caption").textContent=person+" → "+other;
+    $("pair").dataset.mode=city+identical;
+    const cards=$("pair").children;
+    cards[0].firstElementChild.textContent="A · "+before;
+    cards[0].lastElementChild.textContent=person;
+    cards[1].firstElementChild.textContent="B · "+(identical?before:after);
+    cards[1].lastElementChild.textContent=identical?person:other;
+    $("same").firstElementChild.textContent=tr("같은 사람의 하루, 가상 장면입니다.","One person's day, in made-up scenes.","同じ人の一日を描いた仮想の場面です。");
+    $("mirror").textContent=tr("B도 A와 같은 조건으로","Give B the same conditions as A","BもAと同じ条件にする");
+    $("mirror").setAttribute("aria-pressed",identical);
     $("seek").value=(moment-5)*25/6;
-    $("play").textContent=playing?"Ⅱ 정지":moment===11?"↻ 다시":"▶ 재생";
+    playLabel(moment===11);
     return;
   }
   $("seek").value=s;
-  $("play").textContent=playing?"Ⅱ 정지":s>=25?"↻ 다시":"▶ 재생";
+  playLabel(s>=25);
 }
-function start(key,dailyView=false){
+function start(key,{dailyView=false,index=0,wanted=null,chosen=base}={}){
   if(city)return;
   const token=++revision;
   $("space").inert=true;
+  // The ride keeps the 24 m limit, the second of the height policies.
+  gate=key==="dubai"?1:index;assumptions=chosen;travelers=[];
   city=key;from=[lon,lat];s=0;playing=false;ready=false;
   $("intro").hidden=$("choices").hidden=true;
-  $("home").hidden=$("chapter").hidden=false;
-  $("stage").textContent=places[key][3];
-  $("caption").textContent="도시를 준비하고 있습니다…";
-  $("credits").textContent="© OpenStreetMap contributors · ODbL";
+  $("dock").hidden=$("home").hidden=$("chapter").hidden=false;
+  $("stage").textContent=tr(...cityNames[key])+" · "+tr(...areas[key]);
+  $("caption").textContent=tr("지도를 불러오는 중…","Loading the map…","地図を読み込み中…");
   for(const id of Object.keys(places)) $(id).style.display=id===key?"":"none";
   $("space").style.pointerEvents="none";
   frame.inert=true;
@@ -157,20 +193,30 @@ function start(key,dailyView=false){
     if(revision!==token||exploring)return;
     if(!frame.contentWindow.sceneAt){
       if(performance.now()<deadline){setTimeout(waitForMap,60);return;}
-      $("caption").textContent="지도 로드 실패 · 지구로 돌아가 다시 시도하세요";
+      $("caption").textContent=tr("지도를 불러오지 못했습니다. 지구로 돌아가 다시 시도하세요.","The map did not load. Go back to the globe and try again.","地図を読み込めませんでした。地球に戻ってもう一度お試しください。");
       return;
     }
-    $("traveler").replaceChildren(...frame.contentWindow.travelers.map(({id,delta},i)=>
-      new Option("#"+id+(key==="newyork"?" · ":" · +")+delta+"m",i)));
+    travelers=frame.contentWindow.travelers;
+    $("traveler").replaceChildren(...travelers.map(({id,delta},i)=>
+      new Option("#"+id+(key==="newyork"?" · ":" · +")+delta+" m",i)));
+    // A trip from the policy effects starts where its two routes part.
+    const at=travelers.findIndex(({id})=>id===wanted);
+    if(at>=0){
+      $("traveler").value=at;
+      frame.contentWindow.pickTraveler(at);
+      s=8.5;
+    }
     ready=true;
     $("controls").hidden=false;
     playing=!reduced;
     last=performance.now();
+    if(!/^#(mini|daily)-/.test(location.hash))history.replaceState(null,"",here());
     if(dailyView)$("life").click();
     else draw();
   };
-  frame.src="atlas.html?earth#"+key;
+  frame.src="atlas.html?earth&lang="+lang+address(key+"-"+gate,wanted,assumptions);
   setTimeout(waitForMap,100);
+  draw();
 }
 function home(){
   moment=null;
@@ -181,11 +227,11 @@ function home(){
   frame.removeAttribute("src");
   $("space").style.pointerEvents="";exploring=playing=ready=false;city=null;lon=63;lat=48;
   $("scene").hidden=$("intro").hidden=$("choices").hidden=false;
-  for(const id of ["back","labels","chapter","seam","controls","home"]) $(id).hidden=true;
-  $("credits").textContent="";
+  for(const id of ["back","labels","chapter","seam","controls","dock","home"]) $(id).hidden=true;
   $("space").style.opacity=1;
   $("flare").style.opacity=0;
   for(const id of Object.keys(places)) $(id).style.display="";
+  history.replaceState(null,"",location.pathname+location.search);
   draw();
 }
 for(const id of Object.keys(places)){
@@ -214,7 +260,6 @@ $("style").onclick=()=>{
   mini=false;
   day=!day;
   document.body.classList.toggle("day",day);
-  $("style").textContent=day?"☾ 야간 지도":"☀ 종이 판화";
   draw();
 };
 $("play").onclick=()=>{if(moment===11)moment=5;if(s>=25)s=0;playing=!playing;last=performance.now();draw();};
@@ -222,12 +267,12 @@ $("seek").oninput=()=>{playing=false;if(moment!==null)moment=5+6*(+$("seek").val
 $("split").onclick=()=>{moment=null;s=8.5;playing=!reduced;last=performance.now();draw();};
 $("traffic").onclick=()=>{
   traffic=!traffic;
-  $("traffic").textContent=traffic?"합성 정체 ✓":"정속 비교";
   $("traffic").setAttribute("aria-pressed",traffic);
   draw();
 };
 $("traveler").onchange=()=>{
   frame.contentWindow.pickTraveler(Number($("traveler").value));
+  history.replaceState(null,"",here());
   s=reduced?19:12.5;
   playing=!reduced;
   last=performance.now();
@@ -235,12 +280,11 @@ $("traveler").onchange=()=>{
 };
 $("me").onclick=()=>{moment=null;s=reduced?19:12;playing=!reduced;last=performance.now();draw();};
 $("enter").onclick=()=>{
-  $("pair").hidden=moment===null;
   $("focus").hidden=true;
   moment=null;
   $("air").hidden=true;
   exploring=true;playing=false;frame.onload=null;
-  $("scene").hidden=true;
+  $("scene").hidden=$("dock").hidden=true;
   $("space").style.opacity=$("flare").style.opacity=0;
   $("space").style.pointerEvents="none";
   $("back").hidden=false;
@@ -262,7 +306,7 @@ $("space").onpointermove=e=>{
 };
 $("space").onlostpointercapture=()=>drag=null;
 // The map iframe resizes its drawing buffer in a ResizeObserver.
-window.onresize=()=>requestAnimationFrame(()=>requestAnimationFrame(draw));
+new ResizeObserver(()=>requestAnimationFrame(()=>requestAnimationFrame(draw))).observe($("view"));
 window.onkeydown=e=>{if(e.key==="Escape"&&city)home();};
 function tick(now){
   if(ready&&playing&&now-last>=32){
@@ -276,12 +320,14 @@ function tick(now){
 }
 draw();requestAnimationFrame(tick);
 
-if(location.hash.startsWith("#mini-") && Object.hasOwn(places,location.hash.slice(6))){
-  $("mini").click();
-  start(location.hash.slice(6));
-}
-
-if(location.hash.startsWith("#daily-") && Object.hasOwn(places,location.hash.slice(7))){
-  $("mini").click();
-  start(location.hash.slice(7),true);
+// #london-1/13&car=20 is a trip of the policy effects.
+// #mini-london and #daily-london open the miniature and its day.
+const [,opening="",place=""]=/^#(mini-|daily-)?(.*)$/.exec(location.hash)??[];
+const {scenario,trip:wanted,assumptions:chosen}=parse("#"+place);
+const [key,index="0"]=scenario.split("-");
+if(Object.hasOwn(places,key)){
+  if(opening)$("mini").click();
+  const known=policies[key]?.[index]?Number(index):0;
+  start(key,{dailyView:opening==="daily-",index:known,
+    wanted:known===Number(index)?wanted:null,chosen});
 }

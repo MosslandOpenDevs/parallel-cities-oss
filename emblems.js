@@ -11,6 +11,6 @@ export function stamps(){
   for(const [key,[ink,path]] of Object.entries(symbols)){
     const svg=`<svg viewBox="0 0 64 64" aria-hidden="true" style="color:${ink}"><circle cx="32" cy="32" r="32" fill="#fff4db"/><path d="${path}" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" fill="none"/></svg>`;
     document.querySelector("#"+key).insertAdjacentHTML("afterbegin",svg);
-    document.querySelector("#go"+key[0].toUpperCase()+key.slice(1)+" b").innerHTML=svg;
+    document.querySelector("#go"+key[0].toUpperCase()+key.slice(1)).insertAdjacentHTML("afterbegin",svg);
   }
 }

@@ -13,13 +13,13 @@ try {
     ["paris","파리 · 퐁루아얄 차단",9.6,14.6],
     ["dubai","두바이 · 건물 높이 제한",8,22]
   ]){
-    const p=await b.newPage({viewport:{width:720,height:1280},reducedMotion:"reduce"});
+    const p=await b.newPage({viewport:{width:720,height:1280},reducedMotion:"reduce",locale:"ko-KR"});
     await p.goto("http://127.0.0.1:8743/earth.html#mini-"+key);
     await p.waitForSelector("#controls");
     await p.addStyleTag({content:`
-      button,#controls,#chapter,#traveler{display:none!important}
+      button,#controls,#chapter,#traveler,#outcome{display:none!important}
       .site .home{font-size:30px!important}.site :not(.home){display:none!important} #labels{top:15%} #labels b{font-size:21px}
-      #who{bottom:12%;font-size:19px} footer{font-size:15px}
+      #status{font-size:19px} footer{font-size:15px}
       .pin{display:none}
     `});
     await p.evaluate(title=>document.querySelector(".site .home").textContent=title,title);

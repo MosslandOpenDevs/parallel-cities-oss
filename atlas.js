@@ -7,9 +7,16 @@ import { observationWheel } from "./wheel.js";
 import * as T from "three";
 import { createView } from "./han-view.js";
 import { cities, experiment, position, journeyMeters } from "./atlas-model.js";
+import { base as standard,parse } from "./effects-model.js";
+import { duration,lang,languageMenu,local,setLanguage,siteLinks,tr } from "./site.js";
+import { areas,cityNames,policies } from "./words.js";
 const $ = id=>document.getElementById(id);
-const cinema = location.search === "?earth" && window.parent !== window;
-const key = Object.hasOwn(cities,location.hash.slice(1))?location.hash.slice(1):"london";
+const framed = window.parent !== window;
+const cinema = framed && new URLSearchParams(location.search).has("earth");
+// #london, or a trip of the policy effects such as #london-1/13&car=20.
+const {scenario,trip:wanted,assumptions}=parse(location.hash);
+const [asked,gate="0"]=scenario.split("-");
+const key = Object.hasOwn(cities,asked)?asked:"london";
 const city=cities[key];
 const data=await (await fetch(key+".json")).json();
 if(key==="london") data.buildings=data.buildings.filter(([h,,,p])=>!(h===136.5 && p[0]===-276.3));
@@ -23,9 +30,10 @@ const {camera,group,control}=view.trafficContext();
 const wheel=key==="london"?observationWheel(view.trafficContext().scene):()=>{};
 view.compare(true);
 let night=true, trips, selected, time=0, running=!matchMedia("(prefers-reduced-motion: reduce)").matches;
-const speed=30/3.6;
-let walkRatio=6;
-const duration=seconds=>Math.floor(seconds/60)+"분 "+Math.floor(seconds%60)+"초";
+const {car,walk,size,draw}=key===asked?assumptions:standard;
+const speed=car/3.6;
+let walkRatio=car/walk;
+const floored=seconds=>duration(Math.floor(seconds)).replace("\u00a0"," ");
 const km=m=>(m/1000).toFixed(2)+" km";
 function cameraScale(){
   const aspect=$("map").clientHeight/$("map").clientWidth;
@@ -87,23 +95,23 @@ function select(){
   for(const [a,b] of city.gates[+$("gate").value][1])
     path([data.nodes[a],data.nodes[b]],1,city.span*.007,0xff345e,1);
   $("extra").textContent=city.walk?duration(selected.paths[0].meters*(walkRatio-1)/speed):"+"+km(selected.extra);
-  $("pin").textContent="가상 통행 #"+selected.id+" · 재생 18배속 · 빨간색은 차단";
-  if(city.walk)$("pin").textContent="가상 통행 #"+selected.id+" · 같은 경로";
+  $("pin").textContent=tr("가상 통행 #","Synthetic trip #","仮想の移動 #")+selected.id+
+    (city.walk?"":tr(" · 빨간색은 차단"," · red is closed"," · 赤は閉鎖"));
   time=0;
   paint();
 }
 function run(){
   const n=+$("gate").value;
-  trips=experiment(data.nodes,city,n);
-  $("title").textContent=city.walk||key==="tokyo"?city.question:city.gates[n][0]+" 통행을 막으면?";
+  trips=experiment(data.nodes,city,n,{size,draw});
+  $("title").textContent=tr(...policies[key][n].question);
   $("affected").textContent=trips.filter(t=>t.extra>0).length+" / 240";
   $("mean").textContent=Math.round(trips.reduce((sum,t)=>sum+t.extra,0)/240)+" m";
   $("person").replaceChildren(...trips.map((t,i)=>new Option("#"+t.id+" · +"+km(t.extra),i)));
   $("time").max=Math.ceil(Math.max(...trips.map(t=>t.paths[1].meters))/speed*(city.walk?walkRatio:1));
   if(city.walk){
     const average=trips.reduce((sum,t)=>sum+t.paths[0].meters,0)/trips.length;
-    $("affected").textContent=duration(average/speed);
-    $("mean").textContent=duration(average*walkRatio/speed);
+    $("affected").textContent=floored(average/speed);
+    $("mean").textContent=floored(average*walkRatio/speed);
     $("person").replaceChildren(...trips.map((t,i)=>new Option("#"+t.id+" · "+km(t.paths[0].meters),i)));
   }
   select();
@@ -122,10 +130,11 @@ function paint(){
     particles.geometry.setDrawRange(0,count);
     const r=selected.paths[i], [x,z]=position(r,meters);
     marker.position.set(x,18,z);
-    $("s"+i).textContent=meters+.001>=r.meters?"도착 ✓":km(r.meters-meters)+" 남음";
+    const left=km(r.meters-meters);
+    $("s"+i).textContent=meters+.001>=r.meters?tr("도착 ✓","Arrived ✓","到着 ✓"):tr(left+" 남음",left+" left","残り"+left);
   });
-  $("clock").textContent=duration(time);
-  $("play").textContent=running?"Ⅱ 정지":"▶ 재생";
+  $("clock").textContent=duration(Math.floor(time));
+  $("play").textContent=running?tr("Ⅱ 정지","Ⅱ Pause","Ⅱ 停止"):tr("▶ 재생","▶ Play","▶ 再生");
   $("time").value=time;
   view.draw(0,true);
 }
@@ -137,7 +146,7 @@ window.onhashchange=()=>location.reload();
 $("theme").onclick=()=>{
   night=!night;
   document.body.classList.toggle("light",!night);
-  $("theme").textContent=night?"☀ 주간":"☾ 야경";
+  themeLabel();
   view.theme(night);
   wheel(!night);
   paint();
@@ -148,21 +157,55 @@ $("gate").onchange=run;
 $("play").onclick=()=>{if(time>=+$("time").max)time=0;running=!running;paint();};
 $("time").oninput=()=>{running=false;time=+$("time").value;paint();};
 $("reset").onclick=()=>{reset();paint();};
-$("label").textContent=city.label+"　/　"+city.river+" · 합성 실험";
-$("gate").replaceChildren(...city.gates.map(([name],i)=>new Option(name,i)));
-if(city.walk){
-  document.querySelector(".card").firstChild.data="● 자동차 30 km/h";
-  $("after").firstChild.data="● 도보 5 km/h";
-  document.querySelectorAll("article").forEach((a,i)=>a.firstChild.data=["평균 자동차","평균 도보","선택한 통행 시간 차이"][i]);
-  $("arrive").textContent="자동차 도착 순간";
-  $("person").setAttribute("aria-label","경로가 긴 순서");
-  document.querySelectorAll("p")[0].textContent="맨해튼 미드타운에서 같은 240개 통행을 자동차와 도보로 비교합니다. 첫 사례는 가장 긴 경로입니다.";
-  document.querySelectorAll("p")[1].textContent="두 세계 모두 같은 도로 중심선을 사용합니다. 실제 보행로, 횡단 제한, 대중교통, 신호와 혼잡을 생략한 가상 속도 실험입니다.";
+function themeLabel(){
+  $("theme").textContent=night?tr("☀ 주간","☀ Day","☀ 昼"):tr("☾ 야경","☾ Night","☾ 夜");
 }
-$("gate").setAttribute("aria-label","실험 조건");
+/** Every text that stays while the clock runs. */
+function words(){
+  document.title=tr("도시 지도 비교","Compare city maps","都市の地図を比べる")+" · Parallel Cities";
+  siteLinks($("pages"));
+  for(const [id,name] of Object.entries(cityNames))$(id).textContent=tr(...name);
+  const gates=policies[key],picked=$("gate").value||String(gates[gate]?Number(gate):0);
+  $("gate").replaceChildren(...gates.map(({name},i)=>new Option(tr(...name),i)));
+  $("gate").value=picked;
+  const place=gates[0].place;
+  const texts={
+    label:tr(...cityNames[key])+" · "+tr(...areas[key])+" · "+tr("가상 실험","Simulation","仮想実験"),
+    reset:tr("시점 복원","Reset view","視点を戻す"),
+    sideA:"● "+(city.walk?tr("자동차 ","By car, ","車 ")+car+" km/h":place==="crossing"?tr("차가 다님","With cars","車あり"):tr("열림","Open","開通")),
+    sideB:"● "+(city.walk?tr("도보 ","On foot, ","徒歩 ")+walk+" km/h":place==="crossing"?tr("차 없음","Car-free","車なし"):tr("닫힘","Closed","閉鎖")),
+    factA:city.walk?tr("평균 자동차","Mean by car","車の平均"):tr("돌아가는 통행","Trips that detour","遠回りする移動"),
+    factB:city.walk?tr("평균 도보","Mean on foot","徒歩の平均"):tr("240건 평균 우회","Mean detour of 240","240件の平均の遠回り"),
+    factC:tr("선택한 통행의 차이","The chosen trip","選んだ移動の差"),
+    arrive:city.walk?tr("자동차 도착 순간","When the car arrives","車が着く瞬間"):tr("먼저 도착한 순간","When the first arrives","先に着く瞬間"),
+    how:city.walk?tr("미드타운에서 같은 통행 240건을 자동차와 도보로 비교합니다. 처음에는 가장 긴 통행을 보여 줍니다.",
+      "The same 240 trips in Midtown by car and on foot. The longest one opens first.",
+      "ミッドタウンの同じ240件の移動を車と徒歩で比べます。最初は一番長い移動を表示します。"):
+      tr("두 지도를 끌거나 확대해 비교하세요. 흰 점은 같은 시각에 출발한 가상 통행 240건이고, 굵은 선은 선택한 통행입니다. 처음에는 가장 멀리 돌아가는 통행을 보여 줍니다.",
+      "Drag or zoom the two maps. The white dots are 240 synthetic trips that start together, and the thick line is the chosen one. The longest detour opens first.",
+      "二つの地図をドラッグや拡大で比べてください。白い点は同時に出発した仮想の移動240件、太い線は選んだ移動です。最初は一番遠回りの移動を表示します。"),
+    limits:city.walk?tr("두 지도 모두 같은 도로 중심선을 따라갑니다. 보행로와 횡단 제한, 대중교통, 신호, 혼잡은 넣지 않았습니다.",
+      "Both maps follow the same road centre lines. Footpaths, crossings, public transport, signals and congestion are left out.",
+      "どちらの地図も同じ道路の中心線をたどります。歩道、横断の制限、公共交通、信号、混雑は含みません。"):
+      tr("도시마다 일부 도로만 쓰고, 막힌 길을 뺀 최단 거리로 시속 "+car+" km로 달립니다. 혼잡과 신호, 일방통행은 넣지 않았습니다. 길 안내나 도시끼리의 비교에는 쓸 수 없습니다.",
+      "Each city uses part of its roads. Cars take the shortest road left open at "+car+" km/h. Congestion, signals and one-way streets are left out. Not for navigation or for ranking cities.",
+      "都市ごとに一部の道路だけを使い、通れる道の最短距離を時速"+car+" kmで走ります。混雑、信号、一方通行は含みません。道案内や都市どうしの比較には使えません。"),
+  };
+  for(const [id,text] of Object.entries(texts))$(id).textContent=text;
+  $("gate").setAttribute("aria-label",tr("정책","Policy","政策"));
+  $("time").setAttribute("aria-label",tr("출발 후 지난 시간","Time since the start","出発からの時間"));
+  $("person").setAttribute("aria-label",tr("통행 선택, 차이가 큰 순서","Choose a trip, largest difference first","移動を選ぶ(差の大きい順)"));
+  themeLabel();
+  if($("windNote"))$("windNote").textContent=tr("","The wind panel below is in Korean.","下の風のパネルは韓国語です。");
+}
+words();
 view.theme(night);
 reset();
 run();
+const at=trips.findIndex(t=>t.id===wanted);
+if(at>0){$("person").value=at;select();}
+languageMenu($("language"),()=>{words();run();});
+window.speak=code=>{setLanguage(code);words();run();};
 if(city.walk&&!cinema){
   const {windPanel}=await import("./ny-wind.js");
   const average=trips.reduce((sum,t)=>sum+t.paths[0].meters,0)/trips.length;
@@ -170,15 +213,20 @@ if(city.walk&&!cinema){
   const seconds=kmh=>Math.floor(average*3.6/kmh);
   windPanel(kmh=>{
     walkRatio=30/kmh;
-    $("after").firstChild.data="● 도보 "+kmh.toFixed(2)+" km/h";
+    $("sideB").textContent="● "+tr("도보 ","On foot, ","徒歩 ")+kmh.toFixed(2)+" km/h";
     $("time").max=Math.ceil(longest*walkRatio/speed);
     time=Math.min(time,Number($("time").max));
-    $("mean").textContent=duration(average*walkRatio/speed);
-    $("extra").textContent=duration(selected.paths[0].meters*(walkRatio-1)/speed);
+    $("mean").textContent=floored(average*walkRatio/speed);
+    $("extra").textContent=floored(selected.paths[0].meters*(walkRatio-1)/speed);
     paint();
     return "모의 도보 "+kmh.toFixed(2)+" km/h · 평균 "+$("mean").textContent+
-      " (기본 대비 +"+duration(Math.floor(average*walkRatio/speed)-Math.floor(average*6/speed))+")";
-  },seconds,duration);
+      " (기본 대비 +"+floored(Math.floor(average*walkRatio/speed)-Math.floor(average*6/speed))+")";
+  },seconds,floored);
+  const note=document.createElement("p");
+  note.id="windNote";
+  $("wind").lang="ko";
+  $("wind").before(note);
+  words();
 }
 let last=performance.now();
 function tick(now){
@@ -193,8 +241,9 @@ function tick(now){
 }
 requestAnimationFrame(tick);
 
+if (framed) document.body.classList.add("embedded");
 if (cinema) {
-  document.body.classList.add("shoot","embedded");
+  document.body.classList.add("shoot");
   view.trafficContext().mat.uniforms.printStyle.value=1;
   running=false;
   control.enabled=false;
@@ -219,7 +268,7 @@ if (cinema) {
   let previous, blocks;
   window.sceneAt = (s,light,mini=false,traffic=true,weather=true,moment=null,identical=false) => {
     if(previous!==selected){
-      blocks=[0,1].map(i=>block(volume(trips,selected,i)));
+      blocks=[0,1].map(i=>block(volume(trips,selected,i),speed));
       previous=selected;
     }
     mat.uniforms.printStyle.value=mini?2:1;
@@ -263,12 +312,12 @@ if (cinema) {
         state.vehicles=[];
         state.stopped=0;
         state.walk=city.walk&&i===1;
-        if(state.walk)state.origin=origin/6;
-        state.hero={x:(meters-origin)/(state.walk?6:1),v:speed/(state.walk?6:1)};
+        if(state.walk)state.origin=origin/walkRatio;
+        state.hero={x:(meters-origin)/(state.walk?walkRatio:1),v:speed/(state.walk?walkRatio:1)};
       }
       return state;
     });
-    const progress=states.map(state=>city.walk?meters/(state.walk?6:1):s<15?meters:origin+state.hero.x);
+    const progress=states.map(state=>city.walk?meters/(state.walk?walkRatio:1):s<15?meters:origin+state.hero.x);
     states.forEach((state,i)=>state.traveled=Math.max(0,Math.min(selected.paths[i].meters,progress[i])-origin));
     const cars=rides.map((ride,i)=>ride.update(selected.paths[i],progress[i],s>=14.8,states[i],mini&&weather));
     for(const o of lines) o.material.opacity=smooth((s-9.1)/2.2)*(1-smooth((s-14.5)/1.65));
@@ -301,17 +350,18 @@ if (cinema) {
       cutaway.set(p.x,p.z,115*smooth((s-14)/2));
     });
     paint();
-    return {question:city.question,title:city.gates[0][0],trip:selected.id,extra:km(selected.extra), maximum:selected===trips[0],
-      states,remaining:selected.paths.map((r,i)=>Math.max(0,r.meters-progress[i])),delay:duration((city.walk?base*5:selected.extra)/speed),late:(city.walk?base*5:selected.extra)/speed,
+    return {trip:selected.id,extra:km(selected.extra), maximum:selected===trips[0],
+      states,remaining:selected.paths.map((r,i)=>Math.max(0,r.meters-progress[i])),
+      late:(city.walk?base*(walkRatio-1):selected.extra)/speed,
       distances:selected.paths.map(p=>km(p.meters)),split};
   };
   window.explore = () => {
     life(camera,25);
     mat.uniforms.season.value=0;
-    history.replaceState(null,"",location.pathname+location.hash);
+    history.replaceState(null,"",local(location.pathname)+location.hash);
     document.body.classList.remove("shoot");
     document.body.classList.toggle("light",!night);
-    $("theme").textContent=night?"☀ 주간":"☾ 야경";
+    themeLabel();
     view.compare(true);
     view.follow(null);
     study.visible=true;

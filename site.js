@@ -38,6 +38,19 @@ export function duration(seconds) {
   return parts.join(tr("\u00a0", "\u00a0", ""));
 }
 
+/** Change the language of this page, and of the next ones. */
+export function setLanguage(code) {
+  lang = known(code) ?? lang;
+  document.documentElement.lang = lang;
+  try {
+    localStorage.setItem(key, lang);
+  } catch {
+    // The address keeps the choice when storage is blocked.
+  }
+  const url = new URL(location.href);
+  url.searchParams.set("lang", lang);
+  history.replaceState(history.state, "", url);
+}
 /** Fill the language menu and call back when a visitor picks another one. */
 export function languageMenu(select, changed) {
   select.replaceChildren(
@@ -47,20 +60,18 @@ export function languageMenu(select, changed) {
   );
   select.setAttribute("aria-label", tr("언어", "Language", "言語"));
   select.onchange = () => {
-    lang = select.value;
-    document.documentElement.lang = lang;
-    try {
-      localStorage.setItem(key, lang);
-    } catch {
-      // The address keeps the choice when storage is blocked.
-    }
-    const url = new URL(location.href);
-    url.searchParams.set("lang", lang);
-    history.replaceState(history.state, "", url);
+    setLanguage(select.value);
     select.setAttribute("aria-label", tr("언어", "Language", "言語"));
     changed();
   };
 }
+
+/** A link that keeps the language of the address, if the address names one. */
+export const local = (href) => {
+  const [page, hash] = href.split("#");
+  const named = new URLSearchParams(location.search).has("lang");
+  return page + (named ? "?lang=" + lang : "") + (hash ? "#" + hash : "");
+};
 
 /** Names of the pages, in the order of the links in the header. */
 export function siteLinks(nav) {
@@ -73,6 +84,10 @@ export function siteLinks(nav) {
     "ballot.html": tr("다리 투표", "Bridge vote", "橋の投票"),
     "rush.html": tr("출근길", "Rush hour", "通勤時間"),
   };
-  for (const link of nav.children)
-    link.textContent = names[link.getAttribute("href")];
+  for (const link of nav.children) {
+    const [page] = link.getAttribute("href").split("?");
+    link.textContent = names[page];
+    link.href = local(page);
+  }
+  document.querySelector(".site .home").href = local("earth.html");
 }
