@@ -162,13 +162,13 @@ label {
 #clock {
   min-width: 4.4em;
 }
-#jamsil {
+#cityLab {
   margin-top: 0;
 }
-#jamsil[open] {
+#cityLab[open] {
   margin-bottom: 16px;
 }
-#jamsil p {
+#cityLab p {
   margin: 8px 0;
 }
 .tools {

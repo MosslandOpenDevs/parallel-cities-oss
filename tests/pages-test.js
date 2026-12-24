@@ -1,7 +1,7 @@
 // Every page but the policy effects: languages, widths, sizes, and what a
 // visitor does on them.
 //   node tests/pages-test.js [ride] [trip] [rush] [portal] [street] [flow]
-//     [seoul] [wind] [drawn] [early] [past] [missing] [vote]
+//     [seoul] [wind] [drawn] [landing] [early] [past] [missing] [vote]
 //   BROWSER=webkit node tests/pages-test.js
 import * as playwright from "playwright";
 import assert from "node:assert/strict";
@@ -419,7 +419,7 @@ const checks = {
     await p.waitForSelector("#load", { state: "hidden" });
     await unfold(p);
     await everywhere(p, "street", labels, { slider: "#time" });
-    await p.click("#me");
+    await p.click("#one");
     await everywhere(p, "street, one driver", labels);
     await p.selectOption("#language", "en");
     // The numbers of the model, as in the first version of the page.
@@ -432,15 +432,18 @@ const checks = {
       ["crossing", () => p.click("#cross")],
       ["air", () => p.click("#air")],
       ["car", () => p.click("#driver")],
-      ["driver", () => p.click("#me")],
+      ["driver", () => p.click("#one")],
     ]);
     await others(p);
     await p.context().close();
     const q = await open("street.html?lang=en#fly");
     await q.waitForSelector("#cinema");
     await everywhere(q, "flight", labels, { slider: "#seek" });
+    // One play button at a time: that of the flight, then that of the street.
+    assert.equal(await q.isVisible("#play"), false);
     await q.click("#skip");
     assert.equal(await q.isVisible("#cinema"), false);
+    assert.equal(await q.isVisible("#play"), true);
     await q.context().close();
   },
   /** 680 people and one new bridge. */
@@ -502,6 +505,14 @@ const checks = {
     await everywhere(p, "seoul, side by side", "#map");
     await p.click("#split");
     await p.selectOption("#language", "en");
+    // Both buttons say that the flight runs, and the lower one stops it.
+    await p.click("#film");
+    await p.waitForFunction(() => parseFloat(document.querySelector("#time").value) > 0, null, { timeout: 15000 });
+    assert.match(await p.innerText("#play"), /Pause/);
+    await p.click("#play");
+    assert.match(await p.innerText("#play"), /Play/);
+    assert.match(await p.innerText("#film"), /Fly/);
+    await p.click("#reset");
     // Every trip gets the sentence of the model.
     const { trips } = experiment(read("seoul"), read("city"));
     for (const [i, trip] of trips.entries()) {
@@ -640,6 +651,43 @@ const checks = {
         assert.ok(
           (await p.getAttribute('meta[name="description"]', "content")).length > 20,
         );
+        await p.context().close();
+      }
+  },
+  /** A shared link opens with the drawing it names on the screen. */
+  async landing() {
+    for (const [path, box, controls = box] of [
+      ["street.html", "h1", "#play"],
+      ["flow.html", "h1", "#play"],
+      ["rush.html", "h1", "#play"],
+      ["portal.html", "h1", "#play"],
+      ["seoul.html", "h1", "#play"],
+      ["street.html#me", "#board"],
+      ["street.html#fly", "#board", "#hold"],
+      ["seoul.html#jamsil", "#map", "#half"],
+      ["seoul.html#compare", "#map", "#cut"],
+      ["seoul.html#demand", "#map", "#cut"],
+    ])
+      for (const [width, height] of widths) {
+        const p = await open(path, { viewport: { width, height } });
+        await p.waitForFunction(() => !document.querySelector("[inert]"));
+        await p.waitForTimeout(500);
+        // Without a screenshot, which makes Safari draw what it had left out.
+        const seen = await p.evaluate(
+          ([box, controls]) => {
+            const { top, bottom } = document
+              .querySelector(box)
+              .getBoundingClientRect();
+            return [
+              top > -1 && bottom < innerHeight + 1,
+              document
+                .querySelector(controls)
+                .checkVisibility({ visibilityProperty: true }),
+            ];
+          },
+          [box, controls],
+        );
+        assert.deepEqual(seen, [true, true], `${path} at ${width}`);
         await p.context().close();
       }
   },

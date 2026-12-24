@@ -220,7 +220,7 @@ const themeLabel = () =>
     : tr("☾ 야경", "☾ Night", "☾ 夜"));
 const pause = () => tr("Ⅱ 정지", "Ⅱ Pause", "Ⅱ 停止");
 const playLabel = () =>
-  ($("play").textContent = running
+  ($("play").textContent = running || flying !== null
     ? pause()
     : distance >= end && end
       ? tr("↻ 다시", "↻ Again", "↻ 再生")
@@ -255,7 +255,7 @@ function keep() {
 }
 
 // The question and the labels do not wait for the map, the largest part.
-const release = hold("choose", "routes", "track", "views", "jamsil");
+const release = hold("choose", "routes", "track", "views", "cityLab");
 words();
 keep();
 let speak = () => {
@@ -476,6 +476,7 @@ $("sampleCity").onclick = () =>
 function land() {
   flying = null;
   filmLabel();
+  playLabel();
 }
 function camera(key) {
   land();
@@ -606,6 +607,8 @@ $("time").oninput = () => {
   paint();
 };
 $("play").onclick = () => {
+  // The flight moves the same trip, so that this button stops it as well.
+  if (flying !== null) return land();
   if (distance >= end) distance = 0;
   running = !running;
   paint();
@@ -649,17 +652,24 @@ camera(cam);
 reset();
 $("loading").remove();
 release();
-if (["#jamsil", "#compare", "#demand"].includes(location.hash)) {
-  $("jamsil").open = true;
-  highlight = true;
-  camera("tower");
+/** seoul.html#jamsil, #compare and #demand open the buildings of Jamsil. */
+function follow() {
+  if (["#jamsil", "#compare", "#demand"].includes(location.hash)) {
+    $("cityLab").open = true;
+    highlight = true;
+    camera("tower");
+  }
+  layer();
+  // The map with the buttons of the buildings right below it.
+  if (location.hash === "#jamsil") $("map").scrollIntoView();
+  if (location.hash === "#compare") $("half").click();
+  if (location.hash === "#demand") {
+    $("double").click();
+    $("demandLab").open = true;
+  }
 }
-layer();
-if (location.hash === "#compare") $("half").click();
-if (location.hash === "#demand") {
-  $("double").click();
-  $("demandLab").open = true;
-}
+follow();
+window.onhashchange = follow;
 const fly = (s) => {
   view.fly(s);
   distance = end * Math.min(1, Math.max(0, (s - 4) / 14));
@@ -672,7 +682,7 @@ $("film").onclick = () => {
   filmLabel();
 };
 document.addEventListener("pointerdown", (e) => {
-  if (e.target.id !== "film" && flying !== null) land();
+  if (!["film", "play"].includes(e.target.id) && flying !== null) land();
 });
 window.addEventListener("resize", keep);
 if (new URLSearchParams(location.search).has("render"))

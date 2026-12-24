@@ -351,7 +351,7 @@ export function boulevard(root) {
         scene.fog.density = 0.002;
         camera.position.set(6, 180 * factor, 45);
         camera.lookAt(0, 0, 79);
-      } else if (cam === "driver" || cam === "me") {
+      } else if (cam === "driver" || cam === "one") {
         const q = state.cars.find((q) => q.id === state.target);
         const z = q ? -q.s + 3 : state.past ? -55 : 170;
         const x = q && lanes === 2 ? (q.lane ? 2 : -2) : 0;

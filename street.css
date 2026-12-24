@@ -93,7 +93,7 @@
   flex-wrap: wrap;
   gap: 8px;
 }
-#fly {
+#descend {
   border-color: var(--accent);
   background: var(--accent);
   color: var(--on-accent);
@@ -200,6 +200,10 @@ td {
 .flying #credit {
   z-index: 5;
 }
+/* The flight has its own controls. Those of the street wait for the landing. */
+.flying ~ #track {
+  visibility: hidden;
+}
 /* Opened over the Han River in 3D, only the street itself is of use. */
 .framed > .site,
 .framed footer {
@@ -238,8 +242,15 @@ td {
   #moments button {
     padding: 0 6px;
   }
-  #fly {
+  #descend {
     grid-column: 1 / -1;
+  }
+  /* The numbers of the running street change their length, the rows do not. */
+  table {
+    table-layout: fixed;
+  }
+  th:first-child {
+    width: 40%;
   }
   th,
   td {
@@ -249,10 +260,6 @@ td {
 @media (max-width: 379px) {
   #flight button {
     padding: 0 5px;
-  }
-  /* The numbers of the running street change their length, the rows do not. */
-  table {
-    table-layout: fixed;
   }
   th:first-child {
     width: 38%;

@@ -18,7 +18,7 @@ try {
   assert.equal(await p.isVisible("#cinema"),false);
   await p.setViewportSize({width:390,height:844});
   await p.selectOption("#person","1055");
-  await p.click("#fly");
+  await p.click("#descend");
   assert.match(await p.innerText("#alt"),/1055/);
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),390);
   await p.keyboard.press("Escape");

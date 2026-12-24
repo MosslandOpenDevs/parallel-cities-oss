@@ -25,7 +25,7 @@ import {
 import { crossings } from "./words.js";
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = (id) => document.getElementById(id);
-const views = ["cross", "air", "driver", "me"];
+const views = ["cross", "air", "driver", "one"];
 const [bridge] = crossings;
 const cars = (n) =>
   tr(
@@ -94,7 +94,7 @@ function words() {
     cross: tr("횡단보도", "Crosswalk", "横断歩道"),
     air: tr("줄 전체", "Whole queue", "列の全体"),
     driver: tr("차 따라가기", "Follow a car", "車を追う"),
-    me: tr("한 운전자 비교", "One driver", "一人を比べる"),
+    one: tr("한 운전자 비교", "One driver", "一人を比べる"),
     red: tr("보행 신호", "Walk signal", "歩行者信号"),
     go: tr("출발 순간", "Cars start", "車が出る瞬間"),
     same: tr(
@@ -102,7 +102,7 @@ function words() {
       "Same start: where am I now?",
       "同時に出た私は今どこ？",
     ),
-    fly: tr(
+    descend: tr(
       "▶ 한강에서 내 차까지",
       "▶ From the river to the car",
       "▶ 漢江から車まで",
@@ -273,7 +273,7 @@ function flyFrame() {
   const height = fade < 1 ? flyover(s, targets[0], dark) : 0;
   t = targets[0].enter + Math.max(0, s - 6);
   if (fade > 0)
-    street.render(snapshots(t), t, { ...signal(t, green), green }, "me", {
+    street.render(snapshots(t), t, { ...signal(t, green), green }, "one", {
       drop,
       split,
     });
@@ -331,7 +331,7 @@ function flyFrame() {
             );
 }
 function startFlight() {
-  if (mode !== "me") camera("me");
+  if (mode !== "one") camera("one");
   running = false;
   $("board").classList.add("flying");
   $("cinema").hidden = $("horizon").hidden = false;
@@ -346,7 +346,7 @@ function land() {
   running = !reducedMotion;
   paint();
 }
-$("fly").onclick = startFlight;
+$("descend").onclick = startFlight;
 $("hold").onclick = () => {
   flight.paused = !flight.paused;
   flyFrame();
@@ -390,7 +390,7 @@ function driver() {
   );
 }
 function jump(key) {
-  camera("me");
+  camera("one");
   const exits = targets.map((p) => p.exit);
   t =
     key === "begin"
@@ -402,7 +402,7 @@ function jump(key) {
   show();
 }
 $("ride").onclick = () => {
-  camera("me");
+  camera("one");
   t = targets[0].enter;
   running = true;
   paint();
@@ -450,7 +450,7 @@ function snapshots(time) {
       ...f,
       cars,
       target: targets[i].id,
-      me: mode === "me",
+      me: mode === "one",
       past: time >= r.trips.get(targets[i].id).exit,
     };
   });
@@ -538,7 +538,7 @@ function paint() {
     const card = $("cards").children[i],
       waiting = cars(f.stopped + f.outside);
     const [status, detail] =
-      mode === "me"
+      mode === "one"
         ? whereabouts(i, f)
         : [
             tr(
@@ -638,7 +638,7 @@ function camera(key) {
   stopFlight();
   mode = key;
   for (const k of views) $(k).setAttribute("aria-pressed", k === key);
-  if (key === "me") {
+  if (key === "one") {
     driver();
     targets = selected.pair;
     running = false;
@@ -745,9 +745,15 @@ function tick(now) {
   requestAnimationFrame(tick);
 }
 requestAnimationFrame(tick);
-/** street.html#me opens one driver, street.html#fly the flight to the car. */
+/**
+ * street.html#me opens one driver, street.html#fly the flight to the car. No
+ * element has these names, or the browser would scroll to it, past the street.
+ */
 function follow() {
-  if (location.hash === "#me") camera("me");
+  if (location.hash === "#me") {
+    camera("one");
+    show();
+  }
   if (location.hash === "#fly") {
     theme(true);
     startFlight();

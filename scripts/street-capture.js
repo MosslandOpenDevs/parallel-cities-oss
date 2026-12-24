@@ -22,7 +22,7 @@ try {
     await p.evaluate(([t, k]) => window.seekStreet(t, k), [t, k]);
     await p.screenshot({ path: "output/" + name + ".png" });
   }
-  await p.click("#me");
+  await p.click("#one");
   assert.equal(await p.inputValue("#person"),"1276");
   assert.match(await p.innerText("#gap"),/15분 12.2초/);
   assert.match(await p.innerText("#cards"),/출구 도착.*진입로로 이동 중/s);
@@ -55,7 +55,7 @@ try {
   for await (const bytes of await dl.createReadStream()) csv += bytes;
   assert.match(csv, /true,24,1,3772,closed,756,0,0,0/);
   await p.setViewportSize({ width: 390, height: 845 });
-  await p.click("#me");
+  await p.click("#one");
   await p.waitForTimeout(300);
   assert.equal(
     await p.evaluate(() => document.documentElement.scrollWidth),
