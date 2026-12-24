@@ -1,6 +1,42 @@
 import * as T from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 const v = (p, y = 0) => new T.Vector3(p[0], y, p[1]);
+/**
+ * One finger up or down scrolls the page past a map, sideways it moves the map.
+ * Two fingers always belong to the map.
+ */
+function passPage(root, surface) {
+  let start = null;
+  surface.style.touchAction = "pan-y";
+  surface.addEventListener(
+    "touchmove",
+    (e) => {
+      if (e.touches.length > 1 && e.cancelable) e.preventDefault();
+    },
+    { passive: false },
+  );
+  root.addEventListener(
+    "pointerdown",
+    (e) => {
+      start = e.pointerType === "touch" && e.isPrimary ? e : null;
+    },
+    true,
+  );
+  // Until the finger goes sideways it may be scrolling, so the map holds still.
+  root.addEventListener(
+    "pointermove",
+    (e) => {
+      if (
+        start &&
+        Math.abs(e.clientX - start.clientX) <=
+          Math.abs(e.clientY - start.clientY)
+      )
+        e.stopPropagation();
+      else start = null;
+    },
+    true,
+  );
+}
 export function createView(root, d, exp) {
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(42, 1, 5, 30000);
@@ -11,6 +47,7 @@ export function createView(root, d, exp) {
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.6));
   root.append(renderer.domElement);
   const control = new OrbitControls(camera, renderer.domElement);
+  passPage(root, renderer.domElement);
   control.maxPolarAngle = 1.49;
   control.minDistance = 200;
   control.maxDistance = 6800;

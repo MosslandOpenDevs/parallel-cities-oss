@@ -310,9 +310,17 @@ for (const canvas of canvases) {
   canvas.onpointerdown = (e) => {
     canvas.setPointerCapture(e.pointerId);
     drag = [e.clientX, e.clientY, view.x, view.y];
+    drag.wait = e.pointerType === "touch";
   };
   canvas.onpointermove = (e) => {
     if (!drag) return;
+    // Until a finger goes sideways it may be scrolling past the map.
+    if (
+      drag.wait &&
+      Math.abs(e.clientX - drag[0]) <= Math.abs(e.clientY - drag[1])
+    )
+      return;
+    drag.wait = false;
     const ratio = W / canvas.clientWidth / projection(view).s;
     view.x = Math.max(
       -2500,
