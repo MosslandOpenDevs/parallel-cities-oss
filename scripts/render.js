@@ -7,11 +7,17 @@ const browser = await chromium.launch();
 try {
   const page = await browser.newPage({
     viewport: { width: 1240, height: 970 },
+    locale: "ko-KR",
   });
   await page.goto("http://127.0.0.1:8743");
   await page.waitForFunction(() => window.seek);
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
+  const unfold = () =>
+    page.evaluate(() =>
+      document.querySelectorAll("details").forEach((d) => (d.open = true)),
+    );
+  await unfold();
   await page.click("#focus");
   await page.locator("#insight").screenshot({ path: "output/impact.png" });
   await page.locator("#shift").focus();
@@ -20,7 +26,7 @@ try {
     throw Error("sweep");
   await page.click("#zero");
   await page.locator("#bars button").nth(4).click();
-  if (!(await page.innerText("#story")).includes("15분"))
+  if (!(await page.innerText("#answer")).includes("15분"))
     throw Error("trip replay");
   await page.selectOption("#person", { index: 0 });
   await page.click("#restore");
@@ -32,7 +38,7 @@ try {
     throw Error("budget");
   await page.fill("#budget", "120");
   await page.click("#update");
-  if (!(await page.innerText("#notice")).includes("완료")) throw Error("edit");
+  if (!(await page.innerText("#notice")).includes("놓")) throw Error("edit");
   await page.click("#recall");
   await page.click("#restore");
   await page.locator("#choices button").last().click();
@@ -61,7 +67,7 @@ try {
     await page
       .locator("#counts")
       .innerText()
-      .then((v) => !v.includes("동일 9명"))
+      .then((v) => !v.includes("9명은 같습니다"))
   )
     throw Error("ballot flip");
   await page.click("#flip");
@@ -95,6 +101,7 @@ try {
     window.scrollTo(0, 0);
   });
   await page.screenshot({ path: "output/cover.png" });
+  await unfold();
   await page.screenshot({ path: "output/analysis.png", fullPage: true });
   await page.click("#theme");
   await page.screenshot({ path: "output/dark.png" });
@@ -146,7 +153,7 @@ try {
         g.textAlign = "center";
         g.fillText(str, 360, y);
       }
-      text("PARALLEL CITIES    /    합성 실험", 68, 25, "#8cddff");
+      text("PARALLEL CITIES    /    가상 실험", 68, 25, "#8cddff");
       const amber = "#ffab57",
         mint = "#49ffe0",
         violet = "#bc9aff";

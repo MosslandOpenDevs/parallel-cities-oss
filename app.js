@@ -1,35 +1,342 @@
-import { explore } from "./explorer.js";
+import { district, journey } from "./district.js";
+import { explore, place, refresh } from "./explorer.js";
+import { compare, simulate, vote } from "./model.js";
 import { panorama, trace } from "./panorama.js";
-let layer;
 import { terrain } from "./scenery.js";
-import { compare } from "./model.js";
-let background, analysis;
-import { vote, simulate } from "./model.js";
+import { languageMenu, local, siteLinks, tr } from "./site.js";
 const $ = (id) => document.getElementById(id),
   person = $("person"),
   mode = $("mode"),
-  bar = $("timeline");
-const maps = [...document.querySelectorAll("main canvas")];
+  bar = $("timeline"),
+  scene = $("scene"),
+  stage = $("stage");
+const maps = [...document.querySelectorAll("#pair canvas")];
 let base = await (await fetch("city.json")).json(),
   city,
   results,
+  analysis,
+  background,
+  layer,
   t = 0,
-  running = true,
-  end;
-import { district, journey } from "./district.js";
+  running = false,
+  end,
+  // How far the analysis moved the workplaces, and whether the first ballots
+  // are on screen.
+  shifted = null,
+  voted = true;
 const defaults = structuredClone(base);
-let day = localStorage.getItem("pcTheme") !== "dark",
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const theme = localStorage.getItem("pcTheme");
+let day = theme
+    ? theme !== "dark"
+    : !matchMedia("(prefers-color-scheme: dark)").matches,
   camera,
   style = "iso",
   all = false,
   board;
+
+const round = (n) => +n.toFixed(2);
+const signed = (n) => (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(round(n));
+const minutes = (n) => tr(n + "분", n + "\u00a0min", n + "分");
+const bridge = (key) => tr(key + " 다리", "bridge " + key, key + "橋");
+const ruleName = (rule) =>
+  ({
+    plurality: tr("최다 득표", "Plurality", "最多得票"),
+    runoff: tr("결선 투표", "Runoff", "決選投票"),
+    scenario: tr("직접 선택", "Chosen by hand", "直接選択"),
+  })[rule] ?? tr("불러온 결과", "Imported result", "読み込んだ結果");
+const counts = (list) =>
+  Object.entries(list)
+    .map(([key, n]) => key + " " + n)
+    .join(" · ");
+function element(tag, text, name) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  if (name) node.className = name;
+  return node;
+}
+function link(href, text, language) {
+  const node = element("a", text);
+  node.href = language ? href : local(href);
+  if (language) node.hreflang = language;
+  return node;
+}
+/** Write text in which **two stars** mark what stands out. */
+const write = (node, text) =>
+  node.replaceChildren(
+    ...text
+      .split("**")
+      .map((part, i) => (i % 2 ? element("b", part) : part))
+      .filter((part) => part !== ""),
+  );
+const say = (text) => ($("notice").textContent = text);
+
+/** Which bridges the two cities build, and what that does to one commute. */
+function outcome() {
+  const [a, b] = results.map(({ election }) => election),
+    [l, r] = results.map(({ trips }) => trips[person.selectedIndex]),
+    diff = round(l.minutes - r.minutes),
+    gap = minutes(Math.abs(diff));
+  const picked =
+    a.winner === b.winner
+      ? tr(
+          `두 도시 모두 **${bridge(a.winner)}**를 놓습니다.`,
+          `Both cities build **${bridge(a.winner)}**.`,
+          `どちらの街も**${bridge(a.winner)}**を架けます。`,
+        )
+      : a.rule === "plurality" && b.rule === "runoff"
+        ? tr(
+            `최다 득표로는 **${bridge(a.winner)}**, 결선 투표로는 **${bridge(b.winner)}**가 놓입니다.`,
+            `Plurality builds **${bridge(a.winner)}**, a runoff **${bridge(b.winner)}**.`,
+            `最多得票なら**${bridge(a.winner)}**、決選投票なら**${bridge(b.winner)}**が架かります。`,
+          )
+        : tr(
+            `왼쪽 도시는 **${bridge(a.winner)}**, 오른쪽 도시는 **${bridge(b.winner)}**입니다.`,
+            `The left city builds **${bridge(a.winner)}**, the right one **${bridge(b.winner)}**.`,
+            `左の街は**${bridge(a.winner)}**、右の街は**${bridge(b.winner)}**です。`,
+          );
+  const built = bridge(b.winner),
+    commute = !diff
+      ? tr(
+          `주민 ${l.id}의 출근 시간은 같습니다.`,
+          `Resident ${l.id} needs the same time in both.`,
+          `住民${l.id}の通勤時間は同じです。`,
+        )
+      : diff > 0
+        ? tr(
+            `${built}면 주민 ${l.id}의 출근이 **${gap}** 짧아집니다.`,
+            `With ${built}, resident ${l.id} gets to work **${gap} sooner**.`,
+            `${built}なら、住民${l.id}の通勤は**${gap}**短くなります。`,
+          )
+        : tr(
+            `${built}면 주민 ${l.id}의 출근이 **${gap}** 길어집니다.`,
+            `With ${built}, resident ${l.id} gets to work **${gap} later**.`,
+            `${built}だと、住民${l.id}の通勤は**${gap}**長くなります。`,
+          );
+  return picked + tr(" ", " ", "") + commute;
+}
+
+/** Every text that does not depend on the votes. */
+function words() {
+  document.title =
+    tr("다리 투표", "Bridge vote", "橋の投票") + " · Parallel Cities";
+  siteLinks($("pages"));
+  const texts = {
+    question: tr(
+      "같은 표로 출근길이 달라질까?",
+      "Same votes, different commute?",
+      "同じ票で、通勤が変わる？",
+    ),
+    lede: tr(
+      "가상 도시의 주민 9명이 새 다리 자리를 투표로 정합니다.",
+      "A made-up city of nine votes on a new bridge.",
+      "仮想の街の9人が、橋の場所を投票します。",
+    ),
+    iso: tr("입체 지도", "3D map", "立体地図"),
+    top: tr("위에서 보기", "From above", "真上から"),
+    sunset: tr("노을", "Sunset", "夕焼け"),
+    crowd: tr("주민 모두", "All residents", "住民全員"),
+    focus: tr("먼저 도착한 순간", "When the first arrives", "先に着く瞬間"),
+    reset: tr("처음부터", "From the start", "最初から"),
+    home: tr("시점 복원", "Reset view", "視点を戻す"),
+    full: tr("전체 화면", "Full screen", "全画面"),
+    snapshot: tr("지도 PNG", "Map as PNG", "地図PNG"),
+    sites: tr(
+      "다른 자리에 놓으면?",
+      "What about another site?",
+      "別の場所なら？",
+    ),
+    sitesNote: tr(
+      "누르면 오른쪽 도시에 놓입니다. 시간은 주민 9명이 줄이는 합계입니다.",
+      "Press one to build it in the right city. The time is what the nine residents save together.",
+      "押すと右の街に架かります。時間は住民9人が短縮する合計です。",
+    ),
+    labNote: tr(
+      "투표 방식, 표, 도로 시간, 예산을 바꾸고 다시 투표합니다. 도로 시간은 한 칸을 지나는 데 걸리는 시간입니다.",
+      "Change the rules, a ballot, the roads or the budget, and vote again. Road times are for one block.",
+      "投票の方式、票、道路の時間、予算を変えて、もう一度投票します。道路の時間は一区画あたりです。",
+    ),
+    modeLabel: tr("비교할 방식", "Rules to compare", "比べる方式"),
+    demandLabel: tr("모두의 직장", "Everyone's workplace", "全員の職場"),
+    keep: tr("그대로", "Unchanged", "そのまま"),
+    east: tr("동쪽 끝 상점", "Shop at the east end", "東の端の店"),
+    west: tr("서쪽 끝 상점", "Shop at the west end", "西の端の店"),
+    budgetLabel: tr("건설 예산", "Budget", "建設の予算"),
+    update: tr("다시 투표", "Vote again", "もう一度投票"),
+    restore: tr("처음 도시로", "Restore the city", "最初の街に戻す"),
+    pin: tr("이 실험 저장", "Save this version", "この実験を保存"),
+    recall: tr("저장한 실험 열기", "Open the saved one", "保存した実験を開く"),
+    placeTitle: tr(
+      "투표 없이 놓기",
+      "Build without a vote",
+      "投票せずに架ける",
+    ),
+    placeNote: tr(
+      "두 도시에 놓을 다리를 직접 고릅니다. 예산을 넘는 다리는 고를 수 없습니다.",
+      "Pick a bridge for each city. Bridges over the budget cannot be picked.",
+      "二つの街に架ける橋を直接選びます。予算を超える橋は選べません。",
+    ),
+    apply: tr("비교", "Compare", "比べる"),
+    insightNote: tr(
+      "모든 주민의 직장을 강을 따라 옮기고, 후보 다리마다 주민 전체가 줄이는 시간을 계산합니다. 끝에 닿은 직장은 그 자리에 멈춥니다.",
+      "Every workplace moves along the river. The chart shows the time all residents save with each bridge. Workplaces stop at the end of the street.",
+      "全員の職場を川沿いに動かし、候補の橋ごとに住民全体が短縮する時間を計算します。端に着いた職場はそこで止まります。",
+    ),
+    leaderLabel: tr(
+      "가장 많이 줄이는 다리:",
+      "Saves the most:",
+      "一番短縮する橋:",
+    ),
+    westward: tr("← 서쪽", "← West", "← 西"),
+    eastward: tr("동쪽 →", "East →", "東 →"),
+    zero: tr("되돌리기", "Reset", "戻す"),
+    replay: tr("지도에서 보기 ↑", "Show on the map ↑", "地図で見る ↑"),
+    barsNote: tr(
+      "주민을 누르면 위 지도에서 두 경로를 재생합니다.",
+      "Press a resident to play both routes on the map above.",
+      "住民を押すと、上の地図で二つの経路を再生します。",
+    ),
+    exportSweep: tr("분석 CSV", "Analysis as CSV", "分析CSV"),
+    rowsNote: tr(
+      "누르면 위 지도에서 그 주민의 출근길을 재생합니다. 시간은 왼쪽 → 오른쪽 도시입니다.",
+      "Press a resident to play their way to work on the map above. Times are for the left → right city.",
+      "押すと、上の地図でその住民の通勤を再生します。時間は左 → 右の街です。",
+    ),
+    allBanks: tr("전체", "Everyone", "全員"),
+    northBank: tr("북쪽 주민", "North bank", "北岸の住民"),
+    southBank: tr("남쪽 주민", "South bank", "南岸の住民"),
+    byNumber: tr("번호순", "By number", "番号順"),
+    soonerFirst: tr("빨라진 순", "Sooner first", "早くなる順"),
+    laterFirst: tr("늦어진 순", "Later first", "遅くなる順"),
+    model: tr(
+      "표는 A>B>C 4명, B>C>A 3명, C>B>A 2명입니다. 시간은 기존 서쪽 다리를 쓸 때와 비교하고, 비용은 가상 단위입니다. 실제 선거나 도시의 자료가 아닙니다.",
+      "Four residents rank A>B>C, three B>C>A and two C>B>A. Times are compared with the old bridge in the west, and costs have no real unit. None of this comes from a real election or city.",
+      "票はA>B>Cが4人、B>C>Aが3人、C>B>Aが2人です。時間は西にある既存の橋を使う場合と比べ、費用は仮想の単位です。実際の選挙や都市のデータではありません。",
+    ),
+    save: tr("결과 JSON", "Result as JSON", "結果JSON"),
+    csv: tr("통행 CSV", "Trips as CSV", "移動CSV"),
+    importNote: tr(
+      "도시나 투표 결과를 JSON으로 바꿔 볼 수 있습니다.",
+      "A city or an election result can be replaced with a JSON file.",
+      "街や投票結果をJSONファイルで差し替えられます。",
+    ),
+    cityFile: tr("도시", "City", "街"),
+    leftFile: tr("왼쪽 도시의 결과", "Result of the left city", "左の街の結果"),
+    rightFile: tr(
+      "오른쪽 도시의 결과",
+      "Result of the right city",
+      "右の街の結果",
+    ),
+  };
+  for (const [id, text] of Object.entries(texts)) $(id).textContent = text;
+  const folds = {
+    camera: tr("지도 보기 설정", "Map view", "地図の表示"),
+    lab: tr(
+      "도시와 투표 바꾸기",
+      "Change the city and the vote",
+      "街と投票を変える",
+    ),
+    insight: tr(
+      "직장이 옮겨가면 어느 다리가 유리할까?",
+      "Which bridge wins if workplaces move?",
+      "職場が移ると、どの橋が有利？",
+    ),
+    twins: tr(
+      "두 도시 나란히 보기",
+      "The two cities side by side",
+      "二つの街を並べて見る",
+    ),
+    residents: tr(
+      "주민별 통행시간",
+      "Trip of each resident",
+      "住民ごとの移動時間",
+    ),
+    data: tr("조건과 자료", "Assumptions and data", "条件とデータ"),
+  };
+  for (const [id, text] of Object.entries(folds))
+    $(id).querySelector("summary").textContent = text;
+  const names = {
+    scene: tr(
+      "한 지도에 겹친 두 출근길",
+      "Both commutes on one map",
+      "一つの地図に重ねた二つの通勤",
+    ),
+    person: tr("주민", "Resident", "住民"),
+    timeline: tr("지난 시간", "Elapsed time", "経過時間"),
+    speed: tr("재생 속도", "Playback speed", "再生速度"),
+    minus: tr("축소", "Zoom out", "縮小"),
+    plus: tr("확대", "Zoom in", "拡大"),
+    left: tr("왼쪽 도시의 다리", "Bridge of the left city", "左の街の橋"),
+    right: tr("오른쪽 도시의 다리", "Bridge of the right city", "右の街の橋"),
+    fromSite: tr("비교 기준", "Compare from", "比較の基準"),
+    toSite: tr("비교 대상", "Compare to", "比較の対象"),
+    shift: tr("직장을 옮긴 칸", "Blocks moved", "職場を動かす区画"),
+    linePlot: tr(
+      "직장을 옮긴 칸에 따라 후보마다 줄이는 시간",
+      "Time saved with each bridge, by blocks moved",
+      "職場を動かした区画ごとの短縮時間",
+    ),
+    bank: tr("지역", "Bank", "地域"),
+    sort: tr("정렬", "Order", "並べ替え"),
+  };
+  for (const [id, text] of Object.entries(names))
+    $(id).setAttribute("aria-label", text);
+  $("more").replaceChildren(
+    tr("실제 지도 위의 실험: ", "On real maps: ", "実際の地図の実験: "),
+    link("atlas.html", tr("여섯 도시 비교", "Six cities", "六つの街")),
+    tr(
+      ". 서울의 다른 실험: ",
+      ". More about Seoul, in Korean only: ",
+      "。ソウルのほかの実験(韓国語のみ): ",
+    ),
+    ...[
+      [
+        "street.html#fly",
+        tr("한강에서 내 차까지", "From the river to a car", "漢江から車まで"),
+      ],
+      ["street.html", tr("거리 걷기", "Walk the streets", "街を歩く")],
+      ["portal.html", tr("한강 포털", "Han River portal", "漢江ポータル")],
+      ["flow.html", tr("교통 흐름", "Traffic flow", "交通の流れ")],
+      ["seoul.html", tr("한강 3D", "Han River in 3D", "漢江3D")],
+    ].flatMap(([href, text], i) => [i ? " · " : "", link(href, text, "ko")]),
+  );
+  const chosen = Math.max(0, mode.selectedIndex);
+  mode.replaceChildren(
+    ...[
+      tr("최다 득표와 결선 투표", "Plurality and runoff", "最多得票と決選投票"),
+      tr(
+        "같은 비교, B 지지자 한 명이 A로",
+        "The same, one B voter moves to A",
+        "同じ比較で、B支持の一人がAへ",
+      ),
+      tr("둘 다 최다 득표", "Plurality in both", "どちらも最多得票"),
+      tr("둘 다 결선 투표", "Runoff in both", "どちらも決選投票"),
+      ruleName(""),
+      ruleName("scenario"),
+      tr("한 표 바꿈", "One ballot changed", "一票を変更"),
+    ].map((text, i) => {
+      const option = new Option(text);
+      option.disabled = i > 3;
+      return option;
+    }),
+  );
+  mode.selectedIndex = chosen;
+}
+
+const narrow = () => stage.clientWidth < 560;
 function rebuild() {
-  document.documentElement.dataset.theme = day ? "light" : "dark";
-  $("theme").textContent = day ? "☾ 다크 모드" : "☀ 라이트 모드";
+  stage.dataset.theme = day ? "light" : "dark";
+  $("theme").textContent = day
+    ? tr("☾ 야경", "☾ Night", "☾ 夜")
+    : tr("☀ 주간", "☀ Day", "☀ 昼");
   for (const key of ["iso", "top", "sunset"])
     $(key).setAttribute("aria-pressed", style === key);
   $("crowd").setAttribute("aria-pressed", all);
-  if (style !== "sunset") board = district(city, results, camera, day);
+  // A narrow screen gets a taller map, so that the streets stay readable.
+  const height = style !== "sunset" && narrow() ? 1280 : 920;
+  if (scene.height !== height) scene.height = height;
+  if (style !== "sunset")
+    board = district(city, results, camera, day, height / 2);
 }
 function selectView(key) {
   style = key;
@@ -37,14 +344,13 @@ function selectView(key) {
   camera = {
     angle: key === "top" ? 0 : -14,
     tilt: key === "top" ? 1 : 0.61,
-    zoom: 1.05,
+    zoom: narrow() ? 1.25 : 1.05,
   };
   if (city) {
     rebuild();
     draw();
   }
 }
-selectView("iso");
 for (const key of ["iso", "top", "sunset"])
   $(key).onclick = () => selectView(key);
 $("home").onclick = () => selectView("iso");
@@ -70,12 +376,11 @@ for (const key of ["minus", "plus"])
     rebuild();
     draw();
   };
-const scene = $("scene");
 $("full").hidden = !document.fullscreenEnabled;
 $("full").onclick = () =>
   document.fullscreenElement
     ? document.exitFullscreen()
-    : $("stage").requestFullscreen();
+    : stage.requestFullscreen();
 
 let drag, frame;
 scene.onpointerdown = (e) => {
@@ -106,24 +411,18 @@ $("snapshot").onclick = () => {
   const g = exportCanvas.getContext("2d");
   g.drawImage(scene, 0, 0);
   g.fillStyle = "#112442";
-  g.fillRect(0, 920, 2240, 104);
+  g.fillRect(0, scene.height, 2240, 104);
   g.fillStyle = "white";
   g.font = "bold 34px system-ui";
   g.fillText(
-    "PARALLEL CITIES   /   합성 실험      " +
-      $("story").textContent +
-      "     ·     " +
-      results
-        .map(
-          (r) =>
-            r.election.winner +
-            "  " +
-            r.trips[person.selectedIndex].minutes +
-            "분",
-        )
-        .join("     /     "),
+    [
+      "Parallel Cities",
+      tr("가상 실험", "Simulation", "仮想実験"),
+      outcome().replaceAll("**", ""),
+    ].join("   ·   "),
     50,
-    985,
+    scene.height + 65,
+    2140,
   );
   a.href = exportCanvas.toDataURL();
   a.download = "parallel-cities.png";
@@ -136,9 +435,20 @@ $("pref").replaceChildren(
 );
 const roads = ["north", "south", "cross"];
 function refreshLab() {
+  const id = person.selectedIndex + 1;
+  $("prefLabel").textContent = tr(
+    `주민 ${id}의 선호`,
+    `Choices of resident ${id}`,
+    `住民${id}の希望`,
+  );
   $("pref").value = city.residents[person.selectedIndex][0];
   $("budget").value = city.budget;
   $("demand").value = "";
+  const names = {
+    north: tr("북쪽 도로", "North road", "北側の道路"),
+    south: tr("남쪽 도로", "South road", "南側の道路"),
+    cross: tr("다리 건너기", "Crossing a bridge", "橋を渡る"),
+  };
   for (const key of roads) {
     const el = $(key);
     el.min = Math.min(1, city.roads[key]);
@@ -146,32 +456,46 @@ function refreshLab() {
     el.step = Number.isInteger(city.roads[key]) ? "1" : "any";
     el.value = city.roads[key];
     el.oninput = () => {
-      el.nextElementSibling.textContent =
-        (+el.value).toFixed(1).replace(/\.0$/, "") + "분";
+      $(key + "Label").textContent =
+        names[key] + " · " + minutes(+(+el.value).toFixed(1));
     };
     el.oninput();
   }
   $("choices").replaceChildren(
     ...[..."ABC"].map((winner) => {
-      const b = document.createElement("button");
+      const b = element("button", "");
       b.disabled = city.cost[winner] > city.budget;
       const r = b.disabled
         ? null
         : simulate(city, { rule: "scenario", winner, rounds: [] });
-      b.innerHTML =
-        "<span>" +
-        winner +
-        "</span><span>" +
-        city.cost[winner] +
-        "</span><span>" +
-        (r
-          ? +(r.districts.N.saved + r.districts.S.saved).toFixed(1) + "분"
-          : "예산 초과") +
-        "</span>";
+      const saved =
+        r && +(r.districts.N.saved + r.districts.S.saved).toFixed(1);
+      b.append(
+        element("b", winner),
+        element(
+          "strong",
+          r
+            ? tr(
+                "−" + minutes(saved),
+                "−" + minutes(saved),
+                "−" + minutes(saved),
+              )
+            : tr("예산 초과", "Over budget", "予算超過"),
+        ),
+        element("span", tr("공사비 ", "Cost ", "工事費 ") + city.cost[winner]),
+      );
+      b.setAttribute("aria-label", b.textContent);
       b.setAttribute("aria-pressed", winner === results[1].election.winner);
       b.onclick = () => {
-        $("right").value = winner;
-        $("apply").click();
+        const original = base;
+        setup(city, 5, [
+          results[0].election,
+          { rule: "scenario", winner, rounds: [] },
+        ]);
+        base = original;
+        $("choices").children["ABC".indexOf(winner)].focus({
+          preventScroll: true,
+        });
       };
       return b;
     }),
@@ -186,25 +510,19 @@ $("update").onclick = () => {
     for (const row of c.residents)
       row[3] = ($("demand").value === "east" ? Math.max : Math.min)(...c.shops);
   try {
-    setup(c, 0);
     // The outcome stays beside the button that asked for it.
-    const names = { plurality: "최다 득표", runoff: "결선 투표" };
-    $("notice").textContent =
-      "재투표 완료 · " +
-      results
-        .map(({ election: { rule, winner } }) => names[rule] + " " + winner)
-        .join(", ") +
-      " 당선 · " +
-      $("story").textContent;
+    setup(c, 0);
   } catch {
-    $("notice").textContent =
-      "당선 후보의 건설비를 충당할 수 있는 예산을 입력하세요.";
+    say(
+      tr(
+        "당선된 다리를 지을 수 있는 예산을 넣으세요.",
+        "Enter a budget that covers the winning bridge.",
+        "当選した橋を建てられる予算を入力してください。",
+      ),
+    );
   }
 };
-$("restore").onclick = () => {
-  setup(defaults, 0);
-  $("notice").textContent = "기본 조건을 복원했습니다.";
-};
+$("restore").onclick = () => setup(defaults, 0);
 $("pin").onclick = () => {
   try {
     localStorage.setItem(
@@ -216,9 +534,21 @@ $("pin").onclick = () => {
         time: t,
       }),
     );
-    $("notice").textContent = "실험을 저장했습니다.";
+    say(
+      tr(
+        "이 브라우저에 저장했습니다. 한 건만 남습니다.",
+        "Saved in this browser. Only the last one is kept.",
+        "このブラウザーに保存しました。残るのは一件だけです。",
+      ),
+    );
   } catch {
-    $("notice").textContent = "저장 공간을 확인하세요.";
+    say(
+      tr(
+        "브라우저의 저장 공간을 쓸 수 없습니다.",
+        "The browser does not allow saving.",
+        "ブラウザーに保存できません。",
+      ),
+    );
   }
 };
 $("recall").onclick = () => {
@@ -228,17 +558,67 @@ $("recall").onclick = () => {
     person.selectedIndex = saved.resident;
     restart();
     window.seek(saved.time);
-    $("notice").textContent = "저장한 조건과 투표 결과를 복원했습니다.";
   } catch {
-    $("notice").textContent = "복원할 실험이 없습니다.";
+    say(
+      tr(
+        "저장한 실험이 없습니다.",
+        "Nothing has been saved yet.",
+        "保存した実験はありません。",
+      ),
+    );
   }
 };
 
+function fillPeople(count) {
+  const old = person.selectedIndex;
+  person.replaceChildren(
+    ...Array.from(
+      { length: count },
+      (_, i) => new Option(tr("주민 ", "Resident ", "住民 ") + (i + 1), i + 1),
+    ),
+  );
+  person.selectedIndex = old >= 0 && old < count ? old : 0;
+}
+function fillSites() {
+  for (const [k, i] of [
+    ["left", 0],
+    ["right", 1],
+  ]) {
+    $(k).replaceChildren(
+      ...[..."ABC"].map((x) => {
+        const option = new Option(bridge(x) + " · " + city.cost[x], x);
+        option.disabled = city.cost[x] > city.budget;
+        return option;
+      }),
+    );
+    $(k).value = results[i].election.winner;
+  }
+}
+/** Play a bridge comparison after all workplaces moved along the river. */
+function preview(d, a, b, index = person.selectedIndex) {
+  const original = base;
+  person.selectedIndex = index;
+  setup(
+    d.input,
+    5,
+    [a, b].map((winner) => ({ winner, rule: "scenario", rounds: [] })),
+    true,
+  );
+  base = original;
+  shifted = d.offset;
+  explain();
+  watch();
+}
+/** Bring the sentence and the map into view for a trip picked further down. */
+function watch() {
+  $("play").focus({ preventScroll: true });
+  $("question").scrollIntoView();
+}
 function setup(
   input = base,
   idx = mode.selectedIndex,
   external,
-  preview = false,
+  previewing = false,
 ) {
   const c = structuredClone(input);
   if (idx === 6) c.residents.find((x) => x[0] === "CBA")[0] = "CAB";
@@ -255,107 +635,165 @@ function setup(
   base = input;
   city = c;
   results = next;
+  shifted = null;
   background = terrain(c);
   layer = panorama(c, next);
   rebuild();
   analysis = compare(next);
-  for (const k of ["left", "right"]) {
-    const sel = $(k);
-    sel.replaceChildren(
-      ...[..."ABC"].map((x) => {
-        const option = new Option(x + " 다리 · " + c.cost[x], x);
-        option.disabled = c.cost[x] > c.budget;
-        return option;
-      }),
-    );
-    sel.value = next[k === "left" ? 0 : 1].election.winner;
-  }
   mode.selectedIndex = idx;
-  const old = person.selectedIndex;
-  person.replaceChildren(
-    ...c.residents.map(
-      (_, i) => new Option("주민 #" + String(i + 1).padStart(2, "0")),
-    ),
-  );
-  person.selectedIndex = old >= 0 && old < c.residents.length ? old : 0;
-  if (!preview)
-    explore(c, (d, a, b, index = person.selectedIndex) => {
-      const original = base;
-      person.selectedIndex = index;
-      setup(
-        d.input,
-        5,
-        [a, b].map((winner) => ({ winner, rule: "scenario", rounds: [] })),
-        true,
-      );
-      base = original;
-      $("why").textContent =
-        "수요 분석 · " +
-        (d.offset
-          ? (d.offset < 0 ? "서쪽 " : "동쪽 ") + Math.abs(d.offset) + "칸"
-          : "현재 위치") +
-        " · " +
-        a +
-        " → " +
-        b +
-        " 다리 비교";
-      $("story").scrollIntoView();
-    });
+  fillPeople(c.residents.length);
+  fillSites();
+  if (!previewing) explore(c, preview);
   restart();
 }
-function restart() {
-  refreshLab();
-  end = Math.max(...results.map((a) => a.trips[person.selectedIndex].minutes));
-  bar.max = end;
-  report();
+/** The sentence, its reason and the two counts. */
+function explain() {
+  write($("answer"), outcome());
   const idx = mode.selectedIndex;
-  const [l, r] = results.map((a) => a.trips[person.selectedIndex]);
-  const diff = +(l.minutes - r.minutes).toFixed(2);
   const standard =
     base.residents.map((x) => x[0]).join() ===
       "ABC,ABC,ABC,ABC,BCA,BCA,BCA,CBA,CBA" &&
     base.cost.A <= base.budget &&
     base.cost.B <= base.budget &&
     [0, 6].includes(idx);
-  $("flip").hidden = !standard;
-  $("flip").textContent =
-    idx === 6 ? "↶ 원래 투표로 돌아가기" : "주민 8의 2순위를 A로 바꿔보기 ↗";
-  $("story").textContent =
-    diff === 0
-      ? "두 도시의 출근시간이 같아졌습니다"
-      : "주민 " + l.id + "의 출근길, " + Math.abs(diff) + "분 차이";
+  voted = standard;
+  $("flip").textContent = !standard
+    ? tr("처음 투표로 돌아가기", "Back to the first vote", "最初の投票に戻す")
+    : idx === 6
+      ? tr("원래 표로 되돌리기", "Undo the change", "元の票に戻す")
+      : tr(
+          "주민 8의 2순위만 바꾸면?",
+          "What if one second choice changes?",
+          "第2希望を一つ変えたら？",
+        );
+  const { rows, delta, extraCost } = analysis,
+    total = minutes(Math.abs(round(delta))),
+    sum = tr(
+      `${rows.length}명 합계: ${delta ? total + (delta < 0 ? " 단축" : " 증가") : "같은 시간"}, 공사비 ${signed(extraCost)}`,
+      `All ${rows.length} together: ${delta ? total + (delta < 0 ? " saved" : " lost") : "the same time"}, cost ${signed(extraCost)}`,
+      `${rows.length}人の合計: ${delta ? total + (delta < 0 ? "短縮" : "増加") : "同じ時間"}、工事費${signed(extraCost)}`,
+    );
   $("why").textContent = standard
     ? idx === 6
-      ? "C 지지자 두 명이 A와 B에 한 표씩. 결선도 A가 5표로 승리합니다."
-      : "A 4표 · B 3표 · C 2표. 결선에서 C의 두 표가 B로 옮겨가면 B가 이깁니다."
-    : "같은 주민이 같은 시각에 출발합니다. 두 도시의 경로를 한 지도에 겹쳤습니다.";
-  document.querySelectorAll("#race div").forEach((el, i) => {
-    const { rule, winner } = results[i].election;
-    const name =
-      { plurality: "최다 득표", runoff: "결선 투표", scenario: "직접 배치" }[
-        rule
-      ] || "외부 결과";
-    const u = [l, r][i];
-    el.innerHTML =
-      name +
-      " · " +
-      (u.via ? winner + " 다리" : "기존 다리") +
-      "<span></span><progress max='" +
-      end +
-      "' aria-label='" +
-      name +
-      "'></progress>";
+      ? tr(
+          "주민 8의 2순위가 A가 되면 C의 두 표가 갈려, 결선도 A가 5표로 이깁니다.",
+          "With A as resident 8's second choice the two C votes split, and A wins the runoff 5 to 4.",
+          "住民8の第2希望がAになるとCの二票が分かれ、決選もAが5票で勝ちます。",
+        )
+      : tr(
+          "C를 고른 두 명의 다음 선택이 B라서 결선은 B가 5표로 이깁니다.",
+          "The two C voters prefer B next, so B wins the runoff 5 to 4.",
+          "Cを選んだ二人の次の希望がBなので、決選はBが5票で勝ちます。",
+        )
+    : shifted === null
+      ? sum
+      : `${tr("직장 위치", "Workplaces", "職場の位置")}: ${place(shifted)} · ${sum}`;
+}
+/** Everything that names a resident, a rule or a bridge. */
+function report() {
+  refreshLab();
+  explain();
+  say(outcome().replaceAll("**", ""));
+  const trips = results.map((a) => a.trips[person.selectedIndex]);
+  document.querySelectorAll("#race > div").forEach((cell, i) => {
+    const { rule, winner, rounds } = results[i].election,
+      trip = trips[i];
+    const votes = element("p", "", "rounds");
+    votes.append(
+      ...rounds.map((list) => {
+        const line = element("span", counts(list));
+        line.style.display = "block";
+        return line;
+      }),
+    );
+    if (!rounds.length)
+      votes.textContent = tr("투표 없음", "No vote", "投票なし");
+    const name = `${ruleName(rule)} → ${trip.via ? bridge(winner) : tr("기존 다리", "old bridge", "既存の橋")}`;
+    const progress = element("progress", "");
+    progress.setAttribute("aria-label", name);
+    cell.replaceChildren(
+      element("h2", name),
+      votes,
+      element("strong", ""),
+      element("span", ""),
+      progress,
+    );
   });
+  const { rows, delta, average, faster, slower, unchanged, extraCost } =
+    analysis;
+  const trip = rows[person.selectedIndex];
+  $("stats").replaceChildren(
+    ...[
+      [
+        tr("주민 ", "Resident ", "住民 ") + trip.id,
+        minutes(signed(trip.delta)),
+      ],
+      [tr("주민 모두", "Everyone", "住民全員"), minutes(signed(delta))],
+      [tr("한 사람 평균", "Mean", "一人平均"), minutes(signed(average))],
+      [tr("공사비", "Cost", "工事費"), signed(extraCost)],
+    ].map(([title, value]) => {
+      const row = element("div", "");
+      row.append(element("dt", title), element("dd", value));
+      return row;
+    }),
+  );
+  $("counts").textContent = tr(
+    `왼쪽보다 오른쪽 도시에서 ${faster}명은 빨라지고 ${slower}명은 늦어집니다. ${unchanged}명은 같습니다.`,
+    `In the right city ${faster} arrive sooner and ${slower} later than in the left one. ${unchanged} stay the same.`,
+    `右の街では、左の街より${faster}人が早く、${slower}人が遅く着きます。${unchanged}人は同じです。`,
+  );
+  const max = Math.max(1, ...rows.map((r) => Math.abs(r.delta)));
+  const filtered = rows.filter(
+    (r) => !$("bank").value || r.bank === $("bank").value,
+  );
+  if ($("sort").value)
+    filtered.sort((a, b) => (a.delta - b.delta) * Number($("sort").value));
+  $("rows").replaceChildren(
+    ...filtered.map((r) => {
+      const button = element("button", "");
+      button.setAttribute("aria-pressed", r.id === trip.id);
+      const track = element("i", ""),
+        fill = element("b", "", r.delta < 0 ? "sooner" : "");
+      fill.style.width = (49 * Math.abs(r.delta)) / max + "%";
+      fill.style[r.delta < 0 ? "right" : "left"] = "50%";
+      track.append(fill);
+      button.append(
+        element(
+          "span",
+          `#${r.id} · ${r.bank === "N" ? tr("북", "N", "北") : tr("남", "S", "南")}`,
+        ),
+        element("span", `${round(r.left)} → ${round(r.right)}`),
+        track,
+        element("span", minutes(signed(r.delta))),
+      );
+      button.onclick = () => {
+        person.selectedIndex = r.id - 1;
+        restart();
+        watch();
+      };
+      return button;
+    }),
+  );
+}
+function restart() {
+  end = Math.max(...results.map((a) => a.trips[person.selectedIndex].minutes));
+  bar.max = end;
+  report();
   t = 0;
-  running = true;
+  running = !reduced;
+  if (reduced) t = end;
   draw();
 }
 const ink = "#101e32",
   white = "#f4f8ff",
   gray = "#adc1db";
+/** One city as a plan, with the commute of the chosen resident. */
 function card(canvas, a, i, time) {
+  if (!canvas.clientWidth) return;
   const g = canvas.getContext("2d"),
-    color = day ? (i ? "#0051d8" : "#cb4007") : i ? "#61efd0" : "#ffb16e";
+    color = day ? (i ? "#0051d8" : "#cb4007") : i ? "#61efd0" : "#ffb16e",
+    // Letters keep at least 12.5 pixels when the canvas is drawn small.
+    least = (12.5 * 520) / canvas.clientWidth;
   g.setTransform(2, 0, 0, 2, 0, 0);
   function box(x, y, w, h, c, r = 0) {
     g.fillStyle = c;
@@ -363,7 +801,7 @@ function card(canvas, a, i, time) {
     g.roundRect(x, y, w, h, r);
     g.fill();
   }
-  function txt(s, x, y, n, c = white, b = 650) {
+  function txt(s, x, y, n, c = white, b = 650, width = 500) {
     g.fillStyle =
       day && (y < 110 || y > 360)
         ? c === white
@@ -372,40 +810,28 @@ function card(canvas, a, i, time) {
             ? "#52667b"
             : c
         : c;
-    g.font = b + " " + n + "px system-ui";
-    g.fillText(s, x, y);
+    g.font = b + " " + Math.max(n, least) + "px system-ui";
+    g.fillText(s, x, y, width);
   }
   const { winner: w, rule, rounds } = a.election,
     u = a.trips[person.selectedIndex],
     X = (n) => 35 + n * 50;
   box(0, 0, 520, 450, day ? "#fff" : ink);
-  txt(
-    { plurality: "최다 득표", runoff: "결선 투표", scenario: "직접 선택" }[
-      rule
-    ] || rule,
-    22,
-    36,
-    20,
-  );
-  txt("BRIDGE " + w, 22, 69, 24, color);
+  txt(ruleName(rule), 22, 34, 20);
+  txt(bridge(w), 22, 66, 24, color);
   g.textAlign = "right";
-  txt(+u.minutes.toFixed(2) + "분", 498, 60, 38, color);
+  txt(minutes(round(u.minutes)), 498, 62, 38, color);
   g.textAlign = "left";
   txt(
-    rule === "scenario"
-      ? "가상 배치 · 투표 미적용"
-      : rounds
-          .map((r) =>
-            Object.entries(r)
-              .map(([k, v]) => k + " " + v)
-              .join("   "),
-          )
-          .join("   →   ")
-          .slice(0, 48),
-    23,
-    94,
-    15,
+    rounds.length
+      ? rounds.map(counts).join(" → ")
+      : tr("투표 없음", "No vote", "投票なし"),
+    22,
+    97,
+    16,
     gray,
+    500,
+    476,
   );
   g.drawImage(background, 0, 110, 520, 250);
   for (const k of ["old", "A", "B", "C"]) {
@@ -424,8 +850,10 @@ function card(canvas, a, i, time) {
     }
     if (k !== "old") {
       const a = x + (active ? (x > 460 ? -34 : 34) : 0);
-      box(a - 14, 220, 28, 28, active ? color : ink, 14);
-      txt(k, a - 6, 240, 16, active ? (day ? white : ink) : gray);
+      box(a - 15, 219, 30, 30, active ? color : ink, 15);
+      g.textAlign = "center";
+      txt(k, a, 241, 17, active ? (day ? white : ink) : gray);
+      g.textAlign = "left";
     }
   }
   let y = u.bank === "N" ? 158 : 311,
@@ -481,92 +909,78 @@ function card(canvas, a, i, time) {
   g.stroke();
   g.restore();
   box(0, 357, 520 * Math.min(1, time / u.minutes), 3, color);
+  g.textAlign = "center";
   for (let [x, h, s] of [
-    [...pts[0], "집"],
-    [...pts[3], "상점"],
+    [...pts[0], tr("집", "Home", "家")],
+    [...pts[3], tr("직장", "Work", "職場")],
   ]) {
-    box(x - 21, h === 158 ? 118 : 325, 42, 25, ink, 6);
-    txt(s, x - s.length * 6, h === 158 ? 136 : 343, 13);
+    g.font = "650 " + Math.max(14, least) + "px system-ui";
+    const width = g.measureText(s).width + 16,
+      at = Math.max(width / 2, Math.min(520 - width / 2, x));
+    box(at - width / 2, h === 158 ? 114 : 323, width, 30, ink, 6);
+    txt(s, at, h === 158 ? 135 : 344, 14);
     box(x - 6, h - 6, 12, 12, color, 3);
   }
+  g.textAlign = "left";
   box(pos[0] - 16, pos[1] - 16, 32, 32, color + "55", 16);
   box(pos[0] - 11, pos[1] - 11, 22, 22, ink, 11);
   box(pos[0] - 7, pos[1] - 7, 14, 14, white, 7);
-  txt(time >= u.minutes ? "도착 완료" : "이동 중", 22, 395, 18, color);
-  txt("건설비  " + a.spent + " / " + city.budget, 315, 395, 17);
   txt(
-    "지역별 절약 시간     북부 " +
-      a.districts.N.saved +
-      "분    남부 " +
-      a.districts.S.saved +
-      "분",
+    time >= u.minutes
+      ? tr("도착", "Arrived", "到着")
+      : tr("이동 중", "On the way", "移動中"),
     22,
-    427,
+    394,
+    18,
+    color,
+  );
+  g.textAlign = "right";
+  txt(
+    `${tr("공사비", "Cost", "工事費")} ${a.spent} / ${city.budget}`,
+    498,
+    394,
+    17,
+  );
+  g.textAlign = "left";
+  txt(
+    `${tr("줄인 시간", "Time saved", "短縮時間")} · ${tr("북쪽", "North", "北側")} ${minutes(round(a.districts.N.saved))} · ${tr("남쪽", "South", "南側")} ${minutes(round(a.districts.S.saved))}`,
+    22,
+    429,
     16,
     gray,
+    500,
+    476,
+  );
+  canvas.setAttribute(
+    "aria-label",
+    `${ruleName(rule)}, ${bridge(w)}, ${minutes(round(u.minutes))}`,
   );
 }
 function draw() {
   if (style === "sunset")
     trace(scene, layer, city, results, person.selectedIndex, t);
   else journey(scene, board, city, results, person.selectedIndex, t, day, all);
-  document.querySelectorAll("#race div").forEach((el, i) => {
-    const m = results[i].trips[person.selectedIndex].minutes;
-    el.querySelector("span").textContent =
-      +m.toFixed(2) +
-      "분  ·  " +
-      (t >= m ? "도착 ✓" : Math.ceil(m - t) + "분 남음");
-    const progress = el.querySelector("progress");
+  document.querySelectorAll("#race > div").forEach((cell, i) => {
+    const m = results[i].trips[person.selectedIndex].minutes,
+      left = minutes(Math.ceil(m - t));
+    cell.querySelector("strong").textContent = minutes(round(m));
+    cell.querySelector("strong + span").textContent =
+      t >= m
+        ? tr("도착 ✓", "arrived ✓", "到着 ✓")
+        : tr(left + " 남음", left + " left", "残り" + left);
+    const progress = cell.querySelector("progress");
     progress.max = m;
     progress.value = Math.min(m, t);
     progress.style.width = (100 * m) / end + "%";
   });
-
-  maps.forEach((m, i) => card(m, results[i], i, t));
+  if ($("twins").open) maps.forEach((m, i) => card(m, results[i], i, t));
   bar.value = t;
-  $("clock").value = t.toFixed(1) + " / " + end + "분";
+  $("clock").value = t.toFixed(1) + " / " + minutes(end);
   $("play").textContent = running
-    ? "일시정지"
+    ? tr("Ⅱ 정지", "Ⅱ Pause", "Ⅱ 停止")
     : t >= end
-      ? "다시 재생"
-      : "재생";
-}
-function signed(n) {
-  return (n > 0 ? "+" : "") + n;
-}
-function report() {
-  const { rows, delta, average, faster, slower, unchanged, extraCost } =
-    analysis;
-  const trip = rows[person.selectedIndex];
-  $("stats").innerHTML = [
-    ["선택 주민", signed(trip.delta) + "분"],
-    ["전체 통행시간", signed(delta) + "분"],
-    ["1인 평균", signed(average) + "분"],
-    ["건설비", signed(extraCost)],
-  ]
-    .map(([title, value]) => `<div>${title}<strong>${value}</strong></div>`)
-    .join("");
-  $("counts").textContent =
-    `단축 ${faster}명  ·  동일 ${unchanged}명  ·  증가 ${slower}명`;
-  const max = Math.max(1, ...rows.map((r) => Math.abs(r.delta)));
-  const filtered = rows.filter(
-    (r) => !$("bank").value || r.bank === $("bank").value,
-  );
-  if ($("sort").value)
-    filtered.sort((a, b) => (a.delta - b.delta) * Number($("sort").value));
-  $("rows").replaceChildren(
-    ...filtered.map((r) => {
-      const button = document.createElement("button");
-      button.setAttribute("aria-pressed", r.id === trip.id);
-      button.innerHTML = `<span>#${String(r.id).padStart(2, "0")} · ${r.bank === "N" ? "북" : "남"}</span><span>${+r.left.toFixed(2)} → ${+r.right.toFixed(2)}</span><i><b style="width:${(49 * Math.abs(r.delta)) / max}%;${r.delta < 0 ? "right:50%;background:#61efd0" : "left:50%;background:#ffb16e"}"></b></i><span>${signed(r.delta)}분</span>`;
-      button.onclick = () => {
-        person.selectedIndex = r.id - 1;
-        restart();
-        $("story").scrollIntoView({ block: "start" });
-      };
-      return button;
-    }),
-  );
+      ? tr("↻ 다시", "↻ Again", "↻ もう一度")
+      : tr("▶ 재생", "▶ Play", "▶ 再生");
 }
 $("bank").onchange = $("sort").onchange = report;
 $("apply").onclick = () => {
@@ -582,19 +996,31 @@ $("apply").onclick = () => {
   );
   base = original;
 };
-$("csv").onclick = () => {
+function download(name, content) {
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(
-    new Blob([
-      "id,bank,left_min,right_min,delta_min\n" +
-        analysis.rows.map((r) => Object.values(r).join(",")).join("\n"),
-    ]),
-  );
-  a.download = "trips.csv";
+  a.href = URL.createObjectURL(new Blob([content]));
+  a.download = name;
   a.click();
-};
-setup();
-$("flip").onclick = () => setup(base, mode.selectedIndex === 6 ? 0 : 6);
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+$("csv").onclick = () =>
+  download(
+    "trips.csv",
+    "id,bank,left_min,right_min,delta_min\n" +
+      analysis.rows.map((r) => Object.values(r).join(",")).join("\n"),
+  );
+$("save").onclick = () =>
+  download(
+    "comparison.json",
+    JSON.stringify({ city, results, analysis }, null, 2),
+  );
+words();
+selectView("iso");
+setup(base, 0);
+$("flip").onclick = () =>
+  voted
+    ? setup(base, mode.selectedIndex === 6 ? 0 : 6)
+    : setup(structuredClone(defaults), 0);
 $("focus").onclick = () =>
   window.seek(
     Math.min(...results.map((a) => a.trips[person.selectedIndex].minutes)),
@@ -604,11 +1030,21 @@ mode.onchange = () => {
   try {
     setup();
   } catch {
-    alert("대조군 구성 불가");
     setup(base, 0);
+    say(
+      tr(
+        "이 도시에는 B>C>A를 고른 주민이 없어 비교할 수 없습니다.",
+        "No resident of this city ranks B>C>A, so there is nothing to compare.",
+        "この街にはB>C>Aを選んだ住民がいないため、比べられません。",
+      ),
+    );
   }
 };
-$("reset").onclick = restart;
+$("reset").onclick = () => {
+  t = 0;
+  running = !reduced;
+  draw();
+};
 $("play").onclick = () => {
   if (t >= end) t = 0;
   running = !running;
@@ -632,19 +1068,46 @@ document.querySelectorAll("[type=file]").forEach(
           setup(city, 4, votes);
           base = original;
         }
+        $("fileNote").textContent = outcome().replaceAll("**", "");
       } catch {
-        alert("JSON 또는 예산을 확인하세요");
+        $("fileNote").textContent = tr(
+          "이 파일로는 비교할 수 없습니다. JSON 형식과 예산을 확인하세요.",
+          "This file cannot be compared. Check the JSON and the budget.",
+          "このファイルでは比べられません。JSONの形式と予算を確認してください。",
+        );
       }
       el.value = "";
     }),
 );
-$("save").onclick = () => {
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(
-    new Blob([JSON.stringify({ city, results, analysis }, null, 2)]),
-  );
-  a.download = "comparison.json";
-  a.click();
+$("twins").ontoggle = draw;
+$("insight").ontoggle = refresh;
+/** Links such as #insight open the part they name. */
+function unfold() {
+  const part = document
+    .getElementById(location.hash.slice(1))
+    ?.closest("main > details");
+  if (!part) return;
+  part.open = true;
+  part.scrollIntoView();
+}
+window.onhashchange = unfold;
+unfold();
+languageMenu($("language"), () => {
+  words();
+  fillPeople(city.residents.length);
+  fillSites();
+  refresh();
+  rebuild();
+  report();
+  draw();
+});
+let width = innerWidth;
+window.onresize = () => {
+  if (width === innerWidth) return;
+  width = innerWidth;
+  rebuild();
+  draw();
+  refresh();
 };
 let last = performance.now();
 function tick(now) {

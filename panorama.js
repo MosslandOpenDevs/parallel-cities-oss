@@ -1,3 +1,4 @@
+import { tr } from "./site.js";
 const colors = ["#ffab57", "#49ffe0"];
 const X = (n, y) => 52 + n * 105 + (345 - y) * 0.38;
 const white = "#f6fbff",
@@ -171,17 +172,21 @@ export function panorama(city, results) {
 export function trace(canvas, layer, city, results, index, time) {
   const { g, line, dot, rect } = paint(canvas);
   g.drawImage(layer, 0, 0, 1120, 460);
+  // Labels keep at least 12.5 pixels when the picture is drawn small.
+  const least = (12.5 * 1120) / (canvas.clientWidth || 1120);
   function label(x, y, str, col, size = 19) {
+    size = Math.max(size, least);
     g.font = "bold " + size + "px system-ui";
     g.textAlign = "center";
-    const w = g.measureText(str).width + 24;
+    const w = g.measureText(str).width + size * 1.26,
+      h = size * 1.9;
     x = Math.max(w / 2 + 3, Math.min(1117 - w / 2, x));
     g.fillStyle = dark;
     g.beginPath();
-    g.roundRect(x - w / 2, y - 18, w, 36, 10);
+    g.roundRect(x - w / 2, y - h / 2, w, h, h / 4);
     g.fill();
     g.fillStyle = col;
-    g.fillText(str, x, y + 7);
+    g.fillText(str, x, y + size * 0.36);
   }
   const positions = [];
   results.forEach((a, i) => {
@@ -221,8 +226,13 @@ export function trace(canvas, layer, city, results, index, time) {
     line(trail, white, 1.5);
     positions.push(trail.at(-1));
     if (!i) {
-      label(X(u.home, y), y === 180 ? 134 : 390, "출발  ·  집", white);
-      label(X(u.work, z), z === 180 ? 134 : 390, "도착  ·  상점", white);
+      label(X(u.home, y), y === 180 ? 134 : 390, tr("집", "Home", "家"), white);
+      label(
+        X(u.work, z),
+        z === 180 ? 134 : 390,
+        tr("직장", "Work", "職場"),
+        white,
+      );
     }
   });
   for (const k of ["A", "B", "C"]) {

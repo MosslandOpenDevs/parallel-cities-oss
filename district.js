@@ -1,10 +1,11 @@
+import { tr } from "./site.js";
 // Orthographic projection in world coordinates. Cache architecture between camera changes.
 const x = (n) => (n - 4.5) * 92;
 const bank = (b) => (b === "N" ? -112 : 112);
-export function district(city, results, view, day) {
+export function district(city, results, view, day, height = 460) {
   const canvas = document.createElement("canvas");
   canvas.width = 2240;
-  canvas.height = 920;
+  canvas.height = height * 2;
   const g = canvas.getContext("2d");
   g.scale(2, 2);
   let seed = city.seed >>> 0;
@@ -16,7 +17,9 @@ export function district(city, results, view, day) {
     k = view.zoom;
   const p = ([u, v, h = 0]) => [
     560 + k * (u * c - v * s),
-    248 + k * ((v * c + u * s) * view.tilt - h * Math.sqrt(1 - view.tilt ** 2)),
+    height / 2 +
+      18 +
+      k * ((v * c + u * s) * view.tilt - h * Math.sqrt(1 - view.tilt ** 2)),
   ];
   const depth = ([u, v]) => u * s + v * c;
   const path = (pts, col, width = 0) => {
@@ -63,7 +66,7 @@ export function district(city, results, view, day) {
       ];
   const [land, roof, sun, shade, glass, green, windowColor] = palette;
   g.fillStyle = land;
-  g.fillRect(0, 0, 1120, 460);
+  g.fillRect(0, 0, 1120, height);
   const road = day ? "#a1b1bc" : "#101f38";
   for (let j = -11; j <= 11; j++) plane(x(j) - 8, -1400, 16, 2800, road);
   for (let j = 12; j <= 18; j++) plane(x(j) - 8, -1400, 16, 2800, road);
@@ -156,7 +159,7 @@ export function district(city, results, view, day) {
   objects.sort((a, b) => depth(a) - depth(b));
   for (const [u, v, w, h, t, f] of objects) {
     const [l, m] = p([u, v]);
-    if (l < -120 || l > 1230 || m < -100 || m > 760) continue;
+    if (l < -120 || l > 1230 || m < -100 || m > height + 300) continue;
     if (!w) {
       const [tx, ty] = p([u, v, h]);
       for (const [dy, col] of [
@@ -227,35 +230,41 @@ export function district(city, results, view, day) {
 }
 export function journey(target, layer, city, results, index, time, day, all) {
   const { canvas, p } = layer,
-    g = target.getContext("2d");
+    g = target.getContext("2d"),
+    height = canvas.height / 2,
+    // Labels keep at least 12.5 pixels, and routes 4, when the map is small.
+    scale = 1120 / (target.clientWidth || 1120),
+    size = Math.max(18, 12.5 * scale),
+    thick = Math.max(1, 0.6 * scale);
   g.setTransform(2, 0, 0, 2, 0, 0);
-  g.drawImage(canvas, 0, 0, 1120, 460);
+  g.drawImage(canvas, 0, 0, 1120, height);
   const colors = day ? ["#da480d", "#004dde"] : ["#ffae54", "#42ffe0"];
-  function tag(point, str, bg) {
+  function tag(point, str, bg, dy = 0) {
+    g.font = "bold " + size + "px system-ui";
     const [a, b] = p(point),
-      w = 24 + str.length * 13;
+      w = size * 1.3 + g.measureText(str).width,
+      h = size * 1.8;
     const l = Math.max(w / 2, Math.min(1120 - w / 2, a)),
-      m = Math.max(19, Math.min(441, b));
+      m = Math.max(h / 2, Math.min(height - h / 2, b + (dy * h) / 2));
     g.fillStyle = bg;
     g.beginPath();
-    g.roundRect(l - w / 2, m - 17, w, 34, 11);
+    g.roundRect(l - w / 2, m - h / 2, w, h, h / 3);
     g.fill();
-    g.font = "bold 18px system-ui";
     g.textAlign = "center";
     g.fillStyle = "white";
-    g.fillText(str, l, m + 6);
+    g.fillText(str, l, m + size * 0.35);
   }
   function line(points, color, width) {
     g.beginPath();
     points.forEach((pt) => g.lineTo(...pt));
     g.lineCap = g.lineJoin = "round";
     g.strokeStyle = color;
-    g.lineWidth = width;
+    g.lineWidth = width * thick;
     g.stroke();
   }
   function route(u, i, active) {
     const y = bank(u.bank),
-      j = i ? 6 : -6,
+      j = (i ? 6 : -6) * thick,
       via = x(u.via) + j;
     const pts = [
       [x(u.home), y + j, 6],
@@ -293,7 +302,7 @@ export function journey(target, layer, city, results, index, time, day, all) {
     ]) {
       g.fillStyle = col;
       g.beginPath();
-      g.arc(l, m, r, 0, 7);
+      g.arc(l, m, r * thick, 0, 7);
       g.fill();
     }
   }
@@ -307,13 +316,18 @@ export function journey(target, layer, city, results, index, time, day, all) {
   for (const key of "ABC") {
     const i = results.findIndex((r) => r.election.winner === key);
     tag(
-      [x(city.sites[key]) + 36, 0],
+      [x(city.sites[key]) + 14 + size * 1.2, 0],
       key,
       i < 0 ? "#586984" : day ? colors[i] : i ? "#007769" : "#ae4e0c",
     );
   }
   const u = results[0].trips[index],
     y = bank(u.bank);
-  tag([x(u.home), y * 1.6], "출발 · 집", "#122847");
-  tag([x(u.work), -y * 1.6], "도착 · 상점", "#122847");
+  tag([x(u.home), y * 1.25], tr("집", "Home", "家"), "#122847", Math.sign(y));
+  tag(
+    [x(u.work), -y * 1.25],
+    tr("직장", "Work", "職場"),
+    "#122847",
+    -Math.sign(y),
+  );
 }

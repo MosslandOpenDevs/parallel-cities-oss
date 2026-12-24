@@ -1,12 +1,13 @@
-// The city ride and the rush hour: languages, widths, sizes, and what a
-// visitor does.
-//   node tests/pages-test.js [ride] [trip] [rush]
+// The city ride, the rush hour and the bridge vote: languages, widths, sizes,
+// and what a visitor does on them.
+//   node tests/pages-test.js [ride] [rush] [vote]
 //   BROWSER=webkit node tests/pages-test.js
 import * as playwright from "playwright";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { cities } from "../atlas-model.js";
 import { address, base as standard, cases } from "../effects-model.js";
+import { compare, simulate, vote } from "../model.js";
 import { peak, prepare, simulateRush } from "../rush-model.js";
 import { canvasText, layout } from "./layout.js";
 const base = "http://127.0.0.1:8743/";
@@ -269,6 +270,162 @@ const checks = {
         ["portal.html", "ko"],
       ],
     );
+    await p.context().close();
+  },
+  async vote() {
+    await language("index.html", {
+      ko: "같은 표로 출근길이 달라질까?",
+      en: "Same votes, different commute?",
+      ja: "同じ票で、通勤が変わる？",
+    });
+    const p = await open("index.html");
+    await p.waitForFunction(() => window.seek);
+    // The question, the answer, the map with both trips and the button to play
+    // share a phone screen, and the page behind them is short.
+    for (const lang of languages) {
+      await p.selectOption("#language", lang);
+      assert.ok((await bottom(p, "#play")) <= 844, lang);
+      const height = await p.evaluate(() => document.body.scrollHeight);
+      assert.ok(height < 1700, `${lang}: ${height}px`);
+    }
+    await everywhere(p, "vote", "#none");
+    await p.selectOption("#language", "en");
+    const city = read("city");
+    const text = async (id) =>
+      (await p.innerText(id)).replaceAll("\u00a0", " ");
+    const elections = ["plurality", "runoff"].map((rule) => vote(city, rule));
+    const trips = elections.map((election) => simulate(city, election).trips);
+    // Every resident gets the sentence of the model.
+    for (const [i, { id, minutes }] of trips[0].entries()) {
+      await p.selectOption("#person", String(id));
+      const gap = minutes - trips[1][i].minutes;
+      assert.equal(
+        await text("#answer"),
+        `Plurality builds bridge ${elections[0].winner}, a runoff bridge ${elections[1].winner}. With bridge ${elections[1].winner}, resident ${id} gets to work ${Math.abs(gap)} min ${gap > 0 ? "sooner" : "later"}.`,
+      );
+    }
+    await p.selectOption("#person", "1");
+    // One second choice, and back. The map stays where it is.
+    for (const lang of languages) {
+      await p.selectOption("#language", lang);
+      const still = await places(p, ["#ask", "#scene", "#race", "#track"]);
+      for (let i = 0; i < 2; i++) {
+        await p.click("#flip");
+        assert.deepEqual(
+          await places(p, ["#ask", "#scene", "#race", "#track"]),
+          still,
+          lang,
+        );
+      }
+    }
+    await p.selectOption("#language", "en");
+    await p.click("#flip");
+    assert.match(await text("#answer"), /^Both cities build bridge A\./);
+    assert.match(await text("#why"), /A wins the runoff 5 to 4/);
+    await p.click("#flip");
+    assert.match(await text("#answer"), /a runoff bridge B\./);
+    // Another site keeps the vote of the left city, and one press goes back.
+    await p.locator("#choices button").nth(2).click();
+    assert.match(
+      await text("#answer"),
+      /^The left city builds bridge A, the right one bridge C\./,
+    );
+    assert.match(await text("#race"), /Plurality → bridge A/);
+    assert.equal(await text("#flip"), "Back to the first vote");
+    await p.click("#flip");
+    assert.match(await text("#answer"), /a runoff bridge B\./);
+    // Nothing changes its place while the two residents travel.
+    const parts = ["#answer", "#scene", "#race", "#track", "#choices", "#lab"];
+    const before = await places(p, parts);
+    for (const time of [0, 6, 13, 20, 28]) {
+      await p.evaluate((t) => window.seek(t), time);
+      assert.deepEqual(await places(p, parts), before, String(time));
+    }
+    // The tools are folded, and a link opens the one it names.
+    const unfolded = () =>
+      p
+        .locator("main > details[open]")
+        .evaluateAll((parts) => parts.map((part) => part.id));
+    assert.deepEqual(await unfolded(), []);
+    for (const [hash, id] of [
+      ["insight", "insight"],
+      ["lab", "lab"],
+      ["twins", "twins"],
+      ["rows", "residents"],
+      ["data", "data"],
+    ]) {
+      const q = await open("index.html?lang=en#" + hash);
+      await q.waitForFunction(() => window.seek);
+      assert.deepEqual(
+        await q
+          .locator("main > details[open]")
+          .evaluateAll((parts) => parts.map((part) => part.id)),
+        [id],
+      );
+      const top = await q.evaluate(
+        (id) => document.getElementById(id).getBoundingClientRect().top,
+        id,
+      );
+      assert.ok(top >= -1 && top < 700, `${hash} starts at ${top}`);
+      await q.context().close();
+    }
+    // The chart follows the model, and a resident plays on the map above.
+    await p.click("#insight summary");
+    await p.locator("#shift").evaluate((e) => {
+      e.value = 1;
+      e.dispatchEvent(new Event("input"));
+    });
+    assert.equal(await text("#shiftLabel"), "1 block east");
+    await p.locator("#bars button").nth(4).click();
+    assert.equal(await p.inputValue("#person"), "5");
+    assert.match(await text("#why"), /^Workplaces: 1 block east/);
+    const shown = await p.evaluate(() =>
+      ["#answer", "#scene"].map(
+        (id) => document.querySelector(id).getBoundingClientRect().top,
+      ),
+    );
+    assert.ok(
+      shown.every((top) => top >= 0 && top < 844),
+      String(shown),
+    );
+    await p.click("#flip");
+    // The rows hold the comparison of the model.
+    await p.click("#residents summary");
+    const { rows } = compare(elections.map((e) => simulate(city, e)));
+    assert.deepEqual(
+      (await p.locator("#rows button").allInnerTexts()).map(
+        (row) => row.replace("−", "-").match(/(-?\d+)\smin$/)[1],
+      ),
+      rows.map(({ delta }) => String(delta)),
+    );
+    // A new vote answers beside the button, without moving the page.
+    await p.click("#lab summary");
+    await p.locator("#update").scrollIntoViewIfNeeded();
+    await p.selectOption("#pref", "CBA");
+    const spots = () =>
+      p.evaluate(() =>
+        ["#update", "#editor"].map((id) =>
+          Math.round(document.querySelector(id).getBoundingClientRect().top),
+        ),
+      );
+    const spot = await spots();
+    await p.click("#update");
+    for (const [i, top] of (await spots()).entries())
+      assert.ok(Math.abs(top - spot[i]) <= 1, `${top} instead of ${spot[i]}`);
+    const [asked, told] = await Promise.all(
+      ["#update", "#notice"].map((id) => p.locator(id).boundingBox()),
+    );
+    assert.ok(told.y > asked.y && told.y - asked.y < 240, told.y - asked.y);
+    assert.equal(await text("#notice"), await text("#answer"));
+    await p.fill("#budget", "80");
+    await p.click("#update");
+    assert.match(await text("#notice"), /Enter a budget/);
+    await p.click("#restore");
+    // Every tool, unfolded, in every language and width.
+    await p.evaluate(() =>
+      document.querySelectorAll("details").forEach((d) => (d.open = true)),
+    );
+    await everywhere(p, "vote unfolded", "#none");
     await p.context().close();
   },
 };
