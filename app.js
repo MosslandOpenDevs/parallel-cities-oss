@@ -3,7 +3,7 @@ import { explore, place, refresh } from "./explorer.js";
 import { compare, simulate, vote } from "./model.js";
 import { panorama, trace } from "./panorama.js";
 import { terrain } from "./scenery.js";
-import { languageMenu, local, siteLinks, tr } from "./site.js";
+import { languageMenu, otherPages, siteLinks, tr, write } from "./site.js";
 const $ = (id) => document.getElementById(id),
   person = $("person"),
   mode = $("mode"),
@@ -55,20 +55,6 @@ function element(tag, text, name) {
   if (name) node.className = name;
   return node;
 }
-function link(href, text, language) {
-  const node = element("a", text);
-  node.href = language ? href : local(href);
-  if (language) node.hreflang = language;
-  return node;
-}
-/** Write text in which **two stars** mark what stands out. */
-const write = (node, text) =>
-  node.replaceChildren(
-    ...text
-      .split("**")
-      .map((part, i) => (i % 2 ? element("b", part) : part))
-      .filter((part) => part !== ""),
-  );
 const say = (text) => ($("notice").textContent = text);
 
 /** Which bridges the two cities build, and what that does to one commute. */
@@ -281,25 +267,7 @@ function words() {
   };
   for (const [id, text] of Object.entries(names))
     $(id).setAttribute("aria-label", text);
-  $("more").replaceChildren(
-    tr("실제 지도 위의 실험: ", "On real maps: ", "実際の地図の実験: "),
-    link("atlas.html", tr("여섯 도시 비교", "Six cities", "六つの街")),
-    tr(
-      ". 서울의 다른 실험: ",
-      ". More about Seoul, in Korean only: ",
-      "。ソウルのほかの実験(韓国語のみ): ",
-    ),
-    ...[
-      [
-        "street.html#fly",
-        tr("한강에서 내 차까지", "From the river to a car", "漢江から車まで"),
-      ],
-      ["street.html", tr("거리 걷기", "Walk the streets", "街を歩く")],
-      ["portal.html", tr("한강 포털", "Han River portal", "漢江ポータル")],
-      ["flow.html", tr("교통 흐름", "Traffic flow", "交通の流れ")],
-      ["seoul.html", tr("한강 3D", "Han River in 3D", "漢江3D")],
-    ].flatMap(([href, text], i) => [i ? " · " : "", link(href, text, "ko")]),
-  );
+  otherPages($("more"));
   const chosen = Math.max(0, mode.selectedIndex);
   mode.replaceChildren(
     ...[
@@ -979,7 +947,7 @@ function draw() {
   $("play").textContent = running
     ? tr("Ⅱ 정지", "Ⅱ Pause", "Ⅱ 停止")
     : t >= end
-      ? tr("↻ 다시", "↻ Again", "↻ もう一度")
+      ? tr("↻ 다시", "↻ Again", "↻ 再生")
       : tr("▶ 재생", "▶ Play", "▶ 再生");
 }
 $("bank").onchange = $("sort").onchange = report;

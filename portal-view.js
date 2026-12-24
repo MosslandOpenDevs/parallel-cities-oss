@@ -3,6 +3,8 @@ import * as T from "three";
 import { createView } from "./han-view.js";
 import { position } from "./flow-model.js";
 import { gate } from "./portal-model.js";
+import { tr } from "./site.js";
+import { crossings } from "./words.js";
 export function portalView(root, canvas, data, model) {
   const v = createView(root, data, {}),
     { camera, renderer, scene, mat, control } = v.trafficContext();
@@ -217,7 +219,7 @@ export function portalView(root, canvas, data, model) {
       if (dual) {
         const [x, y] = project(i, where, 20),
           [u, z] = project(i, b, 20);
-        tag(u, z - 17, "목적지", "#fff");
+        tag(u, z - 17, tr("직장", "Work", "職場"), "#fff");
         dot(u, z, 5, "white");
         dot(x, y, 18 + 4 * Math.sin(time * 0.23), ink + "4a");
         dot(x, y, 11, "#041324");
@@ -225,23 +227,26 @@ export function portalView(root, canvas, data, model) {
         dot(x, y, 4, "white");
         tag(
           x,
-          y - 28,
+          // On a phone the cards cover the top of the map.
+          w < 700 && y < 150 ? y + 42 : y - 28,
           !r
-            ? "출발 불가"
+            ? tr("집", "Home", "家")
             : time < user.depart
-              ? "출발 전"
+              ? tr("출발 전", "Not left yet", "出発前")
               : time >= r.at.at(-1)
-                ? "도착"
-                : "나 · " + user.id,
+                ? tr("도착", "Arrived", "到着")
+                : user.id > 680
+                  ? tr("나", "You", "自分")
+                  : tr("시민 ", "Person ", "市民 ") + user.id,
           col,
         );
       } else {
-        for (const [x, y, name] of [
-          [-805, 200, "잠실대교"],
-          [-120, -255, "잠실철교"],
-          [305, -845, "올림픽대교"],
+        for (const [k, x, y] of [
+          [0, -805, 200],
+          [1, -120, -255],
+          [2, 305, -845],
         ]) {
-          const k = x < -600 ? 0 : x < 0 ? 1 : 2;
+          const name = tr(...crossings[k]).replace(/^the /, "");
           const [l, m] = project(i, [x, y]);
           if (w > 700 && Math.abs(l - w * ratio) > 55)
             tag(
@@ -302,7 +307,7 @@ export function portalView(root, canvas, data, model) {
       const [x, y] = project(0, nodes[id], 4);
       dot(x, y, 10, "#071320");
       dot(x, y, 6, "#ffec7c");
-      tag(x, y - 20, "내 출발지", "#ffec7c");
+      tag(x, y - 20, tr("출발", "Start", "出発"), "#ffec7c");
     },
     invalidate() {
       dirty = true;

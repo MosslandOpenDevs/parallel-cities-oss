@@ -1,6 +1,6 @@
-// The city ride, the rush hour and the bridge vote: languages, widths, sizes,
-// and what a visitor does on them.
-//   node tests/pages-test.js [ride] [rush] [vote]
+// The city ride, the rush hour, the bridges and the vote: languages, widths,
+// sizes, and what a visitor does on them.
+//   node tests/pages-test.js [ride] [trip] [rush] [portal] [vote]
 //   BROWSER=webkit node tests/pages-test.js
 import * as playwright from "playwright";
 import assert from "node:assert/strict";
@@ -8,8 +8,9 @@ import { readFileSync } from "node:fs";
 import { cities } from "../atlas-model.js";
 import { address, base as standard, cases } from "../effects-model.js";
 import { compare, simulate, vote } from "../model.js";
+import { studio } from "../portal-model.js";
 import { peak, prepare, simulateRush } from "../rush-model.js";
-import { canvasText, layout } from "./layout.js";
+import { canvasText, layout, steady } from "./layout.js";
 const base = "http://127.0.0.1:8743/";
 const engine = process.env.BROWSER || "chromium";
 const read = (name) => JSON.parse(readFileSync(name + ".json"));
@@ -40,10 +41,15 @@ async function open(path, options) {
   await page.goto(base + path);
   return page;
 }
-/** Check one state of a page at every width and in every language. */
-async function everywhere(page, state, labels, frame) {
+/**
+ * Check one state of a page at every width and in every language. `frame` is a
+ * map inside the page, `slider` the one that must not move anything.
+ */
+async function everywhere(page, state, labels, { frame, slider } = {}) {
   for (const [width, height] of widths) {
     await page.setViewportSize({ width, height });
+    // Let the page draw for the new width before the labels are collected.
+    await page.waitForTimeout(150);
     for (const lang of languages) {
       for (const part of page.frames())
         await part.evaluate(() => window.drawn?.clear());
@@ -61,6 +67,12 @@ async function everywhere(page, state, labels, frame) {
               ...(e.actual ?? [e.message]).map((x) => name + ": " + x),
             ),
           );
+      if (slider)
+        for (const x of await (frame ?? page).evaluate(steady, {
+          slider,
+          ignore: ".pin",
+        }))
+          wrong.push(label + ": " + x);
     }
   }
   await page.selectOption("#language", "ko");
@@ -104,6 +116,21 @@ async function language(path, texts) {
   await other.context().close();
 }
 
+/** The links to the other experiments: two in every language, four in Korean. */
+async function others(page) {
+  assert.match(await page.innerText("#more"), /in Korean only/);
+  const links = await page
+    .locator("#more a")
+    .evaluateAll((a) => a.map((e) => [e.getAttribute("href"), e.hreflang]));
+  for (const [href, language] of links)
+    assert.equal(
+      language,
+      /^(atlas|portal)\.html/.test(href) ? "" : "ko",
+      href,
+    );
+  assert.ok(links.length >= 5);
+}
+
 const checks = {
   async ride() {
     // The stage of the ride and the map in the explorer.
@@ -120,12 +147,12 @@ const checks = {
       }, s);
     for (const s of [9, 25]) {
       await seek(s);
-      await everywhere(p, "ride " + s, labels);
+      await everywhere(p, "ride " + s, labels, { slider: "#seek" });
     }
     await p.click("#enter");
     await p.waitForTimeout(500);
-    const map = p.frames().find((f) => f.url().includes("atlas.html"));
-    await everywhere(p, "explorer", labels, map);
+    const frame = p.frames().find((f) => f.url().includes("atlas.html"));
+    await everywhere(p, "explorer", labels, { frame, slider: "#time" });
     // The ride speaks the language that was chosen beside the map.
     await p.selectOption("#language", "en");
     await p.click("#back");
@@ -196,7 +223,7 @@ const checks = {
     const p = await open("rush.html");
     const ready = () => p.waitForSelector("#load", { state: "hidden" });
     await ready();
-    await everywhere(p, "rush", "#arena, .key");
+    await everywhere(p, "rush", "#arena, .key", { slider: "#time" });
     // The answer, both maps and the button to play share a phone screen.
     for (const lang of languages) {
       await p.selectOption("#language", lang);
@@ -259,17 +286,51 @@ const checks = {
     await p.click("#peak");
     assert.equal(await p.innerText("#clock"), "11:59");
     assert.match(await p.locator("#overlay").innerText(), /541 cars/);
-    // The older pages are announced as Korean ones.
-    assert.match(await p.innerText("#more"), /in Korean only/);
-    assert.deepEqual(
-      await p
-        .locator("#more a")
-        .evaluateAll((a) => a.map((e) => [e.getAttribute("href"), e.hreflang])),
-      [
-        ["street.html", "ko"],
-        ["portal.html", "ko"],
-      ],
+    // The pages that exist in Korean only say so.
+    await others(p);
+    await p.context().close();
+  },
+  async portal() {
+    await language("portal.html", {
+      ko: "한강 다리가 사라진다면?",
+      en: "What if the bridges vanished?",
+      ja: "漢江の橋が消えたら？",
+    });
+    const { nodes } = read("seoul"),
+      model = studio(nodes),
+      all = model.run(15);
+    const p = await open("portal.html");
+    await p.waitForSelector("#load", { state: "hidden" });
+    await everywhere(p, "portal", "#arena", { slider: "#time" });
+    await p.click("#me");
+    await everywhere(p, "portal, one person", "#arena", { slider: "#time" });
+    await p.click("#portal");
+    await p.selectOption("#language", "en");
+    const text = async (id) =>
+      (await p.innerText(id)).replaceAll("\u00a0", " ");
+    assert.equal(
+      await text("#answer"),
+      "With every bridge closed, none of 680 people can cross.",
     );
+    // Every single bridge, and two of them, against the model.
+    for (const mask of [1, 2, 4, 8, 5]) {
+      await p.click("#none");
+      for (let i = 0; i < 4; i++)
+        if (mask & (1 << i)) await p.locator(".bridge").nth(i).click();
+      const { count, mean } = model.run(mask);
+      const seconds = mean - all.mean;
+      const [, crossed, minutes, rest] = (await text("#answer")).match(
+        /open, (\d+) of 680 get across, (?:(\d+) min ?)?(?:([\d.]+) s )?later/,
+      );
+      assert.equal(Number(crossed), count);
+      assert.ok(
+        Math.abs(Number(minutes ?? 0) * 60 + Number(rest ?? 0) - seconds) < 0.6,
+        `${await text("#answer")} / ${seconds}`,
+      );
+    }
+    await p.click("#all");
+    assert.match(await text("#answer"), /two cities are the same/);
+    await others(p);
     await p.context().close();
   },
   async vote() {
@@ -288,7 +349,7 @@ const checks = {
       const height = await p.evaluate(() => document.body.scrollHeight);
       assert.ok(height < 1700, `${lang}: ${height}px`);
     }
-    await everywhere(p, "vote", "#none");
+    await everywhere(p, "vote", "#none", { slider: "#timeline" });
     await p.selectOption("#language", "en");
     const city = read("city");
     const text = async (id) =>
@@ -370,6 +431,7 @@ const checks = {
       await q.context().close();
     }
     // The chart follows the model, and a resident plays on the map above.
+    await others(p);
     await p.click("#insight summary");
     await p.locator("#shift").evaluate((e) => {
       e.value = 1;

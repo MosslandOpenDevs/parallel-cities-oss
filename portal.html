@@ -1,10 +1,8 @@
 <!doctype html>
 <html lang="ko">
-  <meta charset="utf-8" /><meta
-    name="viewport"
-    content="width=device-width,initial-scale=1"
-  /><title>만약 한강 다리가 사라진다면? · Parallel Cities</title>
-  <link rel="stylesheet" href="portal.css" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Parallel Cities</title>
   <script type="importmap">
     {
       "imports": {
@@ -13,122 +11,80 @@
       }
     }
   </script>
+  <link rel="stylesheet" href="site.css" />
+  <link rel="stylesheet" href="rush.css" />
+  <link rel="stylesheet" href="bridges.css" />
   <link rel="stylesheet" href="header.css" />
   <div class="site" role="banner">
     <a class="home" href="earth.html">Parallel Cities</a>
-    <nav aria-label="페이지">
-      <a href="earth.html">도시 여행</a>
-      <a href="effects.html">정책 효과</a>
-      <a href="index.html">다리 투표</a>
-      <a href="rush.html">출근길</a>
+    <nav id="pages">
+      <a href="earth.html"></a>
+      <a href="effects.html"></a>
+      <a href="index.html"></a>
+      <a href="rush.html"></a>
     </nav>
-    <a class="repo" href="https://github.com/MosslandOpenDevs/parallel-cities-oss">GitHub</a>
+    <a
+      class="repo"
+      href="https://github.com/MosslandOpenDevs/parallel-cities-oss"
+      >GitHub</a
+    >
+    <select id="language"></select>
   </div>
-  <header>
-    <small>SEOUL　 /　 JAMSIL</small
-    ><a href="seoul.html">서울 3D ↗</a
-    ><button id="theme">☀ 주간</button>
-  </header>
   <main>
-    <section>
-      <div>
-        <small>WHAT IF　 /　 01　 ·　 잠실 일대 합성 실험</small>
-        <h1>한강 다리가 사라진다면?</h1>
-      </div>
-      <nav>
-        <button id="demo">▶ 20초 체험</button
-        ><button id="portal" aria-pressed="true">◫　Parallel Portal</button
-        ><button id="me">◎　Another Me</button>
-      </nav>
-    </section>
-    <div id="screen">
+    <h1 id="question"></h1>
+    <p id="lede" class="quiet"></p>
+    <p id="answer" aria-live="polite"></p>
+    <div id="bridges"></div>
+    <div id="arena">
       <div id="engine"></div>
-      <canvas
-        id="scene"
-        aria-label="서울 한강 실험 구역에서 기존 도로와 교량 복구 시나리오 비교"
-      ></canvas>
-      <div id="rail"><b>‹　›</b></div>
-      <input
-        id="wipe"
-        aria-label="두 세계의 경계"
-        type="range"
-        min="0"
-        max="100"
-        value="52"
-      />
+      <canvas id="scene" role="img"></canvas>
+      <div id="rail"><b>‹ ›</b></div>
+      <input id="wipe" type="range" min="0" max="100" value="50" />
       <div id="cards">
         <div>
-          <small>01　기존 도시</small><strong id="left"></strong
+          <small id="before"></small><strong id="left"></strong
           ><span id="lsub"></span>
         </div>
         <div>
-          <small>02　평행 도시</small><strong id="right"></strong
+          <small id="after"></small><strong id="right"></strong
           ><span id="rsub"></span>
         </div>
       </div>
-      <div id="hint"></div>
-      <a id="credit" href="https://www.openstreetmap.org/copyright"
-        >© OpenStreetMap contributors · ODbL</a
-      >
-      <div id="load">한강 양쪽의 출근길을 계산하고 있습니다…</div>
+      <p id="hint"></p>
+      <p id="credit">
+        <a href="https://www.openstreetmap.org/copyright"
+          >© OpenStreetMap contributors · ODbL</a
+        >
+      </p>
+      <div id="load"></div>
     </div>
-    <section id="track">
-      <button id="play">Ⅱ</button><button id="start">↺ 처음</button
-      ><output id="clock"></output
-      ><input
-        id="time"
-        type="range"
-        min="0"
-        step=".01"
-        aria-label="출근 경과 시간"
-      /><select id="rate" aria-label="속도">
+    <div id="track">
+      <button id="play"></button>
+      <output id="clock"></output>
+      <input id="time" type="range" min="0" step=".01" />
+      <select id="speed">
         <option>5×</option>
         <option selected>20×</option>
         <option>40×</option>
-        <option>80×</option></select
-      ><select id="person" aria-label="나의 시민 번호"></select
-      ><button id="pick">⌖ 두 지점 찍기</button
-      ><button id="focus">내 출근길 보기 →</button>
-    </section>
-    <section class="title">
-      <h2>어느 길부터 다시 연결할까요?</h2>
-      <div>
-        <button id="none">모두 끊기</button> <button id="all">모두 복구</button>
-      </div>
-    </section>
-    <div id="bridges"></div>
-    <section id="insight">
-      <div id="story"></div>
-      <button id="best">평균 시간이 가장 짧은 한 곳만 복구</button>
-    </section>
+        <option>80×</option>
+      </select>
+    </div>
+    <div id="views">
+      <button id="portal"></button><button id="me"></button
+      ><select id="person"></select
+      ><button id="focus"></button><button id="pick"></button
+      ><button id="demo"></button><button id="start"></button
+      ><button id="theme"></button>
+    </div>
     <details>
-      <summary>실험 범위와 경로 계산 방식</summary>
-      <p>
-        직접 찍은 두 지점은 화면상 가장 가까운 도로 노드로 옮겨집니다. 시속
-        30km로 즉시 출발하며 680명 통계에는 포함하지 않습니다. 좌표를 서버에
-        전송하거나 별도로 저장하지 않습니다. 강을 건너지 않아도 되는 경로는
-        교량이 없어도 연결될 수 있습니다.
-      </p>
-      <p>
-        서울 잠실 일대에서 강을 가로지르는 도로 그래프의 연결 8개를 네 구간으로
-        나눴습니다. 경계선은 지도 위 두 세계를 드러내는 창입니다. 경계선을
-        움직여도 경로는 변하지 않습니다. 복구 버튼으로 평행 도시의 통행 가능
-        구간을 바꿉니다.
-      </p>
-      <p>
-        가상 시민 680명은 두 세계에서 같은 출발지·목적지·속도와 출발 시각을
-        사용합니다. 경로가 없으면 집에 머물며 평균에 포함되지 않습니다.
-        이동시간은 출발 전 대기 시간을 제외합니다. 각 버튼의 시간은 그 구간만
-        열었을 때의 평균입니다.
-      </p>
-      <p>
-        이 지도는 OpenStreetMap 자료를 단순화했습니다. 동쪽
-        경계는 지도 끝의 연결을 묶은 것이며 행정구역이나 개별 교량 명칭과
-        일치하지 않을 수 있습니다. 지도 밖 우회, 철도 운행, 일방통행, 신호,
-        정체와 다리 용량을 반영하지 않습니다. 실제 재난 예측이나 구조 지침으로
-        사용할 수 없습니다.
-      </p>
+      <summary id="method"></summary>
+      <p id="model"></p>
+      <p id="points"></p>
+      <p id="limits"></p>
     </details>
+    <footer>
+      <p id="more"></p>
+    </footer>
   </main>
   <script type="module" src="portal.js"></script>
 </html>

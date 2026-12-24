@@ -5,10 +5,13 @@ import { once } from "node:events";
 mkdirSync("output", { recursive: true });
 const b = await chromium.launch({ args: ["--enable-unsafe-swiftshader"] });
 try {
-  const p = await b.newPage({ viewport: { width: 1280, height: 800 } });
+  const p = await b.newPage({
+    viewport: { width: 1280, height: 800 },
+    locale: "ko-KR",
+  });
   await p.goto("http://127.0.0.1:8743/portal.html?render");
   await p.waitForFunction(() => window.story);
-  await p.addStyleTag({ content: "#screen{height:540px;width:1200px}" });
+  await p.addStyleTag({ content: "#arena{height:540px;width:1200px}" });
   await p.waitForTimeout(300);
   const ff = spawn(
     "ffmpeg",
@@ -115,12 +118,7 @@ try {
         21,
         "#a5b7d6",
       );
-      text(
-        "© OpenStreetMap contributors  ·  ODbL 1.0",
-        1250,
-        18,
-        "#90a6ce",
-      );
+      text("© OpenStreetMap contributors  ·  ODbL 1.0", 1250, 18, "#90a6ce");
       return c.toDataURL("image/jpeg", 0.95).split(",")[1];
     }, i);
     if (!ff.stdin.write(Buffer.from(src, "base64")))

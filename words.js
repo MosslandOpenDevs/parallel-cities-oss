@@ -97,3 +97,9 @@ export const policies = {
     },
   ],
 };
+/** The four ways over the river in Jamsil, in the order of portal-model.js. */
+export const crossings = [
+  ...policies.seoul.map(({ name }) => name),
+  ["올림픽대교", "Olympic Bridge", "オリンピック大橋"],
+  ["동쪽 끝 도로", "the eastern road", "東端の道路"],
+];

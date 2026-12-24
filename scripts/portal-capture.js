@@ -4,7 +4,11 @@ mkdirSync("output", { recursive: true });
 import assert from "node:assert/strict";
 const b = await chromium.launch({ args: ["--enable-unsafe-swiftshader"] });
 try {
-  const p = await b.newPage({ viewport: { width: 1440, height: 1000 } });
+  const p = await b.newPage({
+    viewport: { width: 1440, height: 1000 },
+    reducedMotion: "reduce",
+    locale: "ko-KR",
+  });
   const errors = [];
   p.on("pageerror", (e) => errors.push(e.message));
   p.on("console", (m) => {
@@ -29,7 +33,7 @@ try {
 
   await p.click("#portal");
   await p.click("#none");
-  assert.equal(await p.innerText("#right"), "0명 연결");
+  assert.equal(await p.innerText("#right"), "0명 건넘");
   await p.locator("#wipe").focus();
   await p.keyboard.press("End");
   assert.equal(
@@ -39,9 +43,12 @@ try {
   await p.keyboard.press("Home");
   assert.equal(await p.locator("#rail").evaluate((el) => el.style.left), "0%");
   await p.click("#me");
-  assert.equal(await p.innerText("#right"), "경로 없음");
+  assert.equal(await p.innerText("#right"), "길 없음");
   await p.locator("#bridges button").nth(2).click();
-  assert.equal(await p.innerText("#right"), "13.0분");
+  assert.equal(
+    (await p.innerText("#right")).replaceAll("\u00a0", " "),
+    "12분 59초",
+  );
   await p.click("#all");
   assert.equal(await p.innerText("#left"), await p.innerText("#right"));
   await p.selectOption("#person", "680");
@@ -55,9 +62,9 @@ try {
   await p.locator("#scene").click({ position: { x: 530, y: 116 } });
   await p.locator("#scene").click({ position: { x: 810, y: 412 } });
   assert.equal(await p.inputValue("#person"), "681");
-  assert.equal(await p.innerText("#right"), "경로 없음");
+  assert.equal(await p.innerText("#right"), "길 없음");
   await p.click("#best");
-  assert.notEqual(await p.innerText("#right"), "경로 없음");
+  assert.notEqual(await p.innerText("#right"), "길 없음");
   await p.screenshot({ path: "output/portal-custom.png" });
   await p.click("#portal");
   await p.click("#all");
@@ -74,7 +81,7 @@ try {
     390,
   );
   await p.evaluate(() => window.story(20));
-  assert.equal(await p.innerText("#rsub"), "목적지 도착");
+  assert.equal(await p.innerText("#rsub"), "도착 ✓");
   assert.deepEqual(errors, []);
 } finally {
   await b.close();

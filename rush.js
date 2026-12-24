@@ -1,29 +1,19 @@
 import { traffic } from "./rush-view.js";
 import { prepare, simulateRush, peak } from "./rush-model.js";
-import { duration, languageMenu, number, siteLinks, tr } from "./site.js";
-import { policies } from "./words.js";
+import {
+  duration,
+  languageMenu,
+  number,
+  otherPages,
+  siteLinks,
+  titled,
+  tr,
+  write,
+} from "./site.js";
+import { crossings } from "./words.js";
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = (id) => document.getElementById(id);
-// In the order of the crossings in portal-model.js.
-const crossings = [
-  ...policies.seoul.map(({ name }) => name),
-  ["올림픽대교", "Olympic Bridge", "オリンピック大橋"],
-  ["동쪽 끝 도로", "the eastern road", "東端の道路"],
-];
-/** A crossing as a title: "Jamsil Railway Bridge road", without the article. */
-const title = (name) =>
-  tr(...name).replace(/^the ./, (start) => start.at(-1).toUpperCase());
 const cars = (n) => tr(number(n) + "대", number(n) + " cars", number(n) + "台");
-/** Write text in which **two stars** mark what stands out. */
-const write = (node, text) =>
-  node.replaceChildren(
-    ...text.split("**").map((part, i) => {
-      if (!(i % 2)) return part;
-      const bold = document.createElement("b");
-      bold.textContent = part;
-      return bold;
-    }),
-  );
 let day = !matchMedia("(prefers-color-scheme: dark)").matches;
 let t = 350,
   playing = !reducedMotion,
@@ -100,29 +90,11 @@ function words() {
   );
   const chosen = $("close").value || "0";
   $("close").replaceChildren(
-    ...crossings.map((name, i) => new Option(title(name), i)),
+    ...crossings.map((name, i) => new Option(titled(name), i)),
     new Option(tr("닫지 않음", "None", "閉じない"), -1),
   );
   $("close").value = chosen;
-  // The two older pages about the same river exist in Korean only.
-  const links = [
-    ["street.html", tr("거리 걷기", "Walk the streets", "街を歩く")],
-    ["portal.html", tr("한강 포털", "Han River portal", "漢江ポータル")],
-  ].map(([href, text]) => {
-    const link = document.createElement("a");
-    Object.assign(link, { href, hreflang: "ko", textContent: text });
-    return link;
-  });
-  $("more").replaceChildren(
-    tr(
-      "잠실의 다른 실험: ",
-      "More experiments in Jamsil, in Korean only: ",
-      "蚕室のほかの実験(韓国語のみ): ",
-    ),
-    links[0],
-    " · ",
-    links[1],
-  );
+  otherPages($("more"));
   themeLabel();
 }
 const themeLabel = () =>
@@ -190,7 +162,7 @@ function paint(force = true, instant = false) {
   $("play").textContent = playing
     ? tr("Ⅱ 정지", "Ⅱ Pause", "Ⅱ 停止")
     : t >= end
-      ? tr("↻ 다시", "↻ Again", "↻ もう一度")
+      ? tr("↻ 다시", "↻ Again", "↻ 再生")
       : tr("▶ 재생", "▶ Play", "▶ 再生");
   frame.forEach(({ queued, arrived, moving }, i) => {
     document.querySelectorAll("#cards strong")[i].textContent = tr(
@@ -223,7 +195,11 @@ function report() {
     late = b.mean - a.mean,
     longest = cars(busiest.count);
   $("name").textContent = name
-    ? tr(name + " 닫힘", "Closed: " + title(crossings[closed]), name + "を閉鎖")
+    ? tr(
+        name + " 닫힘",
+        "Closed: " + titled(crossings[closed]),
+        name + "を閉鎖",
+      )
     : tr("모두 열림", "All open", "すべて開通");
   if (!name)
     write(
@@ -310,7 +286,7 @@ function report() {
       const way = document.createElement("div"),
         text = document.createElement("p"),
         head = document.createElement("b");
-      head.textContent = title(names);
+      head.textContent = titled(names);
       text.append(head, arrow(number(l), cars(r)));
       way.append(
         text,

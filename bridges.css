@@ -1,0 +1,130 @@
+/* What if the bridges vanished: the switches of the bridges and the border
+   between the two cities. The rest looks like the rush hour. */
+#bridges {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 16px 0;
+}
+#bridges div {
+  display: flex;
+  grid-column: 1 / -1;
+  gap: 8px;
+}
+#bridges .bridge {
+  display: grid;
+  align-content: center;
+  padding: 8px 12px;
+  text-align: left;
+  line-height: 1.3;
+}
+#bridges .bridge span {
+  color: var(--quiet);
+  font-size: 14px;
+  font-weight: 500;
+}
+#bridges .bridge b {
+  color: var(--shut);
+}
+#bridges [aria-pressed="true"] {
+  border-color: var(--open);
+  box-shadow: inset 0 0 0 1px var(--open);
+}
+#bridges [aria-pressed="true"] b {
+  color: var(--open);
+}
+#engine,
+#scene,
+#wipe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#engine {
+  visibility: hidden;
+  pointer-events: none;
+}
+#rail {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 3px;
+  height: 100%;
+  background: #ffffff;
+  box-shadow:
+    0 0 7px #ffffff,
+    0 0 25px cyan;
+}
+#rail b {
+  position: absolute;
+  top: 58%;
+  width: 44px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #092746;
+  font-size: 15px;
+  line-height: 44px;
+  text-align: center;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+#rail.dual {
+  width: 1px;
+  background: #7a90aa;
+  box-shadow: none;
+}
+#rail.dual b {
+  display: none;
+}
+#wipe {
+  z-index: 1;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+#arena:has(#wipe:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+#hint,
+#credit {
+  z-index: 2;
+}
+#hint {
+  pointer-events: none;
+}
+.picking #scene {
+  cursor: crosshair;
+}
+.picking #rail,
+.picking #cards {
+  display: none;
+}
+@media (max-width: 759px) {
+  #bridges {
+    grid-template-columns: 1fr 1fr;
+    margin: 10px 0;
+  }
+  #bridges .bridge {
+    padding: 5px 10px;
+  }
+  /* The answer above gives the time of a bridge as soon as it is alone. */
+  #bridges .bridge span {
+    display: none;
+  }
+  #arena {
+    height: 320px;
+  }
+  #bridges div button {
+    flex: 1 1 auto;
+    padding: 0 6px;
+  }
+  #hint {
+    display: block;
+    bottom: 40px;
+  }
+  #views select {
+    min-width: 0;
+  }
+}
