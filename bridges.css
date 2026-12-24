@@ -94,6 +94,9 @@
 #hint {
   pointer-events: none;
 }
+#hint:empty {
+  display: none;
+}
 .picking #scene {
   cursor: crosshair;
 }
@@ -129,7 +132,10 @@
   }
 }
 @media (max-width: 374px) {
+  #cards div {
+    padding: 7px 8px;
+  }
   #cards strong {
-    font-size: 15px;
+    font-size: 14px;
   }
 }
