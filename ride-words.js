@@ -96,7 +96,6 @@ export function words() {
     ),
     home: tr("‹ 지구", "‹ Globe", "‹ 地球"),
     mini: tr("미니어처", "Miniature", "ミニチュア"),
-    synthetic: tr("가상 통행", "Synthetic trips", "仮想の移動"),
     traffic: tr("가상 정체", "Synthetic queue", "仮想の渋滞"),
     split: tr("두 도시", "Two cities", "二つの街"),
     me: tr("거리에서", "Street level", "路上で"),

@@ -14,8 +14,11 @@ try {
     #pair article{top:5%;font-size:22px}
     #scene footer{font-size:14px;text-align:center}
   `});
+  // The stage is drawn again for its new size.
+  await p.waitForTimeout(500);
   await p.screenshot({path:"docs/shibuya.jpg",quality:89});
   await p.setViewportSize({width:760,height:464});
+  await p.addStyleTag({content:"#pair article{font-size:17px;max-width:none;white-space:nowrap}"});
   await p.waitForFunction(()=>document.querySelector("#air").width===760);
   for(let i=0;i<24;i++){
     await p.locator("#seek").evaluate((el,t)=>{el.value=t;el.dispatchEvent(new Event("input"));},i*25/24);

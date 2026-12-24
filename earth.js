@@ -95,6 +95,7 @@ function draw(){
   $("mini").setAttribute("aria-pressed",mini);
   $("land").hidden=Boolean(city);
   $("credits").hidden=!city;
+  $("synthetic").textContent=daily?tr("가상 장면","Made-up scene","仮想の場面"):tr("가상 통행","Synthetic trips","仮想の移動");
   if(!city||!ready){render(lon,lat,3.8,day||mini);return;}
   const [x,y]=places[city],name=tr(...cityNames[city]);
   const focus=ease(s/3.4),zoom=ease((s-1.6)/4.4),fade=ease((s-3.9)/2.0);
