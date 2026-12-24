@@ -4,13 +4,13 @@ import { mkdirSync } from "node:fs";
 mkdirSync("output",{recursive:true});
 const browser = await chromium.launch({args:["--enable-unsafe-swiftshader"]});
 try {
-  const p = await browser.newPage({viewport:{width:1440,height:940},reducedMotion:"reduce"});
+  const p = await browser.newPage({viewport:{width:1440,height:940},reducedMotion:"reduce",locale:"ko-KR"});
   const errors=[];
   p.on("pageerror",e=>errors.push(e.message));
   p.on("console",m=>{if(m.text().includes("WebGLProgram")) errors.push(m.text())});
   await p.goto("http://127.0.0.1:8743/seoul.html#jamsil");
   await p.waitForSelector("#loading",{state:"detached",timeout:10000});
-  const before = await p.innerText("#before");
+  const before = await p.innerText("#diff");
   const download = p.waitForEvent("download");
   await p.click("#sampleCity");
   let text="";
@@ -37,7 +37,7 @@ try {
   await p.click("#theme");
   await p.click("#accent");
   await p.screenshot({path:"output/jamsil-night.png"});
-  assert.equal(await p.innerText("#before"),before);
+  assert.equal(await p.innerText("#diff"),before);
   await p.click("#half");
   await p.locator("#cut").press("ArrowLeft");
   assert.equal(await p.inputValue("#cut"),"49");

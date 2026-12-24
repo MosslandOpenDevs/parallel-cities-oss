@@ -5,7 +5,10 @@ import { mkdirSync } from "node:fs";
 mkdirSync("output", { recursive: true });
 const b = await chromium.launch({ args: ["--enable-unsafe-swiftshader"] });
 try {
-  const p = await b.newPage({ viewport: { width: 1200, height: 850 } });
+  const p = await b.newPage({
+    viewport: { width: 1200, height: 850 },
+    locale: "ko-KR",
+  });
   await p.goto("http://127.0.0.1:8743/seoul.html?render");
   await p.waitForFunction(() => window.frameAt);
   await p.addStyleTag({

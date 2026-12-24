@@ -1,10 +1,8 @@
 <!doctype html>
 <html lang="ko">
-  <meta charset="utf-8" /><meta
-    name="viewport"
-    content="width=device-width,initial-scale=1"
-  /><title>서울 한강 · Parallel Cities</title>
-  <link rel="stylesheet" href="seoul.css" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Parallel Cities</title>
   <script type="importmap">
     {
       "imports": {
@@ -13,148 +11,160 @@
       }
     }
   </script>
-  <body>
-    <link rel="stylesheet" href="header.css" />
+  <link rel="stylesheet" href="site.css" />
+  <link rel="stylesheet" href="rush.css" />
+  <link rel="stylesheet" href="seoul.css" />
+  <link rel="stylesheet" href="header.css" />
   <div class="site" role="banner">
     <a class="home" href="earth.html">Parallel Cities</a>
-    <nav aria-label="페이지">
-      <a href="earth.html">도시 여행</a>
-      <a href="effects.html">정책 효과</a>
-      <a href="index.html">다리 투표</a>
-      <a href="rush.html">출근길</a>
+    <nav id="pages">
+      <a href="earth.html"></a>
+      <a href="effects.html"></a>
+      <a href="index.html"></a>
+      <a href="rush.html"></a>
     </nav>
-    <a class="repo" href="https://github.com/MosslandOpenDevs/parallel-cities-oss">GitHub</a>
+    <a
+      class="repo"
+      href="https://github.com/MosslandOpenDevs/parallel-cities-oss"
+      >GitHub</a
+    >
+    <select id="language"></select>
   </div>
-  <header>
-      <small>MOSSLAND　 /　 SEOUL　01</small
-      ><a href="portal.html">한강 포털 ↗</a><a href="flow.html">교통 히트맵 ↗</a
-      ><button id="theme">☾ 야경</button>
-    </header>
-    <details id="jamsil">
-      <summary>잠실 건물 비교 · Open City 파일 가져오기</summary>
-      <div>
-        <button id="half">높이 절반</button><button id="double">높이 두 배</button>
-        <button id="flightCity">▶ 이 도시에서 비행</button>
-        <button id="accent" aria-pressed="false">건물 강조</button>
-        <button id="visible" aria-pressed="true">건물 숨기기</button>
-        <button id="importCity">잠실 sel.json 열기</button>
-        <input hidden type="file" id="cityFile" accept=".json,application/json">
-        <button id="sampleCity">예제 JSON ↓</button>
-        <button id="restoreCity">기본값 복원</button>
-        <output id="layerInfo"></output>
-      </div>
-      <p>기본 형상은 OpenStreetMap에서 가져왔습니다. 사용 권한이 있는 Open City 형상으로 교체할 수 있습니다. 건물 변경은 서울 화면과 여기서 여는 비행의 항공 장면에만 적용됩니다. 아래 수요 실험은 독립 계산이며 지도 경로와 비행에는 반영되지 않습니다. 파일은 브라우저에서만 처리하며 새로고침하면 초기화됩니다.</p>
-      <details id="demandLab">
-        <summary>잠실 건물 규모가 출근 수요를 바꾼다면?</summary>
-        <section id="scenario">
-          <label>규모 변화 반영률 <select id="response"><option value="0">0%</option><option value=".5">50%</option><option value="1" selected>100%</option></select></label>
-          <label><input type="checkbox" id="closure"> 두 세계 모두 잠실대교 차단</label>
-          <b id="effect" role="status"></b>
-        </section>
-        <section id="outcome" hidden>
-          <section id="metrics"></section>
-          <table><thead><tr><th>기본 → 변경</th><th>통행량</th><th>통행 대수</th><th>진입 평균 대기</th></tr></thead><tbody id="crossings"></tbody></table>
-          <small id="ratio"></small> <button id="saveDemand">결과 JSON ↓</button>
-        </section>
-        <p>합성 실험 · 건물 바닥 면적 × 높이의 합에 따라 잠실 타워 반경 600m 도착 통행만 최대 두 배까지 조정합니다. 실제 인구나 교통 예측에 사용할 수 없습니다.</p>
-      </details>
-      <output id="layerError" role="alert"></output>
-    </details>
-    <dialog id="cityDialog">
-      <div class="row"><b id="flightName"></b><button id="closeCity">비교로 돌아가기</button></div>
-      <iframe id="cityFrame" title="선택한 잠실 건물로 한강 비행"></iframe>
-    </dialog>
-    <div id="layout">
-      <section id="map">
-        <div id="world"></div>
-        <div id="tags"></div>
-        <div id="curtain" hidden>
-          <i></i>
-          <div><b>기본</b><input type="range" min="0" max="100" value="50" id="cut" aria-label="건물 비교 경계"><b id="variant"></b></div>
-        </div>
-        <div id="splitLabels"><b></b><b></b></div>
-        <nav>
-          <button id="split">두 도시 나란히</button
-          ><button id="film">▶ 비행</button
-          ><button data-cam="river">한강 전경</button
-          ><button data-cam="tower">잠실 타워</button
-          ><button data-cam="plan">도로망</button
-          ><button data-cam="trip">경로 확대</button>
-        </nav>
-        <div id="stamp">
-          SEOUL　/　한강 · 잠실 <br /><small>실제 지도 위 합성 실험</small>
-        </div>
-        <div id="source">
-          <a href="https://www.openstreetmap.org/copyright"
-            >© OpenStreetMap contributors · ODbL</a
-          >
-        </div>
-        <div id="loading">서울 도로망을 구성하고 있습니다…</div>
-      </section>
-      <aside>
-        <small>BRIDGE STUDY　 /　 01</small>
-        <h1>한강을 건너는<br />두 가지 미래</h1>
-        <p>
-          같은 출발지와 목적지로 두 도시의 최단 거리를 비교합니다. 신규 다리는
-          각 도시에 하나씩만 놓입니다.
-        </p>
-        <section class="row">
-          <select id="person" aria-label="가상 통행"></select
-          ><select id="speed" aria-label="가정 속도">
-            <option value="20">20 km/h</option>
-            <option selected value="30">30 km/h</option>
-            <option value="40">40 km/h</option>
-          </select>
-        </section>
-        <div id="routes"></div>
-        <div class="row">
-          <span>기존 도로만 이용</span><strong id="before"></strong>
-        </div>
-        <h2 id="diff"></h2>
-        <section class="row">
-          <button id="play">일시정지</button
-          ><button id="arrival">첫 도착</button><button id="reset">처음</button>
-        </section>
-        <input
-          id="time"
-          type="range"
-          step=".01"
-          min="0"
-          aria-label="모의 시간"
-        />
-        <div class="row">
-          <span id="clock"></span><button id="vote">투표 결과 복원</button>
-        </div>
-      </aside>
+  <main>
+    <h1 id="question"></h1>
+    <p id="lede" class="quiet"></p>
+    <p id="answer" aria-live="polite"><span id="diff"></span></p>
+    <div id="choose">
+      <label
+        ><span id="personLabel"></span
+        ><select id="person"></select
+      ></label>
+      <label
+        ><span id="speedLabel"></span
+        ><select id="speed">
+          <option value="20">20 km/h</option>
+          <option value="30" selected>30 km/h</option>
+          <option value="40">40 km/h</option>
+        </select></label
+      >
     </div>
-    <article>
-      <div class="row">
-        <h2>아홉 개 통행의 합계</h2>
-        <button id="export">분석 JSON ↓</button>
+    <div id="routes">
+      <div>
+        <small id="rule0"></small><select></select><strong id="minutes0"></strong
+        ><span id="status0"></span>
       </div>
-      <p>
-        기존 도로 대비 줄어든 거리입니다. 아래 후보를 선택하면 오른쪽 비교
-        경로에 적용됩니다.
+      <div>
+        <small id="rule1"></small><select></select><strong id="minutes1"></strong
+        ><span id="status1"></span>
+      </div>
+    </div>
+    <div id="map">
+      <div id="world"></div>
+      <div id="tags"></div>
+      <div id="curtain" hidden>
+        <i></i>
+        <div>
+          <b id="original"></b>
+          <input id="cut" type="range" min="0" max="100" value="50" />
+          <b id="variant"></b>
+        </div>
+      </div>
+      <div id="splitLabels"><b></b><b></b></div>
+      <p id="hint"></p>
+      <p id="credit">
+        <a href="https://www.openstreetmap.org/copyright"
+          >© OpenStreetMap contributors · ODbL</a
+        >
       </p>
-      <div id="sites"></div>
-      <details open>
-        <summary>지도 출처와 실험 가정</summary>
-        <p id="meta"></p>
-        <p>
-          선호 순위 ABC 4명, BCA 3명, CBA 2명. 최다 득표 A 4표, 결선 B
-          5표입니다. 거주지와 직장은 가상의 도로 지점입니다. 일정한 속도와
-          양방향 통행을 가정하고, 신호·정체·일방통행·차로·진입 제한과 공사
-          가능성은 반영하지 않습니다. 경로는 추출 범위 안에서만 계산합니다. 실제
-          길 안내나 교량 건설 제안으로 사용할 수 없습니다.
-        </p>
-        <p>
-          건물 높이에는 층수 환산과 추정값이 포함됩니다. 지면은 평면이며
-          하천·건물·도로 일부는 누락될 수 있습니다. 핀과 경로는 가독성을 위해
-          지면 위에 표시합니다. 지도는 드래그로 회전, 오른쪽 드래그로 이동, 휠로
-          확대할 수 있습니다.
-        </p>
+      <div id="loading"></div>
+    </div>
+    <div id="track">
+      <button id="play"></button>
+      <output id="clock"></output>
+      <input id="time" type="range" min="0" step=".01" />
+      <button id="arrival"></button>
+    </div>
+    <details id="jamsil">
+      <summary id="buildings"></summary>
+      <div class="tools">
+        <button id="half"></button><button id="double"></button
+        ><button id="accent" aria-pressed="false"></button
+        ><button id="visible"></button><button id="flightCity"></button
+        ><button id="importCity"></button><button id="sampleCity"></button
+        ><button id="restoreCity"></button>
+        <input
+          hidden
+          type="file"
+          id="cityFile"
+          accept=".json,application/json"
+        />
+      </div>
+      <output id="layerInfo"></output>
+      <output id="layerError" role="alert"></output>
+      <p id="layerNote"></p>
+      <details id="demandLab">
+        <summary id="demandTitle"></summary>
+        <p id="demandNote"></p>
+        <div id="scenario">
+          <label
+            ><span id="responseLabel"></span
+            ><select id="response">
+              <option value="0">0%</option>
+              <option value=".5">50%</option>
+              <option value="1" selected>100%</option>
+            </select></label
+          >
+          <label class="check"
+            ><input type="checkbox" id="closure" /><span
+              id="closureLabel"
+            ></span
+          ></label>
+        </div>
+        <p id="effect" role="status"></p>
+        <div id="outcome" hidden>
+          <dl id="metrics"></dl>
+          <table>
+            <thead>
+              <tr>
+                <th id="colRoad" scope="col"></th>
+                <td></td>
+                <th id="colCars" scope="col"></th>
+                <th id="colWait" scope="col"></th>
+              </tr>
+            </thead>
+            <tbody id="crossings"></tbody>
+          </table>
+          <p id="ratio" class="quiet small"></p>
+          <button id="saveDemand"></button>
+        </div>
       </details>
-    </article>
-    <script type="module" src="seoul.js"></script>
-  </body>
+    </details>
+    <div id="views">
+      <button id="split"></button><button id="film"></button
+      ><button data-cam="river"></button><button data-cam="tower"></button
+      ><button data-cam="plan"></button><button data-cam="trip"></button
+      ><button id="reset"></button><button id="vote"></button
+      ><button id="theme"></button>
+    </div>
+    <section>
+      <h2 id="sum"></h2>
+      <p id="sumNote" class="quiet small"></p>
+      <div id="sites"></div>
+    </section>
+    <details>
+      <summary id="method"></summary>
+      <p id="meta"></p>
+      <p id="model"></p>
+      <p id="limits"></p>
+      <button id="export"></button>
+    </details>
+    <footer>
+      <p id="more"></p>
+    </footer>
+  </main>
+  <dialog id="cityDialog">
+    <div><b id="flightName"></b><button id="closeCity"></button></div>
+    <iframe id="cityFrame"></iframe>
+  </dialog>
+  <script type="module" src="seoul.js"></script>
 </html>

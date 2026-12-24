@@ -4,7 +4,7 @@ import { mkdirSync } from "node:fs";
 mkdirSync("output",{recursive:true});
 const browser = await chromium.launch({args:["--enable-unsafe-swiftshader"]});
 try {
-  const p = await browser.newPage({viewport:{width:1440,height:1080}});
+  const p = await browser.newPage({viewport:{width:1440,height:1080},locale:"ko-KR"});
   const errors=[];
   p.on("pageerror",e=>errors.push(e.message));
   await p.goto("http://127.0.0.1:8743/seoul.html#demand");

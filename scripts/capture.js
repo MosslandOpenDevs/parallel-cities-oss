@@ -3,7 +3,10 @@ const browser = await chromium.launch({
   args: ["--enable-unsafe-swiftshader"],
 });
 try {
-  const p = await browser.newPage({ viewport: { width: 1540, height: 910 } });
+  const p = await browser.newPage({
+    viewport: { width: 1540, height: 910 },
+    locale: "ko-KR",
+  });
   const errors = [];
   p.on("pageerror", (e) => errors.push(e.message));
   p.on("console", (m) => {
@@ -23,13 +26,14 @@ try {
   await p.waitForTimeout(350);
   await p.screenshot({ path: "output/han-split.png" });
   await p.selectOption("#person", { index: 3 });
-  if (!(await p.innerText("#diff")).includes("두 번째")) throw Error("B route");
+  if (!/^B\s가상교로 가면/.test(await p.innerText("#diff"))) throw Error("B route");
   await p.selectOption("#routes select >> nth=0", "base");
   await p.click("#vote");
   await p.click("#split");
   await p.click("#film");
   await p.waitForTimeout(300);
   await p.click("#film");
+  await p.click("#method");
   const download = p.waitForEvent("download");
   await p.click("#export");
   if ((await download).suggestedFilename() !== "han-study.json")

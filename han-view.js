@@ -1,5 +1,7 @@
 import * as T from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { titled, tr } from "./site.js";
+import { crossings } from "./words.js";
 const v = (p, y = 0) => new T.Vector3(p[0], y, p[1]);
 /**
  * One finger up or down scrolls the page past a map, sideways it moves the map.
@@ -279,16 +281,25 @@ export function createView(root, d, exp) {
   );
   scene.add(sky);
   const pins = [];
+  /** A label in the language of the page. `name` gives its text. */
   function label(name, p, h, color) {
     const el = document.createElement("span");
-    el.textContent = name;
+    el.textContent = name();
     if (color) el.style.background = color;
     document.getElementById("tags")?.append(el);
-    pins.push([el, v(p, h)]);
+    pins.push([el, v(p, h), name]);
   }
-  label("롯데월드타워", [147, 1496], 568);
-  label("잠실대교", [-800, 224], 30);
-  label("올림픽대교", [280, -853], 25);
+  let landmark = true;
+  label(
+    () =>
+      landmark
+        ? tr("롯데월드타워", "Lotte World Tower", "ロッテワールドタワー")
+        : tr("잠실", "Jamsil", "蚕室"),
+    [147, 1496],
+    568,
+  );
+  label(() => titled(crossings[0]), [-800, 224], 30);
+  label(() => titled(crossings[2]), [280, -853], 25);
   const group = new T.Group();
   scene.add(group);
   const movers = [];
@@ -316,6 +327,8 @@ export function createView(root, d, exp) {
     });
     group.clear();
     movers.length = 0;
+    // Where labels meet, the later one stays: the chosen bridges come last.
+    const chosen = [];
     const colors = night.value
       ? ["#ffad42", "#37ffeb"]
       : ["#ff5800", "#004bef"];
@@ -345,12 +358,14 @@ export function createView(root, d, exp) {
         }
       }
       const mid = a.clone().lerp(b, 0.5);
-      label(
-        k + " · 가상",
+      const name = [
+        () => tr(k + " 가상교", "Bridge " + k, "橋" + k),
         [mid.x, mid.z],
         70,
         i < 0 ? "#51637e" : i ? "#004bc8" : "#c54508",
-      );
+      ];
+      if (i < 0) label(...name);
+      else chosen.push(name);
     }
     keys.forEach((k, i) => {
       mask = 1 << i;
@@ -374,8 +389,9 @@ export function createView(root, d, exp) {
       group.add(outline);
       movers.push({ pts, marker, outline });
     });
-    label("출발", trip.base.path[0], 100);
-    label("도착", trip.base.path.at(-1), 100);
+    label(() => tr("도착", "End", "到着"), trip.base.path.at(-1), 100);
+    label(() => tr("출발", "Start", "出発"), trip.base.path[0], 100);
+    for (const name of chosen) label(...name);
     dirty = true;
   }
   function cameraAt(key, t, roof = 0) {
@@ -440,24 +456,37 @@ export function createView(root, d, exp) {
     if (dirty) {
       camera.updateMatrixWorld();
       const visible = [];
+      for (const [el] of pins) el.hidden = false;
+      const widths = new Map(pins.map(([el]) => [el, el.offsetWidth]));
       for (const [el, p] of [...pins].reverse()) {
         const q = p.clone().project(camera),
-          x = ((1 + q.x) * root.clientWidth) / 2,
-          y = ((1 - q.y) * root.clientHeight) / 2 - 12;
+          at = ((1 + q.x) * root.clientWidth) / 2,
+          low = ((1 - q.y) * root.clientHeight) / 2 - 12,
+          half = widths.get(el) / 2 + 4,
+          // Near the side the label moves in and its line stays on the place.
+          x = Math.min(Math.max(at, half), root.clientWidth - half);
+        const meets = (y) =>
+          visible.some(
+            ([u, w, other]) =>
+              Math.abs(x - u) < half + other && Math.abs(y - w) < 34,
+          );
+        // A label that would cover another one stands higher on a longer line.
+        const lift = meets(low) ? 36 : 0,
+          y = low - lift;
         const hide =
           q.z > 1 ||
           q.z < 0 ||
-          x < 35 ||
-          x > root.clientWidth - 35 ||
-          y < 80 ||
-          y > root.clientHeight - 55 ||
-          visible.some(
-            ([u, w]) => Math.abs(x - u) < 89 && Math.abs(y - w) < 35,
-          );
+          Math.abs(at - x) > half - 12 ||
+          y < 40 ||
+          // The slider between two sets of buildings lies over the lower edge.
+          y > root.clientHeight - (wipe === null ? 55 : 95) ||
+          meets(y);
         el.hidden = hide;
         if (!hide) {
-          visible.push([x, y]);
+          visible.push([x, y, half]);
           el.style.left = x + "px";
+          el.style.setProperty("--line", at - x + "px");
+          el.style.setProperty("--tall", 12 + lift + "px");
           el.style.top = y + "px";
         }
       }
@@ -519,6 +548,11 @@ export function createView(root, d, exp) {
     dirty = true;
   }
   return {
+    /** Write the labels again in the language of the page. */
+    words() {
+      for (const [el, , name] of pins) el.textContent = name();
+      dirty = true;
+    },
     curtain(fraction) {
       wipe = fraction;
       dirty = true;
@@ -531,8 +565,9 @@ export function createView(root, d, exp) {
       }
       layer.visible = visible;
       layerMaterial.uniforms.highlight.value = Number(highlight);
-      pins[0][0].textContent = local || !visible ? "잠실" : "롯데월드타워";
-      pins[0][1].y = local || !visible ? 20 : 568;
+      landmark = !local && visible;
+      pins[0][0].textContent = pins[0][2]();
+      pins[0][1].y = landmark ? 568 : 20;
       dirty = true;
     },
     trafficContext() {
