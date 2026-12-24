@@ -1,17 +1,29 @@
-import {daily} from "./daily.js";
-import {illuminate} from "./seasons.js";
-import * as T from "three";
-import {companion} from "./companion.js";
 import { cities } from "./atlas-model.js";
-import { createView } from "./han-view.js";
-import {languageMenu,load,local,number,setLanguage,siteLinks,tr} from "./site.js";
+import {arrive,hold,languageMenu,load,local,number,setLanguage,siteLinks,tr} from "./site.js";
 import {areas,cityNames,skyQuestion} from "./words.js";
 const $=id=>document.getElementById(id);
-const data=await load("dubai.json");
+let limit=24,light=false;
+for(const key of Object.keys(cities)){
+  $(key).classList.toggle("active",key==="dubai");
+  $(key).onclick=()=>location.hash=key;
+}
+window.onhashchange=()=>location.reload();
+document.querySelector("footer").remove();
+// The address names the city, not the button to move to.
+document.activeElement?.blur();
+// The question and the labels do not wait for the map, the largest part.
+const release=hold("theme","gate","reset");
+words();
+languageMenu($("language"),words);
+// The scenes of the city ride come only with the ride.
+const framed=parent!==window,cinema=framed&&new URLSearchParams(location.search).has("earth");
+const film=cinema?["daily","seasons","companion"]:[];
+const [data,T,{createView},...scenes]=await Promise.all([load("dubai.json"),
+  ...["three","./han-view.js",...film.map(name=>"./"+name+".js")].map(name=>arrive(import(name)))]);
+const {daily,illuminate,companion}=Object.assign({},...scenes);
 data.variantCount=data.buildings.length;
 const view=createView($("map"),data);
 const {camera,control,mat}=view.trafficContext();
-let limit=24,light=false;
 const peak=Math.max(...data.buildings.map(b=>b[0]));
 function cap(){
   limit=Number($("gate").value);
@@ -29,6 +41,9 @@ function reset(){
 function theme(){
   view.theme(!light);
   document.body.classList.toggle("light",light);
+  themeLabel();
+}
+function themeLabel(){
   $("theme").textContent=light?tr("☾ 야경","☾ Night","☾ 夜"):tr("☀ 주간","☀ Day","☀ 昼");
 }
 function words(){
@@ -56,25 +71,17 @@ function words(){
       "地図には推定した高さや欠けた部分があります。実際の高さや都市計画の効果を示すものではありません。")
   };
   for(const [id,text] of Object.entries(texts))$(id).textContent=text;
-  theme();
+  themeLabel();
 }
 $("gate").onchange=()=>{cap();words();};
 $("reset").onclick=reset;
 $("theme").onclick=()=>{light=!light;theme();};
-document.querySelector("footer").remove();
 $("left").textContent=peak+" m";
-words();
-languageMenu($("language"),words);
 window.speak=code=>{setLanguage(code);words();};
-for(const key of Object.keys(cities)){
-  $(key).classList.toggle("active",key==="dubai");
-  $(key).onclick=()=>location.hash=key;
-}
-window.onhashchange=()=>location.reload();
 view.compare(true);
 cap();theme();reset();
+release();
 const smooth=t=>{t=Math.max(0,Math.min(t,1));return t*t*(3-2*t);};
-const framed=parent!==window,cinema=framed&&new URLSearchParams(location.search).has("earth");
 if(framed)document.body.classList.add("embedded");
 if(cinema){
   document.body.classList.add("shoot");

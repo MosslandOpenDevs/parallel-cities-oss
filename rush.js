@@ -1,7 +1,8 @@
-import { traffic } from "./rush-view.js";
 import { prepare, simulateRush, peak } from "./rush-model.js";
 import {
+  arrive,
   duration,
+  hold,
   languageMenu,
   load,
   number,
@@ -97,15 +98,44 @@ function words() {
   );
   $("close").value = chosen;
   otherPages($("more"));
+  playLabel();
   themeLabel();
 }
 const themeLabel = () =>
   ($("theme").textContent = day
     ? tr("☾ 야경", "☾ Night", "☾ 夜")
     : tr("☀ 주간", "☀ Day", "☀ 昼"));
-words();
+const playLabel = () =>
+  ($("play").textContent = playing
+    ? tr("Ⅱ 정지", "Ⅱ Pause", "Ⅱ 停止")
+    : t >= end
+      ? tr("↻ 다시", "↻ Again", "↻ 再生")
+      : tr("▶ 재생", "▶ Play", "▶ 再生"));
+/** The experiment stays in the address: rush.html#close=1&cap=1.5. */
+const standard = { close: "0", cap: "1", route: "on" };
+function restore() {
+  const asked = new URLSearchParams(location.hash.slice(1));
+  for (const [key, value] of Object.entries(standard)) {
+    $(key).value = asked.get(key) ?? value;
+    if (!$(key).value) $(key).value = value;
+  }
+}
 
-const data = await load("seoul.json", $("load"), words);
+// The question and the labels do not wait for the map, the largest part.
+const release = hold("road", "track", "views");
+words();
+restore();
+keep();
+languageMenu($("language"), () => {
+  words();
+  if (!pair) return keep();
+  report();
+  paint();
+});
+const [data, { traffic }] = await Promise.all([
+  load("seoul.json", $("load"), words),
+  arrive(import("./rush-view.js"), $("load"), words),
+]);
 const drivers = prepare(data.nodes);
 let view;
 try {
@@ -161,11 +191,7 @@ function paint(force = true, instant = false) {
   if (!frame) return;
   $("clock").textContent = clock(t);
   $("time").value = t;
-  $("play").textContent = playing
-    ? tr("Ⅱ 정지", "Ⅱ Pause", "Ⅱ 停止")
-    : t >= end
-      ? tr("↻ 다시", "↻ Again", "↻ 再生")
-      : tr("▶ 재생", "▶ Play", "▶ 再生");
+  playLabel();
   frame.forEach(({ queued, arrived, moving }, i) => {
     document.querySelectorAll("#cards strong")[i].textContent = tr(
       cars(queued) + " 대기",
@@ -217,11 +243,12 @@ function sentence(closed, late, count) {
   );
 }
 /** Room for every closure: only the first bridge delays by minutes. */
-const keep = () =>
+function keep() {
   room(
     $("answer"),
     [-1, ...crossings.keys()].map((k) => sentence(k, k ? 21 : 500, 541)),
   );
+}
 /** The answer, the numbers and the crossings of the closure on screen. */
 function report() {
   const [a, b] = pair,
@@ -382,15 +409,6 @@ $("reset").onclick = () => {
   playing = !reducedMotion;
   overview();
 };
-/** The experiment stays in the address: rush.html#close=1&cap=1.5. */
-const standard = { close: "0", cap: "1", route: "on" };
-function restore() {
-  const asked = new URLSearchParams(location.hash.slice(1));
-  for (const [key, value] of Object.entries(standard)) {
-    $(key).value = asked.get(key) ?? value;
-    if (!$(key).value) $(key).value = value;
-  }
-}
 for (const key of Object.keys(standard))
   $(key).onchange = () => {
     const chosen = Object.entries(standard)
@@ -438,14 +456,9 @@ $("csv").onclick = () => {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 };
 view.theme(day);
-restore();
 run();
 $("load").hidden = true;
-languageMenu($("language"), () => {
-  words();
-  report();
-  paint();
-});
+release();
 matchMedia("(prefers-color-scheme: dark)").onchange = () => paint();
 window.addEventListener("resize", keep);
 let last = performance.now();

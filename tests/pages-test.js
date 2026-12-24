@@ -1,6 +1,7 @@
 // The city ride, the rush hour, the bridges and the vote: languages, widths,
 // sizes, and what a visitor does on them.
-//   node tests/pages-test.js [ride] [trip] [rush] [portal] [vote] [missing]
+//   node tests/pages-test.js [ride] [trip] [rush] [portal] [early] [past]
+//     [missing] [vote]
 //   BROWSER=webkit node tests/pages-test.js
 import * as playwright from "playwright";
 import assert from "node:assert/strict";
@@ -399,6 +400,123 @@ const checks = {
     assert.match(await text("#answer"), /two cities are the same/);
     await others(p);
     await p.context().close();
+  },
+  /**
+   * The question, the labels and the language menu do not wait for the 3D
+   * library, and nothing moves when the map appears.
+   */
+  async early() {
+    const places = (p) =>
+      p.evaluate(() =>
+        [...document.querySelectorAll("h1, button, select, input")]
+          .filter((e) => e.checkVisibility() && !e.closest("details"))
+          .map((e) => {
+            const { left, top } = e.getBoundingClientRect(),
+              name = e.id || "no. " + [...e.parentNode.children].indexOf(e);
+            return [name, Math.round(left), Math.round(top + scrollY)].join(" ");
+          }),
+      );
+    for (const path of [
+      "rush.html",
+      "portal.html",
+      "atlas.html",
+      "atlas.html#newyork",
+      "atlas.html#dubai",
+    ])
+      for (const [width, height] of [
+        [390, 844],
+        [1440, 900],
+      ]) {
+        const p = await open("effects.html", { viewport: { width, height } });
+        let send;
+        const held = new Promise((done) => (send = done));
+        await p.route("**/three/**", async (route) => {
+          await held;
+          await route.continue();
+        });
+        await p.goto(base + path, { waitUntil: "commit" });
+        await p.waitForFunction(
+          () =>
+            document.querySelector("#language")?.value &&
+            document.querySelector("h1").textContent,
+          null,
+          { timeout: 5000 },
+        );
+        assert.equal(
+          await p
+            .locator("button:visible")
+            .evaluateAll((all) => all.filter((e) => !e.innerText.trim()).length),
+          0,
+          path,
+        );
+        const before = await places(p);
+        send();
+        await p.waitForFunction(() => !document.querySelector("[inert]"));
+        await p.waitForTimeout(300);
+        const after = await places(p);
+        assert.deepEqual(
+          before.filter((x) => !after.includes(x)),
+          [],
+          `${path} at ${width}`,
+        );
+        // An address that names a city still opens at the top of the page.
+        assert.equal(await p.evaluate(() => scrollY), 0, path);
+        await p.context().close();
+      }
+  },
+  /**
+   * A finger that scrolls past a map leaves the map alone. Sideways, it moves
+   * the map and not the page.
+   */
+  async past() {
+    if (engine !== "chromium") return;
+    for (const [path, map] of [
+      ["rush.html", "#world canvas"],
+      ["atlas.html", "#map canvas"],
+      ["flow.html", "#pair canvas"],
+      ["seoul.html", "#world canvas"],
+      ["street.html", "#board canvas"],
+    ]) {
+      const p = await open(path, { hasTouch: true, isMobile: true });
+      await p.waitForSelector(map);
+      await p.waitForTimeout(1500);
+      const scene = p.locator(map).first(),
+        touch = await p.context().newCDPSession(p);
+      await scene.evaluate((e) =>
+        e.scrollIntoView({ block: "center", behavior: "instant" }),
+      );
+      const { x, y, width, height } = await scene.boundingBox();
+      const swipe = async (dx, dy) => {
+        const send = (type, touchPoints) =>
+          touch.send("Input.dispatchTouchEvent", { type, touchPoints });
+        const from = { x: x + width / 2, y: y + height / 2 };
+        await send("touchStart", [from]);
+        for (let i = 1; i <= 12; i++)
+          await send("touchMove", [
+            { x: from.x + (dx * i) / 12, y: from.y + (dy * i) / 12 },
+          ]);
+        await send("touchEnd", []);
+        await p.waitForTimeout(500);
+      };
+      const top = () => p.evaluate(() => scrollY);
+      const start = await top(),
+        still = await scene.screenshot();
+      await swipe(10, -140);
+      assert.ok((await top()) > start + 60, `${path} does not scroll`);
+      await p.evaluate(
+        (top) => scrollTo({ top, behavior: "instant" }),
+        start,
+      );
+      await p.waitForTimeout(200);
+      // These two draw nothing by themselves while the clock stands.
+      if (/^(rush|atlas)/.test(path)) {
+        assert.ok(still.equals(await scene.screenshot()), `${path} moved`);
+        await swipe(100, 5);
+        assert.equal(await top(), start, path);
+        assert.ok(!still.equals(await scene.screenshot()), `${path} is stuck`);
+      }
+      await p.context().close();
+    }
   },
   /** A data file that does not arrive: the page says so in every language. */
   async missing() {

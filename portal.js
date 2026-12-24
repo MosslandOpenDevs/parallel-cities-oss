@@ -1,7 +1,8 @@
 import { studio } from "./portal-model.js";
-import { portalView } from "./portal-view.js";
 import {
+  arrive,
   duration,
+  hold,
   languageMenu,
   load,
   number,
@@ -121,11 +122,24 @@ function words() {
   for (const [id, text] of Object.entries(names))
     $(id).setAttribute("aria-label", text);
   otherPages($("more"));
-  if (model) menu();
+  menu();
+  labels();
 }
 let model, original, solo, best, view;
+// The question and the labels do not wait for the map, the largest part.
+const release = hold("bridges", "track", "views");
+restore();
 words();
-const data = await load("seoul.json", $("load"), words);
+keep();
+languageMenu($("language"), () => {
+  words();
+  if (view) update();
+  else keep();
+});
+const [data, { portalView }] = await Promise.all([
+  load("seoul.json", $("load"), words),
+  arrive(import("./portal-view.js"), $("load"), words),
+]);
 model = studio(data.nodes);
 original = model.run(15);
 solo = crossings.map((_, i) => model.run(1 << i));
@@ -140,10 +154,12 @@ try {
   );
   throw e;
 }
-const own = () => tr("내 경로", "My trip", "自分の経路");
+function own() {
+  return tr("내 경로", "My trip", "自分の経路");
+}
 function menu() {
   $("person").replaceChildren(
-    ...model.people.map((p, i) =>
+    ...(model?.people ?? [{ id: 1 }, { id: everyone }]).map((p, i) =>
       i === everyone
         ? new Option(own(), everyone + 1)
         : new Option(tr("시민 ", "Person ", "市民 ") + p.id, p.id),
@@ -222,7 +238,7 @@ function answer(mask, { count, mean, gap, late }) {
   );
 }
 /** Room for every choice, with a delay of the usual length. */
-const keep = () =>
+function keep() {
   room(
     $("answer"),
     Array.from({ length: 16 }, (_, mask) =>
@@ -234,16 +250,13 @@ const keep = () =>
       }),
     ),
   );
+}
 function draw() {
   view.draw({ mask, worlds, day, dual, person, time, ratio, follow });
   if (picking) view.pin(origin);
   $("clock").textContent = clock(time);
   $("time").value = time;
-  $("play").textContent = playing
-    ? tr("Ⅱ 정지", "Ⅱ Pause", "Ⅱ 停止")
-    : time >= end
-      ? tr("↻ 다시", "↻ Again", "↻ 再生")
-      : tr("▶ 재생", "▶ Play", "▶ 再生");
+  playLabel();
   for (const [i, w] of worlds.entries()) {
     const r = w.routes[person],
       sub = $(i ? "rsub" : "lsub");
@@ -314,6 +327,42 @@ function hint() {
         `${who}: ${duration(gap)}長くかかります`,
       );
 }
+function playLabel() {
+  $("play").textContent = playing
+    ? tr("Ⅱ 정지", "Ⅱ Pause", "Ⅱ 停止")
+    : time >= end
+      ? tr("↻ 다시", "↻ Again", "↻ 再生")
+      : tr("▶ 재생", "▶ Play", "▶ 再生");
+}
+/** What the buttons say in the present state. */
+function labels() {
+  playLabel();
+  $("pick").textContent = picking
+    ? tr("선택 취소", "Cancel", "選択をやめる")
+    : tr("두 지점 직접 찍기", "Pick two points", "二つの地点を選ぶ");
+  $("focus").textContent = follow
+    ? tr("두 경로 전체", "Both routes", "二つの経路全体")
+    : tr("따라가기", "Follow", "追いかける");
+  $("theme").textContent = day
+    ? tr("☾ 야경", "☾ Night", "☾ 夜")
+    : tr("☀ 주간", "☀ Day", "☀ 昼");
+  switches.forEach((button, i) => {
+    const on = !!(mask & (1 << i)),
+      [name, state] = button.children;
+    button.setAttribute("aria-pressed", on);
+    name.textContent =
+      titled(crossings[i]) +
+      (on
+        ? tr(" 열림", ": open", "：開通")
+        : tr(" 닫힘", ": closed", "：閉鎖"));
+    const alone = solo ? duration(solo[i].mean) : "…";
+    state.textContent = tr(
+      "이 다리만 열면 " + alone,
+      "Alone: " + alone,
+      "これだけなら" + alone,
+    );
+  });
+}
 function update() {
   worlds = [original, model.run(mask)];
   if (person === everyone && dual)
@@ -350,35 +399,11 @@ function update() {
   $("rail").style.left = (dual ? 50 : ratio * 100) + "%";
   $("wipe").hidden = dual || picking;
   $("arena").classList.toggle("picking", picking);
-  $("pick").textContent = picking
-    ? tr("선택 취소", "Cancel", "選択をやめる")
-    : tr("두 지점 직접 찍기", "Pick two points", "二つの地点を選ぶ");
   $("wipe").value = ratio * 100;
-  $("focus").textContent = follow
-    ? tr("두 경로 전체", "Both routes", "二つの経路全体")
-    : tr("따라가기", "Follow", "追いかける");
-  $("theme").textContent = day
-    ? tr("☾ 야경", "☾ Night", "☾ 夜")
-    : tr("☀ 주간", "☀ Day", "☀ 昼");
   $("hint").textContent = hint();
   write($("answer"), answer(mask, outcome(worlds[1])));
   keep();
-  switches.forEach((button, i) => {
-    const on = !!(mask & (1 << i)),
-      [name, state] = button.children;
-    button.setAttribute("aria-pressed", on);
-    name.textContent =
-      titled(crossings[i]) +
-      (on
-        ? tr(" 열림", ": open", "：開通")
-        : tr(" 닫힘", ": closed", "：閉鎖"));
-    const alone = duration(solo[i].mean);
-    state.textContent = tr(
-      "이 다리만 열면 " + alone,
-      "Alone: " + alone,
-      "これだけなら" + alone,
-    );
-  });
+  labels();
   view.invalidate();
   draw();
 }
@@ -558,13 +583,9 @@ for (const evt of ["pointerdown", "keydown"])
     }
   });
 menu();
-restore();
 update();
 $("load").hidden = true;
-languageMenu($("language"), () => {
-  words();
-  update();
-});
+release();
 let last = performance.now();
 function tick(now) {
   if (demo !== null) {

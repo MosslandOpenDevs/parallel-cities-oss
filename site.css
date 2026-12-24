@@ -161,6 +161,10 @@ footer {
 [hidden] {
   display: none !important;
 }
+/* Controls that wait for the map. */
+[inert] {
+  opacity: 0.5;
+}
 @media (max-width: 759px) {
   /* Smaller type makes a phone zoom in when a menu opens. */
   select,

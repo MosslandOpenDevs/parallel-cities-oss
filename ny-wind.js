@@ -109,7 +109,7 @@ export function windPanel(apply,meanSeconds,duration){
       <span>모의 속도 = 5 − 풍속 × 계수 (최저 3 km/h)</span>
       <a href="${endpoint}" rel="noreferrer">NOAA/NWS KNYC ↗</a>
     </div>`;
-  document.querySelector("main").before(panel);
+  document.getElementById("stats").after(panel);
   const $=id=>panel.querySelector("#"+id);
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
   const play=$("playWind"),slider=$("windTime"),bars=$("windBars");

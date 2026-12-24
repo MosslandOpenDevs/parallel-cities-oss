@@ -89,14 +89,12 @@ export const missing = () =>
     "データを読み込めませんでした。再読み込みしてください。",
   );
 /**
- * Read the data of a page. If it does not arrive, say so in `node`, or in place
- * of the page when it has no words yet. `words` writes the other texts again.
+ * Wait for a part of the page. If it does not arrive, say so in `node`, or in
+ * place of the page. `words` writes the other texts again.
  */
-export async function load(name, node, words) {
+export async function arrive(part, node, words) {
   try {
-    const response = await fetch(name);
-    if (!response.ok) throw Error(name + " " + response.status);
-    return await response.json();
+    return await part;
   } catch (error) {
     // The map in the city ride has no page of its own to say so.
     window.failed = true;
@@ -125,6 +123,24 @@ export async function load(name, node, words) {
     throw error;
   }
 }
+/** Read the data of a page. */
+export const load = (name, node, words) =>
+  arrive(
+    fetch(name).then((response) => {
+      if (!response.ok) throw Error(name + " " + response.status);
+      return response.json();
+    }),
+    node,
+    words,
+  );
+/** Controls that have nothing to control until the map is there. */
+export const hold = (...ids) => {
+  const parts = ids.map((id) => document.getElementById(id));
+  for (const part of parts) part.inert = true;
+  return () => {
+    for (const part of parts) part.inert = false;
+  };
+};
 
 /** Keep room for the longest of these sentences, so that nothing below moves. */
 export function room(node, texts) {

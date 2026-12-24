@@ -1,14 +1,6 @@
-import {daily} from "./daily.js";
-import {illuminate} from "./seasons.js";
-import {details} from "./city-details.js";
-import { block,volume } from "./block-model.js";
-import {companion} from "./companion.js";
-import { observationWheel } from "./wheel.js";
-import * as T from "three";
-import { createView } from "./han-view.js";
 import { cities, experiment, position, journeyMeters } from "./atlas-model.js";
 import { base as standard,parse } from "./effects-model.js";
-import { duration,lang,languageMenu,load,local,setLanguage,siteLinks,tr } from "./site.js";
+import { arrive,duration,hold,lang,languageMenu,load,local,setLanguage,siteLinks,tr } from "./site.js";
 import { areas,cityNames,policies } from "./words.js";
 const $ = id=>document.getElementById(id);
 const framed = window.parent !== window;
@@ -18,7 +10,24 @@ const {scenario,trip:wanted,assumptions}=parse(location.hash);
 const [asked,gate="0"]=scenario.split("-");
 const key = Object.hasOwn(cities,asked)?asked:"london";
 const city=cities[key];
-const data=await load(key+".json");
+let night=true, trips, selected, time=0, running=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+const {car,walk,size,draw}=key===asked?assumptions:standard;
+for(const k of Object.keys(cities)){
+  $(k).classList.toggle("active",k===key);
+  $(k).onclick=()=>{if(k!==key)location.hash=k;};
+}
+window.onhashchange=()=>location.reload();
+// The address names the city, not the button to move to.
+document.activeElement?.blur();
+// The question and the labels do not wait for the map, the largest part.
+const release=hold("theme","gate","reset","controls");
+words();
+languageMenu($("language"),()=>{words();if(trips)run();});
+// The scenes of the city ride come only with the ride.
+const film=cinema?["daily","seasons","city-details","block-model","companion"]:[];
+const [data,T,{createView},{observationWheel},...scenes]=await Promise.all([load(key+".json"),
+  ...["three","./han-view.js","./wheel.js",...film.map(name=>"./"+name+".js")].map(name=>arrive(import(name)))]);
+const {daily,illuminate,details,block,volume,companion}=Object.assign({},...scenes);
 if(key==="london") data.buildings=data.buildings.filter(([h,,,p])=>!(h===136.5 && p[0]===-276.3));
 const replaced=cinema?data.buildings.filter(([h,,,p])=>
   (key==="paris"&&h===21.6&&p[0]===454.2)||
@@ -29,8 +38,6 @@ const view=createView($("map"),data);
 const {camera,group,control}=view.trafficContext();
 const wheel=key==="london"?observationWheel(view.trafficContext().scene):()=>{};
 view.compare(true);
-let night=true, trips, selected, time=0, running=!matchMedia("(prefers-reduced-motion: reduce)").matches;
-const {car,walk,size,draw}=key===asked?assumptions:standard;
 const speed=car/3.6;
 let walkRatio=car/walk;
 const floored=seconds=>duration(Math.floor(seconds)).replace("\u00a0"," ");
@@ -134,15 +141,10 @@ function paint(){
     $("s"+i).textContent=meters+.001>=r.meters?tr("도착 ✓","Arrived ✓","到着 ✓"):tr(left+" 남음",left+" left","残り"+left);
   });
   $("clock").textContent=duration(Math.floor(time));
-  $("play").textContent=running?tr("Ⅱ 정지","Ⅱ Pause","Ⅱ 停止"):tr("▶ 재생","▶ Play","▶ 再生");
+  playLabel();
   $("time").value=time;
   view.draw(0,true);
 }
-for(const k of Object.keys(cities)){
-  $(k).classList.toggle("active",k===key);
-  $(k).onclick=()=>{if(k!==key)location.hash=k;};
-}
-window.onhashchange=()=>location.reload();
 $("theme").onclick=()=>{
   night=!night;
   document.body.classList.toggle("light",!night);
@@ -157,6 +159,9 @@ $("gate").onchange=run;
 $("play").onclick=()=>{if(time>=+$("time").max)time=0;running=!running;paint();};
 $("time").oninput=()=>{running=false;time=+$("time").value;paint();};
 $("reset").onclick=()=>{reset();paint();};
+function playLabel(){
+  $("play").textContent=running?tr("Ⅱ 정지","Ⅱ Pause","Ⅱ 停止"):tr("▶ 재생","▶ Play","▶ 再生");
+}
 function themeLabel(){
   $("theme").textContent=night?tr("☀ 주간","☀ Day","☀ 昼"):tr("☾ 야경","☾ Night","☾ 夜");
 }
@@ -195,16 +200,17 @@ function words(){
   $("gate").setAttribute("aria-label",tr("정책","Policy","政策"));
   $("time").setAttribute("aria-label",tr("출발 후 지난 시간","Time since the start","出発からの時間"));
   $("person").setAttribute("aria-label",tr("통행 선택, 차이가 큰 순서","Choose a trip, largest difference first","移動を選ぶ(差の大きい順)"));
+  $("title").textContent=tr(...policies[key][picked].question);
+  playLabel();
   themeLabel();
   if($("windNote"))$("windNote").textContent=tr("","The wind panel below is in Korean.","下の風のパネルは韓国語です。");
 }
-words();
 view.theme(night);
 reset();
 run();
+release();
 const at=trips.findIndex(t=>t.id===wanted);
 if(at>0){$("person").value=at;select();}
-languageMenu($("language"),()=>{words();run();});
 window.speak=code=>{setLanguage(code);words();run();};
 if(city.walk&&!cinema){
   const {windPanel}=await import("./ny-wind.js");
