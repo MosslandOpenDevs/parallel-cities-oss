@@ -5,9 +5,14 @@ import { mkdirSync } from "node:fs";
 mkdirSync("output", { recursive: true });
 const b = await chromium.launch();
 try {
-  const p = await b.newPage({ viewport: { width: 1440, height: 960 } });
+  const p = await b.newPage({
+    viewport: { width: 1440, height: 960 },
+    locale: "ko-KR",
+  });
   await p.goto("http://127.0.0.1:8743");
   await p.waitForFunction(() => window.seek);
+  // The theme is one of the settings folded under the map.
+  await p.click("#camera summary");
   const process = spawn(
     "ffmpeg",
     [
