@@ -1,4 +1,8 @@
 /* Rush hour: one closure, its queues on the map and over time. */
+/* Nothing is drawn, and nothing jumps, before the texts are there. */
+main:has(> h1:empty) {
+  visibility: hidden;
+}
 #answer {
   min-height: 1.4em;
   margin-top: 8px;

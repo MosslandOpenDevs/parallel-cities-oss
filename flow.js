@@ -219,6 +219,9 @@ const compared = ({ id, l, r }) =>
     `From ${id}: **${seconds(l, 1)}** saved with ${bridge(keys[0])}, **${seconds(r, 1)}** with ${bridge(keys[1])}`,
     `${id}からは${bridge(keys[0])}で**${seconds(l, 1)}**、${bridge(keys[1])}で**${seconds(r, 1)}**短縮`,
   );
+const largest = (area) =>
+  tr("가장 큰 차이: ", "Largest difference: ", "一番大きな差: ") +
+  compared(area).replaceAll("**", "");
 /** Room for every choice, so that the maps and the controls hold still. */
 function keep() {
   room($("answer"), [
@@ -229,6 +232,7 @@ function keep() {
     ...modes.map((mode) => guide(mode, [34, 34, 34])),
     compared({ id: "S21", l: 188.8, r: 188.8 }),
   ]);
+  room($("summary"), [largest({ id: "S21", l: 188.8, r: 188.8 })]);
 }
 const working = () =>
   tr(
@@ -391,11 +395,7 @@ function table() {
       rows.find((r) => r.i === selected),
     ),
   );
-  write(
-    $("summary"),
-    tr("가장 큰 차이: ", "Largest difference: ", "一番大きな差: ") +
-      compared(rows[0]).replaceAll("**", ""),
-  );
+  write($("summary"), largest(rows[0]));
   const names = {
     all: tr("모든 지역", "All areas", "すべての地区"),
     left: tr("더 빠른 곳: ", "Gains more: ", "より早い所: ") + bridge(keys[0]),

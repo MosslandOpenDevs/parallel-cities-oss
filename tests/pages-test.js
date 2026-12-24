@@ -645,7 +645,7 @@ const checks = {
   },
   /**
    * The question, the labels and the language menu do not wait for the 3D
-   * library, and nothing moves when the map appears.
+   * library or the map, and nothing moves when the map appears.
    */
   async early() {
     const places = (p) =>
@@ -675,7 +675,11 @@ const checks = {
         const p = await open("effects.html", { viewport: { width, height } });
         let send;
         const held = new Promise((done) => (send = done));
-        await p.route("**/three/**", async (route) => {
+        // These wait for the map data as well.
+        const late = /^(street|flow|seoul)/.test(path)
+          ? /\/three\/|seoul\.json/
+          : /\/three\//;
+        await p.route(late, async (route) => {
           await held;
           await route.continue();
         });
