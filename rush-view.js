@@ -2,6 +2,7 @@ import * as T from "three";
 import { createView } from "./han-view.js";
 import { deckMask } from "./deck.js";
 import { sample } from "./rush-model.js";
+import { number, tr } from "./site.js";
 export function traffic(root, d) {
   const view = createView(root, d, {});
   const { camera, renderer, scene, mat, control } = view.trafficContext();
@@ -128,11 +129,15 @@ export function traffic(root, d) {
           pt = sample(run, t);
         const phase = !pt
           ? t >= run.finish
-            ? "도착"
-            : "출발 전"
+            ? tr("도착", "arrived", "到着")
+            : tr("출발 전", "not left yet", "出発前")
           : pt.wait
-            ? "대기 " + Math.ceil(pt.wait) + "초"
-            : "이동 중";
+            ? tr(
+                "대기 " + Math.ceil(pt.wait) + "초",
+                "waits " + Math.ceil(pt.wait) + " s",
+                "待ち" + Math.ceil(pt.wait) + "秒",
+              )
+            : tr("이동 중", "driving", "走行中");
         pins[side].textContent = "#" + (person + 1) + " · " + phase;
         pins[side].style.left = 25 + side * 50 + "%";
         move(positions[side], 205, 1);
@@ -191,15 +196,16 @@ export function traffic(root, d) {
       for (let i = 0; i < 3; i++) {
         const label = labels[side * 3 + i];
         label.hidden = true;
+        label.textContent = "";
         const q = groups[i];
         if (!q || q.n < 3) continue;
         projected.set(q.a[0], 12, q.a[1]).project(camera);
         const x = ((projected.x + 1) * w) / 4,
           y = ((1 - projected.y) * h) / 2;
         if (
-          x < 28 ||
-          x > w / 2 - 28 ||
-          y < 110 ||
+          x < 42 ||
+          x > w / 2 - 42 ||
+          y < 150 ||
           y > h - 25 ||
           Math.abs(projected.z) > 1 ||
           used.some(([u, v]) => Math.abs(x - u) < 62 && Math.abs(y - v) < 35)
@@ -207,7 +213,11 @@ export function traffic(root, d) {
           continue;
         used.push([x, y]);
         label.hidden = false;
-        label.textContent = q.n + "대";
+        label.textContent = tr(
+          number(q.n) + "대",
+          number(q.n) + " cars",
+          number(q.n) + "台",
+        );
         label.style.setProperty(
           "--glow",
           Math.min(42, Math.sqrt(q.n) * 2) + "px",

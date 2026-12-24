@@ -1,63 +1,186 @@
 import { traffic } from "./rush-view.js";
 import { prepare, simulateRush, peak } from "./rush-model.js";
-import { crossings } from "./portal-model.js";
+import { duration, languageMenu, number, siteLinks, tr } from "./site.js";
+import { policies } from "./words.js";
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = (id) => document.getElementById(id);
+// In the order of the crossings in portal-model.js.
+const crossings = [
+  ...policies.seoul.map(({ name }) => name),
+  ["올림픽대교", "Olympic Bridge", "オリンピック大橋"],
+  ["동쪽 끝 도로", "the eastern road", "東端の道路"],
+];
+/** A crossing as a title: "Jamsil Railway Bridge road", without the article. */
+const title = (name) =>
+  tr(...name).replace(/^the ./, (start) => start.at(-1).toUpperCase());
+const cars = (n) => tr(number(n) + "대", number(n) + " cars", number(n) + "台");
+/** Write text in which **two stars** mark what stands out. */
+const write = (node, text) =>
+  node.replaceChildren(
+    ...text.split("**").map((part, i) => {
+      if (!(i % 2)) return part;
+      const bold = document.createElement("b");
+      bold.textContent = part;
+      return bold;
+    }),
+  );
+let day = !matchMedia("(prefers-color-scheme: dark)").matches;
+let t = 350,
+  playing = !reducedMotion,
+  end,
+  pair,
+  closed,
+  busiest,
+  worst;
+
+/** Every text that does not depend on the moment. */
+function words() {
+  document.title = tr("출근길", "Rush hour", "通勤時間") + " · Parallel Cities";
+  siteLinks($("pages"));
+  const texts = {
+    question: tr(
+      "다리를 닫으면 어디가 막힐까?",
+      "Close a bridge: what jams?",
+      "橋を閉じると、どこが混む？",
+    ),
+    lede: tr(
+      "실제 서울 도로 위의 가상 실험입니다. 예측이 아닙니다.",
+      "Simulated on real roads of Seoul. Not a forecast.",
+      "仮想実験です。交通の予測ではありません。",
+    ),
+    closeLabel: tr("닫을 다리", "Closed bridge", "閉じる橋"),
+    capLabel: tr("도로 용량", "Road capacity", "道路の容量"),
+    routeLabel: tr("길 고르기", "Choice of route", "道の選び方"),
+    adaptive: tr("막히면 돌아가기", "Avoid queues", "混む道を避ける"),
+    fixed: tr("항상 최단 거리", "Always the shortest", "いつも最短距離"),
+    base: tr("모두 열림", "All open", "すべて開通"),
+    hint: tr(
+      "빨간 차는 줄을 선 차입니다. 끌면 두 도시가 함께 돕니다.",
+      "Red cars wait in a queue. Drag to turn both cities.",
+      "赤い車は列で待っています。ドラッグすると二つの街が一緒に回ります。",
+    ),
+    load: tr(
+      "차 2,040대의 길과 대기 시간을 계산하는 중…",
+      "Working out the routes and queues of 2,040 cars…",
+      "車2,040台の道と待ち時間を計算中…",
+    ),
+    wide: tr("전체 보기", "Overview", "全体"),
+    peak: tr("줄이 가장 긴 순간", "Longest queue", "列が一番長い瞬間"),
+    auto: tr("긴 줄 따라가기", "Follow the queue", "長い列を追う"),
+    driver: tr("가장 늦어진 차", "Most delayed car", "一番遅れた車"),
+    reset: tr("처음부터", "From the start", "最初から"),
+    waiting: tr("줄을 선 차", "Cars in a queue", "列で待つ車"),
+    detours: tr("어디로 건넜을까?", "Where did they cross?", "どこを渡った？"),
+    detourNote: tr(
+      "다리마다 지나간 차, 모두 열림 → 닫힘",
+      "Cars over each bridge, all open → closed",
+      "橋ごとの通過台数、すべて開通 → 閉鎖",
+    ),
+    method: tr("조건과 한계", "Assumptions and limits", "条件と限界"),
+    model: tr(
+      "실제 서울 도로 일부에 가상 차량 2,040대를 배치했습니다. 모든 차는 강을 한 번 건너고, 출발할 때 길을 고른 뒤 바꾸지 않습니다. 줄은 도로에 들어가기 전에 선착순으로 섭니다.",
+      "2,040 synthetic cars drive on part of the real road map of Seoul. Each crosses the river once and keeps the route it chose at the start. Queues form before a road, first come, first served.",
+      "ソウルの実際の道路網の一部に仮想の車2,040台を置きました。どの車も川を一度渡り、出発時に選んだ道を変えません。列は道路に入る前に先着順で並びます。",
+    ),
+    limits: tr(
+      "도로별 용량은 실험용 가정입니다. 줄의 실제 길이와 뒤쪽 교차로가 막히는 일은 계산하지 않습니다. 교통 예측이나 안내에 쓸 수 없습니다.",
+      "The capacity of each road is an assumption. The length of a queue and the junctions it would block are not modelled. Not a forecast and not for navigation.",
+      "道路ごとの容量は実験用の仮定です。列の実際の長さや後ろの交差点への影響は計算していません。交通の予測や案内には使えません。",
+    ),
+    csv: tr("통행 자료 CSV", "Trips as CSV", "移動データCSV"),
+  };
+  for (const [id, text] of Object.entries(texts)) $(id).textContent = text;
+  $("time").setAttribute(
+    "aria-label",
+    tr("지난 시간", "Elapsed time", "経過時間"),
+  );
+  $("speed").setAttribute(
+    "aria-label",
+    tr("재생 속도", "Playback speed", "再生速度"),
+  );
+  const chosen = $("close").value || "0";
+  $("close").replaceChildren(
+    ...crossings.map((name, i) => new Option(title(name), i)),
+    new Option(tr("닫지 않음", "None", "閉じない"), -1),
+  );
+  $("close").value = chosen;
+  // The two older pages about the same river exist in Korean only.
+  const links = [
+    ["street.html", tr("거리 걷기", "Walk the streets", "街を歩く")],
+    ["portal.html", tr("한강 포털", "Han River portal", "漢江ポータル")],
+  ].map(([href, text]) => {
+    const link = document.createElement("a");
+    Object.assign(link, { href, hreflang: "ko", textContent: text });
+    return link;
+  });
+  $("more").replaceChildren(
+    tr(
+      "잠실의 다른 실험: ",
+      "More experiments in Jamsil, in Korean only: ",
+      "蚕室のほかの実験(韓国語のみ): ",
+    ),
+    links[0],
+    " · ",
+    links[1],
+  );
+  themeLabel();
+}
+const themeLabel = () =>
+  ($("theme").textContent = day
+    ? tr("☾ 야경", "☾ Night", "☾ 夜")
+    : tr("☀ 주간", "☀ Day", "☀ 昼"));
+words();
+
 const data = await (await fetch("seoul.json")).json();
 const drivers = prepare(data.nodes);
 let view;
 try {
   view = traffic($("world"), data);
 } catch (e) {
-  $("load").textContent = "WebGL 2와 Three.js 설치 상태를 확인하세요.";
+  $("load").textContent = tr(
+    "이 브라우저에서는 3D 지도를 열 수 없습니다.",
+    "This browser cannot open the 3D map.",
+    "このブラウザーでは3D地図を開けません。",
+  );
   throw e;
 }
-let t = 350,
-  playing = !reducedMotion,
-  day = false,
-  end,
-  pair,
-  closed,
-  busiest;
-const min = (s) => (s / 60).toFixed(1) + "분";
 const clock = (s) =>
   [Math.floor(s / 60), Math.floor(s % 60)]
     .map((n) => String(n).padStart(2, "0"))
     .join(":");
-$("close").replaceChildren(
-  ...crossings.map((k, i) => new Option(k + " 차단", i)),
-  new Option("모두 개방", -1),
-);
 function chart() {
   const el = $("graph"),
     w = (el.width = el.clientWidth * 2),
     h = (el.height = el.clientHeight * 2),
-    g = el.getContext("2d");
+    g = el.getContext("2d"),
+    style = getComputedStyle(document.documentElement),
+    color = (name) => style.getPropertyValue("--" + name).trim();
   const max = Math.max(...pair.map((r) => Math.max(...r.series)), 1);
-  g.font = "22px system-ui";
-  g.fillStyle = day ? "#394d61" : "#b3cce2";
+  g.font = "26px system-ui";
+  g.fillStyle = color("quiet");
   for (let x = 0; x < end; x += w < 1100 ? 600 : 300)
-    g.fillText(x / 60 + "분", (x / end) * w, h - 4);
+    g.fillText(
+      tr(x / 60 + "분", x / 60 + " min", x / 60 + "分"),
+      (x / end) * w,
+      h - 4,
+    );
   for (let i = 1; i >= 0; i--) {
-    const color = getComputedStyle(document.body)
-      .getPropertyValue(i ? "--b" : "--a")
-      .trim();
     const s = pair[i].series;
     g.beginPath();
     for (let j = 0; j <= end; j++)
       g.lineTo((j / end) * w, h - 38 - ((s[j] || 0) / max) * (h - 50));
-    g.strokeStyle = color;
-    g.lineWidth = 3;
+    g.strokeStyle = g.fillStyle = color(i ? "shut" : "open");
+    g.lineWidth = 4;
     g.stroke();
     g.lineTo(w, h - 38);
     g.lineTo(0, h - 38);
     g.closePath();
-    g.fillStyle = color + "28";
+    g.globalAlpha = 0.16;
     g.fill();
+    g.globalAlpha = 1;
   }
-  g.fillRect(0, 0, 0, 0);
-  g.fillStyle = day ? "#192038" : "#fff";
-  g.fillRect((t / end) * w, 0, 3, h - 30);
+  g.fillStyle = color("ink");
+  g.fillRect((t / end) * w, 0, 4, h - 30);
 }
 function paint(force = true, instant = false) {
   const frame = view.render(pair, t, closed, force, instant);
@@ -65,85 +188,176 @@ function paint(force = true, instant = false) {
   $("clock").textContent = clock(t);
   $("time").value = t;
   $("play").textContent = playing
-    ? "Ⅱ 정지"
+    ? tr("Ⅱ 정지", "Ⅱ Pause", "Ⅱ 停止")
     : t >= end
-      ? "다시 재생"
-      : "▶ 재생";
+      ? tr("↻ 다시", "↻ Again", "↻ もう一度")
+      : tr("▶ 재생", "▶ Play", "▶ 再生");
   frame.forEach(({ queued, arrived, moving }, i) => {
-    document.querySelectorAll("#cards strong")[i].textContent =
-      queued + "대 대기";
-    document.querySelectorAll("#cards span")[i].textContent =
-      "주행 " + moving.length + " · 도착 " + arrived;
+    document.querySelectorAll("#cards strong")[i].textContent = tr(
+      cars(queued) + " 대기",
+      number(queued) + " waiting",
+      cars(queued) + "待ち",
+    );
+    document.querySelectorAll("#cards span")[i].textContent = tr(
+      `주행 ${number(moving.length)} · 도착 ${number(arrived)}`,
+      `${number(moving.length)} driving · ${number(arrived)} arrived`,
+      `走行${number(moving.length)} · 到着${number(arrived)}`,
+    );
   });
   chart();
 }
 function overview() {
-  $("hint").textContent = "빨강은 진입 대기 차량 · 드래그로 동시 회전";
   view.wide();
   $("auto").setAttribute("aria-pressed", false);
   paint();
 }
 function track() {
-  $("hint").textContent = "평행 도시에서 가장 긴 대기열 추적 · 단위 대";
   view.track();
   $("auto").setAttribute("aria-pressed", true);
   paint(true, true);
+}
+/** The answer, the numbers and the crossings of the closure on screen. */
+function report() {
+  const [a, b] = pair,
+    name = closed < 0 ? null : tr(...crossings[closed]),
+    late = b.mean - a.mean,
+    longest = cars(busiest.count);
+  $("name").textContent = name
+    ? tr(name + " 닫힘", "Closed: " + title(crossings[closed]), name + "を閉鎖")
+    : tr("모두 열림", "All open", "すべて開通");
+  if (!name)
+    write(
+      $("answer"),
+      tr(
+        `닫은 다리가 없어 두 도시가 같습니다. 가장 긴 줄은 **${longest}**입니다.`,
+        `With no bridge closed the two cities are the same. The longest queue holds **${longest}**.`,
+        `閉じた橋がないので二つの街は同じです。一番長い列は**${longest}**です。`,
+      ),
+    );
+  else {
+    const end = (name.charCodeAt(name.length - 1) - 0xac00) % 28,
+      gap = duration(Math.abs(late)),
+      longer = late > 0;
+    write(
+      $("answer"),
+      tr(
+        `${name}${end ? "을" : "를"} 닫으면 출근이 평균 **${gap}** ${longer ? "길어집니다" : "짧아집니다"}. 가장 긴 줄은 **${longest}**입니다.`,
+        `Closing ${name} makes the commute **${gap} ${longer ? "longer" : "shorter"}** on average. The longest queue holds **${longest}**.`,
+        `${name}を閉じると、通勤は平均**${gap}**${longer ? "長く" : "短く"}なります。一番長い列は**${longest}**です。`,
+      ),
+    );
+  }
+  const effects = b.runs.map((r, i) => r.seconds - a.runs[i].seconds);
+  const better = effects.filter((d) => d < -0.05).length,
+    worse = effects.filter((d) => d > 0.05).length;
+  worst = effects.indexOf(Math.max(...effects));
+  const arrow = (x, y) => x + " → " + y;
+  $("facts").replaceChildren(
+    ...[
+      [
+        tr("평균 통행시간", "Mean trip", "平均の移動時間"),
+        arrow(duration(a.mean), duration(b.mean)),
+      ],
+      [
+        tr("평균 대기", "Mean wait", "平均の待ち時間"),
+        arrow(duration(a.wait), duration(b.wait)),
+      ],
+      [
+        tr("가장 늦어진 차", "Most delayed car", "一番遅れた車") +
+          " #" +
+          (worst + 1),
+        "+" + duration(effects[worst]),
+      ],
+      [
+        tr(
+          "빨라짐 / 같음 / 늦어짐",
+          "Sooner / same / later",
+          "早い / 同じ / 遅い",
+        ),
+        [better, drivers.length - better - worse, worse]
+          .map((n) => number(n))
+          .join(" / "),
+      ],
+      [
+        tr("가장 긴 줄", "Longest queue", "一番長い列") +
+          " · " +
+          clock(busiest.time),
+        longest,
+      ],
+      [
+        tr(
+          "줄을 피해 길을 바꾼 차",
+          "Cars that avoided a queue",
+          "列を避けた車",
+        ),
+        arrow(number(a.reroutes), cars(b.reroutes)),
+      ],
+    ].map(([title, value]) => {
+      const row = document.createElement("div"),
+        term = document.createElement("dt"),
+        amount = document.createElement("dd");
+      term.textContent = title;
+      amount.textContent = value;
+      row.append(term, amount);
+      return row;
+    }),
+  );
+  $("ways").replaceChildren(
+    ...crossings.map((names, k) => {
+      const [l, r] = pair.map(
+        (result) => result.runs.filter((run) => run.path.k === k).length,
+      );
+      const way = document.createElement("div"),
+        text = document.createElement("p"),
+        head = document.createElement("b");
+      head.textContent = title(names);
+      text.append(head, arrow(number(l), cars(r)));
+      way.append(
+        text,
+        ...[l, r].map((n) => {
+          const bar = document.createElement("i");
+          bar.style.width = n / 20.4 + "%";
+          return bar;
+        }),
+      );
+      return way;
+    }),
+  );
+  const most = (series) => cars(Math.max(...series));
+  $("lineA").textContent = tr(
+    "모두 열림, 최대 " + most(a.series),
+    "All open, up to " + most(a.series),
+    "すべて開通、最大" + most(a.series),
+  );
+  $("lineB").textContent = tr(
+    "닫힘, 최대 " + most(b.series),
+    "Closed, up to " + most(b.series),
+    "閉鎖、最大" + most(b.series),
+  );
+  $("graph").setAttribute(
+    "aria-label",
+    [$("waiting"), $("lineA"), $("lineB")].map((e) => e.textContent).join(", "),
+  );
 }
 function run() {
   closed = +$("close").value;
   pair = [-1, closed].map((k) =>
     simulateRush(drivers, k, +$("cap").value, $("route").value === "on"),
   );
-  const [a, b] = pair;
-  end = Math.max(a.duration, b.duration);
+  end = Math.max(...pair.map((r) => r.duration));
   t = Math.min(t, end);
   $("time").max = end;
-  busiest = peak(b);
-  $("name").textContent = $("close").selectedOptions[0].text;
-  const effects = b.runs.map((r, i) => r.seconds - a.runs[i].seconds);
-  const better = effects.filter((d) => d < -0.05).length,
-    worse = effects.filter((d) => d > 0.05).length;
-  const max = effects.indexOf(Math.max(...effects));
-  $("driver").onclick = () => {
-    const r = b.runs[max];
-    view.follow(max);
-    t = r.p.depart;
-    playing = !reducedMotion;
-    $("auto").setAttribute("aria-pressed", false);
-    $("hint").textContent =
-      "#" +
-      (max + 1) +
-      " · 기존 " +
-      min(a.runs[max].seconds) +
-      " / 평행 " +
-      min(r.seconds);
-    paint();
-  };
-  $("facts").innerHTML = [
-    ["평균 통행시간 · 기존 → 평행", min(a.mean) + " → " + min(b.mean)],
-    ["평균 진입 대기 · 기존 → 평행", min(a.wait) + " → " + min(b.wait)],
-    ["가장 오래 늘어난 통행 · #" + (max + 1), "+" + min(effects[max])],
-    [
-      "시간 단축 / 동일 / 증가 (명)",
-      better + " / " + (drivers.length - better - worse) + " / " + worse,
-    ],
-    ["평행 도시 최장 대기열 · " + clock(busiest.time), busiest.count + "대"],
-    ["출발 시 혼잡을 피해 경로 변경", a.reroutes + " → " + b.reroutes + "대"],
-  ]
-    .map(([title, value]) => `<div>${title}<strong>${value}</strong></div>`)
-    .join("");
-  $("ways").innerHTML = crossings
-    .map((name, k) => {
-      const [l, r] = pair.map(
-        (result) => result.runs.filter((run) => run.path.k === k).length,
-      );
-      return `<div>${name}<p>${l} → ${r}대</p><i style="width:${l / 20.4}%"></i><i style="width:${r / 20.4}%"></i></div>`;
-    })
-    .join("");
-  $("lineA").textContent = "기존 최대 " + Math.max(...a.series) + "대";
-  $("lineB").textContent = "평행 최대 " + Math.max(...b.series) + "대";
+  busiest = peak(pair[1]);
+  report();
   overview();
 }
+$("driver").onclick = () => {
+  view.follow(worst);
+  t = pair[1].runs[worst].p.depart;
+  playing = !reducedMotion;
+  $("auto").setAttribute("aria-pressed", false);
+  paint();
+};
 $("peak").onclick = () => {
   t = busiest.time;
   playing = false;
@@ -153,8 +367,7 @@ $("auto").onclick = track;
 $("wide").onclick = overview;
 $("theme").onclick = () => {
   day = !day;
-  document.body.classList.toggle("day", day);
-  $("theme").textContent = day ? "☾ 야경" : "☀ 주간";
+  themeLabel();
   view.theme(day);
   paint();
 };
@@ -208,9 +421,15 @@ $("csv").onclick = () => {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 };
-view.theme(false);
+view.theme(day);
 run();
 $("load").hidden = true;
+languageMenu($("language"), () => {
+  words();
+  report();
+  paint();
+});
+matchMedia("(prefers-color-scheme: dark)").onchange = () => paint();
 let last = performance.now();
 function tick(now) {
   if (playing && now - last >= 40) {
@@ -228,12 +447,13 @@ function tick(now) {
   requestAnimationFrame(tick);
 }
 requestAnimationFrame(tick);
-if (location.search === "?render")
+const options = new URLSearchParams(location.search);
+if (options.has("render"))
   window.seekRush = (s) => {
     playing = false;
     t = s;
     paint();
   };
-const preset = new URLSearchParams(location.search).get("view");
+const preset = options.get("view");
 if (preset === "peak") $("peak").click();
 if (preset === "driver") $("driver").click();

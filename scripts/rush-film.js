@@ -5,7 +5,10 @@ import { mkdirSync } from "node:fs";
 mkdirSync("output", { recursive: true });
 const b = await chromium.launch({ args: ["--enable-unsafe-swiftshader"] });
 try {
-  const p = await b.newPage({ viewport: { width: 1260, height: 920 } });
+  const p = await b.newPage({
+    viewport: { width: 1260, height: 920 },
+    locale: "ko-KR",
+  });
   await p.goto("http://127.0.0.1:8743/rush.html?render");
   await p.waitForFunction(() => window.seekRush);
   await p.evaluate(() => window.seekRush(0));
@@ -58,7 +61,7 @@ try {
         g.fillText(str, x, y);
       }
       text(
-        "PARALLEL CITIES   /   잠실   ·   합성 실험",
+        "PARALLEL CITIES   /   잠실   ·   가상 실험",
         360,
         48,
         22,

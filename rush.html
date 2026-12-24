@@ -1,11 +1,8 @@
 <!doctype html>
 <html lang="ko">
-  <meta charset="utf-8" /><meta
-    name="viewport"
-    content="width=device-width,initial-scale=1"
-  />
-  <title>교량 하나를 닫으면? · Parallel Cities</title>
-  <link rel="stylesheet" href="portal.css" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Parallel Cities</title>
   <script type="importmap">
     {
       "imports": {
@@ -14,239 +11,36 @@
       }
     }
   </script>
-  <style>
-    #arena {
-      height: clamp(390px, 51vh, 740px);
-      position: relative;
-      background: #071328;
-      border-radius: 18px;
-      overflow: hidden;
-    }
-    #world,
-    #overlay {
-      position: absolute;
-      inset: 0;
-    }
-    #world canvas {
-      width: 100%;
-      height: 100%;
-    }
-    #overlay {
-      pointer-events: none;
-      border-left: 0;
-    }
-    #overlay:after {
-      content: "";
-      position: absolute;
-      left: 50%;
-      top: 0;
-      bottom: 0;
-      border-left: 1px solid #b3cfe2;
-    }
-    #overlay span {
-      position: absolute;
-      transform: translate(-50%, -100%);
-      color: white;
-      background: #9f2035ed;
-      border: 1px solid #ff947e;
-      padding: 5px 8px;
-      font: bold 13px system-ui;
-      border-radius: 9px;
-      white-space: nowrap;
-    }
-    #cards {
-      z-index: 1;
-    }
-    #cards strong {
-      font-size: 22px;
-    }
-    #world {
-      touch-action: none;
-    }
-    #track {
-      margin-top: 10px;
-    }
-    #road {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-      padding-bottom: 14px;
-    }
-    label {
-      font-size: 13px;
-      color: var(--sub);
-    }
-    #graph {
-      display: block;
-      width: 100%;
-      height: 108px;
-      cursor: crosshair;
-    }
-    #chart {
-      background: var(--tile);
-      padding: 12px 16px;
-      border-radius: 16px;
-    }
-    #chart span {
-      font-weight: 650;
-      color: var(--a);
-    }
-    #chart span + span {
-      color: var(--b);
-    }
-    #facts {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 10px;
-      margin: 12px 0;
-    }
-    #facts div {
-      padding: 14px 18px;
-      border-radius: 14px;
-      background: var(--tile);
-      color: var(--sub);
-      font-size: 13px;
-    }
-    #facts strong {
-      color: var(--fg);
-      font-size: 22px;
-    }
-    #load[hidden] {
-      display: none;
-    }
-    #ways {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-    }
-    #ways div {
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 14px;
-    }
-    #ways i {
-      height: 5px;
-      display: block;
-      background: var(--a);
-      margin: 8px 0;
-    }
-    #ways i + i {
-      background: var(--b);
-    }
-    #ways p {
-      margin: 5px 0;
-      font-size: 13px;
-      color: var(--sub);
-    }
-    @media (max-width: 780px) {
-      #facts,
-      #ways {
-        grid-template-columns: 1fr 1fr;
-      }
-      #facts strong,
-      #cards strong {
-        font-size: 16px;
-      }
-      #cards div {
-        min-width: 0;
-        padding: 9px;
-      }
-      #cards span {
-        font-size: 11px;
-      }
-      #facts div {
-        padding: 10px;
-      }
-      #overlay span {
-        font-size: 11px;
-      }
-      #road {
-        gap: 5px;
-      }
-      #graph {
-        height: 85px;
-      }
-    }
-    #overlay span {
-      box-shadow: 0 0 var(--glow) #ff2038;
-      transform: translate(-50%, calc(-100% - 12px));
-    }
-    #overlay span:after {
-      content: "";
-      width: 9px;
-      height: 9px;
-      position: absolute;
-      left: 50%;
-      top: calc(100% + 8px);
-      background: #ff314f;
-      border-radius: 50%;
-      box-shadow:
-        0 0 2px 2px #fff,
-        0 0 13px 8px #ff335f;
-    }
-    #overlay b {
-      position: absolute;
-      top: 50%;
-      transform: translate(-50%, -150%);
-      padding: 6px 10px;
-      background: #071931e8;
-      border: 1px solid #74ffd4;
-      border-radius: 8px;
-      color: white;
-      white-space: nowrap;
-    }
-    #overlay b:after {
-      content: "";
-      position: absolute;
-      top: calc(100% + 7px);
-      left: 50%;
-      width: 15px;
-      height: 15px;
-      border-radius: 50%;
-      border: 2px solid #65ffdf;
-      transform: translateX(-50%);
-      box-shadow: 0 0 16px 4px #23eacc;
-    }
-    #overlay b + b {
-      border-color: #ffa454;
-    }
-  </style>
+  <link rel="stylesheet" href="site.css" />
+  <link rel="stylesheet" href="rush.css" />
   <link rel="stylesheet" href="header.css" />
   <div class="site" role="banner">
     <a class="home" href="earth.html">Parallel Cities</a>
-    <nav aria-label="페이지">
-      <a href="earth.html">도시 여행</a>
-      <a href="effects.html">정책 효과</a>
-      <a href="index.html">다리 투표</a>
-      <a href="rush.html" aria-current="page">출근길</a>
+    <nav id="pages">
+      <a href="earth.html"></a>
+      <a href="effects.html"></a>
+      <a href="index.html"></a>
+      <a href="rush.html" aria-current="page"></a>
     </nav>
-    <a class="repo" href="https://github.com/MosslandOpenDevs/parallel-cities-oss">GitHub</a>
+    <a
+      class="repo"
+      href="https://github.com/MosslandOpenDevs/parallel-cities-oss"
+      >GitHub</a
+    >
+    <select id="language"></select>
   </div>
-  <header>
-    <small>SEOUL　 /　 RUSH HOUR</small><a href="street.html">거리 체험 ↗</a
-    ><a href="portal.html">한강 포털</a><button id="theme">☀ 주간</button>
-  </header>
   <main>
-    <section>
-      <div>
-        <small>WHAT IF　 /　 02　 ·　 잠실 일대 합성 실험</small>
-        <h1>다리 하나를 닫으면 어디가 막힐까?</h1>
-      </div>
-      <nav>
-        <button id="wide">한강 전경</button
-        ><button id="auto">◎ 병목 추적</button
-        ><button id="driver">최대 지연 시민</button
-        ><button id="peak">최장 대기열</button>
-      </nav>
-    </section>
+    <h1 id="question"></h1>
+    <p id="lede" class="quiet"></p>
+    <p id="answer" aria-live="polite"></p>
     <div id="road">
       <label
-        >평행 도시
-        <select id="close"></select></label
-      ><label
-        >양쪽 통행 용량
-        <select id="cap">
+        ><span id="closeLabel"></span
+        ><select id="close"></select
+      ></label>
+      <label
+        ><span id="capLabel"></span
+        ><select id="cap">
           <option value=".75">75%</option>
           <option value="1" selected>100%</option>
           <option value="1.5">150%</option>
@@ -254,70 +48,68 @@
         </select></label
       >
       <label
-        >양쪽 경로 선택
-        <select id="route">
-          <option value="on">출발 시 대기 반영</option>
-          <option value="off">최단 거리 고정</option>
-        </select></label
-      ><button id="csv">통행 CSV ↓</button>
+        ><span id="routeLabel"></span
+        ><select id="route">
+          <option value="on" id="adaptive"></option>
+          <option value="off" id="fixed"></option></select
+      ></label>
     </div>
     <div id="arena">
       <div id="world"></div>
       <div id="overlay"></div>
       <div id="cards">
-        <div><small>기존 도시</small><strong></strong><span></span></div>
+        <div><small id="base"></small><strong></strong><span></span></div>
         <div><small id="name"></small><strong></strong><span></span></div>
       </div>
-      <div id="hint">빨강은 진입 대기 차량 · 드래그로 동시 회전</div>
-      <a id="credit" href="https://www.openstreetmap.org/copyright"
-        >© OpenStreetMap contributors · ODbL</a
-      >
-      <div id="load">2,040명의 출근 경로와 대기 시간을 계산하고 있습니다…</div>
+      <p id="hint"></p>
+      <p id="credit">
+        <a href="https://www.openstreetmap.org/copyright"
+          >© OpenStreetMap contributors · ODbL</a
+        >
+      </p>
+      <div id="load"></div>
     </div>
-    <section id="track">
-      <button id="play">Ⅱ 정지</button><button id="reset">처음</button
-      ><output id="clock"></output
-      ><input
-        id="time"
-        type="range"
-        min="0"
-        step=".1"
-        aria-label="경과 시간"
-      /><select id="speed" aria-label="재생 속도">
+    <div id="track">
+      <button id="play"></button>
+      <output id="clock"></output>
+      <input id="time" type="range" min="0" step=".1" />
+      <select id="speed">
         <option>1×</option>
         <option>5×</option>
         <option selected>20×</option>
         <option>60×</option>
       </select>
-    </section>
-    <div id="chart">
-      <section>
-        <b>시간대별 대기 차량 · 대</b><span id="lineA"></span
-        ><span id="lineB"></span>
-      </section>
-      <canvas id="graph"></canvas>
     </div>
-    <div id="facts"></div>
-    <section class="title">
-      <h2>어디로 우회했을까?</h2>
-      <small>구간별 전체 통과 차량 · 기존 → 평행</small>
+    <div id="views">
+      <button id="wide"></button><button id="peak"></button
+      ><button id="auto" aria-pressed="false"></button
+      ><button id="driver"></button><button id="reset"></button
+      ><button id="theme"></button>
+    </div>
+    <section>
+      <div class="head">
+        <h2 id="waiting"></h2>
+        <p class="key"><span id="lineA"></span><span id="lineB"></span></p>
+      </div>
+      <canvas id="graph" role="img"></canvas>
     </section>
-    <div id="ways"></div>
-    <details open>
-      <summary>실험 조건과 한계</summary>
-      <p>
-        실제 서울 도로망 일부에 가상 차량 2,040대를 배치했습니다. 모든 운전자는
-        강을 한 번 건너며, 출발할 때 각 후보 경로의 현재 대기 시간을 합산하거나
-        최단 거리로 선택합니다. 출발 뒤에는 경로를 바꾸지 않습니다. 대기열은
-        도로에 들어가기 전 선착순으로 처리됩니다.
-      </p>
-      <p>
-        차량은 보기 쉽게 확대했고 대기 차량은 진입 지점에 모아 표시합니다.
-        숫자는 한 방향의 진입 대수입니다. 대기열이 차지하는 물리적 길이와 뒤쪽
-        교차로 차단은 계산하지 않습니다. 도로별 처리 용량은 실험용 가정입니다.
-        실제 정체 예측이나 현장 안내에 사용할 수 없습니다.
-      </p>
+    <dl id="facts"></dl>
+    <section>
+      <div class="head">
+        <h2 id="detours"></h2>
+        <p id="detourNote" class="quiet small"></p>
+      </div>
+      <div id="ways"></div>
+    </section>
+    <details>
+      <summary id="method"></summary>
+      <p id="model"></p>
+      <p id="limits"></p>
+      <button id="csv"></button>
     </details>
+    <footer>
+      <p id="more"></p>
+    </footer>
   </main>
   <script type="module" src="rush.js"></script>
 </html>

@@ -1,12 +1,13 @@
-// The city ride: languages, widths, sizes, and what a
+// The city ride and the rush hour: languages, widths, sizes, and what a
 // visitor does.
-//   node tests/pages-test.js [ride] [trip]
+//   node tests/pages-test.js [ride] [trip] [rush]
 //   BROWSER=webkit node tests/pages-test.js
 import * as playwright from "playwright";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { cities } from "../atlas-model.js";
 import { address, base as standard, cases } from "../effects-model.js";
+import { peak, prepare, simulateRush } from "../rush-model.js";
 import { canvasText, layout } from "./layout.js";
 const base = "http://127.0.0.1:8743/";
 const engine = process.env.BROWSER || "chromium";
@@ -64,6 +65,44 @@ async function everywhere(page, state, labels, frame) {
   await page.selectOption("#language", "ko");
   await page.setViewportSize({ width: 390, height: 844 });
 }
+const bottom = (page, id) =>
+  page.evaluate(
+    (id) => document.querySelector(id).getBoundingClientRect().bottom,
+    id,
+  );
+/** Where things stand on the page, to see that nothing jumps. */
+const places = (page, ids) =>
+  page.evaluate(
+    (ids) =>
+      ids.map((id) => {
+        const { top, height } = document
+          .querySelector(id)
+          .getBoundingClientRect();
+        return [id, Math.round(top + scrollY), Math.round(height)].join(" ");
+      }),
+    ids,
+  );
+/** The chosen language reaches the address, the storage and the next page. */
+async function language(path, texts) {
+  const page = await open(path, { locale: "en-US" });
+  await page.waitForFunction(() => document.querySelector("h1").textContent);
+  assert.equal(await page.locator("h1").first().innerText(), texts.en);
+  await page.selectOption("#language", "ja");
+  assert.equal(await page.locator("h1").first().innerText(), texts.ja);
+  assert.equal(await page.getAttribute("html", "lang"), "ja");
+  assert.equal(new URL(page.url()).searchParams.get("lang"), "ja");
+  await page.goto(base + path);
+  await page.waitForFunction(() => document.querySelector("h1").textContent);
+  assert.equal(await page.locator("h1").first().innerText(), texts.ja);
+  await page.context().close();
+  // The address wins over the stored choice and the browser.
+  const other = await open(path + "?lang=ko", { locale: "ja-JP" });
+  await other.waitForFunction(() => document.querySelector("h1").textContent);
+  assert.equal(await other.locator("h1").first().innerText(), texts.ko);
+  assert.equal(await other.inputValue("#language"), "ko");
+  await other.context().close();
+}
+
 const checks = {
   async ride() {
     // The stage of the ride and the map in the explorer.
@@ -145,6 +184,91 @@ const checks = {
     const p = await open("effects.html#dubai-0");
     await p.waitForSelector('main[data-scenario="dubai-0"]:not([aria-busy])');
     assert.equal(await p.isVisible("#ride"), false);
+    await p.context().close();
+  },
+  async rush() {
+    await language("rush.html", {
+      ko: "다리를 닫으면 어디가 막힐까?",
+      en: "Close a bridge: what jams?",
+      ja: "橋を閉じると、どこが混む？",
+    });
+    const p = await open("rush.html");
+    const ready = () => p.waitForSelector("#load", { state: "hidden" });
+    await ready();
+    await everywhere(p, "rush", "#arena, .key");
+    // The answer, both maps and the button to play share a phone screen.
+    for (const lang of languages) {
+      await p.selectOption("#language", lang);
+      assert.ok((await bottom(p, "#play")) <= 844, lang);
+    }
+    await p.selectOption("#language", "en");
+    // Every closure says what the model says.
+    const drivers = prepare(read("seoul").nodes);
+    const spoken = (seconds) => {
+      const s = Math.round(seconds),
+        m = Math.floor(s / 60);
+      return [m && m + " min", s % 60 && (s % 60) + " s"]
+        .filter(Boolean)
+        .join(" ");
+    };
+    for (const [closed, factor, adaptive] of [
+      [0, 1, true],
+      [1, 1, true],
+      [2, 1.5, true],
+      [0, 1, false],
+      [-1, 0.75, true],
+    ]) {
+      await p.selectOption("#close", String(closed));
+      await p.selectOption("#cap", String(factor).replace(/^0/, ""));
+      await p.selectOption("#route", adaptive ? "on" : "off");
+      const [a, b] = [-1, closed].map((k) =>
+          simulateRush(drivers, k, factor, adaptive),
+        ),
+        text = (await p.innerText("#answer")).replaceAll("\u00a0", " ");
+      assert.ok(
+        text.includes(`holds ${peak(b).count.toLocaleString("en")} cars`),
+        text,
+      );
+      const late = b.mean - a.mean;
+      if (closed < 0) assert.match(text, /two cities are the same/);
+      else
+        assert.ok(
+          text.includes(
+            `${spoken(Math.abs(late))} ${late > 0 ? "longer" : "shorter"}`,
+          ),
+          `${text} / ${late}`,
+        );
+      assert.equal(
+        (await p.innerText("#facts dd >> nth=0")).replaceAll("\u00a0", " "),
+        `${spoken(a.mean)} → ${spoken(b.mean)}`,
+      );
+    }
+    // Moving through the morning changes numbers, not places.
+    const parts = ["#answer", "#arena", "#track", "#views", "#graph", "#facts"];
+    const before = await places(p, parts);
+    for (const time of [0, 300, 700, 1500, 2600]) {
+      await p.locator("#time").evaluate((e, t) => {
+        e.value = t;
+        e.dispatchEvent(new Event("input"));
+      }, time);
+      assert.deepEqual(await places(p, parts), before, String(time));
+    }
+    await p.selectOption("#close", "0");
+    await p.selectOption("#cap", "1");
+    await p.click("#peak");
+    assert.equal(await p.innerText("#clock"), "11:59");
+    assert.match(await p.locator("#overlay").innerText(), /541 cars/);
+    // The older pages are announced as Korean ones.
+    assert.match(await p.innerText("#more"), /in Korean only/);
+    assert.deepEqual(
+      await p
+        .locator("#more a")
+        .evaluateAll((a) => a.map((e) => [e.getAttribute("href"), e.hreflang])),
+      [
+        ["street.html", "ko"],
+        ["portal.html", "ko"],
+      ],
+    );
     await p.context().close();
   },
 };
