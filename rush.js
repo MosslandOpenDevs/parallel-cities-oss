@@ -6,6 +6,7 @@ import {
   load,
   number,
   otherPages,
+  room,
   siteLinks,
   titled,
   tr,
@@ -189,11 +190,42 @@ function track() {
   $("auto").setAttribute("aria-pressed", true);
   paint(true, true);
 }
+/** What a closure does to the commute, and the longest queue of the morning. */
+function sentence(closed, late, count) {
+  const longest = cars(count);
+  if (closed < 0)
+    return tr(
+      `닫은 다리가 없어 두 도시가 같습니다. 가장 긴 줄은 **${longest}**입니다.`,
+      `With no bridge closed the two cities are the same. The longest queue holds **${longest}**.`,
+      `閉じた橋がないので二つの街は同じです。一番長い列は**${longest}**です。`,
+    );
+  const name = tr(...crossings[closed]),
+    end = (name.charCodeAt(name.length - 1) - 0xac00) % 28,
+    object = name + (end ? "을" : "를"),
+    gap = duration(Math.abs(late)),
+    longer = late > 0;
+  if (Math.abs(late) < 0.05)
+    return tr(
+      `${object} 닫아도 평균 출근 시간은 **그대로**입니다. 가장 긴 줄은 **${longest}**입니다.`,
+      `Closing ${name} leaves the mean commute **unchanged**. The longest queue holds **${longest}**.`,
+      `${name}を閉じても、通勤の平均時間は**変わりません**。一番長い列は**${longest}**です。`,
+    );
+  return tr(
+    `${object} 닫으면 출근이 평균 **${gap}** ${longer ? "길어집니다" : "짧아집니다"}. 가장 긴 줄은 **${longest}**입니다.`,
+    `Closing ${name} makes the commute **${gap} ${longer ? "longer" : "shorter"}** on average. The longest queue holds **${longest}**.`,
+    `${name}を閉じると、通勤は平均**${gap}**${longer ? "長く" : "短く"}なります。一番長い列は**${longest}**です。`,
+  );
+}
+/** Room for every closure: only the first bridge delays by minutes. */
+const keep = () =>
+  room(
+    $("answer"),
+    [-1, ...crossings.keys()].map((k) => sentence(k, k ? 21 : 500, 541)),
+  );
 /** The answer, the numbers and the crossings of the closure on screen. */
 function report() {
   const [a, b] = pair,
     name = closed < 0 ? null : tr(...crossings[closed]),
-    late = b.mean - a.mean,
     longest = cars(busiest.count);
   $("name").textContent = name
     ? tr(
@@ -202,32 +234,13 @@ function report() {
         name + "を閉鎖",
       )
     : tr("모두 열림", "All open", "すべて開通");
-  if (!name)
-    write(
-      $("answer"),
-      tr(
-        `닫은 다리가 없어 두 도시가 같습니다. 가장 긴 줄은 **${longest}**입니다.`,
-        `With no bridge closed the two cities are the same. The longest queue holds **${longest}**.`,
-        `閉じた橋がないので二つの街は同じです。一番長い列は**${longest}**です。`,
-      ),
-    );
-  else {
-    const end = (name.charCodeAt(name.length - 1) - 0xac00) % 28,
-      gap = duration(Math.abs(late)),
-      longer = late > 0;
-    write(
-      $("answer"),
-      tr(
-        `${name}${end ? "을" : "를"} 닫으면 출근이 평균 **${gap}** ${longer ? "길어집니다" : "짧아집니다"}. 가장 긴 줄은 **${longest}**입니다.`,
-        `Closing ${name} makes the commute **${gap} ${longer ? "longer" : "shorter"}** on average. The longest queue holds **${longest}**.`,
-        `${name}を閉じると、通勤は平均**${gap}**${longer ? "長く" : "短く"}なります。一番長い列は**${longest}**です。`,
-      ),
-    );
-  }
+  write($("answer"), sentence(closed, b.mean - a.mean, busiest.count));
+  keep();
   const effects = b.runs.map((r, i) => r.seconds - a.runs[i].seconds);
   const better = effects.filter((d) => d < -0.05).length,
     worse = effects.filter((d) => d > 0.05).length;
   worst = effects.indexOf(Math.max(...effects));
+  $("driver").disabled = !worse;
   const arrow = (x, y) => x + " → " + y;
   $("facts").replaceChildren(
     ...[
@@ -241,9 +254,10 @@ function report() {
       ],
       [
         tr("가장 늦어진 차", "Most delayed car", "一番遅れた車") +
-          " #" +
-          (worst + 1),
-        "+" + duration(effects[worst]),
+          (worse ? " #" + (worst + 1) : ""),
+        worse
+          ? "+" + duration(effects[worst])
+          : tr("없음", "None", "なし"),
       ],
       [
         tr(
@@ -368,7 +382,32 @@ $("reset").onclick = () => {
   playing = !reducedMotion;
   overview();
 };
-for (const key of ["close", "cap", "route"]) $(key).onchange = run;
+/** The experiment stays in the address: rush.html#close=1&cap=1.5. */
+const standard = { close: "0", cap: "1", route: "on" };
+function restore() {
+  const asked = new URLSearchParams(location.hash.slice(1));
+  for (const [key, value] of Object.entries(standard)) {
+    $(key).value = asked.get(key) ?? value;
+    if (!$(key).value) $(key).value = value;
+  }
+}
+for (const key of Object.keys(standard))
+  $(key).onchange = () => {
+    const chosen = Object.entries(standard)
+      .filter(([key, value]) => $(key).value !== value)
+      .map(([key]) => key + "=" + $(key).value)
+      .join("&");
+    history.replaceState(
+      null,
+      "",
+      location.pathname + location.search + (chosen && "#" + chosen),
+    );
+    run();
+  };
+window.onhashchange = () => {
+  restore();
+  run();
+};
 $("csv").onclick = () => {
   const a = document.createElement("a");
   const lines = [
@@ -399,6 +438,7 @@ $("csv").onclick = () => {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 };
 view.theme(day);
+restore();
 run();
 $("load").hidden = true;
 languageMenu($("language"), () => {
@@ -407,6 +447,7 @@ languageMenu($("language"), () => {
   paint();
 });
 matchMedia("(prefers-color-scheme: dark)").onchange = () => paint();
+window.addEventListener("resize", keep);
 let last = performance.now();
 function tick(now) {
   if (playing && now - last >= 40) {

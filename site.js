@@ -121,6 +121,20 @@ export async function load(name, node, words) {
   }
 }
 
+/** Keep room for the longest of these sentences, so that nothing below moves. */
+export function room(node, texts) {
+  const probe = node.cloneNode();
+  probe.removeAttribute("aria-live");
+  probe.style.cssText = `position: absolute; visibility: hidden; min-height: 0; width: ${node.getBoundingClientRect().width}px`;
+  node.after(probe);
+  const heights = texts.map((text) => {
+    write(probe, text);
+    return probe.getBoundingClientRect().height;
+  });
+  probe.remove();
+  node.style.minHeight = Math.max(...heights) + "px";
+}
+
 /** A link that keeps the language of the address, if the address names one. */
 export const local = (href) => {
   const [page, hash] = href.split("#");

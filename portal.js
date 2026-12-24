@@ -6,6 +6,7 @@ import {
   load,
   number,
   otherPages,
+  room,
   siteLinks,
   titled,
   tr,
@@ -40,8 +41,7 @@ const switches = crossings.map((_, i) => {
   button.className = "bridge";
   button.append(document.createElement("b"), document.createElement("span"));
   button.onclick = () => {
-    mask ^= 1 << i;
-    update();
+    choose(mask ^ (1 << i));
   };
   return button;
 });
@@ -156,13 +156,44 @@ const clock = (s) =>
     .map((v) => String(v).padStart(2, "0"))
     .join(":");
 
+/** The bridges stay in the address: portal.html#open=1,3. */
+function choose(next) {
+  mask = next;
+  const open = [1, 2, 3, 4].filter((n) => mask & (1 << (n - 1)));
+  history.replaceState(
+    null,
+    "",
+    location.pathname + location.search + (mask ? "#open=" + open : ""),
+  );
+  update();
+}
+function restore() {
+  const asked = new URLSearchParams(location.hash.slice(1)).get("open") ?? "";
+  mask = crossings.reduce(
+    (bits, _, i) =>
+      bits | (asked.split(",").includes(String(i + 1)) ? 1 << i : 0),
+    0,
+  );
+}
+window.onhashchange = () => {
+  restore();
+  update();
+};
+
+/** How many get across in this city, how much later, and how many detour. */
+function outcome({ count, mean, routes }) {
+  const late = routes
+    .slice(0, everyone)
+    .filter(
+      (r, i) => r && r.seconds - original.routes[i].seconds > 0.05,
+    ).length;
+  return { count, mean, gap: mean - original.mean, late };
+}
 /** Which bridges are left, who still gets across, and how much later. */
-function answer() {
-  const { count, mean, routes } = worlds[1],
-    gap = mean - original.mean,
-    open = crossings
-      .filter((_, i) => mask & (1 << i))
-      .map((name) => tr(...name));
+function answer(mask, { count, mean, gap, late }) {
+  const open = crossings
+    .filter((_, i) => mask & (1 << i))
+    .map((name) => tr(...name));
   if (!count)
     return tr(
       `다리를 모두 닫으면 **${people(everyone)} 모두** 강을 건너지 못합니다.`,
@@ -178,17 +209,31 @@ function answer() {
   const list = open
     .join(tr(", ", ", ", "、"))
     .replace(/, ([^,]*)$/, (m, last) => tr(m, " and " + last, m));
-  const late = routes
-    .slice(0, everyone)
-    .filter(
-      (r, i) => r && r.seconds - original.routes[i].seconds > 0.05,
-    ).length;
+  if (!late && count === everyone)
+    return tr(
+      `${list}만 열어도 ${people(everyone)} **모두 같은 시간에** 강을 건넙니다.`,
+      `With only ${list} open, all ${everyone} people still get across **in the same time**.`,
+      `${list}だけでも、${people(everyone)}全員が**同じ時間で**渡れます。`,
+    );
   return tr(
     `${list}만 열면 ${people(everyone)} 중 **${people(count)}**이 건넙니다. 평균 **${duration(gap)}** 더 걸리고 ${people(late)}이 돌아갑니다.`,
     `With only ${list} open, **${count} of ${everyone}** get across, **${duration(gap)} later** on average. ${people(late)} take a detour.`,
     `${list}だけ開くと、${people(everyone)}中**${people(count)}**が渡れます。平均**${duration(gap)}**長くかかり、${people(late)}が遠回りします。`,
   );
 }
+/** Room for every choice, with a delay of the usual length. */
+const keep = () =>
+  room(
+    $("answer"),
+    Array.from({ length: 16 }, (_, mask) =>
+      answer(mask, {
+        count: mask && everyone,
+        mean: 500,
+        gap: mask === 7 ? 0 : 500,
+        late: mask === 7 ? 0 : everyone,
+      }),
+    ),
+  );
 function draw() {
   view.draw({ mask, worlds, day, dual, person, time, ratio, follow });
   if (picking) view.pin(origin);
@@ -290,7 +335,7 @@ function update() {
   time = Math.min(time, end);
   $("time").max = end;
   const crossing = (n) =>
-    tr(people(n) + " 건넘", n + " cross", people(n) + "が渡る");
+    tr(people(n) + " 건널 수 있음", n + " cross", people(n) + "が渡れる");
   $("left").textContent = dual
     ? duration(normal.seconds)
     : crossing(original.count);
@@ -316,7 +361,8 @@ function update() {
     ? tr("☾ 야경", "☾ Night", "☾ 夜")
     : tr("☀ 주간", "☀ Day", "☀ 昼");
   $("hint").textContent = hint();
-  write($("answer"), answer());
+  write($("answer"), answer(mask, outcome(worlds[1])));
+  keep();
   switches.forEach((button, i) => {
     const on = !!(mask & (1 << i)),
       [name, state] = button.children;
@@ -420,16 +466,13 @@ $("focus").onclick = () => {
   update();
 };
 none.onclick = () => {
-  mask = 0;
-  update();
+  choose(0);
 };
 all.onclick = () => {
-  mask = 15;
-  update();
+  choose(15);
 };
 fastest.onclick = () => {
-  mask = 1 << best;
-  update();
+  choose(1 << best);
 };
 $("theme").onclick = () => {
   day = !day;
@@ -437,6 +480,7 @@ $("theme").onclick = () => {
 };
 window.addEventListener("resize", () => {
   view.invalidate();
+  keep();
   draw();
 });
 function stop() {
@@ -514,6 +558,7 @@ for (const evt of ["pointerdown", "keydown"])
     }
   });
 menu();
+restore();
 update();
 $("load").hidden = true;
 languageMenu($("language"), () => {

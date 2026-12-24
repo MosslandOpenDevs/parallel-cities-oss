@@ -33,7 +33,7 @@ try {
 
   await p.click("#portal");
   await p.click("#none");
-  assert.equal(await p.innerText("#right"), "0명 건넘");
+  assert.equal(await p.innerText("#right"), "0명 건널 수 있음");
   await p.locator("#wipe").focus();
   await p.keyboard.press("End");
   assert.equal(

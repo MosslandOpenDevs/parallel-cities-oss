@@ -128,3 +128,8 @@
     min-width: 0;
   }
 }
+@media (max-width: 374px) {
+  #cards strong {
+    font-size: 15px;
+  }
+}

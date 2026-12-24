@@ -95,6 +95,26 @@ const places = (page, ids) =>
       }),
     ids,
   );
+/** No choice of an option may move the controls and the map under the answer. */
+async function still(page, state, parts, choices) {
+  for (const [width, height] of widths) {
+    await page.setViewportSize({ width, height });
+    for (const lang of languages) {
+      await page.selectOption("#language", lang);
+      await page.waitForTimeout(100);
+      let before;
+      for (const [name, choose] of choices) {
+        await choose();
+        const now = await places(page, parts);
+        before ??= now;
+        if (String(now) !== String(before))
+          wrong.push(`${state} ${width} ${lang} ${name}: ${before} -> ${now}`);
+      }
+    }
+  }
+  await page.selectOption("#language", "ko");
+  await page.setViewportSize({ width: 390, height: 844 });
+}
 /** The chosen language reaches the address, the storage and the next page. */
 async function language(path, texts) {
   const page = await open(path, { locale: "en-US" });
@@ -244,6 +264,7 @@ const checks = {
       [0, 1, true],
       [1, 1, true],
       [2, 1.5, true],
+      [3, 1, true],
       [0, 1, false],
       [-1, 0.75, true],
     ]) {
@@ -260,6 +281,7 @@ const checks = {
       );
       const late = b.mean - a.mean;
       if (closed < 0) assert.match(text, /two cities are the same/);
+      else if (Math.abs(late) < 0.05) assert.match(text, /unchanged/);
       else
         assert.ok(
           text.includes(
@@ -272,6 +294,28 @@ const checks = {
         `${spoken(a.mean)} → ${spoken(b.mean)}`,
       );
     }
+    // Without a later car there is no most delayed one to follow.
+    assert.equal(await p.innerText("#facts dd >> nth=2"), "None");
+    assert.equal(await p.isDisabled("#driver"), true);
+    // The address keeps the experiment.
+    await p.selectOption("#close", "1");
+    await p.selectOption("#cap", "1.5");
+    await p.selectOption("#route", "on");
+    const kept = await p.innerText("#answer");
+    assert.equal(new URL(p.url()).hash, "#close=1&cap=1.5");
+    await p.reload();
+    await ready();
+    assert.equal(await p.innerText("#answer"), kept);
+    await still(
+      p,
+      "rush, closed bridge",
+      ["#road", "#arena", "#track"],
+      ["0", "1", "2", "3", "-1"].map((k) => [
+        k,
+        () => p.selectOption("#close", k),
+      ]),
+    );
+    await p.selectOption("#language", "en");
     // Moving through the morning changes numbers, not places.
     const parts = ["#answer", "#arena", "#track", "#views", "#graph", "#facts"];
     const before = await places(p, parts);
@@ -329,6 +373,28 @@ const checks = {
         `${await text("#answer")} / ${seconds}`,
       );
     }
+    // Three bridges that carry everyone as fast as all four.
+    await p.click("#none");
+    for (const i of [0, 1, 2]) await p.locator(".bridge").nth(i).click();
+    assert.equal(model.run(7).mean, all.mean);
+    assert.match(await text("#answer"), /all 680 people .* in the same time/);
+    // The address keeps the bridges.
+    assert.equal(new URL(p.url()).hash, "#open=1,2,3");
+    await p.reload();
+    await p.waitForSelector("#load", { state: "hidden" });
+    assert.match(await text("#answer"), /all 680 people .* in the same time/);
+    await p.click("#none");
+    assert.equal(new URL(p.url()).hash, "");
+    await still(p, "portal, bridges", ["#bridges", "#none", "#arena", "#track"], [
+      ["none", () => p.click("#none")],
+      ...[0, 1, 2, 3, 0].map((i) => [
+        "press " + i,
+        () => p.locator(".bridge").nth(i).click(),
+      ]),
+      ["all", () => p.click("#all")],
+      ["best", () => p.click("#best")],
+    ]);
+    await p.selectOption("#language", "en");
     await p.click("#all");
     assert.match(await text("#answer"), /two cities are the same/);
     await others(p);
