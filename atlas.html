@@ -15,7 +15,7 @@ button:hover,select:hover{border-color:var(--mint)}
 .active{background:var(--mint);color:var(--bg)}
 small{color:var(--mint);font-size:14px;font-weight:700;letter-spacing:1px}
 section{justify-content:space-between;margin:22px 0 14px}
-h1{font-size:clamp(23px,3vw,48px);margin:4px 0;letter-spacing:-.05em}
+h1{font-size:clamp(26px,4vw,44px);margin:4px 0;letter-spacing:-.035em;line-height:1.2;text-wrap:balance}
 main{position:relative;height:clamp(430px,58vh,810px);border-radius:20px;overflow:hidden;background:#101b2b;color:white}
 #map,canvas{width:100%;height:100%;display:block}
 main:after{content:"";position:absolute;left:50%;inset-block:0;width:2px;background:#ffffff91;pointer-events:none}
@@ -39,11 +39,12 @@ main:lang(ko),main:lang(en){word-break:keep-all}
 @media(max-width:700px){
 select{font-size:16px}button{padding:9px 12px}
 section{margin:12px 0}section nav{width:100%}#gate{flex:1;min-width:0}
-@media(max-width:345px){section nav{flex-wrap:wrap}#gate{flex-basis:100%}}
+@media(max-width:345px){section nav{flex-wrap:wrap}#gate{flex-basis:100%}#play{min-width:88px;padding-inline:8px}#clock{min-width:64px}}
 main{height:clamp(320px,52vh,560px)}
 .card{left:6px;top:8px;padding:8px 10px;font-size:14px}#after{left:calc(50% + 6px)}.card b{font-size:18px}
 article{font-size:14px;padding:10px 12px}#pin{bottom:34px;font-size:12px}#credit{font-size:12px;left:4px;bottom:4px}
 footer{display:grid;grid-template-columns:auto 1fr auto}footer input,#person{order:4;grid-column:1/-1;min-width:0}
+#wind label.wind-row>span{flex-basis:100%}
 #stats{grid-template-columns:1fr;gap:6px}article strong{display:inline;margin:0 0 0 8px;font-size:18px}
 }
 body.embedded>.site{display:none}
@@ -52,22 +53,30 @@ header button{scroll-margin-top:100vh}
 .shoot{padding:0!important;max-width:none;overflow:hidden}
 .shoot main{position:fixed;inset:0;height:100vh;border-radius:0}
 .shoot main:after,.shoot main>:not(#map),.shoot>:not(main){display:none!important}
-#wind{background:var(--tile);padding:12px 16px;border-radius:14px;margin:12px 0;font-size:13px;color:var(--sub)}
+#wind{background:var(--tile);padding:12px 16px;border-radius:14px;margin:12px 0;font-size:14px;line-height:1.5;color:var(--sub)}
+#wind a{display:inline-flex;align-items:center;min-height:44px}
+#wind summary{padding:10px 0;font-weight:600}
+#wind label span{flex:none;max-width:100%}
+#wind output{white-space:nowrap}
+#riskRows,#gapRank{margin-top:8px}
 .wind-row,#windBars{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-#wind button{font-size:13px;padding:7px 10px;border-radius:8px}
+#wind button{font-size:14px;padding:7px 10px;border-radius:8px}
 #wind strong,#windValue{color:var(--mint)}
+#wind #windValue{white-space:normal}
 #windResult{font-size:16px}
 #wind .wind-row:last-child{margin-top:8px}
 #windBars{height:58px;align-items:end;flex-wrap:nowrap;gap:4px;margin:0 0 8px}
-#windBars button{flex:1;border:none;padding:0;background:var(--mint);opacity:.52}
+/* The whole height of a bar can be pressed, the filled part is the wind. */
+#windBars button{flex:1;min-width:0;height:100%;border:none;border-radius:0;padding:0;background:linear-gradient(var(--bar),var(--bar)) no-repeat bottom/100% var(--wind);opacity:.6;--bar:var(--mint)}
 #windBars button.gap{position:relative;margin-left:4px}
 #windBars button.gap:before{content:"";position:absolute;bottom:0;left:-5px;height:42px;border-left:2px dashed var(--gold)}
-#windGaps{margin-top:8px}
+#windGaps{margin-top:16px}
 #windSummary{color:var(--gold)}
 #windBars button.jump{position:relative;opacity:1}
-#windBars button.jump:after{content:"◆";position:absolute;bottom:100%;left:50%;transform:translateX(-50%);color:var(--gold);font-size:11px}
-#windChange{display:block;margin-bottom:6px}
-#windBars button.current,#windBars button:hover{background:var(--gold);opacity:1}
+#windBars button.jump:after{content:"◆";position:absolute;bottom:var(--wind);left:50%;transform:translateX(-50%);color:var(--gold);font-size:11px}
+#windValue,#windChange,#jumpDelta{display:block}
+#factorValue{min-width:12em}
+#windBars button.current,#windBars button:hover{--bar:var(--gold);opacity:1}
 #jumpNav:not([hidden]){display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0}
 #jumpNav button:disabled{opacity:.5;cursor:default}
 #jumpDelta{color:var(--gold)}

@@ -1,6 +1,6 @@
 import { cities, experiment, position, journeyMeters } from "./atlas-model.js";
 import { base as standard,parse } from "./effects-model.js";
-import { arrive,duration,hold,lang,languageMenu,load,local,setLanguage,siteLinks,tr } from "./site.js";
+import { arrive,duration,head,hold,lang,languageMenu,load,local,setLanguage,siteLinks,tr } from "./site.js";
 import { areas,cityNames,policies } from "./words.js";
 const $ = id=>document.getElementById(id);
 const framed = window.parent !== window;
@@ -22,7 +22,20 @@ document.activeElement?.blur();
 // The question and the labels do not wait for the map, the largest part.
 const release=hold("theme","gate","reset","controls");
 words();
-languageMenu($("language"),()=>{words();if(trips)run();});
+let sayWind=()=>{};
+/** Say everything in the chosen language. The trip and the moment stay. */
+function translate(){
+  words();
+  if(!trips)return;
+  const person=$("person").value,moment=time;
+  run();
+  $("person").value=person;
+  select();
+  time=moment;
+  paint();
+  sayWind();
+}
+languageMenu($("language"),translate);
 // The scenes of the city ride come only with the ride.
 const film=cinema?["daily","seasons","city-details","block-model","companion"]:[];
 const [data,T,{createView},{observationWheel},...scenes]=await Promise.all([load(key+".json"),
@@ -167,7 +180,6 @@ function themeLabel(){
 }
 /** Every text that stays while the clock runs. */
 function words(){
-  document.title=tr("도시 지도 비교","Compare city maps","都市の地図を比べる")+" · Parallel Cities";
   siteLinks($("pages"));
   for(const [id,name] of Object.entries(cityNames))$(id).textContent=tr(...name);
   const gates=policies[key],picked=$("gate").value||String(gates[gate]?Number(gate):0);
@@ -197,13 +209,13 @@ function words(){
       "都市ごとに一部の道路だけを使い、通れる道の最短距離を時速"+car+" kmで走ります。混雑、信号、一方通行は含みません。道案内や都市どうしの比較には使えません。"),
   };
   for(const [id,text] of Object.entries(texts))$(id).textContent=text;
+  head(tr("도시 지도 비교","Compare city maps","都市の地図を比べる"),texts.label+". "+texts.how);
   $("gate").setAttribute("aria-label",tr("정책","Policy","政策"));
   $("time").setAttribute("aria-label",tr("출발 후 지난 시간","Time since the start","出発からの時間"));
   $("person").setAttribute("aria-label",tr("통행 선택, 차이가 큰 순서","Choose a trip, largest difference first","移動を選ぶ(差の大きい順)"));
   $("title").textContent=tr(...policies[key][picked].question);
   playLabel();
   themeLabel();
-  if($("windNote"))$("windNote").textContent=tr("","The wind panel below is in Korean.","下の風のパネルは韓国語です。");
 }
 view.theme(night);
 reset();
@@ -211,13 +223,15 @@ run();
 release();
 const at=trips.findIndex(t=>t.id===wanted);
 if(at>0){$("person").value=at;select();}
-window.speak=code=>{setLanguage(code);words();run();};
+window.speak=code=>{setLanguage(code);translate();};
 if(city.walk&&!cinema){
   const {windPanel}=await import("./ny-wind.js");
   const average=trips.reduce((sum,t)=>sum+t.paths[0].meters,0)/trips.length;
   const longest=Math.max(...trips.map(t=>t.paths[1].meters));
   const seconds=kmh=>Math.floor(average*3.6/kmh);
-  windPanel(kmh=>{
+  let pace=walk;
+  const apply=kmh=>{
+    pace=kmh;
     walkRatio=30/kmh;
     $("sideB").textContent="● "+tr("도보 ","On foot, ","徒歩 ")+kmh.toFixed(2)+" km/h";
     $("time").max=Math.ceil(longest*walkRatio/speed);
@@ -225,14 +239,13 @@ if(city.walk&&!cinema){
     $("mean").textContent=floored(average*walkRatio/speed);
     $("extra").textContent=floored(selected.paths[0].meters*(walkRatio-1)/speed);
     paint();
-    return "모의 도보 "+kmh.toFixed(2)+" km/h · 평균 "+$("mean").textContent+
-      " (기본 대비 +"+floored(Math.floor(average*walkRatio/speed)-Math.floor(average*6/speed))+")";
-  },seconds,floored);
-  const note=document.createElement("p");
-  note.id="windNote";
-  $("wind").lang="ko";
-  $("wind").before(note);
-  words();
+    const mean=average*walkRatio/speed,more=Math.floor(mean)-Math.floor(average*6/speed);
+    return ()=>tr(`모의 도보 ${kmh.toFixed(2)} km/h · 평균 ${floored(mean)} (기본 대비 +${floored(more)})`,
+      `Simulated walk ${kmh.toFixed(2)} km/h · mean ${floored(mean)} (+${floored(more)} against the default)`,
+      `計算の徒歩${kmh.toFixed(2)} km/h · 平均${floored(mean)}(基本より+${floored(more)})`);
+  };
+  const again=windPanel(apply,seconds,floored);
+  sayWind=()=>{apply(pace);again();};
 }
 let last=performance.now();
 function tick(now){
