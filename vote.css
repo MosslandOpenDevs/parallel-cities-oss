@@ -94,6 +94,15 @@
 #scene:active {
   cursor: grabbing;
 }
+/* On a phone the sunset is as tall as the map, with more sky above it. */
+@media (max-width: 591px) {
+  #stage:not(:fullscreen) #scene {
+    aspect-ratio: 7/4;
+    object-fit: contain;
+    object-position: bottom;
+    background: linear-gradient(#131d45, #1b2a5c 24%);
+  }
+}
 #race {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -393,6 +402,11 @@ input[type="file"] {
 #fileNote:empty {
   display: none;
 }
+@media (max-width: 1099px) {
+  #answer {
+    min-height: 2.8em;
+  }
+}
 @media (max-width: 959px) {
   #arena,
   #insightGrid {
@@ -504,5 +518,8 @@ input[type="file"] {
 @media (max-width: 359px) {
   #answer {
     min-height: 5.6em;
+  }
+  #why:lang(en) {
+    min-height: 4.5em;
   }
 }

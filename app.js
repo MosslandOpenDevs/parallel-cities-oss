@@ -62,7 +62,13 @@ function element(tag, text, name) {
   if (name) node.className = name;
   return node;
 }
-const say = (text) => ($("notice").textContent = text);
+// The box keeps the height of its longest message, so that nothing below moves.
+const say = (text) => {
+  const box = $("notice");
+  if (box.offsetHeight) box.style.minHeight = box.offsetHeight + "px";
+  box.textContent = text;
+};
+addEventListener("resize", () => ($("notice").style.minHeight = ""));
 
 /** Which bridges the two cities build, and what that does to one commute. */
 function outcome() {
