@@ -1,5 +1,7 @@
 // A fragment-only navigation does not load a new document. Reinitialize the iframe.
-window.addEventListener("hashchange",()=>location.reload());
+// The browser's back button from a city to the globe is the exception: popstate below has handled it.
+let returned=false;
+window.addEventListener("hashchange",()=>{if(returned)returned=false;else location.reload();});
 
 import {seasons,atmosphere} from "./seasons.js";
 import {stamps} from "./emblems.js";
@@ -24,7 +26,7 @@ let lon=63,lat=48,day=false,mini=false,traffic=true,city=null,ready=false,playin
 let gate=0,assumptions=base,travelers=[];
 let identical=false,weather=true,moment=null,resume=0,wasPlaying=false;
 let s=0,last=0,drag=null,from,revision=0;
-const frame=$("city");
+let frame=$("city");
 languageMenu($("language"),()=>{
   words();
   frame.contentWindow?.speak?.(lang);
@@ -173,6 +175,16 @@ function draw(){
   $("seek").value=s;
   playLabel(s>=25);
 }
+// A new address in the same iframe would add its own step to the browser's history.
+// A new iframe that gets its address before it is inserted does not.
+function load(url){
+  const next=frame.cloneNode(false);
+  if(url)next.src=url;
+  else next.removeAttribute("src");
+  next.hidden=!url;
+  frame.replaceWith(next);
+  frame=next;
+}
 function start(key,{dailyView=false,index=0,wanted=null,chosen=base}={}){
   if(city)return;
   const token=++revision;
@@ -190,7 +202,6 @@ function start(key,{dailyView=false,index=0,wanted=null,chosen=base}={}){
   frame.style.pointerEvents="none";
   // The page in it shows its own header until the map is there.
   frame.style.visibility="hidden";
-  frame.hidden=false;
   const deadline=performance.now()+18000;
   function waitForMap(){
     if(revision!==token||exploring)return;
@@ -214,32 +225,46 @@ function start(key,{dailyView=false,index=0,wanted=null,chosen=base}={}){
     $("controls").hidden=false;
     playing=!reduced;
     last=performance.now();
-    if(!/^#(mini|daily)-/.test(location.hash))history.replaceState(null,"",here());
+    if(!/^#(mini|daily)-/.test(location.hash))history.replaceState(history.state,"",here());
     if(dailyView)$("life").click();
     else draw();
   };
-  frame.src="atlas.html?earth&lang="+lang+address(key+"-"+gate,wanted,assumptions);
+  load("atlas.html?earth&lang="+lang+address(key+"-"+gate,wanted,assumptions));
   setTimeout(waitForMap,100);
   draw();
 }
+function choose(key){
+  if(city)return;
+  history.pushState(null,"","#"+key+"-0");
+  history.replaceState({globe:history.length},"");
+  start(key);
+}
 function home(){
+  // The globe is one step back when the city was chosen on it and nothing was opened in the map since.
+  if(history.state?.globe===history.length){history.back();return;}
+  history.replaceState(null,"",location.pathname+location.search);
+  showGlobe();
+}
+window.addEventListener("popstate",()=>{
+  if(location.hash||!city)return;
+  returned=true;
+  showGlobe();
+});
+function showGlobe(){
   moment=null;
   revision++;
-  frame.onload=null;
-  frame.hidden=true;
+  load("");
   $("space").inert=false;
-  frame.removeAttribute("src");
   $("space").style.pointerEvents="";exploring=playing=ready=false;city=null;lon=63;lat=48;
   $("scene").hidden=$("intro").hidden=$("choices").hidden=false;
   for(const id of ["back","labels","chapter","seam","controls","dock","home"]) $(id).hidden=true;
   $("space").style.opacity=1;
   $("flare").style.opacity=0;
   for(const id of Object.keys(places)) $(id).style.display="";
-  history.replaceState(null,"",location.pathname+location.search);
   draw();
 }
 for(const id of Object.keys(places)){
-  $(id).onclick=$("go"+id[0].toUpperCase()+id.slice(1)).onclick=()=>start(id);
+  $(id).onclick=$("go"+id[0].toUpperCase()+id.slice(1)).onclick=()=>choose(id);
 }
 $("back").onclick=$("home").onclick=home;
 $("life").onclick=()=>{
@@ -276,7 +301,7 @@ $("traffic").onclick=()=>{
 };
 $("traveler").onchange=()=>{
   frame.contentWindow.pickTraveler(Number($("traveler").value));
-  history.replaceState(null,"",here());
+  history.replaceState(history.state,"",here());
   s=reduced?19:12.5;
   playing=!reduced;
   last=performance.now();

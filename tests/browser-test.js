@@ -13,6 +13,18 @@ try {
   }
   await p.goto(base);
   await p.waitForSelector("#space canvas");
+  // The browser's back button and the button on the page both lead from a city to the globe.
+  const steps=await p.evaluate(()=>history.length);
+  for (const leave of [()=>p.goBack(),()=>p.click("#home"),()=>p.keyboard.press("Escape")]) {
+    await p.click("#goLondon");
+    await p.locator("#controls").waitFor();
+    assert.match(new URL(p.url()).hash,/^#london-0/);
+    assert.equal(await p.evaluate(()=>history.length),steps+1);
+    await leave();
+    await p.locator("#intro").waitFor();
+    assert.equal(new URL(p.url()).hash,"");
+    assert.equal(await p.locator("#city").isVisible(),false);
+  }
   for (const key of ["tokyo","seoul"]) {
     await p.goto(base+"#daily-"+key);
     await p.locator(`#pair[data-mode="${key}false"]`).waitFor();
