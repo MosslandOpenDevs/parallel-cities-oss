@@ -548,3 +548,14 @@ input[type="file"] {
   .arrivalControls { margin-inline: 12px; }
   #clock { text-align: center; white-space: normal; line-height: 1.2; }
 }
+
+.arrivalControls:has(#lastArrival:not([hidden])) {
+  grid-template-columns: auto minmax(0, 1.45fr) minmax(0, 1fr) auto;
+}
+.arrivalControls #lastArrival[hidden] { display: none; }
+@media (max-width: 610px) {
+  .arrivalControls:has(#lastArrival:not([hidden])) {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  .arrivalControls #lastArrival { grid-row: 2; grid-column: 1 / -1; }
+}

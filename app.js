@@ -682,17 +682,24 @@ function report() {
   const trips = results.map((a) => a.trips[person.selectedIndex]);
   const arrivals = trips.map((trip) => trip.minutes);
   const first = Math.min(...arrivals);
-  const gap = round(Math.max(...arrivals) - first);
+  const last = Math.max(...arrivals);
+  const gap = round(last - first);
   const jump = $("firstArrival");
   jump.textContent = gap
     ? tr("첫 도착 시점 보기", "See the first arrival", "先着時点を見る") +
       " · " + tr(minutes(gap) + " 차이", minutes(gap) + " apart", minutes(gap) + "差")
     : tr("동시 도착 보기", "See both arrive", "同時到着を見る");
-  jump.onclick = () => {
-    window.seek(first);
+  const finish = $("lastArrival");
+  finish.hidden = first === last;
+  finish.textContent = tr("모두 도착", "Both arrived", "両方到着") + " · " + elapsedTime(last);
+  finish.setAttribute("aria-label", tr("두 경로 모두 도착한 시점 보기", "Jump to both arrivals", "両方が到着した時点を見る") + " " + elapsedTime(last));
+  function compareAt(time) {
+    window.seek(time);
     if (scene.getBoundingClientRect().top < 0)
       scene.scrollIntoView({ block: "start" });
-  };
+  }
+  jump.onclick = () => compareAt(first);
+  finish.onclick = () => compareAt(last);
   for (const [id, offset] of [["minuteBack", -1], ["minuteNext", 1]]) {
     const button = $(id);
     button.textContent = (offset < 0 ? "−1" : "+1") + tr("분", " min", "分");

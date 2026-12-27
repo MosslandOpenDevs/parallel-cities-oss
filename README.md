@@ -10,13 +10,15 @@
 
 [Seoul · 한강 다리 우회](https://mosslandopendevs.github.io/parallel-cities-oss/earth.html#mini-seoul)　·　[Tokyo · 시부야의 두 세계](https://mosslandopendevs.github.io/parallel-cities-oss/earth.html#daily-tokyo)　·　[Bridge vote · 교량 투표](https://mosslandopendevs.github.io/parallel-cities-oss/ballot.html)
 
-Select a commuter, then **See the first arrival**. Both routes stop at the same elapsed time. Read the minutes left on the other route, then resume playback or compare another commuter.
+Select a commuter, then **See the first arrival**. Both routes stop at the same elapsed time. Read the minutes left on the other route, then choose **Both arrived** to jump to the later finish. Equal trips share a single arrival button.
 
-통근자를 고르고 **첫 도착 시점 보기**를 누르면 두 경로가 동시에 멈춥니다. 다른 경로로 가면 몇 분 더 걸리는지 비교해 보세요.
+통근자를 고르고 **첫 도착 시점 보기**를 누르면 두 경로가 동시에 멈춥니다. 다른 경로에 남은 시간을 확인한 다음 **모두 도착**을 누르면 두 번째 경로가 끝나는 시점으로 이동합니다. 도착 시각이 같으면 버튼 하나만 표시됩니다.
 
 Use **−1 min** and **+1 min** to inspect the approach. With the timeline focused, arrows move one minute and Page Up or Page Down moves five.
 
 도착 전후는 **−1분**과 **+1분**으로 살펴보세요. 시간 막대에서는 방향키로 1분, Page Up과 Page Down으로 5분씩 이동할 수 있습니다.
+
+両方の経路の到着時刻を比べるには、先着時点を確認した後に**両方到着**を選択します。同着の場合はボタンが1つだけ表示されます。
 
 **−1分**と**+1分**で到着前後を確認できます。時間軸を選ぶと矢印キーで1分、Page UpとPage Downで5分ずつ移動します。
 
