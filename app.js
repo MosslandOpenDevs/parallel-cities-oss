@@ -44,6 +44,10 @@ let day = theme
 
 const round = (n) => +n.toFixed(2);
 const signed = (n) => (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(round(n));
+const elapsedTime = (minutes) => {
+  const seconds = Math.round(minutes * 60);
+  return Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
+};
 const minutes = (n) => tr(n + "분", n + "\u00a0min", n + "分");
 const bridge = (key) => tr(key + " 다리", "bridge " + key, key + "橋");
 const ruleName = (rule) =>
@@ -676,6 +680,20 @@ function report() {
   explain();
   say(outcome().replaceAll("**", ""));
   const trips = results.map((a) => a.trips[person.selectedIndex]);
+  const arrivals = trips.map((trip) => trip.minutes);
+  const first = Math.min(...arrivals);
+  const gap = round(Math.max(...arrivals) - first);
+  const jump = $("firstArrival");
+  jump.textContent = gap
+    ? tr("첫 도착 시점 보기", "See the first arrival", "先着時点を見る") +
+      " · " + tr(minutes(gap) + " 차이", minutes(gap) + " apart", minutes(gap) + "差")
+    : tr("동시 도착 보기", "See both arrive", "同時到着を見る");
+  jump.onclick = () => {
+    window.seek(first);
+    if (scene.getBoundingClientRect().top < 0)
+      scene.scrollIntoView({ block: "start" });
+  };
+  bar.setAttribute("aria-label", tr("경과 시간 (분:초)", "Elapsed time (min:sec)", "経過時間（分:秒）"));
   document.querySelectorAll("#race > div").forEach((cell, i) => {
     const { rule, winner, rounds } = results[i].election,
       trip = trips[i];
@@ -943,7 +961,7 @@ function draw() {
   else journey(scene, board, city, results, person.selectedIndex, t, day, all);
   document.querySelectorAll("#race > div").forEach((cell, i) => {
     const m = results[i].trips[person.selectedIndex].minutes,
-      left = minutes(Math.ceil(m - t));
+      left = elapsedTime(Math.max(1 / 60, m - t));
     cell.querySelector("strong").textContent = minutes(round(m));
     cell.querySelector("strong + span").textContent =
       t >= m
@@ -956,7 +974,9 @@ function draw() {
   });
   if ($("twins").open) maps.forEach((m, i) => card(m, results[i], i, t));
   bar.value = t;
-  $("clock").value = t.toFixed(1) + " / " + minutes(end);
+  const elapsed = tr("경과 ", "Elapsed ", "経過 ") + elapsedTime(t);
+  $("clock").value = elapsed;
+  bar.setAttribute("aria-valuetext", elapsed + " / " + elapsedTime(end));
   $("play").textContent = running
     ? tr("Ⅱ 정지", "Ⅱ Pause", "Ⅱ 停止")
     : t >= end
