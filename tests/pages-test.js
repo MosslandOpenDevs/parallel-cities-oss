@@ -939,6 +939,18 @@ const checks = {
       await p.evaluate((t) => window.seek(t), time);
       assert.deepEqual(await places(p, parts), before, String(time));
     }
+    const timeline = p.locator("#timeline");
+    await timeline.press("Home");
+    for (const [key, minutes] of [["ArrowRight", 1], ["PageUp", 6], ["ArrowLeft", 5], ["PageDown", 0], ["ArrowDown", 0]]) {
+      await timeline.press(key);
+      assert.equal(Number(await timeline.inputValue()), minutes);
+    }
+    await timeline.press("End");
+    const lastTime = await timeline.inputValue();
+    await timeline.press("ArrowUp");
+    assert.equal(await timeline.inputValue(), lastTime);
+    await timeline.press("Home");
+    assert.deepEqual(await places(p, parts), before);
     // The tools are folded, and a link opens the one it names.
     const unfolded = () =>
       p

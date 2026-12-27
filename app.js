@@ -693,6 +693,12 @@ function report() {
     if (scene.getBoundingClientRect().top < 0)
       scene.scrollIntoView({ block: "start" });
   };
+  bar.title = tr(
+    "방향키로 1분, Page Up·Down으로 5분씩 이동합니다.",
+    "Use the arrow keys to move one minute or Page Up and Page Down to move five.",
+    "矢印キーで1分、Page Up・Downで5分ずつ移動します。",
+  );
+  bar.setAttribute("aria-description", bar.title);
   bar.setAttribute("aria-label", tr("경과 시간 (분:초)", "Elapsed time (min:sec)", "経過時間（分:秒）"));
   document.querySelectorAll("#race > div").forEach((cell, i) => {
     const { rule, winner, rounds } = results[i].election,
@@ -1050,6 +1056,14 @@ $("play").onclick = () => {
   if (t >= end) t = 0;
   running = !running;
   draw();
+};
+// Keep pointer scrubbing continuous while making keyboard steps useful in minutes.
+bar.onkeydown = (event) => {
+  if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+  const steps = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageUp: 5, PageDown: -5 };
+  if (!Object.hasOwn(steps, event.key)) return;
+  event.preventDefault();
+  window.seek(Math.max(0, Math.min(end, t + steps[event.key])));
 };
 bar.oninput = () => {
   running = false;
