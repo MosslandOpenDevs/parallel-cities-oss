@@ -10,6 +10,12 @@
 
 [Seoul · 한강 다리 우회](https://mosslandopendevs.github.io/parallel-cities-oss/earth.html#mini-seoul)　·　[Tokyo · 시부야의 두 세계](https://mosslandopendevs.github.io/parallel-cities-oss/earth.html#daily-tokyo)　·　[Bridge vote · 교량 투표](https://mosslandopendevs.github.io/parallel-cities-oss/ballot.html)
 
+Select a commuter, then **See the first arrival**. Both routes stop at the same elapsed time. Read the minutes left on the other route, then resume playback or compare another commuter.
+
+통근자를 고르고 **첫 도착 시점 보기**를 누르면 두 경로가 동시에 멈춥니다. 다른 경로로 가면 몇 분 더 걸리는지 비교해 보세요.
+
+![At 13 minutes one route has arrived and the other has 15 minutes left](docs/first-arrival.png)
+
 In Korean, English and Japanese. The 3D scenes require WebGL 2. If playback is paused, select **▶ Play**. 한국어·영어·일본어로 볼 수 있습니다. 3D 화면은 WebGL 2를 지원하는 브라우저에서 열어 주세요.
 
 **What changes when the same city makes a different choice?**
