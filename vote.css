@@ -151,7 +151,7 @@
   color: var(--on-accent);
 }
 #clock {
-  min-width: 6.4em;
+  min-width: 8.75em;
   font-size: 15px;
 }
 #timeline {
@@ -541,5 +541,5 @@ input[type="file"] {
 #clock, #race { font-variant-numeric: tabular-nums; }
 @media (max-width: 450px) {
   #firstArrival { width: calc(100% - 24px); margin-inline: 12px; }
-  #clock { font-size: clamp(11px, 3.4vw, 14px); text-align: center; }
+  #clock { text-align: center; white-space: normal; line-height: 1.2; }
 }
