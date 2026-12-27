@@ -24,6 +24,8 @@ Use **−1 min** and **+1 min** to inspect the approach. With the timeline focus
 
 ![At 13 minutes one route has arrived and the other has 15 minutes left](docs/first-arrival.png)
 
+Read both tracks against the same clock. Each circle marks elapsed travel time. Each square marks a destination. Open **Vote counts** to see how each bridge was selected.
+
 In Korean, English and Japanese. The 3D scenes require WebGL 2. If playback is paused, select **▶ Play**. 한국어·영어·일본어로 볼 수 있습니다. 3D 화면은 WebGL 2를 지원하는 브라우저에서 열어 주세요.
 
 **What changes when the same city makes a different choice?**

@@ -233,6 +233,7 @@ function words() {
   };
   for (const [id, text] of Object.entries(texts)) $(id).textContent = text;
   const folds = {
+    roundDetail: tr("투표 결과", "Vote counts", "開票結果"),
     camera: tr("지도 보기 설정", "Map view", "地図の表示"),
     lab: tr(
       "도시와 투표 바꾸기",
@@ -731,13 +732,13 @@ function report() {
     const name = `${ruleName(rule)} → ${trip.via ? bridge(winner) : tr("기존 다리", "old bridge", "既存の橋")}`;
     const progress = element("progress", "");
     progress.setAttribute("aria-label", name);
-    cell.replaceChildren(
-      element("h2", name),
-      votes,
-      element("strong", ""),
-      element("span", ""),
-      progress,
-    );
+    const axis = element("div", "", "travelAxis");
+    axis.style.setProperty("--duration", (100 * trip.minutes) / end + "%");
+    axis.append(progress, element("i", "", "marker"));
+    const time = element("div", "", "travelTime");
+    time.append(element("strong", minutes(round(trip.minutes))), element("span", "", "remaining"));
+    cell.replaceChildren(element("h2", name), time, axis);
+    document.querySelectorAll("#roundDetail .tally > div")[i].replaceChildren(element("h3", name), votes);
   });
   const { rows, delta, average, faster, slower, unchanged, extraCost } =
     analysis;
@@ -980,10 +981,11 @@ function draw() {
   if (style === "sunset")
     trace(scene, layer, city, results, person.selectedIndex, t);
   else journey(scene, board, city, results, person.selectedIndex, t, day, all);
+  $("race").style.setProperty("--elapsed", (100 * Math.min(1, t / end)) + "%");
   document.querySelectorAll("#race > div").forEach((cell, i) => {
     const m = results[i].trips[person.selectedIndex].minutes,
       left = elapsedTime(Math.max(1 / 60, m - t));
-    cell.querySelector("strong").textContent = minutes(round(m));
+    cell.classList.toggle("arrived", t >= m);
     cell.querySelector("strong + span").textContent =
       t >= m
         ? tr("도착 ✓", "arrived ✓", "到着 ✓")
@@ -991,7 +993,6 @@ function draw() {
     const progress = cell.querySelector("progress");
     progress.max = m;
     progress.value = Math.min(m, t);
-    progress.style.width = (100 * m) / end + "%";
   });
   if ($("twins").open) maps.forEach((m, i) => card(m, results[i], i, t));
   bar.value = t;
