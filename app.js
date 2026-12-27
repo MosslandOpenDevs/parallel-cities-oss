@@ -693,6 +693,14 @@ function report() {
     if (scene.getBoundingClientRect().top < 0)
       scene.scrollIntoView({ block: "start" });
   };
+  for (const [id, offset] of [["minuteBack", -1], ["minuteNext", 1]]) {
+    const button = $(id);
+    button.textContent = (offset < 0 ? "−1" : "+1") + tr("분", " min", "分");
+    button.setAttribute("aria-label", offset < 0
+      ? tr("1분 전으로", "Back one minute", "1分戻す")
+      : tr("1분 후로", "Forward one minute", "1分進む"));
+    button.onclick = () => stepMinute(offset);
+  }
   bar.title = tr(
     "방향키로 1분, Page Up·Down으로 5분씩 이동합니다.",
     "Use the arrow keys to move one minute or Page Up and Page Down to move five.",
@@ -1058,12 +1066,15 @@ $("play").onclick = () => {
   draw();
 };
 // Keep pointer scrubbing continuous while making keyboard steps useful in minutes.
+function stepMinute(amount) {
+  window.seek(Math.max(0, Math.min(end, t + amount)));
+}
 bar.onkeydown = (event) => {
   if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
   const steps = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageUp: 5, PageDown: -5 };
   if (!Object.hasOwn(steps, event.key)) return;
   event.preventDefault();
-  window.seek(Math.max(0, Math.min(end, t + steps[event.key])));
+  stepMinute(steps[event.key]);
 };
 bar.oninput = () => {
   running = false;

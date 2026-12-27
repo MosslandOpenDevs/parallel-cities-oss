@@ -947,9 +947,18 @@ const checks = {
     }
     await timeline.press("End");
     const lastTime = await timeline.inputValue();
+    await p.click("#minuteNext");
+    assert.equal(await timeline.inputValue(), lastTime);
+    await p.click("#minuteBack");
+    assert.ok(Math.abs(+lastTime - Number(await timeline.inputValue()) - 1) < 0.011);
     await timeline.press("ArrowUp");
     assert.equal(await timeline.inputValue(), lastTime);
     await timeline.press("Home");
+    await p.click("#minuteBack");
+    assert.equal(Number(await timeline.inputValue()), 0);
+    await p.click("#minuteNext");
+    assert.equal(Number(await timeline.inputValue()), 1);
+    await p.click("#minuteBack");
     assert.deepEqual(await places(p, parts), before);
     // The tools are folded, and a link opens the one it names.
     const unfolded = () =>
