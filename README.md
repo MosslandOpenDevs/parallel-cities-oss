@@ -26,6 +26,12 @@ Use **−1 min** and **+1 min** to inspect the approach. With the timeline focus
 
 Read both tracks against the same clock. Each circle marks elapsed travel time. Each square marks a destination. Open **Vote counts** to see how each bridge was selected.
 
+### When does the queue clear?
+
+[Compare the same Seoul commute with and without a bridge closure](https://mosslandopendevs.github.io/parallel-cities-oss/rush.html?lang=en). Drag across the chart to move both maps together. Jump to either network peak or the last second at which the queue clears. The map difference compares the numbers waiting at the same instant. The longest single line can occur at a different time. These trips are simulated.
+
+![At the closure peak, 975 cars are waiting across the network, compared with 208 at the same second with all bridges open](docs/queue-peaks.png)
+
 In Korean, English and Japanese. The 3D scenes require WebGL 2. If playback is paused, select **▶ Play**. 한국어·영어·일본어로 볼 수 있습니다. 3D 화면은 WebGL 2를 지원하는 브라우저에서 열어 주세요.
 
 **What changes when the same city makes a different choice?**

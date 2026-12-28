@@ -369,3 +369,61 @@ details p {
     gap: 16px;
   }
 }
+#queueGap {
+  position:absolute;
+  z-index:1;
+  bottom:12px;
+  left:50%;
+  transform:translateX(-50%);
+  color:#ffffff;
+  font-weight:700;
+  font-size:14px;
+  font-variant-numeric:tabular-nums;
+  background:#071629ef;
+  border:1px solid #f3f7ff55;
+  border-radius:24px;
+  padding:6px 13px;
+  white-space:nowrap;
+  pointer-events:none;
+}
+#queueGap[data-direction="1"] {color:#ffd6a8}
+#queueGap[data-direction="-1"] {color:#90ffef}
+#queueGap[hidden],#queueMoments button[hidden] {display:none}
+#graph {touch-action:pan-y}
+#queueMoments {
+  margin-top:10px;
+  display:flex;
+  gap:8px;
+}
+#queueMoments button {
+  min-height:54px;
+  min-width:0;
+  flex:1;
+  padding:6px;
+  font-size:14px;
+  line-height:1.4;
+  white-space:normal;
+  text-wrap:balance;
+}
+#queueMoments b {display:block;font-variant-numeric:tabular-nums}
+#queueMoments .current {
+  color:var(--accent);
+  background:color-mix(in srgb,var(--accent) 9%,transparent);
+  border-color:var(--accent);
+}
+#clock {font-variant-numeric:tabular-nums}
+#play[aria-pressed=true] + #clock {color:var(--accent)}
+@media(max-width:900px){
+  #queueGap{bottom:42px;padding:5px 12px}
+}
+@media(max-width:630px){
+  #queueMoments{flex-direction:column;gap:6px}
+  #queueMoments button{display:flex;align-items:center;justify-content:space-between;min-height:44px;text-align:left;padding:5px 10px}
+  #queueMoments b{text-align:right}
+}
+@media(prefers-reduced-motion:no-preference){
+  #queueGap{transition:color .25s ease}
+  #queueMoments button{transition:background-color .2s,border-color .18s}
+  #queueMoments .current{animation:atMoment .46s ease-out}
+  @keyframes atMoment{from{box-shadow:inset 0 0 0 2px var(--accent)}}
+}

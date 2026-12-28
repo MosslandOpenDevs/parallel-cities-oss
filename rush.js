@@ -123,7 +123,7 @@ function restore() {
 }
 
 // The question and the labels do not wait for the map, the largest part.
-const release = hold("road", "track", "views");
+const release = hold("road", "track", "views", "queueMoments");
 words();
 restore();
 keep();
@@ -153,44 +153,80 @@ const clock = (s) =>
   [Math.floor(s / 60), Math.floor(s % 60)]
     .map((n) => String(n).padStart(2, "0"))
     .join(":");
+let plotCache;
 function chart() {
   const el = $("graph"),
-    w = (el.width = el.clientWidth * 2),
-    h = (el.height = el.clientHeight * 2),
+    w = el.clientWidth * 2,
+    h = el.clientHeight * 2,
     g = el.getContext("2d"),
     style = getComputedStyle(document.documentElement),
     color = (name) => style.getPropertyValue("--" + name).trim();
-  const max = Math.max(...pair.map((r) => Math.max(...r.series)), 1);
-  g.font = "26px system-ui";
-  g.fillStyle = color("quiet");
-  for (let x = 0; x < end; x += w < 1100 ? 600 : 300) {
-    const label = tr(x / 60 + "분", x / 60 + " min", x / 60 + "分"),
-      left = (x / end) * w;
-    // The last minute is written only where it fits.
-    if (left + g.measureText(label).width <= w) g.fillText(label, left, h - 4);
+  if (!w || !h) return;
+  const key = [w, h, color("ink"), color("quiet"), color("open"), color("shut"), document.documentElement.lang].join("/");
+  if (plotCache?.pair !== pair || key !== plotCache.key) {
+    const base = document.createElement("canvas");
+    base.width = el.width = w;
+    base.height = el.height = h;
+    const g = base.getContext("2d");
+    const max = Math.max(...pair.map((r) => Math.max(...r.series)), 1);
+    g.font = "26px system-ui";
+    g.fillStyle = color("quiet");
+    for (let x = 0; x < end; x += w < 1100 ? 600 : 300) {
+      const label = tr(x / 60 + "분", x / 60 + " min", x / 60 + "分"),
+        left = (x / end) * w;
+      // The last minute is written only where it fits.
+      if (left + g.measureText(label).width <= w) g.fillText(label, left, h - 4);
+    }
+    for (let i = 1; i >= 0; i--) {
+      const s = pair[i].series;
+      g.beginPath();
+      for (let j = 0; j <= end; j++)
+        g.lineTo((j / end) * w, h - 38 - ((s[j] || 0) / max) * (h - 50));
+      g.strokeStyle = g.fillStyle = color(i ? "shut" : "open");
+      g.lineWidth = 4;
+      g.stroke();
+      g.lineTo(w, h - 38);
+      g.lineTo(0, h - 38);
+      g.closePath();
+      g.globalAlpha = 0.16;
+      g.fill();
+      g.globalAlpha = 1;
+    }
+    plotCache = { pair, key, base, max };
   }
-  for (let i = 1; i >= 0; i--) {
-    const s = pair[i].series;
-    g.beginPath();
-    for (let j = 0; j <= end; j++)
-      g.lineTo((j / end) * w, h - 38 - ((s[j] || 0) / max) * (h - 50));
-    g.strokeStyle = g.fillStyle = color(i ? "shut" : "open");
-    g.lineWidth = 4;
-    g.stroke();
-    g.lineTo(w, h - 38);
-    g.lineTo(0, h - 38);
-    g.closePath();
-    g.globalAlpha = 0.16;
-    g.fill();
-    g.globalAlpha = 1;
-  }
+  const { base, max } = plotCache;
+  g.clearRect(0, 0, w, h);
+  g.drawImage(base, 0, 0);
+  // Compare counts at the same elapsed second across the whole road network.
+  const x = Math.min(w - 2, (t / end) * w);
   g.fillStyle = color("ink");
-  g.fillRect((t / end) * w, 0, 4, h - 30);
+  g.fillRect(x - 2, 0, 4, h - 30);
+  pair.forEach((run, i) => {
+    const n = run.series[Math.floor(t)] || 0;
+    const y = h - 38 - (n / max) * (h - 50);
+    g.beginPath();
+    g.arc(Math.max(8, Math.min(w - 8, x)), y, i ? 6 : 9, 0, Math.PI * 2);
+    g.strokeStyle = "white";
+    g.lineWidth = 3;
+    g.stroke();
+    g.fillStyle = color(i ? "shut" : "open");
+    g.fill();
+  });
 }
 function paint(force = true, instant = false) {
   const frame = view.render(pair, t, closed, force, instant);
   if (!frame) return;
   $("clock").textContent = clock(t);
+  const gap = frame[1].queued - frame[0].queued;
+  const difference = (gap > 0 ? "+" : gap < 0 ? "−" : "") + number(Math.abs(gap));
+  const comparison = tr("대기 차이 " + difference + "대", "Queue gap " + difference, "待ちの差 " + difference + "台");
+  $("queueGap").hidden = closed < 0;
+  $("queueGap").textContent = comparison;
+  $("queueGap").dataset.direction = String(Math.sign(gap));
+  $("time").setAttribute("aria-valuetext", clock(t) + " · " + comparison);
+  $("play").setAttribute("aria-pressed", String(playing));
+  for (const b of $("queueMoments").children)
+    b.classList.toggle("current", Math.floor(t) === Number(b.dataset.time));
   $("time").value = t;
   playLabel();
   frame.forEach(({ queued, arrived, moving }, i) => {
@@ -251,7 +287,33 @@ function keep() {
   );
 }
 /** The answer, the numbers and the crossings of the closure on screen. */
+function moments() {
+  const [all, current] = pair.map(({ series }) => series.indexOf(Math.max(...series)));
+  const done = pair[1].series.findLastIndex((v) => v > 0);
+  const jumps = [
+    ["openPeak", all, tr("모두 열림", "All open", "すべて開通"), 0],
+    ["routePeak", current, tr("폐쇄 시", "With closure", "閉鎖時"), 1],
+    ["queueClear", done + 1, tr("마지막 대기 해소", "Last queue clears", "最後の待ち解消"), 1],
+  ];
+  for (const [id, when, label, index] of jumps) {
+    const b = $(id);
+    b.hidden = id === "routePeak" && closed < 0;
+    b.disabled = done < 0 && id === "queueClear";
+    b.dataset.time = when;
+    const title = id === "queueClear" ? label : tr(label + " 최대", label + " peak", label + "のピーク");
+    const detail = id === "queueClear" ? "" : " · " + cars(pair[index].series[when]);
+    b.replaceChildren(document.createTextNode(title), document.createElement("b"));
+    b.lastChild.textContent = b.disabled ? "—" : clock(when) + detail;
+    b.onclick = () => {
+      playing = false;
+      t = Math.min(end, when);
+      paint();
+    };
+  }
+}
 function report() {
+  plotCache = null;
+  moments();
   const [a, b] = pair,
     name = closed < 0 ? null : tr(...crossings[closed]),
     longest = cars(busiest.count);
@@ -348,7 +410,7 @@ function report() {
     "All open, up to " + most(a.series),
     "すべて開通、最大" + most(a.series),
   );
-  $("lineB").textContent = tr(
+  $("lineB").textContent = closed < 0 ? $("lineA").textContent : tr(
     "닫힘, 최대 " + most(b.series),
     "Closed, up to " + most(b.series),
     "閉鎖、最大" + most(b.series),
@@ -400,11 +462,27 @@ $("time").oninput = () => {
   playing = false;
   paint();
 };
-$("graph").onclick = (e) => {
-  t = (e.offsetX / $("graph").clientWidth) * end;
+function readQueue(e) {
+  const graph = $("graph"), rect = graph.getBoundingClientRect();
+  t = Math.min(end, Math.max(0, (e.clientX - rect.left) / rect.width * end));
   playing = false;
   paint();
+}
+$("graph").onpointerdown = (e) => {
+  if (!e.isPrimary || e.button !== 0) return;
+  $("graph").setPointerCapture(e.pointerId);
+  readQueue(e);
 };
+$("graph").onpointermove = (e) => {
+  if ($("graph").hasPointerCapture(e.pointerId)) readQueue(e);
+};
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    playing = false;
+    playLabel();
+    $("play").setAttribute("aria-pressed", "false");
+  }
+});
 $("reset").onclick = () => {
   t = 0;
   playing = !reducedMotion;
