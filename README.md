@@ -26,6 +26,14 @@ Use **−1 min** and **+1 min** to inspect the approach. With the timeline focus
 
 Read both tracks against the same clock. Each circle marks elapsed travel time. Each square marks a destination. Open **Vote counts** to see how each bridge was selected.
 
+### When are the queues furthest apart?
+
+[Close Jamsil Bridge](https://mosslandopendevs.github.io/parallel-cities-oss/rush.html?lang=en) and select **Widest gap**. The two bars share a scale. At 13:53 elapsed, 68 cars wait with all bridges open and 891 with the bridge closed. The difference of 823 cars is the largest absolute gap at a shared sample. It is distinct from either run’s peak and from the longest queue on a single road. These trips are simulated.
+
+![Seoul road network with both queues at the same elapsed time](queue-gap.png)
+
+**최대 대기 차이**를 누르면 두 조건에서 대기 차량 수가 가장 크게 벌어진 시각으로 이동합니다. 막대 두 개는 같은 눈금을 씁니다. 수치는 가상 통행 실험의 결과입니다.
+
 ### When does the queue clear?
 
 [Compare the same Seoul commute with and without a bridge closure](https://mosslandopendevs.github.io/parallel-cities-oss/rush.html?lang=en). Drag across the chart to move both maps together. Jump to either network peak or the last second at which the queue clears. The map difference compares the numbers waiting at the same instant. The longest single line can occur at a different time. These trips are simulated.

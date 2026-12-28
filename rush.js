@@ -25,6 +25,7 @@ let t = 350,
   pair,
   closed,
   busiest,
+  queueScale,
   worst;
 
 /** Every text that does not depend on the moment. */
@@ -230,6 +231,7 @@ function paint(force = true, instant = false) {
   $("time").value = t;
   playLabel();
   frame.forEach(({ queued, arrived, moving }, i) => {
+    $("cards").children[i].style.setProperty("--queue", Math.min(1, queued / queueScale));
     document.querySelectorAll("#cards strong")[i].textContent = tr(
       cars(queued) + " 대기",
       number(queued) + " waiting",
@@ -290,24 +292,36 @@ function keep() {
 function moments() {
   const [all, current] = pair.map(({ series }) => series.indexOf(Math.max(...series)));
   const done = pair[1].series.findLastIndex((v) => v > 0);
+  // The two runs may finish at different times. A completed run has no queue.
+  const gaps = Array.from({length: end+1}, (_, i) =>
+    (pair[1].series[i] ?? 0) - (pair[0].series[i] ?? 0));
+  const largest = gaps.reduce((at, gap, i) =>
+    Math.abs(gap) > Math.abs(gaps[at]) ? i : at, 0);
   const jumps = [
     ["openPeak", all, tr("모두 열림", "All open", "すべて開通"), 0],
     ["routePeak", current, tr("폐쇄 시", "With closure", "閉鎖時"), 1],
+    ["maxSeparation", largest, tr("최대 대기 차이", "Widest gap", "最大の差"), 1],
     ["queueClear", done + 1, tr("마지막 대기 해소", "Last queue clears", "最後の待ち解消"), 1],
   ];
   for (const [id, when, label, index] of jumps) {
     const b = $(id);
-    b.hidden = id === "routePeak" && closed < 0;
+    const delta = id === "maxSeparation";
+    b.hidden = (id === "routePeak" || delta) && closed < 0;
     b.disabled = done < 0 && id === "queueClear";
     b.dataset.time = when;
-    const title = id === "queueClear" ? label : tr(label + " 최대", label + " peak", label + "のピーク");
-    const detail = id === "queueClear" ? "" : " · " + cars(pair[index].series[when]);
+    const title = delta || id === "queueClear" ? label : tr(label + " 최대", label + " peak", label + "のピーク");
+    const detail = id === "queueClear" ? "" : " · " + (delta
+      ? (gaps[when] > 0 ? "+" : "") + cars(gaps[when])
+      : cars(pair[index].series[when]));
     b.replaceChildren(document.createTextNode(title), document.createElement("b"));
     b.lastChild.textContent = b.disabled ? "—" : clock(when) + detail;
     b.onclick = () => {
       playing = false;
       t = Math.min(end, when);
-      paint();
+      if (delta) {
+        overview();
+        $("arena").scrollIntoView({block: "nearest", behavior: "instant"});
+      } else paint();
     };
   }
 }
@@ -429,6 +443,7 @@ function run() {
   t = Math.min(t, end);
   $("time").max = end;
   busiest = peak(pair[1]);
+  queueScale = Math.max(1, ...pair[0].series, ...pair[1].series);
   report();
   overview();
 }
@@ -536,8 +551,11 @@ $("csv").onclick = () => {
 };
 view.theme(day);
 run();
-$("load").hidden = true;
-release();
+// Give the first GPU frame time to reach the compositor before revealing the pins.
+requestAnimationFrame(() => requestAnimationFrame(() => {
+  $("load").hidden = true;
+  release();
+}));
 matchMedia("(prefers-color-scheme: dark)").onchange = () => paint();
 window.addEventListener("resize", keep);
 let last = performance.now();
