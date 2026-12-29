@@ -37,7 +37,13 @@ try {
       await page.click("#toMap");
       assert.equal(await page.innerText("#clock"),selected);
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+      await page.click("#play");
+      assert.equal(await page.getAttribute("#play","aria-pressed"),"true");
       await page.click("#waitLink");
+      assert.equal(await page.getAttribute("#play","aria-pressed"),"false");
+      const paused = await page.innerText("#clock");
+      await page.waitForTimeout(150);
+      assert.equal(await page.innerText("#clock"),paused);
       const first = page.locator("#waitRows article").first();
       assert.equal(await first.getAttribute("data-crossing"),"1");
       assert.match(await first.innerText(),/1,420.1/);

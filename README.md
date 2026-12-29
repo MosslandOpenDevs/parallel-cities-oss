@@ -36,6 +36,12 @@ Read both tracks against the same clock. Each circle marks elapsed travel time. 
 
 ### Where did waiting increase?
 
+The opening view holds the first two queue counts briefly. Opening the crossing comparison pauses both maps at the same clock time. Select a driver to inspect both positions, or resume using **Play**.
+
+구간별 대기를 열면 두 지도가 같은 시각에 멈춥니다. 차량을 선택해 위치를 비교하거나 재생을 눌러 이어 보세요.
+
+区間別の待ち時間を開くと、両方の地図が同じ時刻で止まります。車両を選んで位置を比べるか、再生を押して続けます。
+
 [Close Jamsil Bridge](https://mosslandopendevs.github.io/parallel-cities-oss/rush.html?lang=en#close=0&cap=1&route=on) and choose **Where did waiting increase?** Both runs use the same 2,040 simulated drivers, capacity and routing rule. The bars share a scale and sum entry waits in vehicle-minutes across both directions at each crossing. The largest increase comes first. Choose **Entry** to center both maps on the same road, then **Driver** to compare that person’s positions at the same instant, halfway through the selected entry wait.
 
 For each crossing, the example is the driver who queued there under the policy and gained the most waiting time across the entire trip (over 0.05 seconds, lowest ID on exact ties). This includes upstream waits and omits driving time. The map timer shows remaining wait at that instant. No example appears without a qualifying driver. The road geometry represents Seoul, but these queues are simulated.

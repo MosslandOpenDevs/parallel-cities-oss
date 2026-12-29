@@ -380,6 +380,9 @@ function waitReport() {
   const title = tr("어디에서 더 기다렸을까?", "Where did waiting increase?", "どこで待ち時間が増えた？");
   $("waitLink").textContent = title + " ↓";
   $("waitLink").onclick = () => {
+    playing = false;
+    playLabel();
+    $("play").setAttribute("aria-pressed", "false");
     $("transferTitle").focus({preventScroll:true});
     $("transfer").scrollIntoView({block:"start",behavior:"instant"});
   };
@@ -582,6 +585,7 @@ $("theme").onclick = () => {
 $("play").onclick = () => {
   if (t >= end) t = 0;
   playing = !playing;
+  last = performance.now();
   paint();
 };
 $("time").oninput = () => {
@@ -670,9 +674,10 @@ requestAnimationFrame(() => requestAnimationFrame(() => {
 }));
 matchMedia("(prefers-color-scheme: dark)").onchange = () => paint();
 window.addEventListener("resize", keep);
-let last = performance.now();
+// Keep the opening comparison still long enough to read the first two counts.
+let last = performance.now() + 900;
 function tick(now) {
-  if (playing && now - last >= 40) {
+  if (playing && now - last >= 40 && view.ready()) {
     t = Math.min(
       end,
       t + (Math.min(now - last, 500) * parseInt($("speed").value)) / 1000,

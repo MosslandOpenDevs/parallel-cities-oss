@@ -7,6 +7,21 @@ export function traffic(root, d) {
   const view = createView(root, d, {});
   const { camera, renderer, scene, mat, control } = view.trafficContext();
   renderer.setPixelRatio(1);
+  // Keep at most one automatic frame in flight across the two viewports.
+  // Explicit seeks and camera changes can still draw without waiting.
+  const gl = renderer.getContext();
+  let pending = null;
+  function ready() {
+    if (!pending) return true;
+    if (gl.isContextLost()) {
+      pending = null;
+      return true;
+    }
+    if (gl.clientWaitSync(pending, 0, 0) === gl.TIMEOUT_EXPIRED) return false;
+    gl.deleteSync(pending);
+    pending = null;
+    return true;
+  }
   const flags = deckMask(mat),
     nodes = d.nodes;
   const probe = new T.Object3D(),
@@ -230,11 +245,14 @@ export function traffic(root, d) {
       renderer.render(scene, camera);
     });
     renderer.setScissorTest(false);
+    if (pending) gl.deleteSync(pending);
+    pending = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
     dirty = false;
     return frames;
   }
   return {
     wide,
+    ready,
     render,
     crossing(node) {
       person = -1;
