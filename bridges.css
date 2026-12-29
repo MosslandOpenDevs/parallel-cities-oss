@@ -26,6 +26,15 @@
 #bridges .bridge b {
   color: var(--shut);
 }
+#bridges .bridge::before {
+  visibility: hidden;
+  font-weight: bolder;
+  content: attr(data-room);
+}
+#bridges .bridge::before,
+#bridges .bridge b {
+  grid-area: 1 / 1;
+}
 #bridges [aria-pressed="true"] {
   border-color: var(--open);
   box-shadow: inset 0 0 0 1px var(--open);

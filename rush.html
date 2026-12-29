@@ -70,13 +70,6 @@
       </p>
       <div id="load"></div>
     </div>
-    <button id="waitLink" type="button"></button>
-    <div id="episode" hidden>
-      <strong id="episodeLabel"></strong>
-      <button id="gapStart" type="button"></button>
-      <button id="gapEnd" type="button"></button>
-      <button id="toChart" type="button"></button>
-    </div>
     <div id="track">
       <button id="play"></button>
       <output id="clock"></output>
@@ -87,6 +80,13 @@
         <option selected>20×</option>
         <option>60×</option>
       </select>
+    </div>
+    <button id="waitLink" type="button"></button>
+    <div id="episode">
+      <strong id="episodeLabel"></strong>
+      <button id="gapStart" type="button"></button>
+      <button id="gapEnd" type="button"></button>
+      <button id="toChart" type="button"></button>
     </div>
     <div id="views">
       <button id="wide"></button><button id="peak"></button
@@ -100,7 +100,7 @@
         <p class="key"><span id="lineA"></span><span id="lineB"></span></p>
       </div>
       <canvas id="graph" role="img"></canvas>
-      <button type="button" id="toMap" hidden></button>
+      <button type="button" id="toMap"></button>
       <div id="queueMoments">
         <button id="openPeak" type="button"></button>
         <button id="routePeak" type="button"></button>

@@ -258,8 +258,12 @@ td {
   }
 }
 @media (max-width: 379px) {
+  #flight {
+    gap: 6px;
+  }
   #flight button {
     padding: 0 5px;
+    font-size: 14px;
   }
   th:first-child {
     width: 38%;

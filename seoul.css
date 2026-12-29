@@ -365,6 +365,10 @@ tr > :nth-child(2) {
   }
 }
 @media (max-width: 379px) {
+  #curtain div {
+    gap: 6px;
+    padding: 2px 8px;
+  }
   /* Play, the time and the first arrival share a line. */
   #track {
     column-gap: 8px;

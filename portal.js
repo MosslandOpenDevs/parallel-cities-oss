@@ -348,13 +348,15 @@ function labels() {
     : tr("☀ 주간", "☀ Day", "☀ 昼");
   switches.forEach((button, i) => {
     const on = !!(mask & (1 << i)),
-      [name, state] = button.children;
+      [name, state] = button.children,
+      titles = [
+        tr(" 닫힘", ": closed", "：閉鎖"),
+        tr(" 열림", ": open", "：開通"),
+      ].map((word) => titled(crossings[i]) + word);
     button.setAttribute("aria-pressed", on);
-    name.textContent =
-      titled(crossings[i]) +
-      (on
-        ? tr(" 열림", ": open", "：開通")
-        : tr(" 닫힘", ": closed", "：閉鎖"));
+    name.textContent = titles[Number(on)];
+    // The longer title keeps its room, so nothing moves with the switch.
+    button.dataset.room = titles.reduce((a, b) => (b.length > a.length ? b : a));
     const alone = solo ? duration(solo[i].mean) : "…";
     state.textContent = tr(
       "이 다리만 열면 " + alone,
