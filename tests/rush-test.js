@@ -1,13 +1,27 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { prepare, simulateRush, sample, peak } from "../rush-model.js";
+import { prepare, simulateRush, sample, peak, longestExcess } from "../rush-model.js";
 const nodes = JSON.parse(readFileSync("seoul.json", "utf8")).nodes;
 const drivers = prepare(nodes);
 assert.equal(drivers.length, 2040);
+assert.equal(longestExcess([0, -1, 0]), null);
+assert.deepEqual(longestExcess([1, 0, 2, -1]), { start: 0, end: 1 });
+assert.deepEqual(longestExcess([1, 0, 1, 3, -1]), { start: 2, end: 4 });
 const original = simulateRush(drivers);
 assert.deepEqual(original.series, simulateRush(drivers).series);
 for (const closed of [-1, 0, 1, 2, 3]) {
   const result = closed === -1 ? original : simulateRush(drivers, closed);
+  const gaps = Array.from({length: Math.max(original.duration, result.duration)+1},
+    (_, t) => (result.series[t] ?? 0) - (original.series[t] ?? 0));
+  const interval = longestExcess(gaps);
+  assert.deepEqual(interval, [
+    null, {start:197,end:2133}, {start:363,end:976}, {start:381,end:837}, null,
+  ][closed+1]);
+  if (interval) {
+    assert.ok(gaps[interval.start-1] <= 0 && gaps[interval.end] <= 0);
+    assert.ok(gaps.slice(interval.start,interval.end).every(v => v > 0));
+    if (closed === 1) assert.equal(result.series[interval.end], 2);
+  }
   const p = peak(result);
   let count = 0;
   const entries = new Map();

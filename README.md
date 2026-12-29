@@ -34,6 +34,14 @@ Read both tracks against the same clock. Each circle marks elapsed travel time. 
 
 **최대 대기 차이**를 누르면 두 조건에서 대기 차량 수가 가장 크게 벌어진 시각으로 이동합니다. 막대 두 개는 같은 눈금을 씁니다. 수치는 가상 통행 실험의 결과입니다.
 
+### How long does the closure queue stay larger?
+
+The shaded band marks the longest uninterrupted stretch when more cars wait across the network with the bridge closed. **Start** and **Excess ends** pause both maps. Use **Chart** and **Map** to move between views. At default settings the simulated gap stays positive from 03:17 until 35:33 elapsed (32:16). The first second with equal or fewer cars ends the interval, even if cars still wait. Samples are one second apart. Ties use the earliest stretch. A finished run has zero waiting cars. No band appears without a positive gap.
+
+**시작**과 **초과 종료**를 누르면 폐쇄 쪽 대기 차량이 더 많았던 최장 구간의 양 끝에서 두 지도가 멈춥니다. **시간축**과 **지도**로 오갈 수 있습니다. 기본 모의실험에서는 03:17부터 35:33까지 32분 16초입니다. 1초마다 비교해 대기 대수가 같거나 적어지면 구간이 끝납니다. 양쪽에 대기 차량이 남아 있을 수 있습니다.
+
+**開始**と**超過終了**で、閉鎖時の待ち台数が多い最長区間の両端に移動し、両地図を一時停止します。**時間軸**と**地図**で表示を移動できます。初期設定のシミュレーションでは03:17から35:33までの32分16秒です。毎秒比較し、閉鎖時の台数が同数以下になれば、待ち車両が残っていても区間は終了します。
+
 ### When does the queue clear?
 
 [Compare the same Seoul commute with and without a bridge closure](https://mosslandopendevs.github.io/parallel-cities-oss/rush.html?lang=en). Drag across the chart to move both maps together. Jump to either network peak or the last second at which the queue clears. The map difference compares the numbers waiting at the same instant. The longest single line can occur at a different time. These trips are simulated.

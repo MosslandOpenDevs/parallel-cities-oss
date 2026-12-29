@@ -70,6 +70,12 @@
       </p>
       <div id="load"></div>
     </div>
+    <div id="episode" hidden>
+      <strong id="episodeLabel"></strong>
+      <button id="gapStart" type="button"></button>
+      <button id="gapEnd" type="button"></button>
+      <button id="toChart" type="button"></button>
+    </div>
     <div id="track">
       <button id="play"></button>
       <output id="clock"></output>
@@ -93,6 +99,7 @@
         <p class="key"><span id="lineA"></span><span id="lineB"></span></p>
       </div>
       <canvas id="graph" role="img"></canvas>
+      <button type="button" id="toMap" hidden></button>
       <div id="queueMoments">
         <button id="openPeak" type="button"></button>
         <button id="routePeak" type="button"></button>

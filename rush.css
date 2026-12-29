@@ -460,3 +460,20 @@ details p {
   #cards:lang(en) small{font-size:11.5px}
 }
 @media(prefers-reduced-motion:no-preference){#cards div::after{transition:transform .1s linear}}
+
+#episode:not([hidden]) {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px;
+  margin-top:10px;
+}
+#episode strong {flex:1 1 250px;font-size:14px}
+#episode button,#toMap {min-height:44px;font-variant-numeric:tabular-nums}
+#episode button[aria-current=true] {box-shadow:inset 0 0 0 2px var(--shut);text-decoration:underline}
+#episode[hidden],#toMap[hidden] {display:none}
+#toMap {margin:6px 0;border-inline-start:5px solid var(--shut)}
+@media(max-width:600px) {
+  #episode strong {flex-basis:100%}
+  #episode button {flex:auto;padding:5px;font-size:13px}
+}

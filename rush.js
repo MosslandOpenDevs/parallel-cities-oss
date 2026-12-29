@@ -1,4 +1,4 @@
-import { prepare, simulateRush, peak } from "./rush-model.js";
+import { prepare, simulateRush, longestExcess, peak } from "./rush-model.js";
 import {
   arrive,
   duration,
@@ -155,6 +155,7 @@ const clock = (s) =>
     .map((n) => String(n).padStart(2, "0"))
     .join(":");
 let plotCache;
+let episode = null;
 function chart() {
   const el = $("graph"),
     w = el.clientWidth * 2,
@@ -170,6 +171,17 @@ function chart() {
     base.height = el.height = h;
     const g = base.getContext("2d");
     const max = Math.max(...pair.map((r) => Math.max(...r.series)), 1);
+    if (episode) {
+      const x = w * episode.start / end;
+      const width = w * (episode.end - episode.start) / end;
+      g.fillStyle = color("shut");
+      g.globalAlpha = 0.12;
+      g.fillRect(x, 0, width, h - 38);
+      g.globalAlpha = 1;
+      g.fillRect(x, 0, width, 6);
+      g.fillRect(x, 0, 3, h - 38);
+      g.fillRect(x + width - 3, 0, 3, h - 38);
+    }
     g.font = "26px system-ui";
     g.fillStyle = color("quiet");
     for (let x = 0; x < end; x += w < 1100 ? 600 : 300) {
@@ -228,6 +240,10 @@ function paint(force = true, instant = false) {
   $("play").setAttribute("aria-pressed", String(playing));
   for (const b of $("queueMoments").children)
     b.classList.toggle("current", Math.floor(t) === Number(b.dataset.time));
+  if (episode) {
+    for (const id of ["gapStart", "gapEnd"])
+      $(id).setAttribute("aria-current", String(Math.floor(t) === Number($(id).dataset.time)));
+  }
   $("time").value = t;
   playLabel();
   frame.forEach(({ queued, arrived, moving }, i) => {
@@ -295,6 +311,39 @@ function moments() {
   // The two runs may finish at different times. A completed run has no queue.
   const gaps = Array.from({length: end+1}, (_, i) =>
     (pair[1].series[i] ?? 0) - (pair[0].series[i] ?? 0));
+  episode = longestExcess(gaps);
+  $("episode").hidden = $("toMap").hidden = !episode;
+  if (episode) {
+    const span = clock(episode.end - episode.start);
+    $("episodeLabel").textContent = tr(
+      "폐쇄 쪽 대기가 더 많았던 최장 구간", "Longest stretch with more cars waiting under closure",
+      "閉鎖時の待ち台数が多い最長区間") + " · " + span;
+    for (const [id, when, title] of [
+      ["gapStart", episode.start, tr("시작", "Start", "開始")],
+      ["gapEnd", episode.end, tr("초과 종료", "Excess ends", "超過終了")],
+    ]) {
+      const button = $(id);
+      button.dataset.time = when;
+      button.textContent = title + " " + clock(when);
+      button.onclick = () => {
+        playing = false;
+        t = when;
+        overview();
+        $("arena").scrollIntoView({block:"nearest", behavior:"instant"});
+      };
+    }
+    $("toChart").textContent = tr("시간축 ↓", "Chart ↓", "時間軸 ↓");
+    $("toMap").textContent = tr("지도 ↑", "Map ↑", "地図 ↑") + " · " +
+      clock(episode.start) + " – " + clock(episode.end);
+    $("toChart").onclick = () => {
+      $("toMap").focus({preventScroll:true});
+      $("graph").scrollIntoView({block:"center", behavior:"instant"});
+    };
+    $("toMap").onclick = () => {
+      $("toChart").focus({preventScroll:true});
+      $("arena").scrollIntoView({block:"start", behavior:"instant"});
+    };
+  }
   const largest = gaps.reduce((at, gap, i) =>
     Math.abs(gap) > Math.abs(gaps[at]) ? i : at, 0);
   const jumps = [
@@ -431,7 +480,9 @@ function report() {
   );
   $("graph").setAttribute(
     "aria-label",
-    [$("waiting"), $("lineA"), $("lineB")].map((e) => e.textContent).join(", "),
+    [$("waiting"), $("lineA"), $("lineB")].map((e) => e.textContent).join(", ") +
+      (episode ? ", " + $("episodeLabel").textContent + ", " +
+        clock(episode.start) + " – " + clock(episode.end) : ""),
   );
 }
 function run() {

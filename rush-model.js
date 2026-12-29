@@ -189,3 +189,18 @@ export function sample(r, t) {
     f: wait ? 0 : (t - r.entry[lo]) / (r.arrival[lo + 1] - r.entry[lo]),
   };
 }
+
+// Both simulations end with a zero sample. End is the first non-positive gap.
+export function longestExcess(gaps) {
+  let start = null, best = null;
+  for (const [second, gap] of gaps.entries()) {
+    if (gap > 0) {
+      start ??= second;
+    } else if (start !== null) {
+      if (!best || second - start > best.end - best.start)
+        best = { start, end: second };
+      start = null;
+    }
+  }
+  return best;
+}
