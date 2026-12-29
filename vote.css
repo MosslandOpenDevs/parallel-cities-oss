@@ -532,7 +532,7 @@ input[type="file"] {
     padding: 8px 12px 0;
   }
   #play {
-    min-width: 92px;
+    min-width: 104px;
   }
   #clock {
     flex: 1;
