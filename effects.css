@@ -458,6 +458,13 @@ footer p + p {
   }
 }
 @media (max-width: 429px) {
+  /* Room for the longest sentence, so the tables below stay in place. */
+  #now {
+    min-height: 48px;
+  }
+  #tail {
+    min-height: 3lh;
+  }
   /* The title takes a line of its own and the arrows the next one. */
   #detail .head {
     flex-wrap: wrap;
