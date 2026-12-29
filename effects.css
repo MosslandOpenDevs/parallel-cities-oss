@@ -471,6 +471,11 @@ footer p + p {
     justify-content: space-between;
     width: 100%;
   }
+  /* The time and the distance may take two lines, and nothing moves. */
+  .sides {
+    align-items: start;
+    min-height: 3lh;
+  }
   #place {
     display: block;
   }
@@ -485,12 +490,19 @@ footer p + p {
   }
 }
 @media (max-width: 359px) {
+  /* A line more for the longest sentence. */
+  #answer {
+    min-height: 5.2em;
+  }
+  #delta {
+    font-size: 16px;
+  }
   #bins {
     gap: 0;
   }
-  .sides {
-    align-items: start;
-    min-height: 3lh;
+  /* 50–100 has to fit a sixth of the row, also in a wide system font. */
+  #bins span {
+    letter-spacing: -0.04em;
   }
   #ranking tr {
     grid-template-columns: minmax(0, 1fr) 84px 84px;
