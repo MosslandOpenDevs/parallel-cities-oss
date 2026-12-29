@@ -13,6 +13,25 @@ try {
     if (url.hostname !== "demo.invalid" || !path.startsWith(process.cwd()+sep)) return route.abort();
     return route.fulfill({path});
   });
+  // Keep the map pending while checking the two actions that need computed trips.
+  let resume;
+  const gate = new Promise(resolve => { resume = resolve; });
+  await page.route("**/seoul.json", async route => {
+    await gate;
+    await route.fallback();
+  }, {times:1});
+  await page.goto("https://demo.invalid/rush.html?lang=en", {waitUntil:"domcontentloaded"});
+  await page.waitForSelector("#waitLink:visible");
+  await page.click("#method");
+  for (const selector of ["#waitLink","#csv"]) {
+    assert.equal(await page.isDisabled(selector),true);
+    assert.ok((await page.innerText(selector)).trim());
+  }
+  resume();
+  await page.waitForSelector("#waitLink:enabled");
+  assert.equal(await page.isEnabled("#csv"),true);
+  await page.tap("#waitLink");
+  assert.equal(await page.evaluate(() => document.activeElement.id),"transferTitle");
   for (const lang of ["ko","en","ja"]) {
     await page.goto("https://demo.invalid/rush.html?lang="+lang);
     await page.waitForSelector("#gapStart",{timeout:15000});

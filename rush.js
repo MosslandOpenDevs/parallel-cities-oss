@@ -32,7 +32,10 @@ let t = 350,
 function words() {
   document.title = tr("출근길", "Rush hour", "通勤時間") + " · Parallel Cities";
   siteLinks($("pages"));
+  const waitTitle = tr("어디에서 더 기다렸을까?", "Where did waiting increase?", "どこで待ち時間が増えた？");
   const texts = {
+    waitLink: waitTitle + " ↓",
+    transferTitle: waitTitle,
     question: tr(
       "다리를 닫으면 어디가 막힐까?",
       "Close a bridge: what jams?",
@@ -85,6 +88,7 @@ function words() {
     csv: tr("통행 자료 CSV", "Trips as CSV", "移動データCSV"),
   };
   for (const [id, text] of Object.entries(texts)) $(id).textContent = text;
+  $("waitLink").hidden = $("csv").hidden = false;
   $("time").setAttribute(
     "aria-label",
     tr("지난 시간", "Elapsed time", "経過時間"),
@@ -509,8 +513,6 @@ function moments() {
 function waitReport() {
   const rows = crossingWaits(pair[0], pair[1], crossings.length);
   const scale = Math.max(1, ...rows.flatMap(r => [r.before, r.after]));
-  const title = tr("어디에서 더 기다렸을까?", "Where did waiting increase?", "どこで待ち時間が増えた？");
-  $("waitLink").textContent = title + " ↓";
   $("waitLink").onclick = () => {
     playing = false;
     playLabel();
@@ -519,7 +521,6 @@ function waitReport() {
     $("transferTitle").focus({preventScroll:true});
     $("transfer").scrollIntoView({block:"start",behavior:"instant"});
   };
-  $("transferTitle").textContent = title;
   $("waitKey").textContent = tr(
     "가상 차량의 진입 대기 합계(대·분) · 모두 열림 → 선택 조건. 각 진입 대기자 중 전체 여정의 대기가 가장 많이 늘어난 사례입니다.",
     "Simulated entry waits (vehicle-minutes) · All open → selected policy. Examples show the largest increase in whole-trip waiting among drivers queued here under the policy.",
@@ -806,6 +807,7 @@ run();
 requestAnimationFrame(() => requestAnimationFrame(() => {
   $("load").hidden = true;
   release();
+  $("waitLink").disabled = $("csv").disabled = false;
 }));
 matchMedia("(prefers-color-scheme: dark)").onchange = () => paint();
 window.addEventListener("resize", keep);
