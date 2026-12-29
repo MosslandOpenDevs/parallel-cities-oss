@@ -34,6 +34,18 @@ Read both tracks against the same clock. Each circle marks elapsed travel time. 
 
 **최대 대기 차이**를 누르면 두 조건에서 대기 차량 수가 가장 크게 벌어진 시각으로 이동합니다. 막대 두 개는 같은 눈금을 씁니다. 수치는 가상 통행 실험의 결과입니다.
 
+### Where did waiting increase?
+
+[Close Jamsil Bridge](https://mosslandopendevs.github.io/parallel-cities-oss/rush.html?lang=en#close=0&cap=1&route=on) and choose **Where did waiting increase?** Both runs use the same 2,040 simulated drivers, capacity and routing rule. The bars share a scale and sum entry waits in vehicle-minutes across both directions at each crossing. The largest increase comes first. Choose **Entry** to center both maps on the same road, then **Driver** to compare that person’s positions at the same instant, halfway through the selected entry wait.
+
+For each crossing, the example is the driver who queued there under the policy and gained the most waiting time across the entire trip (over 0.05 seconds, lowest ID on exact ties). This includes upstream waits and omits driving time. The map timer shows remaining wait at that instant. No example appears without a qualifying driver. The road geometry represents Seoul, but these queues are simulated.
+
+**어디에서 더 기다렸을까?**에서 각 횡단 구간의 양방향 진입 대기 합계(대·분)를 비교합니다. 같은 가상 차량 2,040대와 같은 용량·경로 선택 규칙으로 잠실대교만 닫으면 잠실철교 구간이 200.23대·분에서 12,722.14대·분으로 늘어납니다. **진입점**은 두 지도의 같은 위치를, **차량 #581**은 같은 시각 두 세계의 차량 위치를 보여줍니다. 이 차량의 전체 여정 대기 시간은 5.3초에서 1,425.5초로 늘었습니다. 지도에는 그 순간 남은 대기가 표시됩니다. 서울 도로망을 이용한 모의실험입니다.
+
+**どこで待ち時間が増えた？** では各区間の両方向の進入待ち合計（台・分）を比較します。仮想車両2,040台、容量、経路選択ルールを固定し、蚕室大橋だけを閉鎖します。**進入口**で両地図の同じ地点に移動し、**車両 #581** で同じ時刻の車両位置を比較できます。全行程の待ち時間は5.3秒から1,425.5秒に増えます。地図にはその時点の残り待ち時間を表示します。数値はシミュレーション結果です。
+
+Run `node tests/rush-test.js` and `node tests/rush-episode.js` to check the sums, selected drivers and map controls.
+
 ### How long does the closure queue stay larger?
 
 The shaded band marks the longest uninterrupted stretch when more cars wait across the network with the bridge closed. **Start** and **Excess ends** pause both maps. Use **Chart** and **Map** to move between views. At default settings the simulated gap stays positive from 03:17 until 35:33 elapsed (32:16). The first second with equal or fewer cars ends the interval, even if cars still wait. Samples are one second apart. Ties use the earliest stretch. A finished run has zero waiting cars. No band appears without a positive gap.

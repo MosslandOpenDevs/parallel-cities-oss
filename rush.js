@@ -1,4 +1,4 @@
-import { prepare, simulateRush, longestExcess, peak } from "./rush-model.js";
+import { prepare, simulateRush, crossingWaits, longestExcess, peak } from "./rush-model.js";
 import {
   arrive,
   duration,
@@ -374,7 +374,68 @@ function moments() {
     };
   }
 }
+function waitReport() {
+  const rows = crossingWaits(pair[0], pair[1], crossings.length);
+  const scale = Math.max(1, ...rows.flatMap(r => [r.before, r.after]));
+  const title = tr("어디에서 더 기다렸을까?", "Where did waiting increase?", "どこで待ち時間が増えた？");
+  $("waitLink").textContent = title + " ↓";
+  $("waitLink").onclick = () => {
+    $("transferTitle").focus({preventScroll:true});
+    $("transfer").scrollIntoView({block:"start",behavior:"instant"});
+  };
+  $("transferTitle").textContent = title;
+  $("waitKey").textContent = tr(
+    "가상 차량의 진입 대기 합계(대·분) · 모두 열림 → 선택 조건. 각 진입 대기자 중 전체 여정의 대기가 가장 많이 늘어난 사례입니다.",
+    "Simulated entry waits (vehicle-minutes) · All open → selected policy. Examples show the largest increase in whole-trip waiting among drivers queued here under the policy.",
+    "進入待ちの合計（台・分）· 全開通 → 選択条件。選択条件でここに並んだ車のうち、全行程の待ち時間が最も増えた例です。");
+  const minutes = s => number(s/60, 2);
+  const seconds = s => number(s, 1) + tr("초"," s","秒");
+  $("waitRows").replaceChildren(...rows.map(({k,before,after,example}) => {
+    const card = document.createElement("article");
+    card.dataset.crossing = k;
+    const heading = document.createElement("h3");
+    heading.textContent = titled(crossings[k]);
+    const values = document.createElement("p");
+    values.textContent = minutes(before) + " → " + minutes(after);
+    card.append(heading, values);
+    for (const value of [before,after]) {
+      const rail = document.createElement("div");
+      const bar = document.createElement("i");
+      bar.style.width = 100 * value / scale + "%";
+      rail.append(bar);
+      card.append(rail);
+    }
+    if (example) {
+      const e = example;
+      const detail = document.createElement("p");
+      detail.textContent = "#" + (e.index+1) + " · " + seconds(e.before) + " → " +
+        seconds(e.after) + " (+" + seconds(e.extra) + ")";
+      card.append(detail);
+      for (const driver of [false,true]) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.dataset.target = driver ? "driver" : "entry";
+        b.textContent = driver ? tr("차량","Driver","車両") + " #" + (e.index+1)
+          : tr("진입점","Entry","進入口") + " · " + clock(e.time);
+        b.setAttribute("aria-label", heading.textContent + " · " + b.textContent);
+        b.onclick = () => {
+          playing = false;
+          t = e.time;
+          if (driver) view.follow(e.index);
+          else view.crossing(e.node);
+          $("auto").setAttribute("aria-pressed", false);
+          paint(true,true);
+          $("waitLink").focus({preventScroll:true});
+          $("arena").scrollIntoView({block:"start",behavior:"instant"});
+        };
+        card.append(b);
+      }
+    }
+    return card;
+  }));
+}
 function report() {
+  waitReport();
   plotCache = null;
   moments();
   const [a, b] = pair,

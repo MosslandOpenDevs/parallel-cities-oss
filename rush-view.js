@@ -236,6 +236,11 @@ export function traffic(root, d) {
   return {
     wide,
     render,
+    crossing(node) {
+      person = -1;
+      tracking = false;
+      move(nodes[node], 350);
+    },
     follow(i) {
       person = i;
       tracking = false;

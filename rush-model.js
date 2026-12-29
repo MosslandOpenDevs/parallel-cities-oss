@@ -204,3 +204,28 @@ export function longestExcess(gaps) {
   }
   return best;
 }
+
+// Sum entry waits at each crossing, not time spent driving or waiting upstream.
+export function crossingWaits(open, policy, count) {
+  const rows = Array.from({length:count}, (_, k) => ({
+    k, before:0, after:0, example:null,
+  }));
+  for (const [side, result] of [["before",open],["after",policy]]) {
+    for (const run of result.runs) {
+      const {k, control:j} = run.path;
+      const start = run.arrival[j], end = run.entry[j];
+      if (end - start <= 1e-6) continue;
+      const row = rows[k];
+      row[side] += end - start;
+      if (side === "before") continue;
+      const index = run.p.id - 1;
+      const baseline = open.runs[index];
+      const extra = run.wait - baseline.wait;
+      if (extra > 0.05 && (!row.example || extra > row.example.extra)) {
+        row.example = {index, extra, time:(start + end)/2, node:run.path.ids[j],
+          before:baseline.wait, after:run.wait};
+      }
+    }
+  }
+  return rows.sort((a,b) => (b.after-b.before) - (a.after-a.before) || a.k-b.k);
+}

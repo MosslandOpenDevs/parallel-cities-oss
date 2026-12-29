@@ -477,3 +477,19 @@ details p {
   #episode strong {flex-basis:100%}
   #episode button {flex:auto;padding:5px;font-size:13px}
 }
+
+#waitLink {margin-top:8px}
+#waitLink,#waitRows button {min-height:44px}
+#waitRows {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));
+  gap:12px;
+  font-variant-numeric:tabular-nums;
+}
+#waitRows article {border:1px solid var(--quiet);border-radius:14px;padding:14px}
+#waitRows h3 {margin:0;font-size:17px}
+#waitRows p,#waitKey {margin:10px 0;font-size:14px;line-height:1.55}
+#waitRows article div {background:color-mix(in srgb,var(--ink) 8%,transparent);margin:5px 0;border-radius:4px}
+#waitRows i {display:block;height:8px;border-radius:4px;background:var(--open)}
+#waitRows div+div i {background:var(--shut)}
+#waitRows button {margin:3px 6px 0 0;padding:6px 10px;font-size:14px}

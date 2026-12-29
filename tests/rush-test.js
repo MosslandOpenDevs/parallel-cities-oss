@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { prepare, simulateRush, sample, peak, longestExcess } from "../rush-model.js";
+import { prepare, simulateRush, sample, peak, crossingWaits, longestExcess } from "../rush-model.js";
 const nodes = JSON.parse(readFileSync("seoul.json", "utf8")).nodes;
 const drivers = prepare(nodes);
 assert.equal(drivers.length, 2040);
@@ -11,6 +11,29 @@ const original = simulateRush(drivers);
 assert.deepEqual(original.series, simulateRush(drivers).series);
 for (const closed of [-1, 0, 1, 2, 3]) {
   const result = closed === -1 ? original : simulateRush(drivers, closed);
+  const rows = crossingWaits(original, result, 4);
+  for (const row of rows) {
+    for (const [key, simulation] of [["before",original],["after",result]]) {
+      const total = simulation.waits.filter(w => w.bridge === row.k)
+        .reduce((sum,w) => sum + w.end - w.start, 0);
+      assert.ok(Math.abs(total - row[key]) < 1e-6);
+    }
+    const candidates = result.runs.filter(r => r.path.k === row.k &&
+      r.entry[r.path.control] - r.arrival[r.path.control] > 1e-6)
+      .map(r => r.wait - original.runs[r.p.id-1].wait);
+    const max = Math.max(...candidates);
+    assert.equal(row.example?.extra, max > 0.05 ? max : undefined);
+    if (row.example) {
+      const r = result.runs[row.example.index], pt = sample(r,row.example.time);
+      assert.ok(pt.wait > 0 && pt.j === r.path.control);
+      assert.equal(r.path.ids[pt.j],row.example.node);
+    }
+  }
+  if (closed === 0) {
+    assert.equal(rows[0].k,1);
+    assert.equal(rows[0].example.index,580);
+    assert.equal(Math.round(rows[0].example.extra*10),14201);
+  }
   const gaps = Array.from({length: Math.max(original.duration, result.duration)+1},
     (_, t) => (result.series[t] ?? 0) - (original.series[t] ?? 0));
   const interval = longestExcess(gaps);
