@@ -199,3 +199,9 @@ At zero shift, switching from B to C saves one minute overall. Three residents g
 두 세계에서 잠실철교 북행을 이용하는 합성 승용차 운전자 114명을 출구 도착 지연순으로 비교합니다. 기본 선택은 지연이 가장 큰 사례입니다. ‘진입로 달리기’는 기존 도시의 구간 진입 시점부터 시작합니다.
 
 Compare 114 synthetic car drivers using this approach in both worlds. The largest exit delay appears first. Arrival means leaving the simulated street. Outside the street, the camera shows the entrance or exit while the card reports the driver's state. See [model notes](SEOUL.md).
+
+---
+
+작성 방식: **AI 보조 · 사람 검토 예정** · [AI 생성 콘텐츠 표시 정책 v1.0](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)
+
+Authoring: **AI-assisted · human review pending** · [AI-Generated Content Labelling Policy v1.0](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)

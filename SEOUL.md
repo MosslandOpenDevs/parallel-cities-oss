@@ -196,3 +196,9 @@ The skyline slider uses one camera. The left side shows bundled geometry and the
 [수요 실험](http://127.0.0.1:8743/seoul.html#demand)은 기본 건물과 선택한 건물의 밑면적 × (지붕 고도 − 바닥 고도) 합을 비교한다. 겹친 부속 형상도 합산하므로 상대 규모 지수로만 사용한다. 타워 기준점 (147, 1496) 반경 600m에 도착하는 174대만 조정한다. 두 세계의 교량 조건은 동일하다. 지도 아래 아홉 통행과 비행의 교통은 별개다. 로컬 파일도 같은 범위를 표현해야 의미가 있다. 인구, 용도, 실제 교통량 추정에는 사용할 수 없다.
 
 The demand multiplier is 1 + sensitivity × (relative mass − 1), capped at 2. With a complete comparable Jamsil layer, the default doubles all roof and base elevations. Target trips are rounded to the nearest integer. Reductions retain evenly spaced trips in cohort order. Additions repeat evenly spaced routes with deterministic departures 1–29 seconds later. Both sides run the 2,040-driver rush model with the selected closure, adaptive routing and unit capacity. The modified side adjusts the trip count before simulation. Average wait includes every link. Peak counts waiting drivers across links sampled each second. Crossing bars show trip counts and delays at the crossing entry only. The fourth gate is a map boundary. The separate map and flight keep their own traffic. Browser checks use `node scripts/skyline-capture.js` with the local server running.
+
+---
+
+작성 방식: **AI 보조 · 사람 검토 예정** · [AI 생성 콘텐츠 표시 정책 v1.0](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)
+
+Authoring: **AI-assisted · human review pending** · [AI-Generated Content Labelling Policy v1.0](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)
