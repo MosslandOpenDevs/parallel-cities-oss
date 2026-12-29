@@ -202,6 +202,7 @@ export function traffic(root, d) {
                 "待ち" + Math.ceil(pt.wait) + "秒",
               )
             : tr("이동 중", "driving", "走行中");
+        pins[side].dataset.state = pt?.wait ? "waiting" : pt ? "moving" : t >= run.finish ? "arrived" : "ready";
         pins[side].textContent = "#" + (person + 1) + " · " + phase;
         pins[side].style.left = 25 + side * 50 + "%";
         const j = pt?.j ?? (t >= run.finish ? run.path.edges.length-1 : 0);

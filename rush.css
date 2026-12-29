@@ -538,3 +538,18 @@ details p {
   color:#102338;
 }
 #resumeCar:focus-visible {outline:3px solid var(--ink)}
+
+#waitContext[hidden] {display:none}
+#phaseRow {display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:5px}
+#phaseRow button {min-height:44px;padding:5px 2px;font-size:14px;line-height:1.2;color:white;background:#203950;border:1px solid #7492af}
+#phaseRow #contextPlay {background:#ffcd89;color:#102338;font-weight:700}
+#phaseRow button:focus-visible {outline:3px solid white}
+#phaseRow button[aria-current=true] {border-color:#ffcd89;text-decoration:underline}
+#impact {font-size:14px;text-align:center;padding:7px 0;color:#bde9ff}
+#waitContext[data-phase=waiting] #impact {color:#ffcd89}
+#waitContext[data-phase=after] #impact {color:#69edd4}
+#overlay b[data-state=waiting]::after {border:3px dashed #ffce78}
+#overlay b[data-state=arrived]::after {border:4px double white}
+@media(max-width:600px) {
+  #phaseRow button,#impact {font-size:12px}
+}

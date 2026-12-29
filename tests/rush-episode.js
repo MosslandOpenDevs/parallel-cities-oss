@@ -110,6 +110,35 @@ try {
       await page.click("#wide");
       await page.click("#resumeCar");
       assert.equal(await page.locator("#overlay b:visible").count(),2);
+      for (const [id,stamp,phase,state] of [
+        ["beforeWait","11:38","before","moving"],
+        ["waitBegin","11:53","waiting","waiting"],
+        ["waitLeave","35:03","after","moving"],
+        ["afterWait","35:18","after","moving"],
+      ]) {
+        await page.tap("#"+id);
+        assert.equal(await page.innerText("#tripClock"),stamp);
+        assert.equal(await page.getAttribute("#waitContext","data-phase"),phase);
+        assert.equal(await page.getAttribute("#overlay b:last-child","data-state"),state);
+        assert.ok((await page.innerText("#impact")).includes(phase==="after"?"+1,389.0":"0.0"));
+      }
+      await page.tap("#contextPlay");
+      await page.waitForTimeout(280);
+      await page.tap("#contextPlay");
+      const frozen = await page.innerText("#clock");
+      await page.waitForTimeout(180);
+      assert.equal(await page.innerText("#clock"),frozen);
+      assert.equal(await page.getAttribute("#contextPlay","aria-pressed"),"false");
+      assert.equal(await page.getAttribute("#waitClip","aria-pressed"),"false");
+      await page.tap("#contextPlay");
+      if (width === 390 && lang === "ko") {
+        await page.waitForSelector('#contextPlay[aria-pressed="false"]',{timeout:24000});
+        assert.equal(await page.innerText("#clock"),"35:18");
+        assert.equal(await page.getAttribute("#play","aria-pressed"),"false");
+      } else {
+        await page.tap("#waitBegin");
+        assert.equal(await page.getAttribute("#contextPlay","aria-pressed"),"false");
+      }
       await page.tap("#tripSeek");
       const stamp = await page.innerText("#clock");
       assert.equal(stamp,await page.innerText("#tripClock"));

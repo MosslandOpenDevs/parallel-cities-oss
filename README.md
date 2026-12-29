@@ -72,6 +72,14 @@ Choose **Driver #581** in the Jamsil Railway Bridge road comparison. **Route spl
 
 **両方を拡大**で両地図を同じ倍率に切り替えます。見やすく拡大した車両は待機中は進入口に、到着後は目的地に残ります。地図を動かした後は**両方を再追跡**で同じ時刻の同じ車両に戻れます。**待ちだけ再生**は選択条件で最も長い一回の待ち時間を約8秒以内に縮め、進入時に停止します。もう一度押すと途中で止まります。視差効果を減らす設定でも手動でのみ開始します。静止画は**待ち開始**と**進入**で比較できます。
 
+#### Before and after the longest stop
+
+**With context** replays up to 15 simulated seconds on each side of the longest policy wait at 5×. The wait itself takes about six seconds or less on screen. The time axis stays linear. Use the same button to pause and resume, or **Before** and **After** to inspect still frames. The outlined span marks the stop, and the dashed map ring marks a waiting car. **Gap from this stop** counts only the increase in the cumulative gap during that span, subtracting any time the open-route driver also waited. It remains fixed after entry. The simulation does not estimate real delays.
+
+**전후 재생**은 선택 조건의 최장 대기 앞뒤를 최대 15초씩 5배속으로 보여줍니다. 대기 자체는 약 6초 이내로 압축하지만 그래프의 시간 눈금은 일정합니다. 같은 버튼으로 멈추고 이어 보거나 **직전**과 **직후**로 이동하세요. 테두리는 최장 대기 구간, 지도 점선은 대기 차량입니다. **이 구간 대기 차이**는 그동안 개방 쪽도 기다린 시간을 뺀 값입니다. 581번 모의 차량의 경우 이 구간에서 1,389.0초가 늘고 진입 시 누적 차이는 1,417.8초입니다. 진입 후 구간 값은 고정됩니다.
+
+**前後再生**では選択条件で最も長い待ち時間の前後を最大15秒ずつ5倍速で表示します。待ち時間は約6秒以内に短縮しますが、グラフの時間軸は等間隔です。同じボタンで一時停止・再開し、**直前**と**直後**で静止画を比較できます。枠は最長の待ち区間、地図の破線は待機中の車を示します。**この区間の待ち差**は同じ時間帯に全開通側でも待った時間を引いた値です。進入後は固定されます。数値はシミュレーション結果です。
+
 ### How long does the closure queue stay larger?
 
 The shaded band marks the longest uninterrupted stretch when more cars wait across the network with the bridge closed. **Start** and **Excess ends** pause both maps. Use **Chart** and **Map** to move between views. At default settings the simulated gap stays positive from 03:17 until 35:33 elapsed (32:16). The first second with equal or fewer cars ends the interval, even if cars still wait. Samples are one second apart. Ties use the earliest stretch. A finished run has zero waiting cars. No band appears without a positive gap.

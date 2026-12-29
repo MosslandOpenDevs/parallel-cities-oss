@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { journey, waited, prepare, simulateRush, sample, peak, crossingWaits, longestExcess } from "../rush-model.js";
+import { journey, waited, waitWindow, waitImpact, windowStep, prepare, simulateRush, sample, peak, crossingWaits, longestExcess } from "../rush-model.js";
 const nodes = JSON.parse(readFileSync("seoul.json", "utf8")).nodes;
 const drivers = prepare(nodes);
 assert.equal(drivers.length, 2040);
@@ -37,6 +37,18 @@ for (const closed of [-1, 0, 1, 2, 3]) {
     assert.equal(Math.floor(trip.longest.start),713);
     assert.equal(Math.floor(trip.longest.end),2103);
     assert.equal(Math.floor(trip.end),2506);
+    const window = waitWindow(trip,b.finish);
+    assert.equal(Math.floor(window.start),698);
+    assert.equal(Math.floor(window.end),2118);
+    assert.equal(waitImpact(trip,window,window.start),0);
+    assert.equal(waitImpact(trip,window,window.end).toFixed(1),"1389.0");
+    assert.equal(waitImpact(trip,window,window.entry),waitImpact(trip,window,trip.end));
+    assert.equal(windowStep(window,window.stop-0.01,0.5),window.stop);
+    assert.equal(windowStep(window,window.entry-0.01,0.5),window.entry);
+    assert.equal(windowStep(window,window.end-0.01,0.5),window.end);
+    assert.equal(waitWindow({longest:null},1),null);
+    const short = waitWindow({start:2,longest:{start:3,end:4},waits:[[],[]]},5);
+    assert.deepEqual([short.start,short.end],[2,5]);
     for (const [i,r] of [a,b].entries()) {
       for (const t of [0,trip.fork,trip.longest.start,1408,trip.longest.end,trip.end]) {
         const elapsed = Math.max(0,Math.min(t,r.finish)-r.p.depart);

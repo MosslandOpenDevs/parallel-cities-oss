@@ -1,4 +1,4 @@
-import { prepare, journey, waited, simulateRush, crossingWaits, longestExcess, peak } from "./rush-model.js";
+import { prepare, journey, waited, waitWindow, windowStep, waitImpact, simulateRush, crossingWaits, longestExcess, peak } from "./rush-model.js";
 import {
   arrive,
   duration,
@@ -250,8 +250,26 @@ $("resumeCar").onclick = () => {
   $("pairZoom").focus({preventScroll:true});
   frameJourney();
 };
+let pausedWindow;
+$("beforeWait").onclick = () => { seekTrip(trip.window.start); frameJourney(); };
+$("afterWait").onclick = () => { seekTrip(trip.window.end); frameJourney(); };
+$("contextPlay").onclick = () => {
+  if (clip?.context) {
+    pausedWindow = {run:trip.run,time:t};
+    seekTrip(t);
+    return;
+  }
+  const context = trip.window;
+  if (pausedWindow?.run !== trip.run || pausedWindow.time !== t) t = context.start;
+  pausedWindow = null;
+  clip = {...context,run:trip.run,context};
+  playing = true;
+  last = performance.now();
+  paint(true,true);
+  frameJourney();
+};
 $("waitClip").onclick = () => {
-  if (clip) return seekTrip(t);
+  if (clip && !clip.context) return seekTrip(t);
   const {start,end} = trip.longest;
   clip = {start,end,run:trip.run,rate:Math.max(1,(end-start)/8)};
   t = start;
@@ -284,6 +302,7 @@ function drawJourney() {
     playLabel();
     $("play").setAttribute("aria-pressed","false");
     $("waitClip").setAttribute("aria-pressed","false");
+    $("contextPlay").setAttribute("aria-pressed","false");
   }
   const restore = index < 0 && trip && pair[1].runs[trip.index] === trip.run;
   $("resumeCar").hidden = !restore;
@@ -295,6 +314,12 @@ function drawJourney() {
   const slider = $("tripSeek");
   if (trip?.run !== runs[1] || trip.lang !== lang) {
     trip = {...journey(...runs),run:runs[1],index,lang};
+    trip.window = waitWindow(trip,runs[1].finish);
+    $("waitContext").hidden = !trip.window;
+    if (trip.window) {
+      $("beforeWait").textContent = tr("직전","Before","直前")+" "+clock(trip.window.start);
+      $("afterWait").textContent = tr("직후","After","直後")+" "+clock(trip.window.end);
+    }
     slider.min = trip.start;
     slider.max = trip.end;
     $("tripKey").textContent = tr("개인 여정 · 줄무늬는 대기 · 가장 긴 대기 구간으로 이동",
@@ -315,12 +340,28 @@ function drawJourney() {
   $("pairZoom").setAttribute("aria-pressed",String(closeUp));
   $("pairZoom").textContent = tr("양쪽 확대","Close-up on both","両方を拡大") + (closeUp ? " ✓" : "");
   $("waitClip").hidden = !trip.longest;
-  $("waitClip").setAttribute("aria-pressed",String(!!clip));
+  $("waitClip").setAttribute("aria-pressed",String(!!clip && !clip.context));
   if (clip) $("waitClip").style.setProperty("--done", 100*(t-clip.start)/(clip.end-clip.start)+"%");
-  $("waitClip").textContent = clip ? tr("Ⅱ 대기 시연 정지","Ⅱ Pause replay","Ⅱ 再生を停止") :
+  $("waitClip").textContent = clip && !clip.context ? tr("Ⅱ 대기 시연 정지","Ⅱ Pause replay","Ⅱ 再生を停止") :
     tr("▶ 대기만 재생","▶ Replay wait","▶ 待ちだけ再生");
   const totals = trip.waits.map(list => waited(list,t));
   const seconds = n => number(n,1)+tr("초"," s","秒");
+  if (trip.window) {
+    const w = trip.window;
+    const active = !!clip?.context;
+    if (playing || pausedWindow?.time !== t || pausedWindow?.run !== trip.run) pausedWindow = null;
+    $("contextPlay").setAttribute("aria-pressed",String(active));
+    $("contextPlay").textContent = active ? tr("Ⅱ 정지","Ⅱ Pause","Ⅱ 停止") :
+      pausedWindow ? tr("▶ 계속","▶ Resume","▶ 続き") : tr("▶ 전후 재생","▶ With context","▶ 前後再生");
+    const phase = t < w.stop ? 0 : t < w.entry ? 1 : 2;
+    const labels = [tr("대기 전","Before wait","待つ前"),tr("대기 중","Waiting","待機中"),tr("진입 후","After entry","進入後")];
+    const impact = waitImpact(trip,w,t);
+    $("impact").textContent = labels[phase]+" · "+tr("이 구간 대기 차이 ","Gap from this stop ","この区間の待ち差 ")+
+      (impact >= 0.05 ? "+" : "")+seconds(Math.abs(impact)<0.05 ? 0 : impact);
+    $("waitContext").dataset.phase = ["before","waiting","after"][phase];
+    $("beforeWait").setAttribute("aria-current",String(t === w.start));
+    $("afterWait").setAttribute("aria-current",String(t === w.end));
+  }
   const gap = totals[1]-totals[0];
   $("tripGap").textContent = "#" + (index+1) + " · " +
     tr("누적 대기 차이 ","Wait gap so far ","累積待ち時間差 ") +
@@ -334,7 +375,7 @@ function drawJourney() {
     tr("↻ 다시", "↻ Again", "↻ 再生") : $("play").textContent;
   $("tripPlay").setAttribute("aria-pressed", String(playing));
   slider.value = t;
-  slider.setAttribute("aria-valuetext",clock(t)+" · "+$("tripGap").textContent);
+  slider.setAttribute("aria-valuetext",clock(t)+" · "+$("tripGap").textContent+(trip.window ? " · "+$("impact").textContent : ""));
   const plot = $("tripPlot"), g = plot.getContext("2d");
   const x = time => plot.width * (time-trip.start)/(trip.end-trip.start);
   g.clearRect(0,0,plot.width,plot.height);
@@ -354,6 +395,14 @@ function drawJourney() {
       g.stroke();
     }
   });
+  if (trip.window) {
+    const left = x(trip.window.stop), right = x(trip.window.entry);
+    g.strokeStyle = "#fff6bc";
+    g.lineWidth = 3;
+    g.strokeRect(left,47,right-left,34);
+    g.fillStyle = "#ffcb67";
+    g.fillRect(left,73,Math.max(0,Math.min(right,x(t))-left),7);
+  }
   const cursor = Math.max(4,Math.min(plot.width-4,x(t)));
   g.fillStyle = "#071931";
   g.fillRect(cursor-6,0,12,88);
@@ -816,7 +865,7 @@ let last = performance.now() + 900;
 function tick(now) {
   if (playing && now - last >= 40 && view.ready()) {
     const lastTripTime = t;
-    t = Math.min(
+    t = clip?.context ? windowStep(clip.context,t,Math.min(now-last,500)/1000) : Math.min(
       clip?.end ?? end,
       t + (Math.min(now - last, 500) * (clip?.rate ?? parseInt($("speed").value))) / 1000,
     );

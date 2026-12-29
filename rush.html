@@ -77,6 +77,14 @@
         <input id="tripSeek" type="range" step="any" aria-labelledby="tripKey">
       </div>
       <small id="tripKey"></small>
+      <div id="waitContext" hidden>
+        <div id="phaseRow">
+          <button type="button" id="beforeWait"></button>
+          <button type="button" id="contextPlay" aria-pressed="false"></button>
+          <button type="button" id="afterWait"></button>
+        </div>
+        <div id="impact"></div>
+      </div>
       <div id="tripTools">
         <button id="pairZoom" type="button" aria-pressed="true"></button>
         <button id="waitClip" type="button" aria-pressed="false"></button>

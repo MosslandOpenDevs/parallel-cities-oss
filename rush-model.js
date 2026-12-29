@@ -252,3 +252,27 @@ export function waited(intervals, t) {
   }
   return total;
 }
+
+// Keep the timeline linear. Only the playback rate changes at the two boundaries.
+export function waitWindow(trip, finish) {
+  if (!trip.longest) return null;
+  const {start,end} = trip.longest;
+  return {
+    start: Math.max(trip.start,start-15), end: Math.min(finish,end+15),
+    stop:start, entry:end,
+    baseline:trip.waits.map(list => waited(list,start)),
+  };
+}
+
+export function windowStep(window, t, seconds) {
+  const boundary = t < window.stop ? window.stop : t < window.entry ? window.entry : window.end;
+  const rate = boundary === window.entry && t < window.entry
+    ? Math.max(1,(window.entry-window.stop)/6) : 5;
+  return Math.min(boundary,t+seconds*rate);
+}
+
+export function waitImpact(trip, window, t) {
+  const at = Math.min(window.entry,Math.max(window.stop,t));
+  const [open,policy] = trip.waits.map((list,i) => waited(list,at)-window.baseline[i]);
+  return policy-open;
+}
