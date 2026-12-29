@@ -118,3 +118,9 @@ All four JSON snapshots are derivative databases under [ODbL 1.0](https://openda
 | dubai | [Downtown](https://api.openstreetmap.org/api/0.6/map?bbox=55.262,25.188,55.286,25.206) | 4336e91cf1797a683ae5e0b015a477506ae96582723af222abd6d439f40b7240 |
 
 Use `npm test` for model checks. With the local server and Playwright installed, `node scripts/regions-capture.js` checks globe selection and the four new scenarios. `node scripts/regions-film.js` uses FFmpeg to render the 16-second local portrait preview in output/four-cities.mp4.
+
+---
+
+작성 방식: **AI 보조 · 사람 검토 예정** · [AI 생성 콘텐츠 표시 정책 v1.0](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)
+
+Authoring: **AI-assisted · human review pending** · [AI-Generated Content Labelling Policy v1.0](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)

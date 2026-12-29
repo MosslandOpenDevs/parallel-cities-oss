@@ -36,3 +36,9 @@ The lockfile identifies [Three.js](https://github.com/mrdoob/three.js/blob/dev/L
 
 - [NOAA National Weather Service · Central Park (KNYC)](https://api.weather.gov/stations/KNYC/observations?limit=24) · `ny-wind.js` · 2026-12-20 – 2026-12-21 UTC · km/h
 - [Public domain · National Weather Service Disclaimer](https://www.weather.gov/disclaimer) · [Web Service API](https://www.weather.gov/documentation/services-web-api)
+
+---
+
+작성 방식: **AI 보조 · 사람 검토 예정** · [AI 생성 콘텐츠 표시 정책 v1.0](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)
+
+Authoring: **AI-assisted · human review pending** · [AI-Generated Content Labelling Policy v1.0](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)
