@@ -70,6 +70,21 @@
       </p>
       <div id="load"></div>
     </div>
+    <div id="journey" hidden>
+      <div id="tripHead"><strong id="tripGap"></strong><span id="tripClock"></span></div>
+      <div id="tripLines"><span></span><span></span></div>
+      <div id="tripRail"><canvas id="tripPlot" width="1200" height="88" aria-hidden="true"></canvas>
+        <input id="tripSeek" type="range" step="any" aria-labelledby="tripKey">
+      </div>
+      <small id="tripKey"></small>
+      <div id="tripTools">
+        <button id="pairZoom" type="button" aria-pressed="true"></button>
+        <button id="waitClip" type="button" aria-pressed="false"></button>
+      </div>
+      <div id="tripButtons"><button id="tripPlay"></button><button id="fork"></button>
+        <button id="waitBegin"></button><button id="waitLeave"></button><button id="tripEnd"></button></div>
+    </div>
+    <button type="button" id="resumeCar" hidden></button>
     <div id="track">
       <button id="play"></button>
       <output id="clock"></output>
@@ -81,7 +96,7 @@
         <option>60×</option>
       </select>
     </div>
-    <button id="waitLink" type="button"></button>
+    <button id="waitLink" hidden disabled type="button"></button>
     <div id="episode">
       <strong id="episodeLabel"></strong>
       <button id="gapStart" type="button"></button>
@@ -125,7 +140,7 @@
       <summary id="method"></summary>
       <p id="model"></p>
       <p id="limits"></p>
-      <button id="csv"></button>
+      <button id="csv" hidden disabled></button>
     </details>
     <footer>
       <p id="more"></p>

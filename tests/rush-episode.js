@@ -4,7 +4,7 @@ import { resolve, sep } from "node:path";
 
 const browser = await chromium.launch({args:["--enable-gpu","--enable-unsafe-swiftshader"]});
 try {
-  const page = await browser.newPage({reducedMotion:"reduce"});
+  const page = await browser.newPage({hasTouch:true,reducedMotion:"reduce"});
   const faults = [];
   page.on("pageerror", e => { faults.push(e.message); console.error(e.message); });
   await page.route("**/*", route => {
@@ -13,6 +13,25 @@ try {
     if (url.hostname !== "demo.invalid" || !path.startsWith(process.cwd()+sep)) return route.abort();
     return route.fulfill({path});
   });
+  // Keep the map pending while checking the two actions that need computed trips.
+  let resume;
+  const gate = new Promise(resolve => { resume = resolve; });
+  await page.route("**/seoul.json", async route => {
+    await gate;
+    await route.fallback();
+  }, {times:1});
+  await page.goto("https://demo.invalid/rush.html?lang=en", {waitUntil:"domcontentloaded"});
+  await page.waitForSelector("#waitLink:visible");
+  await page.click("#method");
+  for (const selector of ["#waitLink","#csv"]) {
+    assert.equal(await page.isDisabled(selector),true);
+    assert.ok((await page.innerText(selector)).trim());
+  }
+  resume();
+  await page.waitForSelector("#waitLink:enabled");
+  assert.equal(await page.isEnabled("#csv"),true);
+  await page.tap("#waitLink");
+  assert.equal(await page.evaluate(() => document.activeElement.id),"transferTitle");
   for (const lang of ["ko","en","ja"]) {
     await page.goto("https://demo.invalid/rush.html?lang="+lang);
     await page.waitForSelector("#gapStart",{timeout:15000});
@@ -57,6 +76,53 @@ try {
       assert.equal(await page.innerText("#clock"),"23:28");
       assert.equal(await page.locator("#overlay b:visible").count(),2);
       assert.match(await page.innerText("#overlay b:last-child"),/#581/);
+      for (const [id,time,gap] of [
+        ["fork","04:43","0.0"],["waitBegin","11:53","+28.8"],
+        ["waitLeave","35:03","+1,417.8"],["tripEnd","41:46","+1,420.1"],
+      ]) {
+        await page.tap("#"+id);
+        assert.equal(await page.innerText("#tripClock"),time);
+        assert.equal(await page.innerText("#clock"),time);
+        assert.ok((await page.innerText("#tripGap")).includes(gap));
+        assert.equal(await page.getAttribute("#"+id,"aria-current"),"true");
+        assert.equal(await page.getAttribute("#play","aria-pressed"),"false");
+      }
+      const arena = await page.locator("#arena").boundingBox();
+      assert.ok(arena.y >= -1 && arena.y + arena.height <= height);
+      await page.tap("#pairZoom");
+      assert.equal(await page.getAttribute("#pairZoom","aria-pressed"),"false");
+      await page.tap("#pairZoom");
+      assert.equal(await page.getAttribute("#pairZoom","aria-pressed"),"true");
+      assert.equal(await page.innerText("#clock"),"41:46");
+      await page.tap("#waitClip");
+      assert.equal(await page.getAttribute("#waitClip","aria-pressed"),"true");
+      if (width === 390 && lang === "ko") {
+        await page.waitForSelector('#waitClip[aria-pressed="false"]',{timeout:18000});
+        assert.equal(await page.innerText("#clock"),"35:03");
+        assert.equal(await page.getAttribute("#waitLeave","aria-current"),"true");
+      } else {
+        await page.tap("#waitClip");
+        const stopped = await page.innerText("#clock");
+        await page.waitForTimeout(100);
+        assert.equal(await page.innerText("#clock"),stopped);
+      }
+      assert.equal(await page.getAttribute("#play","aria-pressed"),"false");
+      await page.click("#wide");
+      await page.click("#resumeCar");
+      assert.equal(await page.locator("#overlay b:visible").count(),2);
+      await page.tap("#tripSeek");
+      const stamp = await page.innerText("#clock");
+      assert.equal(stamp,await page.innerText("#tripClock"));
+      assert.notEqual(stamp,"41:46");
+      await page.focus("#tripSeek");
+      await page.keyboard.press("ArrowRight");
+      assert.notEqual(stamp,await page.innerText("#clock"));
+      await page.tap("#tripPlay");
+      await page.tap("#waitLink");
+      assert.equal(await page.getAttribute("#tripPlay","aria-pressed"),"false");
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+      await page.click("#wide");
+      assert.equal(await page.isVisible("#journey"),false);
       console.log(lang,width,await page.innerText("#episodeLabel"));
     }
     await page.selectOption("#close","1");

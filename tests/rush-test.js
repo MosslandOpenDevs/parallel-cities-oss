@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { prepare, simulateRush, sample, peak, crossingWaits, longestExcess } from "../rush-model.js";
+import { journey, waited, prepare, simulateRush, sample, peak, crossingWaits, longestExcess } from "../rush-model.js";
 const nodes = JSON.parse(readFileSync("seoul.json", "utf8")).nodes;
 const drivers = prepare(nodes);
 assert.equal(drivers.length, 2040);
@@ -30,6 +30,21 @@ for (const closed of [-1, 0, 1, 2, 3]) {
     }
   }
   if (closed === 0) {
+    const a = original.runs[580], b = result.runs[580];
+    const trip = journey(a,b);
+    assert.equal(journey(a,a).fork,null);
+    assert.equal(Math.floor(trip.fork),283);
+    assert.equal(Math.floor(trip.longest.start),713);
+    assert.equal(Math.floor(trip.longest.end),2103);
+    assert.equal(Math.floor(trip.end),2506);
+    for (const [i,r] of [a,b].entries()) {
+      for (const t of [0,trip.fork,trip.longest.start,1408,trip.longest.end,trip.end]) {
+        const elapsed = Math.max(0,Math.min(t,r.finish)-r.p.depart);
+        const driving = r.entry.reduce((sum,start,j) =>
+          sum + Math.max(0,Math.min(t,r.arrival[j+1])-start),0);
+        assert.ok(Math.abs(waited(trip.waits[i],t)-(elapsed-driving))<1e-6);
+      }
+    }
     assert.equal(rows[0].k,1);
     assert.equal(rows[0].example.index,580);
     assert.equal(Math.round(rows[0].example.extra*10),14201);

@@ -49,21 +49,67 @@ export function traffic(root, d) {
       .getElementById("overlay")
       .appendChild(document.createElement("span")),
   );
+  // One cached strip per side. Route geometry is rebuilt only on driver changes.
+  const trails = [0,1].map(side => {
+    const material = new T.MeshBasicMaterial({
+      color:side ? 0xff9944 : 0x19e9cf, depthTest:false, depthWrite:false,
+      side:T.DoubleSide,
+    });
+    const mesh = new T.Mesh(new T.BufferGeometry(), material);
+    mesh.renderOrder = 6;
+    mesh.frustumCulled = false;
+    scene.add(mesh);
+    return mesh;
+  });
+  function route(mesh, path) {
+    if (mesh.userData.path === path) return;
+    const vertices = [];
+    for (let i=1; i<path.ids.length; i++) {
+      const [x,z] = nodes[path.ids[i-1]], [u,v] = nodes[path.ids[i]];
+      const scale = 2.8 / (Math.hypot(u-x,v-z) || 1);
+      const dx = (v-z)*scale, dz = (x-u)*scale;
+      vertices.push(x+dx,6,z+dz, x-dx,6,z-dz, u+dx,6,v+dz,
+        u+dx,6,v+dz, x-dx,6,z-dz, u-dx,6,v-dz);
+    }
+    mesh.geometry.dispose();
+    mesh.geometry = new T.BufferGeometry();
+    mesh.geometry.setAttribute("position",new T.Float32BufferAttribute(vertices,3));
+    mesh.userData.path = path;
+  }
   const pins = [0, 1].map(() =>
     document.getElementById("overlay").appendChild(document.createElement("b")),
   );
+  // Keep the selected car visible even when the fleet is aggregated or has arrived.
+  const focusCar = new T.Group();
+  scene.add(focusCar);
+  function part(w,h,d,y,z,color) {
+    const mesh = new T.Mesh(new T.BoxGeometry(w,h,d),
+      new T.MeshBasicMaterial({color,depthTest:false,depthWrite:false}));
+    mesh.position.set(0,y,z);
+    mesh.renderOrder = 20 + focusCar.children.length;
+    focusCar.add(mesh);
+    return mesh.material;
+  }
+  part(2.5,0.3,5.1,0,0,0x081b30);
+  const body = part(2.25,1,4.8,0.5,0,0xffffff);
+  part(1.95,0.65,3.1,1.2,-0.16,0x112a40);
+  part(1.72,0.2,1.75,1.6,-0.25,0xffffee);
+  part(1.86,0.35,0.25,0.85,2.35,0xffffea);
+  part(1.92,0.4,0.22,0.7,-2.36,0xf62c53);
+  let closeUp = true;
   let tracking = false,
     dirty = true,
     person = -1;
   control.addEventListener("change", () => (dirty = true));
   control.addEventListener("start", () => {
+    dirty = true;
     tracking = false;
     person = -1;
     document.getElementById("auto").setAttribute("aria-pressed", false);
   });
   new ResizeObserver(() => (dirty = true)).observe(root);
-  function move(to, scale, blend = 1) {
-    const target = new T.Vector3(to[0], 0, to[1]);
+  function move(to, scale, blend = 1, height = 0) {
+    const target = new T.Vector3(to[0], height, to[1]);
     const eye = target
       .clone()
       .add(new T.Vector3(scale * 0.18, scale, scale * 0.78));
@@ -138,6 +184,9 @@ export function traffic(root, d) {
     const zoom = control.getDistance(),
       scale = person >= 0 ? 1.7 : Math.min(6.5, Math.max(1.6, zoom / 440));
     frames.forEach(({ moving, groups }, side) => {
+      trails.forEach((mesh,i) => { mesh.visible = person >= 0 && side === i; });
+      if (person >= 0) route(trails[side], pair[side].runs[person].path);
+      focusCar.visible = person >= 0;
       pins[side].hidden = person < 0;
       if (person >= 0) {
         const run = pair[side].runs[person],
@@ -155,7 +204,15 @@ export function traffic(root, d) {
             : tr("이동 중", "driving", "走行中");
         pins[side].textContent = "#" + (person + 1) + " · " + phase;
         pins[side].style.left = 25 + side * 50 + "%";
-        move(positions[side], 205, 1);
+        const j = pt?.j ?? (t >= run.finish ? run.path.edges.length-1 : 0);
+        const a = nodes[run.path.ids[j]], b = nodes[run.path.ids[j+1]];
+        const [x,z] = positions[side];
+        const zoom = closeUp ? 158 : 245;
+        focusCar.position.set(x,8,z);
+        focusCar.rotation.y = Math.atan2(b[0]-a[0],b[1]-a[1]);
+        focusCar.scale.setScalar(Math.max(1.6, Math.min(3.6, 1230/h)));
+        body.color.setHex(side ? 0xff8822 : 0x00d9ba);
+        move(positions[side], zoom, 1, 9);
         camera.updateMatrixWorld();
       }
       flags.value.set(
@@ -199,7 +256,7 @@ export function traffic(root, d) {
         }
         n++;
       }
-      for (const q of moving) car(q.a, q.b, q.f, q.id);
+      for (const q of moving) if (q.id !== person+1) car(q.a, q.b, q.f, q.id);
       // One aggregate marker per queue; labels give actual counts.
       for (const q of groups) car(q.a, q.b, 0, 0, true);
       for (const mesh of cars) {
@@ -218,6 +275,7 @@ export function traffic(root, d) {
         const x = ((projected.x + 1) * w) / 4,
           y = ((1 - projected.y) * h) / 2;
         if (
+          (person >= 0 && Math.abs(x-w/4) < 86 && Math.abs(y-h/2) < 76) ||
           x < 42 ||
           x > w / 2 - 42 ||
           y < 150 ||
@@ -253,6 +311,8 @@ export function traffic(root, d) {
   return {
     wide,
     ready,
+    followed: () => person,
+    setCloseUp(value) { closeUp = value; dirty = true; },
     render,
     crossing(node) {
       person = -1;

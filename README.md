@@ -52,6 +52,26 @@ For each crossing, the example is the driver who queued there under the policy a
 
 Run `node tests/rush-test.js` and `node tests/rush-episode.js` to check the sums, selected drivers and map controls.
 
+### Follow one driver through the split
+
+<img src="docs/driver-wait.png" width="1050" alt="Driver 581 at the end of the longest wait beside the same driver on the original route">
+
+Choose **Driver #581** in the Jamsil Railway Bridge road comparison. **Route split** pauses at the last shared junction (04:43). The upper teal row tracks the open route and the lower orange row tracks the selected policy. Stripes mark waits. **Wait starts** and **Entry** bracket the selected policy’s longest single wait. The pin shows seconds remaining at this stop. The panel compares waiting accumulated so far, in seconds, while the network count covers all drivers. Drag the timeline or use arrow keys (one second) and Page Up/Down (one minute). **Both arrive** shows the final difference. These are simulated journeys.
+
+잠실철교 구간의 **차량 #581**을 고르고 **경로 분기**를 누르면 04:43에 두 경로가 갈라지는 교차로가 보입니다. 위쪽 민트색 줄은 모두 개방, 아래쪽 주황색 줄은 선택 조건입니다. 빗금은 대기입니다. **대기 시작**과 **진입**은 선택 조건에서 가장 긴 한 번의 대기 전후로 이동합니다. 지도 핀은 현재 남은 대기, 개인 패널은 지금까지 누적된 대기 차이, 지도 하단은 전체 대기 차량 수 차이입니다. 시간축을 끌거나 방향키로 1초, Page Up/Down으로 1분씩 이동하세요. **모두 도착**에서 최종 차이를 확인할 수 있습니다. 합성 통행입니다.
+
+蚕室鉄橋の道路で**車両 #581** を選び、**分岐**を押すと04:43に経路が分かれる交差点で止まります。上段の緑は全開通、下段の橙は選択条件、斜線は待ち時間です。**待ち開始**と**進入**で選択条件の最長の待ち区間を確認できます。地図のピンは現在の残り待ち時間、個人パネルは累積待ち時間の差、地図下部は全体の待ち台数の差です。ドラッグのほか矢印キーで1秒、Page Up/Downで1分ずつ移動できます。**両方到着**で最終差を確認できます。シミュレーションによる移動です。
+
+#### Keep the same driver in view
+
+**Close-up on both** switches the two cameras between matched close and wider views. The car marker stays at the simulated entry node while queued and at the destination after arrival. Its size is exaggerated for readability. After moving the map or choosing Overview, select **Recenter both** to pick up the same driver at the current time.
+
+**Replay wait** plays only the selected policy’s longest single wait, compressing it to about eight seconds or less. It uses the shared simulation clock and pauses at entry. Tap again to stop early. The replay runs only on request, including with reduced motion. Use **Wait starts** and **Entry** for still frames. The default speed setting remains unchanged.
+
+**양쪽 확대**로 두 지도를 같은 배율로 전환합니다. 보기 쉽게 확대한 차량 표식은 대기 중에는 진입점에, 도착 후에는 목적지에 남습니다. 지도를 움직이거나 전경을 본 뒤 **양쪽 추적 복귀**를 누르면 같은 시각에 같은 차량을 다시 따라갑니다. **대기만 재생**은 선택 조건에서 가장 긴 한 번의 대기를 약 8초 이내로 압축하고 진입 시점에 멈춥니다. 다시 누르면 중간에 멈춥니다. 동작 줄이기에서도 직접 눌러야 시작합니다. 정지 화면은 **대기 시작**과 **진입**으로 비교하세요.
+
+**両方を拡大**で両地図を同じ倍率に切り替えます。見やすく拡大した車両は待機中は進入口に、到着後は目的地に残ります。地図を動かした後は**両方を再追跡**で同じ時刻の同じ車両に戻れます。**待ちだけ再生**は選択条件で最も長い一回の待ち時間を約8秒以内に縮め、進入時に停止します。もう一度押すと途中で止まります。視差効果を減らす設定でも手動でのみ開始します。静止画は**待ち開始**と**進入**で比較できます。
+
 ### How long does the closure queue stay larger?
 
 The shaded band marks the longest uninterrupted stretch when more cars wait across the network with the bridge closed. **Start** and **Excess ends** pause both maps. Use **Chart** and **Map** to move between views. At default settings the simulated gap stays positive from 03:17 until 35:33 elapsed (32:16). The first second with equal or fewer cars ends the interval, even if cars still wait. Samples are one second apart. Ties use the earliest stretch. A finished run has zero waiting cars. No band appears without a positive gap.

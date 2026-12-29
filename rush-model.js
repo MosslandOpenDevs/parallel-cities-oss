@@ -229,3 +229,26 @@ export function crossingWaits(open, policy, count) {
   }
   return rows.sort((a,b) => (b.after-b.before) - (a.after-a.before) || a.k-b.k);
 }
+
+// Compare one driver's actual queue intervals on the shared simulation clock.
+export function journey(a, b) {
+  const split = b.path.edges.findIndex((edge,i) => edge !== a.path.edges[i]);
+  const waits = [a,b].map(run => run.entry.flatMap((end,i) =>
+    end - run.arrival[i] > 1e-6 ? [{start:run.arrival[i],end}] : []));
+  const longest = waits[1].reduce((best,w) =>
+    !best || w.end-w.start > best.end-best.start ? w : best, null);
+  return {
+    start:a.p.depart, end:Math.max(a.finish,b.finish),
+    fork:split < 0 ? null : Math.min(a.arrival[split],b.arrival[split]),
+    longest, waits,
+  };
+}
+
+export function waited(intervals, t) {
+  let total = 0;
+  for (const {start,end} of intervals) {
+    if (start >= t) break;
+    total += Math.min(t,end)-start;
+  }
+  return total;
+}
