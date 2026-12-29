@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { journey, waited, waitWindow, waitImpact, windowStep, prepare, simulateRush, sample, peak, crossingWaits, longestExcess } from "../rush-model.js";
+import { tripParts, timeSplit, journey, waited, waitWindow, waitImpact, windowStep, prepare, simulateRush, sample, peak, crossingWaits, longestExcess } from "../rush-model.js";
 const nodes = JSON.parse(readFileSync("seoul.json", "utf8")).nodes;
 const drivers = prepare(nodes);
 assert.equal(drivers.length, 2040);
@@ -32,6 +32,25 @@ for (const closed of [-1, 0, 1, 2, 3]) {
   if (closed === 0) {
     const a = original.runs[580], b = result.runs[580];
     const trip = journey(a,b);
+    for (const bad of [{finish:null},{finish:NaN},{entry:b.entry.slice(1)},
+      {arrival:b.arrival.slice(0,-1)},{entry:[]},{wait:NaN},{seconds:0},
+      {entry:[-1,...b.entry.slice(1)]}]) {
+      assert.equal(timeSplit(tripParts({...b,...bad}),trip.end),null);
+    }
+    const parts = tripParts(b);
+    assert.equal(timeSplit(parts,b.p.depart-1).state,"pending");
+    assert.equal(timeSplit(parts,a.finish).state,"active");
+    assert.equal(timeSplit(parts,b.finish).state,"arrived");
+    assert.equal(timeSplit(parts,NaN),null);
+    for (const r of result.runs) {
+      const p = tripParts(r);
+      const done = timeSplit(p,r.finish);
+      assert.ok(Math.abs(done.drive-r.path.free)<1e-6);
+      assert.ok(Math.abs(done.wait-r.wait)<1e-6);
+      assert.ok(Math.abs(done.total-r.seconds)<1e-6);
+      if (p.waitAt != null) assert.ok(sample(r,p.waitAt).wait>0);
+      if (p.driveAt != null) assert.equal(sample(r,p.driveAt).wait,0);
+    }
     assert.equal(journey(a,a).fork,null);
     assert.equal(Math.floor(trip.fork),283);
     assert.equal(Math.floor(trip.longest.start),713);

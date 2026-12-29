@@ -87,6 +87,25 @@ try {
         assert.equal(await page.getAttribute("#"+id,"aria-current"),"true");
         assert.equal(await page.getAttribute("#play","aria-pressed"),"false");
       }
+      assert.equal(await page.getAttribute("#timeDelta","data-complete"),"true");
+      for (const value of ["+1,638.6","+218.5","+1,420.1"])
+        assert.ok((await page.innerText("#timeDelta")).includes(value));
+      for (const [id,stamp,state] of [
+        ["drive0","11:36","moving"],["wait0","06:16","waiting"],
+        ["drive1","36:39","moving"],["wait1","23:28","waiting"]]) {
+        const button = page.locator("#"+id);
+        assert.ok((await button.boundingBox()).height>=44);
+        assert.ok(await button.getAttribute("aria-label"));
+        if (width===1440) {await button.focus();await page.keyboard.press("Enter");}
+        else await button.tap();
+        assert.equal(await page.innerText("#clock"),stamp);
+        assert.equal(await page.getAttribute("#timeDelta","data-complete"),"false");
+        assert.equal(await page.locator("#overlay b").nth(+id.at(-1)).getAttribute("data-state"),state);
+        assert.equal(await page.getAttribute("#play","aria-pressed"),"false");
+      }
+      assert.equal(await page.locator(".costRow").first().getAttribute("data-state"),"arrived");
+      assert.equal(await page.locator(".costRow").last().getAttribute("data-state"),"active");
+      await page.tap("#tripEnd");
       const arena = await page.locator("#arena").boundingBox();
       assert.ok(arena.y >= -1 && arena.y + arena.height <= height);
       await page.tap("#pairZoom");

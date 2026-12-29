@@ -276,3 +276,36 @@ export function waitImpact(trip, window, t) {
   const [open,policy] = trip.waits.map((list,i) => waited(list,at)-window.baseline[i]);
   return policy-open;
 }
+
+// Validate once per selection. Each edge accounts for a queue and a drive.
+export function tripParts(run) {
+  const {arrival,entry,finish,path,p} = run ?? {};
+  if (!Number.isFinite(finish) || !Number.isFinite(p?.depart) ||
+      !Array.isArray(entry) || !entry.length || !Array.isArray(arrival) ||
+      entry.length !== path?.edges?.length || arrival.length !== entry.length+1 ||
+      path.ids?.length !== arrival.length || path.ids.at(-1) !== p.end ||
+      arrival[0] !== p.depart || arrival.at(-1) !== finish || finish <= p.depart) return null;
+  const parts = {drive:[],wait:[],finish,depart:p.depart};
+  for (let i=0;i<entry.length;i++) {
+    const a=arrival[i], b=entry[i], c=arrival[i+1];
+    if (![a,b,c].every(Number.isFinite) || a>b || b>c) return null;
+    if (b-a>1e-6) parts.wait.push({start:a,end:b});
+    if (c>b) parts.drive.push({start:b,end:c});
+  }
+  const sum = waited(parts.wait,finish);
+  if (!Number.isFinite(run.wait) || Math.abs(run.wait-sum)>1e-5 ||
+      !Number.isFinite(run.seconds) || Math.abs(run.seconds-(finish-p.depart))>1e-5) return null;
+  for (const kind of ["drive","wait"]) {
+    const longest = parts[kind].reduce((best,w) =>
+      !best || w.end-w.start>best.end-best.start ? w : best,null);
+    parts[kind+"At"] = longest ? (longest.start+longest.end)/2 : null;
+  }
+  return parts;
+}
+
+export function timeSplit(parts,t) {
+  if (!parts || !Number.isFinite(t)) return null;
+  const drive = waited(parts.drive,t), wait = waited(parts.wait,t);
+  return {drive,wait,total:drive+wait,
+    state:t<parts.depart ? "pending" : t<parts.finish ? "active" : "arrived"};
+}

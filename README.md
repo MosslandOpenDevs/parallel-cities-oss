@@ -62,6 +62,16 @@ Choose **Driver #581** in the Jamsil Railway Bridge road comparison. **Route spl
 
 蚕室鉄橋の道路で**車両 #581** を選び、**分岐**を押すと04:43に経路が分かれる交差点で止まります。上段の緑は全開通、下段の橙は選択条件、斜線は待ち時間です。**待ち開始**と**進入**で選択条件の最長の待ち区間を確認できます。地図のピンは現在の残り待ち時間、個人パネルは累積待ち時間の差、地図下部は全体の待ち台数の差です。ドラッグのほか矢印キーで1秒、Page Up/Downで1分ずつ移動できます。**両方到着**で最終差を確認できます。シミュレーションによる移動です。
 
+#### Driving time and queue time
+
+Choose **Driver #581** and **Both arrive**. Each bar uses the same scale. Solid teal shows driving and striped amber shows waiting. The gap is the selected policy minus all open. This simulated trip took 1,638.6 seconds longer, including 218.5 more seconds driving and 1,420.1 more seconds waiting. Select a value to pause both maps midway through that driver's longest road segment by driving time or longest wait in that row.
+
+**Gap so far** counts only elapsed intervals up to the shared clock. Each edge contributes waiting from arrival at its entrance to entry and driving from entry to arrival at the next node. The final comparison requires both arrivals and consistent edge records. Differences are calculated before rounding.
+
+**차량 #581**에서 **모두 도착**을 선택하세요. 두 막대는 같은 눈금이며 민트색은 주행, 주황색 빗금은 대기입니다. 선택 조건에서 모두 개방 값을 뺀 결과, 주행 218.5초와 대기 1,420.1초가 늘어 총 1,638.6초가 더 걸렸습니다. 각 숫자를 누르면 해당 조건에서 주행 시간이 가장 긴 도로 구간 또는 가장 긴 대기의 중간 시점으로 이동합니다. 두 차량이 도착하기 전에는 현재까지의 값만 표시합니다. 기록이 불완전하면 최종 비교를 표시하지 않습니다. 합성 통행 결과입니다.
+
+**車両 #581** で**両方到着**を選びます。同じ目盛りの棒で緑の部分が走行、オレンジの斜線が待ち時間です。全開通時に比べて走行が218.5秒、待ち時間が1,420.1秒増え、合計で1,638.6秒長くなりました。各数値を選ぶと、その条件で走行時間が最も長い道路区間または最長の待ち時間の中間時点に移動します。両車が到着するまでは経過分のみを表示します。不完全な記録では最終比較を表示しません。シミュレーション結果です。
+
 #### Keep the same driver in view
 
 **Close-up on both** switches the two cameras between matched close and wider views. The car marker stays at the simulated entry node while queued and at the destination after arrival. Its size is exaggerated for readability. After moving the map or choosing Overview, select **Recenter both** to pick up the same driver at the current time.

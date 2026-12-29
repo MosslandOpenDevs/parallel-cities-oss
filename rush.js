@@ -1,4 +1,4 @@
-import { prepare, journey, waited, waitWindow, windowStep, waitImpact, simulateRush, crossingWaits, longestExcess, peak } from "./rush-model.js";
+import { prepare, tripParts, timeSplit, journey, waited, waitWindow, windowStep, waitImpact, simulateRush, crossingWaits, longestExcess, peak } from "./rush-model.js";
 import {
   arrive,
   duration,
@@ -294,6 +294,70 @@ $("tripPlay").onclick = () => {
   if (!playing && (t >= trip.end || t < trip.start)) t = trip.start;
   $("play").click();
 };
+function buildCosts(parts) {
+  const conditions = [tr("모두 열림","Open","全開通"),tr("선택 조건","Policy","選択条件")];
+  const labels = [tr("주행","Driving","走行"),tr("대기","Waiting","待ち")];
+  $("costHint").textContent = tr(
+    "숫자를 누르면 가장 긴 주행 도로 구간 또는 대기 장면으로 이동합니다.",
+    "Select a value to see the longest road segment by driving time or the longest wait.",
+    "数値を押すと走行時間が最も長い道路区間または最長の待ち場面に移動します。");
+  $("costRows").replaceChildren(...parts.map((part,i) => {
+    const row = document.createElement("div");
+    row.className = "costRow";
+    const heading = document.createElement("div");
+    heading.append(conditions[i], document.createElement("small"));
+    row.append(heading);
+    for (const [j,kind] of ["drive","wait"].entries()) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.id = kind + i;
+      b.append(labels[j],document.createElement("b"));
+      const at = part[kind+"At"];
+      b.disabled = at === null;
+      b.setAttribute("aria-describedby","costHint");
+      b.onclick = () => {
+        seekTrip(at);
+        $("tripSeek").focus({preventScroll:true});
+        frameJourney();
+      };
+      row.append(b);
+    }
+    const bar = document.createElement("div");
+    bar.className = "costBar";
+    bar.setAttribute("aria-hidden","true");
+    bar.append(document.createElement("i"),document.createElement("i"));
+    row.append(bar);
+    return row;
+  }));
+}
+
+function drawCosts(parts,seconds) {
+  const rows = parts.map(p => timeSplit(p,t));
+  const complete = rows.every(r => r.state === "arrived");
+  const scale = Math.max(1,...parts.map(p => p.finish-p.depart));
+  const delta = key => {
+    const n = rows[1][key]-rows[0][key];
+    return (n>=0.05 ? "+" : "") + seconds(Math.abs(n)<0.05 ? 0 : n);
+  };
+  $("timeDelta").dataset.complete = String(complete);
+  const labels = [complete ? tr("최종 차이","Final gap","最終差") :
+    tr("현재까지 차이","Gap so far","現時点の差"),tr("주행","Driving","走行"),tr("대기","Waiting","待ち")];
+  $("timeDelta").textContent = ["total","drive","wait"].map((key,i) =>
+    (labels[i]+" "+delta(key)).replaceAll(" ","\u00a0")).join(" · ");
+  rows.forEach((r,i) => {
+    const row = $("costRows").children[i];
+    row.dataset.state = r.state;
+    const state = r.state === "arrived" ? tr("도착","Arrived","到着") :
+      r.state === "pending" ? tr("출발 전","Not started","出発前") : tr("이동 중","In trip","移動中");
+    row.firstChild.lastChild.textContent = state+" · "+seconds(r.total);
+    for (const [j,key] of ["drive","wait"].entries()) {
+      const b = row.children[j+1];
+      b.lastChild.textContent = seconds(r[key]);
+      b.setAttribute("aria-label",row.firstChild.firstChild.data+" "+b.firstChild.data+" "+b.lastChild.textContent);
+      row.lastChild.children[j].style.width = 100*r[key]/scale+"%";
+    }
+  });
+}
 function drawJourney() {
   const index = view.followed();
   if (clip && (!playing || clip.run !== pair[1].runs[index])) {
@@ -307,13 +371,24 @@ function drawJourney() {
   const restore = index < 0 && trip && pair[1].runs[trip.index] === trip.run;
   $("resumeCar").hidden = !restore;
   if (restore) $("resumeCar").textContent = tr("양쪽 추적 복귀","Recenter both","両方を再追跡") + " #" + (trip.index+1);
+  $("missingTrip").hidden = true;
   $("journey").hidden = index < 0;
   if (index < 0) return;
   const runs = pair.map(r => r.runs[index]);
   const lang = document.documentElement.lang;
   const slider = $("tripSeek");
   if (trip?.run !== runs[1] || trip.lang !== lang) {
-    trip = {...journey(...runs),run:runs[1],index,lang};
+    const parts = runs.map(tripParts);
+    if (!parts.every(Boolean)) {
+      trip = null;
+      $("journey").hidden = true;
+      $("missingTrip").textContent = tr("기록이 불완전해 비교할 수 없습니다.",
+        "Incomplete trip records. Comparison unavailable.","記録が不完全なため比較できません。");
+      $("missingTrip").hidden = false;
+      return;
+    }
+    trip = {...journey(...runs),run:runs[1],index,lang,parts};
+    buildCosts(parts);
     trip.window = waitWindow(trip,runs[1].finish);
     $("waitContext").hidden = !trip.window;
     if (trip.window) {
@@ -346,6 +421,7 @@ function drawJourney() {
     tr("▶ 대기만 재생","▶ Replay wait","▶ 待ちだけ再生");
   const totals = trip.waits.map(list => waited(list,t));
   const seconds = n => number(n,1)+tr("초"," s","秒");
+  drawCosts(trip.parts,seconds);
   if (trip.window) {
     const w = trip.window;
     const active = !!clip?.context;
