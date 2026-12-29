@@ -1,4 +1,4 @@
-import { prepare, simulateRush, crossingWaits, longestExcess, peak } from "./rush-model.js";
+import { prepare, journey, waited, simulateRush, crossingWaits, longestExcess, peak } from "./rush-model.js";
 import {
   arrive,
   duration,
@@ -226,6 +226,136 @@ function chart() {
     g.fill();
   });
 }
+let trip, clip = null;
+let closeUp = true;
+function frameJourney() {
+  $("arena").scrollIntoView({block:"start",behavior:"instant"});
+}
+$("pairZoom").onclick = () => {
+  closeUp = !closeUp;
+  view.setCloseUp(closeUp);
+  paint(true,true);
+  frameJourney();
+};
+$("resumeCar").onclick = () => {
+  view.follow(trip.index);
+  closeUp = true;
+  view.setCloseUp(true);
+  $("auto").setAttribute("aria-pressed",false);
+  seekTrip(t);
+  $("pairZoom").focus({preventScroll:true});
+  frameJourney();
+};
+$("waitClip").onclick = () => {
+  if (clip) return seekTrip(t);
+  const {start,end} = trip.longest;
+  clip = {start,end,run:trip.run,rate:Math.max(1,(end-start)/8)};
+  t = start;
+  playing = true;
+  last = performance.now();
+  paint(true,true);
+  frameJourney();
+};
+function seekTrip(time) {
+  playing = false;
+  t = time;
+  paint(true,true);
+}
+$("tripSeek").oninput = e => seekTrip(+e.target.value);
+$("tripSeek").onkeydown = e => {
+  const step = {ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1,PageDown:-60,PageUp:60}[e.key];
+  if (!step) return;
+  e.preventDefault();
+  seekTrip(Math.max(trip.start, Math.min(trip.end,t+step)));
+};
+$("tripPlay").onclick = () => {
+  if (!playing && (t >= trip.end || t < trip.start)) t = trip.start;
+  $("play").click();
+};
+function drawJourney() {
+  const index = view.followed();
+  if (clip && (!playing || clip.run !== pair[1].runs[index])) {
+    playing = false;
+    clip = null;
+    playLabel();
+    $("play").setAttribute("aria-pressed","false");
+    $("waitClip").setAttribute("aria-pressed","false");
+  }
+  const restore = index < 0 && trip && pair[1].runs[trip.index] === trip.run;
+  $("resumeCar").hidden = !restore;
+  if (restore) $("resumeCar").textContent = tr("양쪽 추적 복귀","Recenter both","両方を再追跡") + " #" + (trip.index+1);
+  $("journey").hidden = index < 0;
+  if (index < 0) return;
+  const runs = pair.map(r => r.runs[index]);
+  const lang = document.documentElement.lang;
+  const slider = $("tripSeek");
+  if (trip?.run !== runs[1] || trip.lang !== lang) {
+    trip = {...journey(...runs),run:runs[1],index,lang};
+    slider.min = trip.start;
+    slider.max = trip.end;
+    $("tripKey").textContent = tr("개인 여정 · 줄무늬는 대기 · 가장 긴 대기 구간으로 이동",
+      "Driver timeline · Stripes show waits · Jump to the longest policy wait",
+      "個人の行程 · 斜線は待ち時間 · 選択条件の最長待ちへ");
+    for (const [id,when,label] of [
+      ["fork",trip.fork,tr("경로 분기","Route split","分岐")],
+      ["waitBegin",trip.longest?.start,tr("대기 시작","Wait starts","待ち開始")],
+      ["waitLeave",trip.longest?.end,tr("진입","Entry","進入")],
+      ["tripEnd",trip.end,tr("모두 도착","Both arrive","両方到着")],
+    ]) {
+      const b = $(id);
+      b.hidden = when == null;
+      b.textContent = label;
+      b.onclick = () => { seekTrip(when); frameJourney(); };
+    }
+  }
+  $("pairZoom").setAttribute("aria-pressed",String(closeUp));
+  $("pairZoom").textContent = tr("양쪽 확대","Close-up on both","両方を拡大") + (closeUp ? " ✓" : "");
+  $("waitClip").hidden = !trip.longest;
+  $("waitClip").setAttribute("aria-pressed",String(!!clip));
+  if (clip) $("waitClip").style.setProperty("--done", 100*(t-clip.start)/(clip.end-clip.start)+"%");
+  $("waitClip").textContent = clip ? tr("Ⅱ 대기 시연 정지","Ⅱ Pause replay","Ⅱ 再生を停止") :
+    tr("▶ 대기만 재생","▶ Replay wait","▶ 待ちだけ再生");
+  const totals = trip.waits.map(list => waited(list,t));
+  const seconds = n => number(n,1)+tr("초"," s","秒");
+  const gap = totals[1]-totals[0];
+  $("tripGap").textContent = "#" + (index+1) + " · " +
+    tr("누적 대기 차이 ","Wait gap so far ","累積待ち時間差 ") +
+    (gap >= 0.05 ? "+" : "") + seconds(Math.abs(gap)<0.05 ? 0 : gap);
+  $("tripClock").textContent = clock(t);
+  for (const [id,when] of [["fork",trip.fork],["waitBegin",trip.longest?.start],
+    ["waitLeave",trip.longest?.end],["tripEnd",trip.end]]) {
+    $(id).setAttribute("aria-current",String(t === when));
+  }
+  $("tripPlay").textContent = !playing && t >= trip.end ?
+    tr("↻ 다시", "↻ Again", "↻ 再生") : $("play").textContent;
+  $("tripPlay").setAttribute("aria-pressed", String(playing));
+  slider.value = t;
+  slider.setAttribute("aria-valuetext",clock(t)+" · "+$("tripGap").textContent);
+  const plot = $("tripPlot"), g = plot.getContext("2d");
+  const x = time => plot.width * (time-trip.start)/(trip.end-trip.start);
+  g.clearRect(0,0,plot.width,plot.height);
+  runs.forEach((run,i) => {
+    $("tripLines").children[i].textContent = titled(crossings[run.path.k])+" · "+seconds(totals[i]);
+    const y = i*44+4;
+    g.fillStyle = i ? "#ffb671" : "#69edd4";
+    g.fillRect(0,y,x(run.finish),32);
+    g.fillStyle = "#11253b";
+    for (const w of trip.waits[i]) {
+      const l = x(w.start), r = x(w.end);
+      g.fillRect(l,y+3,Math.max(2,r-l),26);
+      g.strokeStyle = i ? "#ffb671" : "#69edd4";
+      g.lineWidth = 4;
+      g.beginPath();
+      for (let k=l+3;k+12<r;k+=17) {g.moveTo(k,y+28);g.lineTo(k+12,y+4);}
+      g.stroke();
+    }
+  });
+  const cursor = Math.max(4,Math.min(plot.width-4,x(t)));
+  g.fillStyle = "#071931";
+  g.fillRect(cursor-6,0,12,88);
+  g.fillStyle = "white";
+  g.fillRect(cursor-3,0,6,88);
+}
 function paint(force = true, instant = false) {
   const frame = view.render(pair, t, closed, force, instant);
   if (!frame) return;
@@ -234,7 +364,8 @@ function paint(force = true, instant = false) {
   const difference = (gap > 0 ? "+" : gap < 0 ? "−" : "") + number(Math.abs(gap));
   const comparison = tr("대기 차이 " + difference + "대", "Queue gap " + difference, "待ちの差 " + difference + "台");
   $("queueGap").hidden = closed < 0;
-  $("queueGap").textContent = comparison;
+  $("queueGap").textContent = view.followed() < 0 ? comparison :
+    tr("전체 대기 차이 " + difference + "대", "Network " + difference + " cars", "全体の待ち差 " + difference + "台");
   $("queueGap").dataset.direction = String(Math.sign(gap));
   $("time").setAttribute("aria-valuetext", clock(t) + " · " + comparison);
   $("play").setAttribute("aria-pressed", String(playing));
@@ -246,6 +377,7 @@ function paint(force = true, instant = false) {
   }
   $("time").value = t;
   playLabel();
+  drawJourney();
   frame.forEach(({ queued, arrived, moving }, i) => {
     $("cards").children[i].style.setProperty("--queue", Math.min(1, queued / queueScale));
     document.querySelectorAll("#cards strong")[i].textContent = tr(
@@ -383,6 +515,7 @@ function waitReport() {
     playing = false;
     playLabel();
     $("play").setAttribute("aria-pressed", "false");
+    if (!$("journey").hidden) drawJourney();
     $("transferTitle").focus({preventScroll:true});
     $("transfer").scrollIntoView({block:"start",behavior:"instant"});
   };
@@ -568,6 +701,7 @@ $("driver").onclick = () => {
   playing = !reducedMotion;
   $("auto").setAttribute("aria-pressed", false);
   paint();
+  $("arena").scrollIntoView({block:"start",behavior:"instant"});
 };
 $("peak").onclick = () => {
   t = busiest.time;
@@ -612,6 +746,7 @@ document.addEventListener("visibilitychange", () => {
     playing = false;
     playLabel();
     $("play").setAttribute("aria-pressed", "false");
+    if (!$("journey").hidden) drawJourney();
   }
 });
 $("reset").onclick = () => {
@@ -678,11 +813,16 @@ window.addEventListener("resize", keep);
 let last = performance.now() + 900;
 function tick(now) {
   if (playing && now - last >= 40 && view.ready()) {
+    const lastTripTime = t;
     t = Math.min(
-      end,
-      t + (Math.min(now - last, 500) * parseInt($("speed").value)) / 1000,
+      clip?.end ?? end,
+      t + (Math.min(now - last, 500) * (clip?.rate ?? parseInt($("speed").value))) / 1000,
     );
-    if (t === end) playing = false;
+    if (view.followed() >= 0 && trip && lastTripTime < trip.end && t >= trip.end) {
+      t = trip.end;
+      playing = false;
+    }
+    if (t === end || t === clip?.end) playing = false;
     paint();
     last = now;
   } else if (!playing) {

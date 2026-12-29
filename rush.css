@@ -95,17 +95,17 @@ html:not([data-ready]) main {
   color: white;
   font-size: 14px;
   white-space: nowrap;
-  transform: translate(-50%, -150%);
+  transform: translate(-50%, calc(-100% - 26px));
 }
 #overlay b::after {
   position: absolute;
-  top: calc(100% + 7px);
+  top: calc(100% + 8px);
   left: 50%;
-  width: 15px;
-  height: 15px;
+  width: 34px;
+  height: 34px;
   border: 2px solid #65ffdf;
   border-radius: 50%;
-  box-shadow: 0 0 16px 4px #23eacc;
+  box-shadow: 0 0 0 2px #0c2035,0 0 12px #23eacc;
   content: "";
   transform: translateX(-50%);
 }
@@ -493,3 +493,48 @@ details p {
 #waitRows i {display:block;height:8px;border-radius:4px;background:var(--open)}
 #waitRows div+div i {background:var(--shut)}
 #waitRows button {margin:3px 6px 0 0;padding:6px 10px;font-size:14px}
+
+#journey {margin-top:8px;padding:12px;background:#0c2035;color:white;border-radius:14px;font-variant-numeric:tabular-nums}
+#tripHead,#tripLines,#tripButtons {display:flex;justify-content:space-between;gap:6px}
+#tripLines {margin:6px 0;font-size:14px}
+#tripLines span {flex:1;color:#69edd4}
+#tripLines span+span {text-align:right;color:#ffb671}
+#tripRail {position:relative;height:44px;background:#203950;border-radius:6px;overflow:hidden}
+#tripPlot,#tripSeek {position:absolute;inset:0;width:100%;height:100%;margin:0}
+#tripSeek {opacity:0;cursor:ew-resize;touch-action:pan-y}
+#tripRail:focus-within {outline:3px solid #fff;outline-offset:2px}
+#tripKey {display:block;margin:6px 0;color:#d6e6f6}
+#tripButtons {flex-wrap:wrap}
+#tripButtons button[aria-current=true] {background:#ffca89;color:#102338;border-color:#ffca89}
+#tripButtons #tripPlay {background:#65e4d3;color:#102338}
+#tripButtons button {flex:auto;min-height:44px;font-size:14px;padding:6px 9px;background:#18364e;color:white;border:1px solid #61809b}
+#tripButtons button:focus-visible {outline:3px solid white}
+#tripButtons button[hidden],#journey[hidden] {display:none}
+#overlay b+b::after {border-color:#ffb671;box-shadow:0 0 0 2px #0c2035,0 0 12px #ff9249}
+@media(max-width:600px){
+ #tripHead,#tripLines,#tripButtons button {font-size:13px}
+ #journey {padding:9px}
+ #tripButtons {display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+ #tripButtons button {padding:5px 3px;grid-column:span 2}
+ #tripButtons button:nth-last-child(-n+2) {grid-column:span 3}
+ #tripLines span {text-wrap:balance}
+ #overlay b {font-size:12px;padding-inline:5px}
+}
+
+#tripTools {display:flex;gap:6px;margin-bottom:6px}
+#tripTools button,#resumeCar {min-height:44px;font-size:14px;padding:6px 8px}
+#tripTools button {flex:1;background:#203950;color:white;border:1px solid #7492af}
+#tripTools button[aria-pressed=true] {background:#15524e;border-color:#65e4d3}
+#tripTools button:focus-visible {outline:3px solid white}
+#tripTools button[hidden],#resumeCar[hidden] {display:none}
+
+@media(max-width:600px){
+ #tripTools button {font-size:13px}
+ #overlay b {padding:3px 5px}
+}
+
+#tripTools #waitClip[aria-pressed=true] {
+  background:linear-gradient(to right,#ffce87 var(--done),#fff1d5 var(--done));
+  color:#102338;
+}
+#resumeCar:focus-visible {outline:3px solid var(--ink)}
