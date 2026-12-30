@@ -1,4 +1,4 @@
-import { prepare, waitHotspots, tripParts, timeSplit, journey, waited, waitWindow, windowStep, waitImpact, simulateRush, crossingWaits, longestExcess, peak } from "./rush-model.js";
+import { queueShift, prepare, waitHotspots, tripParts, timeSplit, journey, waited, waitWindow, windowStep, waitImpact, simulateRush, crossingWaits, longestExcess, peak } from "./rush-model.js";
 import {
   arrive,
   duration,
@@ -18,7 +18,7 @@ import { south } from "./portal-model.js";
 import { crossings } from "./words.js";
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = (id) => document.getElementById(id);
-const cars = (n) => tr(number(n) + "대", number(n) + " cars", number(n) + "台");
+const cars = (n) => tr(number(n) + "대", number(n) + (Math.abs(n) === 1 ? " car" : " cars"), number(n) + "台");
 let day = !matchMedia("(prefers-color-scheme: dark)").matches;
 let t = 350,
   playing = !reducedMotion,
@@ -486,7 +486,105 @@ function drawJourney() {
   g.fillStyle = "white";
   g.fillRect(cursor-3,0,6,88);
 }
+let test = null;
+let rankedEdges = [];
+const main = document.querySelector("main");
+function policyOptions() {
+  const cap = +$("cap").value;
+  const capacity = cap === 2 ? 1 : cap < 1 ? 1 : cap === 1 ? 1.5 : 2;
+  const adaptive = $("route").value === "on";
+  const route = on => $(on ? "adaptive" : "fixed").textContent;
+  return {
+    capacity:{capacity,adaptive,left:cap*100+"%",right:capacity*100+"%",fixed:route(adaptive)},
+    route:{capacity:cap,adaptive:!adaptive,left:route(adaptive),right:route(!adaptive),fixed:cap*100+"%"},
+  };
+}
+function showOptions() {
+  const choices = policyOptions();
+  $("policyTitle").textContent = tr("같은 시각에 한 조건만 바꾸기","Change one setting at this instant","同時刻で条件を一つ変更");
+  for (const [id,key,label] of [
+    ["altCapacity","capacity",$("capLabel").textContent],["altRoute","route",$("routeLabel").textContent],
+  ]) {
+    $(id).textContent = label+" · "+choices[key].right;
+    $(id).setAttribute("aria-pressed",String(test?.key === key));
+    $(id).onclick = () => comparePolicy(key,test?.edge ?? view.selectedEdge(),t);
+  }
+}
+function saveTest() {
+  const params = new URLSearchParams(location.hash.slice(1));
+  for (const key of ["alt","edge","at","spill"]) params.delete(key);
+  if (test) {
+    params.set("alt",test.key);
+    params.set("edge",test.edge.e);
+    params.set("at",test.time);
+    if (test.away) params.set("spill","1");
+  }
+  history.replaceState(null,"",location.pathname+location.search+(params.size?"#"+params:""));
+}
+function comparePolicy(key,edge,time,away=false) {
+  playing = false;
+  t = time;
+  const option = policyOptions()[key];
+  const alternative = simulateRush(drivers,closed,option.capacity,option.adaptive);
+  const shift = queueShift(pair[1],alternative,edge.e,time);
+  test = {key,edge,time,shift,runs:[pair[1],alternative],away:away && !!shift.spill};
+  main.classList.add("testing");
+  $("policyTest").hidden = $("policyResults").hidden = false;
+  showOptions();
+  focusTest();
+}
+function focusTest() {
+  view.focusEdge(test.away ? test.shift.spill : test.edge);
+  saveTest();
+  paint();
+  frameJourney();
+}
+function endTest() {
+  test = null;
+  main.classList.remove("testing");
+  $("policyResults").hidden = true;
+  $("base").textContent = tr("모두 열림","All open","すべて開通");
+}
+$("shiftExit").onclick = () => {
+  const edge = test.edge;
+  endTest();
+  saveTest();
+  report();
+  view.focusEdge(edge);
+  paint();
+  $("edgeReturn").focus({preventScroll:true});
+  frameJourney();
+};
+$("shiftJump").onclick = () => {
+  test.away = !test.away;
+  focusTest();
+};
+function paintTest(force) {
+  const {runs,time,key,edge,shift,away} = test;
+  const frame = view.render(runs,time,closed,force,true,true);
+  if (!frame) return;
+  const option = policyOptions()[key];
+  showOptions();
+  $("base").textContent = option.left;
+  $("name").textContent = option.right;
+  paintCards(frame,Math.max(1,...shift.network));
+  $("queueGap").textContent = clock(time)+" · "+tr("합성 비교","Simulation","模擬比較");
+  $("policyTitle").textContent = $("close").selectedOptions[0].text+" · "+
+    tr("양쪽 폐쇄","Closed in both","両方で閉鎖")+" · "+option.fixed;
+  const diff = ([a,b]) => number(a)+" → "+cars(b)+" ("+(b>a?"+":"")+number(b-a)+")";
+  const current = away ? shift.spill : edge;
+  $("shiftLocal").textContent = edgeName(current)+" · "+diff(away ? current.counts : shift.local);
+  $("shiftNetwork").textContent = tr("전체 도로망","Entire network","道路網全体")+" · "+diff(shift.network);
+  $("shiftElsewhere").textContent = tr("원래 선택 구간 제외","Outside original segment","元の選択区間以外")+
+    " · "+tr("증가 ","Increases ","増加 ")+cars(shift.increases)+" / "+tr("감소 ","Decreases ","減少 ")+cars(shift.decreases);
+  $("shiftJump").hidden = !shift.spill;
+  if (shift.spill) $("shiftJump").textContent = away ?
+    tr("선택 구간 복귀","Back to original segment","選択区間へ戻る") :
+    tr("다른 구간 최대 증가","Largest increase elsewhere","他の区間の最大増加")+" +"+cars(shift.spill.delta)+" ↗";
+  $("shiftExit").textContent = tr("기존 비교 복귀","Exit comparison","元の比較に戻る");
+}
 function paint(force = true, instant = false) {
+  if (test) return paintTest(force);
   const frame = view.render(pair, t, closed, force, instant);
   if (!frame) return;
   $("clock").textContent = clock(t);
@@ -495,7 +593,8 @@ function paint(force = true, instant = false) {
   const comparison = tr("대기 차이 " + difference + "대", "Queue gap " + difference, "待ちの差 " + difference + "台");
   $("queueGap").hidden = closed < 0;
   const edge = view.selectedEdge();
-  $("edgeReturn").hidden = !edge;
+  $("policyTest").hidden = $("edgeReturn").hidden = !edge;
+  if (edge) showOptions();
   if (edge) {
     const delta = frame[1].local-frame[0].local;
     $("edgeReturn").textContent = edgeName(edge) + " · " + clock(t) + " · " +
@@ -522,8 +621,12 @@ function paint(force = true, instant = false) {
   $("time").value = t;
   playLabel();
   drawJourney();
+  paintCards(frame,queueScale);
+  chart();
+}
+function paintCards(frame,scale) {
   frame.forEach(({ queued, arrived, moving }, i) => {
-    $("cards").children[i].style.setProperty("--queue", Math.min(1, queued / queueScale));
+    $("cards").children[i].style.setProperty("--queue", Math.min(1, queued / scale));
     document.querySelectorAll("#cards strong")[i].textContent = tr(
       cars(queued) + " 대기",
       number(queued) + " waiting",
@@ -535,7 +638,6 @@ function paint(force = true, instant = false) {
       `走行${number(moving.length)} · 到着${number(arrived)}`,
     );
   });
-  chart();
 }
 function overview() {
   view.wide();
@@ -659,6 +761,7 @@ function edgeName({from,to,bridge}) {
 
 function lossReport() {
   const {rows,count} = waitHotspots(...pair);
+  rankedEdges = rows;
   $("lossTitle").textContent = tr("추가 대기가 집중된 방향별 구간",
     "Where extra waiting accumulates","追加の待ち時間が集中する方向別区間");
   $("lossKey").textContent = count ? tr(
@@ -864,6 +967,7 @@ function report() {
   );
 }
 function run() {
+  if (test) endTest();
   closed = +$("close").value;
   pair = [-1, closed].map((k) =>
     simulateRush(drivers, k, +$("cap").value, $("route").value === "on"),
@@ -875,6 +979,11 @@ function run() {
   queueScale = Math.max(1, ...pair[0].series, ...pair[1].series);
   report();
   overview();
+  const params = new URLSearchParams(location.hash.slice(1));
+  const edge = rankedEdges.find(row => String(row.e) === params.get("edge"));
+  const at = Number(params.get("at")), alt = params.get("alt");
+  if (edge && params.get("at") && at >= 0 && at <= end && ["capacity","route"].includes(alt))
+    comparePolicy(alt,edge,at,params.get("spill")==="1");
 }
 $("driver").onclick = () => {
   view.follow(worst);
@@ -1022,5 +1131,5 @@ if (options.has("render"))
     paint();
   };
 const preset = options.get("view");
-if (preset === "peak") $("peak").click();
-if (preset === "driver") $("driver").click();
+if (!test && preset === "peak") $("peak").click();
+if (!test && preset === "driver") $("driver").click();

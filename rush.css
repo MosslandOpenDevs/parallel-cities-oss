@@ -577,3 +577,20 @@ details p {
 #edgeReturn {display:block;margin-top:8px;min-height:44px;padding:10px;white-space:normal;font-size:14px}
 #edgeReturn[hidden] {display:none}
 #lossRows button:focus-visible,#edgeReturn:focus-visible {outline:3px solid var(--ink);outline-offset:2px}
+
+#policyTest[hidden],#policyResults[hidden],#shiftJump[hidden] {display:none}
+#policyTest {margin:10px 0;font-size:14px;line-height:1.45}
+#policyOptions,#shiftValues {display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+#policyTest button {min-height:44px;white-space:normal;font-size:14px;padding:7px 10px}
+#policyTest button[aria-pressed=true] {background:#11576a;color:white}
+#policyTest button:focus-visible {outline:3px solid var(--ink);outline-offset:2px}
+#shiftValues div {border-inline-start:4px solid var(--open);padding:6px 10px;font-weight:700;font-variant-numeric:tabular-nums}
+#shiftValues div+div {border-color:var(--shut)}
+#shiftElsewhere {margin:8px 0}
+main.testing > :not(#arena,#policyTest,#lede,h1,footer) {display:none!important}
+main.testing #world {pointer-events:none}
+main.testing #hint {display:none}
+@media(max-width:600px){
+ #shiftValues {grid-template-columns:1fr}
+ #policyTest button {font-size:13px}
+}

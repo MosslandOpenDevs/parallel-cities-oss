@@ -346,3 +346,29 @@ export function waitHotspots(open, policy) {
   });
   return {rows,gross,count:ranked.length};
 }
+
+// A snapshot counts vehicles, not vehicle-seconds. Entry ends the wait.
+export function queueShift(before, after, edge, time) {
+  const roads = new Map(), network = [0,0];
+  [before,after].forEach((run,side) => {
+    for (const {start,end,e,from,to,bridge} of run.waits) {
+      if (!(start <= time && time < end)) continue;
+      if (!roads.has(e)) roads.set(e,{e,from,to,bridge,counts:[0,0]});
+      roads.get(e).counts[side]++;
+      network[side]++;
+    }
+  });
+  const local = roads.get(edge)?.counts ?? [0,0];
+  let increases = 0, decreases = 0, spill = null;
+  for (const row of roads.values()) {
+    if (row.e === edge) continue;
+    const delta = row.counts[1]-row.counts[0];
+    if (delta <= 0) decreases -= delta;
+    else {
+      increases += delta;
+      if (!spill || delta > spill.delta || (delta === spill.delta && row.e < spill.e))
+        spill = {...row,delta};
+    }
+  }
+  return {local,network,increases,decreases,spill};
+}

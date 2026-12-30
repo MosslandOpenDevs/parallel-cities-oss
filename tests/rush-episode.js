@@ -76,6 +76,37 @@ try {
         assert.deepEqual((await page.locator("#overlay b:visible").allTextContents())
           .map(s=>Number(s.match(/\d+/)[0])),[before,after]);
         assert.ok((await page.innerText("#edgeReturn")).includes("+"+(after-before)));
+        if (edge===537805399) {
+          const activate = async id => {
+            if (width === 1440) {
+              await page.focus("#"+id);
+              await page.keyboard.press("Enter");
+            } else await page.tap("#"+id);
+          };
+          await activate("altCapacity");
+          assert.match(await page.innerText("#shiftLocal"),/541 → 552/);
+          assert.match(await page.innerText("#shiftNetwork"),/968 → 883/);
+          assert.match(await page.innerText("#queueGap"),/11:59/);
+          assert.equal(await page.getAttribute("#altCapacity","aria-pressed"),"true");
+          assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+          const at = new URL(page.url()).hash.split("at=")[1];
+          await activate("altRoute");
+          assert.match(await page.innerText("#shiftNetwork"),/968 → 1,409/);
+          await activate("shiftJump");
+          assert.match(await page.innerText("#shiftLocal"),/5386 → 5385 .*0 → 260/);
+          assert.ok(page.url().includes("at="+at+"&spill=1"));
+          if (lang==="ko" && width===390) {
+            await page.reload();
+            await page.waitForSelector("#shiftExit");
+            assert.match(await page.innerText("#shiftLocal"),/0 → 260/);
+          }
+          await activate("shiftJump");
+          assert.match(await page.innerText("#shiftLocal"),/541 → 546/);
+          await activate("shiftExit");
+          assert.ok(!page.url().includes("alt="));
+          assert.equal(await page.innerText("#clock"),stamp);
+          assert.ok((await page.innerText("#edgeReturn")).includes("+518"));
+        }
         await page.keyboard.press("Enter");
         assert.equal(await page.evaluate(()=>document.activeElement.dataset.edge),String(edge));
       }

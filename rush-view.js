@@ -133,7 +133,7 @@ export function traffic(root, d) {
     );
   }
   wide();
-  function render(pair, t, closed, force, instant = false) {
+  function render(pair, t, closed, force, instant = false, bothClosed = false) {
     if (!force && !dirty) return;
     const w = root.clientWidth,
       h = root.clientHeight;
@@ -228,7 +228,7 @@ export function traffic(root, d) {
         camera.updateMatrixWorld();
       }
       flags.value.set(
-        ...[0, 1, 2, 3].map((i) => (side && closed === i ? 1 : 0)),
+        ...[0, 1, 2, 3].map((i) => ((bothClosed || side) && closed === i ? 1 : 0)),
       );
       let n = 0;
       function car(a, b, f, id, stop = false) {

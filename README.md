@@ -34,6 +34,18 @@ Read both tracks against the same clock. Each circle marks elapsed travel time. 
 
 **최대 대기 차이**를 누르면 두 조건에서 대기 차량 수가 가장 크게 벌어진 시각으로 이동합니다. 막대 두 개는 같은 눈금을 씁니다. 수치는 가상 통행 실험의 결과입니다.
 
+### Try one change at the same instant
+
+[Compare 100% and 150% capacity at the northbound entrance](https://mosslandopendevs.github.io/parallel-cities-oss/rush.html?lang=en#alt=capacity&edge=537805399&at=719.8532484053127). In **Where did waiting increase?**, select a segment and then change capacity or route choice. The left map now shows the original closure and the right shows the same closure with one change. Both replay the same 2,040 synthetic trips on Seoul roads from the start. Capacity scales entry rates across the network. The route switch changes how drivers choose a path at departure. Each comparison starts from the original settings, so changes do not stack.
+
+At 11:59, higher capacity reduces the modeled network queue from 968 to 883 cars but increases the selected queue from 541 to 552. Elsewhere, increases total 10 cars and decreases total 106. The net change is +11 + 10 − 106 = −85. **Largest increase elsewhere** locates the other directed segment with the greatest increase. This does not establish that the same drivers moved between queues.
+
+The counters include only cars waiting at that instant, from queue arrival up to but excluding entry. The address retains the exact simulation time in seconds, original edge and alternative, including the alternate location when selected. Copy the address to share. **Exit comparison** restores the original open-versus-closed map. This is a simulation, not live traffic data or road control.
+
+**어디에서 더 기다렸을까?**에서 구간을 고르고 용량 또는 길 고르기 중 하나를 바꾸세요. 두 지도 모두 같은 다리를 닫은 상태입니다. 왼쪽은 기존 설정, 오른쪽은 한 조건만 바꾼 결과입니다. 같은 가상 차량 2,040대로 처음부터 다시 계산합니다. 11:59에 전체 도로 용량을 100%에서 150%로 높인 경우 전체 대기는 968대에서 883대로 줄지만 선택 구간은 541대에서 552대로 늘어납니다. **다른 구간 최대 증가**로 같은 시각에 대기가 가장 많이 늘어난 다른 곳을 확인하세요. 같은 차량이 그곳으로 이동했다는 뜻은 아닙니다. 주소를 복사하면 시각과 조건을 공유할 수 있습니다. 실제 서울 도로망을 활용한 합성 실험이며 실시간 관측이나 실제 도로 제어 기능은 없습니다.
+
+**どこで待ち時間が増えた？** で区間を選び、道路容量か経路選択の一方だけを変更します。両方とも同じ橋を閉鎖し、左は元の設定、右は変更後の設定で同じ仮想車両2,040台を出発から計算します。11:59に道路網全体の容量を100%から150%にした条件を比べると、全体の待ち台数は968台から883台に減り、選択区間は541台から552台に増えます。**他の区間の最大増加**で同時刻の別の地点を確認できます。同じ車が移ったことを示すものではありません。アドレスをコピーすると時刻と条件を共有できます。ソウルの道路網を使った模擬実験で、実測や実際の交通制御は行いません。
+
 ### Where did waiting increase?
 
 #### Find a queue on the map

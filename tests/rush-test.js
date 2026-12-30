@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { waitHotspots, tripParts, timeSplit, journey, waited, waitWindow, waitImpact, windowStep, prepare, simulateRush, sample, peak, crossingWaits, longestExcess } from "../rush-model.js";
+import { queueShift, waitHotspots, tripParts, timeSplit, journey, waited, waitWindow, waitImpact, windowStep, prepare, simulateRush, sample, peak, crossingWaits, longestExcess } from "../rush-model.js";
 const nodes = JSON.parse(readFileSync("seoul.json", "utf8")).nodes;
 const drivers = prepare(nodes);
 assert.equal(drivers.length, 2040);
@@ -161,3 +161,31 @@ const fixed = simulateRush(drivers, 0, 1, false),
 assert.equal(fixed.reroutes, 0);
 assert.ok(more.mean < fixed.mean);
 assert.equal(Math.round(fixed.mean / 6), 268);
+
+const baseline = simulateRush(drivers,0);
+const {e,time} = waitHotspots(original,baseline).rows[0];
+const capacity = simulateRush(drivers,0,1.5,true);
+for (const alternative of [fixed,capacity]) {
+  const shift = queueShift(baseline,alternative,e,time);
+  assert.deepEqual(shift.network,alternative===fixed ? [968,1409] : [968,883]);
+  assert.deepEqual(shift.local,alternative===fixed ? [541,546] : [541,552]);
+  assert.equal(shift.spill.delta,alternative===fixed ? 260 : 1);
+  assert.equal(shift.network[1]-shift.network[0],
+    shift.local[1]-shift.local[0]+shift.increases-shift.decreases);
+  for (const [side,run] of [baseline,alternative].entries()) {
+    const queued = [];
+    for (const r of run.runs) {
+      assert.notEqual(r.path.k,0);
+      assert.equal(r.p,drivers[r.p.id-1]);
+      const pt = sample(r,time);
+      if (pt?.wait) queued.push(r.path.edges[pt.j]);
+    }
+    assert.equal(queued.length,shift.network[side]);
+    assert.equal(queued.filter(id=>id===e).length,shift.local[side]);
+    assert.equal(queued.filter(id=>id===shift.spill.e).length,shift.spill.counts[side]);
+  }
+}
+const boundary = queueShift({waits:[wait(1,0,1)]},{waits:[wait(1,1,2),wait(3,1,2),wait(2,1,2)]},1,1);
+assert.deepEqual(boundary.local,[0,1]);
+assert.equal(boundary.spill.e,2);
+assert.equal(queueShift(baseline,baseline,e,time).spill,null);
