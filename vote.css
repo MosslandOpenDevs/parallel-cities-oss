@@ -495,7 +495,7 @@ input[type="file"] {
 }
 @media (max-width: 759px) {
   h1 {
-    font-size: 25px;
+    font-size: 23px;
   }
   /* Room for the longest sentence: the map stays when a vote changes it. */
   #answer {
@@ -505,10 +505,11 @@ input[type="file"] {
   }
   #why {
     min-height: 3em;
+    font-size: 15px;
   }
   #ask {
     flex-wrap: nowrap;
-    margin: 10px 0;
+    margin: 6px 0;
   }
   #person {
     flex: none;
@@ -531,7 +532,7 @@ input[type="file"] {
     padding: 8px 12px 0;
   }
   #play {
-    min-width: 92px;
+    min-width: 104px;
   }
   #clock {
     flex: 1;
@@ -558,6 +559,12 @@ input[type="file"] {
   #choices b {
     grid-row: auto;
     width: 34px;
+  }
+  main > details > summary {
+    padding: 12px 0;
+  }
+  main > details:first-of-type {
+    margin-top: 20px;
   }
   #editor,
   #files,

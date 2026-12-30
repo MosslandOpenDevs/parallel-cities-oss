@@ -517,7 +517,8 @@ h2 {
   pointer-events: auto;
 }
 #play {
-  min-width: 96px;
+  /* Room for the longest of its labels, also in a wide system font. */
+  min-width: 108px;
 }
 #seek {
   flex: 1;
@@ -753,11 +754,24 @@ h2 {
   #scene header {
     gap: 4px;
   }
+  /* System fonts differ in width: on Linux these names are wider. */
   #scene header button {
-    padding: 0 8px;
+    padding: 0 5px;
+    font-size: 13px;
   }
   #controls {
     gap: 8px 6px;
+  }
+  #controls button,
+  #traffic {
+    line-height: 1.15;
+    white-space: normal;
+  }
+  /* The sentence may take two lines, and nothing moves when it does. */
+  #status {
+    min-height: 2.8em;
+    align-content: center;
+    text-wrap: balance;
   }
   #controls button,
   #traveler {

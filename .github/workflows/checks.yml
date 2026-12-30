@@ -7,7 +7,7 @@ permissions:
   contents: read
 
 jobs:
-  verify:
+  model:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -19,11 +19,53 @@ jobs:
           node-version: 22
       - run: npm ci
       - run: npm test
+
+  # The same checks as `npm run test:browser`, side by side.
+  browser:
+    name: browser (${{ matrix.part }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - part: ride, trip, rush
+            pages: ride trip rush
+          - part: portal, street, seoul
+            pages: portal street seoul
+          - part: other pages
+          - part: scenes
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - run: npm ci
       - run: npx playwright install --with-deps chromium
       - name: Check local scenes
+        env:
+          PART: ${{ matrix.part }}
+          PAGES: ${{ matrix.pages }}
         run: |
           node scripts/serve.js &
           server=$!
           trap 'kill "$server"' EXIT
           curl --retry 8 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8743/earth.html -o /dev/null
-          npm run test:browser
+          if [ "$PART" = scenes ]; then
+            # Everything in test:browser but the page checks.
+            all=$(node -p 'require("./package.json").scripts["test:browser"]')
+            rest=${all/node tests\/pages-test.js && /}
+            [ "$rest" != "$all" ]
+            echo "$rest"
+            bash -ec "$rest"
+          elif [ "$PART" = "other pages" ]; then
+            # Every page that no part above names, so a new one is not missed.
+            PAGES=$(grep -oP '^  async \K\w+(?=\(\) \{)' tests/pages-test.js | grep -vxE 'ride|trip|rush|portal|street|seoul' | xargs)
+            [ -n "$PAGES" ]
+            echo "$PAGES"
+            node tests/pages-test.js $PAGES
+          else
+            node tests/pages-test.js $PAGES
+          fi

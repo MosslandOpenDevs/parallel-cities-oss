@@ -189,7 +189,7 @@ html:not([data-ready]) main {
   color: var(--on-accent);
 }
 #clock {
-  min-width: 3.2em;
+  min-width: 3.8em;
   font-size: 17px;
   font-weight: 700;
 }
@@ -294,17 +294,27 @@ details p {
 }
 @media (max-width: 759px) {
   #answer {
+    margin-top: 4px;
     font-size: 18px;
   }
   #road {
     grid-template-columns: 1fr 1.4fr;
-    margin: 12px 0;
+    gap: 4px 16px;
+    margin: 8px 0;
   }
   #road label:first-child {
     grid-column: 1 / -1;
   }
   :is(#arena, #board, #map) {
     height: clamp(320px, 41vh, 420px);
+  }
+  /* The question, the answer, both maps and the play button share a screen. */
+  h1 {
+    font-size: 23px;
+  }
+  /* Lower than this, the cards hide the count of the longest queue. */
+  #arena {
+    height: clamp(324px, 38.5vh, 420px);
   }
   #cards {
     top: 8px;
@@ -446,39 +456,46 @@ details p {
 #cards span{display:block;white-space:nowrap}
 @media(max-width:680px){
   #queueMoments{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-  #queueMoments button{font-size:13px}
+  #queueMoments button{padding-block:4px;line-height:1.15}
 }
 @media(max-width:480px){
   #cards small{font-size:12px;min-height:2.6em;display:flex;align-items:flex-end}
   #cards div+div small{justify-content:flex-end}
   #cards span{font-size:12px;letter-spacing:-.18px}
-  #cards:lang(en) span{font-size:11px}
 }
 @media(max-width:400px){
   #cards div{padding-inline:6px}
   #cards:lang(en) span{white-space:normal;text-wrap:balance;line-height:1.24;min-height:2.48em}
-  #cards:lang(en) small{font-size:11.5px}
 }
 @media(prefers-reduced-motion:no-preference){#cards div::after{transition:transform .1s linear}}
 
+/* The columns keep their width, whatever the buttons say. */
 #episode:not([hidden]) {
-  display:flex;
-  flex-wrap:wrap;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) repeat(3,11em);
   align-items:center;
   gap:6px;
   margin-top:10px;
 }
-#episode strong {flex:1 1 250px;font-size:14px}
+#episode + #views {margin-top:8px}
+#episode strong {font-size:14px}
 #episode button,#toMap {min-height:44px;font-variant-numeric:tabular-nums}
 #episode button[aria-current=true] {box-shadow:inset 0 0 0 2px var(--shut);text-decoration:underline}
 #episode[hidden],#toMap[hidden] {display:none}
-#toMap {margin:6px 0;border-inline-start:5px solid var(--shut)}
+#toMap {margin:10px 0;border-inline-start:5px solid var(--shut)}
 @media(max-width:600px) {
-  #episode strong {flex-basis:100%}
-  #episode button {flex:auto;padding:5px;font-size:13px}
+  /* The key has its own line, also before its words arrive. */
+  #waiting + .key {flex-basis:100%;min-height:1lh}
+  #episode:not([hidden]) {grid-template-columns:repeat(3,minmax(0,1fr))}
+  #episode strong {grid-column:1/-1;min-height:2.8em;line-height:1.4;align-content:end}
+  #episode button {padding:4px;font-size:14px;line-height:1.15}
 }
 
 #waitLink {margin-top:8px}
+/* As a block, an empty button stands where the named one will. */
+#waitLink:not([hidden]),#toMap:not([hidden]) {display:block}
+/* No button shows before it has a name, and its place is kept. */
+:is(#waitLink,#toMap,#episode button,#queueMoments button):empty {visibility:hidden}
 #waitLink,#waitRows button {min-height:44px}
 #waitRows {
   display:grid;
