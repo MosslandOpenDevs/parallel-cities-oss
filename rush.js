@@ -1,4 +1,4 @@
-import { prepare, tripParts, timeSplit, journey, waited, waitWindow, windowStep, waitImpact, simulateRush, crossingWaits, longestExcess, peak } from "./rush-model.js";
+import { prepare, waitHotspots, tripParts, timeSplit, journey, waited, waitWindow, windowStep, waitImpact, simulateRush, crossingWaits, longestExcess, peak } from "./rush-model.js";
 import {
   arrive,
   duration,
@@ -14,6 +14,7 @@ import {
   tr,
   write,
 } from "./site.js";
+import { south } from "./portal-model.js";
 import { crossings } from "./words.js";
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = (id) => document.getElementById(id);
@@ -493,7 +494,21 @@ function paint(force = true, instant = false) {
   const difference = (gap > 0 ? "+" : gap < 0 ? "−" : "") + number(Math.abs(gap));
   const comparison = tr("대기 차이 " + difference + "대", "Queue gap " + difference, "待ちの差 " + difference + "台");
   $("queueGap").hidden = closed < 0;
-  $("queueGap").textContent = view.followed() < 0 ? comparison :
+  const edge = view.selectedEdge();
+  $("edgeReturn").hidden = !edge;
+  if (edge) {
+    const delta = frame[1].local-frame[0].local;
+    $("edgeReturn").textContent = edgeName(edge) + " · " + clock(t) + " · " +
+      tr("구간 차이 ","Local gap ","区間差 ") + (delta>0?"+":"") + cars(delta) + tr(" · 목록 ↓"," · List ↓"," · 一覧 ↓");
+    $("edgeReturn").onclick = () => {
+      playing = false;
+      paint();
+      const item = $("lossRows").querySelector('[data-edge="'+edge.e+'"]');
+      item?.focus({preventScroll:true});
+      $("lossPanel").scrollIntoView({block:"start",behavior:"instant"});
+    };
+  }
+  $("queueGap").textContent = view.followed() < 0 && !edge ? comparison :
     tr("전체 대기 차이 " + difference + "대", "Network " + difference + " cars", "全体の待ち差 " + difference + "台");
   $("queueGap").dataset.direction = String(Math.sign(gap));
   $("time").setAttribute("aria-valuetext", clock(t) + " · " + comparison);
@@ -635,7 +650,47 @@ function moments() {
     };
   }
 }
+function edgeName({from,to,bridge}) {
+  const direction = south(data.nodes[to]) ? tr("남단 방면","to south bank","南岸方面")
+    : tr("북단 방면","to north bank","北岸方面");
+  const name = bridge < 0 ? tr("도로","Road","道路") : titled(crossings[bridge]) + " · " + direction;
+  return name + " · " + from + " → " + to;
+}
+
+function lossReport() {
+  const {rows,count} = waitHotspots(...pair);
+  $("lossTitle").textContent = tr("추가 대기가 집중된 방향별 구간",
+    "Where extra waiting accumulates","追加の待ち時間が集中する方向別区間");
+  $("lossKey").textContent = count ? tr(
+    "합성 통행 · 대기가 늘어난 "+number(count)+"개 구간의 증가분 합계 기준입니다. 구간을 누르면 대기 대수 차이가 가장 컸던 시각에 진입점을 표시합니다.",
+    "Simulated trips · Shares use only increases across "+number(count)+" directed segments. Select a segment to see its entrance at the largest queue increase.",
+    "模擬走行 · 待ち時間が増えた"+number(count)+"区間の増加分合計に対する割合です。選ぶと待ち台数の差が最大の時刻に進入口を表示します。")
+    : tr("합성 통행 · 대기가 늘어난 구간 없음","Simulated trips · No increases","模擬走行 · 増加した区間なし");
+  $("lossRows").replaceChildren(...rows.map(row => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.dataset.edge = row.e;
+    const title = document.createElement("strong"), bar = document.createElement("i");
+    const amount = document.createElement("span"), scene = document.createElement("span");
+    title.textContent = edgeName(row);
+    amount.textContent = "+"+number(row.loss/60,2)+tr("대·분"," vehicle-min","台・分")+" · "+number(row.share*100,1)+"%";
+    bar.style.setProperty("--share",row.share*100+"%");
+    scene.textContent = "◎ "+clock(row.time)+" · "+number(row.counts[0])+" → "+cars(row.counts[1]);
+    b.append(title,amount,bar,scene);
+    b.onclick = () => {
+      playing = false;
+      t = row.time;
+      view.focusEdge(row);
+      $("auto").setAttribute("aria-pressed","false");
+      paint(true,true);
+      $("edgeReturn").focus({preventScroll:true});
+      frameJourney();
+    };
+    return b;
+  }));
+}
 function waitReport() {
+  lossReport();
   const rows = crossingWaits(pair[0], pair[1], crossings.length);
   const scale = Math.max(1, ...rows.flatMap(r => [r.before, r.after]));
   $("waitLink").onclick = () => {

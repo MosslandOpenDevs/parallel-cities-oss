@@ -1,16 +1,48 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { tripParts, timeSplit, journey, waited, waitWindow, waitImpact, windowStep, prepare, simulateRush, sample, peak, crossingWaits, longestExcess } from "../rush-model.js";
+import { waitHotspots, tripParts, timeSplit, journey, waited, waitWindow, waitImpact, windowStep, prepare, simulateRush, sample, peak, crossingWaits, longestExcess } from "../rush-model.js";
 const nodes = JSON.parse(readFileSync("seoul.json", "utf8")).nodes;
 const drivers = prepare(nodes);
 assert.equal(drivers.length, 2040);
 assert.equal(longestExcess([0, -1, 0]), null);
 assert.deepEqual(longestExcess([1, 0, 2, -1]), { start: 0, end: 1 });
 assert.deepEqual(longestExcess([1, 0, 1, 3, -1]), { start: 2, end: 4 });
+const wait = (e,start,end) => ({e,start,end,from:e,to:e+1,bridge:-1});
+const fixture = waitHotspots({waits:[wait(3,0,20),wait(2,0,1)]},
+  {waits:[wait(2,0,3),wait(1,0,1),wait(1,1,2)]});
+assert.equal(fixture.gross,4);
+assert.deepEqual(fixture.rows.map(r=>[r.e,r.time,r.share,r.counts]),[
+  [1,0,0.5,[0,1]], [2,1,0.5,[0,1]],
+]);
 const original = simulateRush(drivers);
 assert.deepEqual(original.series, simulateRush(drivers).series);
 for (const closed of [-1, 0, 1, 2, 3]) {
   const result = closed === -1 ? original : simulateRush(drivers, closed);
+  const loss = waitHotspots(original,result);
+  if (closed === -1) assert.deepEqual(loss,{rows:[],gross:0,count:0});
+  if (closed === 0) {
+    assert.deepEqual(loss.rows.map(r=>[r.e,Math.floor(r.time),r.counts]),[
+      [537805399,719,[23,541]], [539905378,572,[0,347]], [538605385,521,[0,128]],
+    ]);
+    assert.equal((loss.rows[0].share*100).toFixed(1),"58.9");
+  }
+  const balance = new Map();
+  for (const [sign,simulation] of [[-1,original],[1,result]]) {
+    for (const run of simulation.runs) run.path.edges.forEach((e,j)=>{
+      const duration = run.entry[j]-run.arrival[j];
+      if (duration>1e-6) balance.set(e,(balance.get(e)||0)+sign*duration);
+    });
+  }
+  const positive = [...balance.values()].filter(v=>v>1e-6);
+  assert.equal(loss.count,positive.length);
+  assert.ok(Math.abs(loss.gross-positive.reduce((a,b)=>a+b,0))<1e-5);
+  for (const r of loss.rows) {
+    assert.ok(Math.abs(balance.get(r.e)-r.loss)<1e-5);
+    assert.deepEqual(r.counts,[original,result].map(sim=>sim.runs.filter(run=>{
+      const pt = sample(run,r.time);
+      return pt?.wait && run.path.edges[pt.j]===r.e;
+    }).length));
+  }
   const rows = crossingWaits(original, result, 4);
   for (const row of rows) {
     for (const [key, simulation] of [["before",original],["after",result]]) {

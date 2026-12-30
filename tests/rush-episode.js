@@ -63,6 +63,22 @@ try {
       const paused = await page.innerText("#clock");
       await page.waitForTimeout(150);
       assert.equal(await page.innerText("#clock"),paused);
+      assert.equal(await page.locator("#lossRows button").count(),3);
+      for (const [edge,stamp,before,after] of [
+        [537805399,"11:59",23,541],[539905378,"09:32",0,347],[538605385,"08:41",0,128],
+      ]) {
+        const item = page.locator('[data-edge="'+edge+'"]');
+        assert.ok((await item.boundingBox()).height>=44);
+        if (width===1440) {await item.focus();await page.keyboard.press("Enter");}
+        else await item.tap();
+        assert.equal(await page.innerText("#clock"),stamp);
+        assert.equal(await page.getAttribute("#play","aria-pressed"),"false");
+        assert.deepEqual((await page.locator("#overlay b:visible").allTextContents())
+          .map(s=>Number(s.match(/\d+/)[0])),[before,after]);
+        assert.ok((await page.innerText("#edgeReturn")).includes("+"+(after-before)));
+        await page.keyboard.press("Enter");
+        assert.equal(await page.evaluate(()=>document.activeElement.dataset.edge),String(edge));
+      }
       const first = page.locator("#waitRows article").first();
       assert.equal(await first.getAttribute("data-crossing"),"1");
       assert.match(await first.innerText(),/1,420.1/);
@@ -179,6 +195,8 @@ try {
     await page.selectOption("#close","-1");
     await page.waitForSelector("#episode",{state:"hidden"});
     assert.equal(await page.locator("#waitRows button").count(),0);
+    assert.equal(await page.locator("#lossRows button").count(),0);
+    assert.equal(await page.isVisible("#edgeReturn"),false);
   }
   assert.deepEqual(faults,[]);
 } finally { await browser.close(); }

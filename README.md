@@ -36,6 +36,16 @@ Read both tracks against the same clock. Each circle marks elapsed travel time. 
 
 ### Where did waiting increase?
 
+#### Find a queue on the map
+
+In [the Jamsil closure simulation](https://mosslandopendevs.github.io/parallel-cities-oss/rush.html?lang=en#close=0&cap=1&route=on), open **Where did waiting increase?** The first three cards rank directed road segments by added vehicle-minutes. For each segment, sum the entry waits across all drivers over the whole simulation and subtract the all-open sum. Shares divide by the sum of positive increases only. Savings elsewhere are excluded. No cards appear when no segment gains waiting time.
+
+Select a card to pause both maps at the entrance when the number waiting there exceeds the all-open count by the most. The comparison uses exact event times, counting arrivals and excluding departures at that instant. The earliest tie wins. The clock displays elapsed whole seconds. The two rings show local counts and the network label covers all roads. Scrub time to compare the same entrance or use **List** to return. Numbers beside arrows are graph node IDs, not street addresses. These are synthetic trips on a Seoul road network.
+
+**어디에서 더 기다렸을까?**에서 방향별로 모든 차량의 진입 대기를 합산하고 개방 조건보다 많이 늘어난 상위 세 구간을 표시합니다. 비율은 증가분의 합계 기준이며 다른 도로에서 줄어든 시간은 빼지 않습니다. 구간을 누르면 대기 대수 차이가 가장 컸던 첫 시각에 두 지도가 멈춥니다. 기본 모의실험에서 잠실철교 북단 방면은 증가분의 58.9%를 차지하며 11:59에 23대와 541대가 대기합니다. 원 안의 위치가 진입점입니다. 시간을 움직여 같은 위치를 비교하거나 **목록**으로 돌아가세요. 화살표 양쪽은 도로망의 지점 번호입니다. 실측 교통량이 아닙니다.
+
+**どこで待ち時間が増えた？** では、全車の進入待ち時間を方向別に集計し、全開通時からの増加分が大きい上位3区間を示します。割合の分母は増加分の合計で、他の道路での短縮分は差し引きません。区間を選ぶと待ち台数の差が最大になった最初の時刻で両地図が止まります。円は進入口、矢印の両側は道路網の地点番号です。時間を動かして同じ場所を比較し、**一覧**で戻れます。ソウルの道路網を使ったシミュレーションです。
+
 The opening view holds the first two queue counts briefly. Opening the crossing comparison pauses both maps at the same clock time. Select a driver to inspect both positions, or resume using **Play**.
 
 구간별 대기를 열면 두 지도가 같은 시각에 멈춥니다. 차량을 선택해 위치를 비교하거나 재생을 눌러 이어 보세요.

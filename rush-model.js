@@ -309,3 +309,40 @@ export function timeSplit(parts,t) {
   return {drive,wait,total:drive+wait,
     state:t<parts.depart ? "pending" : t<parts.finish ? "active" : "arrived"};
 }
+
+// Treat opposite directions as separate queues. Integrate actual wait intervals,
+// then use the first maximum excess queue as a scene for each leading edge.
+export function waitHotspots(open, policy) {
+  const edges = new Map();
+  for (const [side, result] of [open,policy].entries()) {
+    for (const {e,from,to,bridge,start,end} of result.waits) {
+      if (!edges.has(e)) edges.set(e,{e,from,to,bridge,seconds:[0,0],events:[]});
+      const row = edges.get(e);
+      row.seconds[side] += end-start;
+      row.events.push([start,side,1],[end,side,-1]);
+    }
+  }
+  const ranked = [...edges.values()].map(row => ({
+    ...row, loss:row.seconds[1]-row.seconds[0],
+  })).filter(r => r.loss > 1e-6).sort((a,b) => b.loss-a.loss || a.e-b.e);
+  const gross = ranked.reduce((sum,r) => sum+r.loss,0);
+  const rows = ranked.slice(0,3).map(({events,...row}) => {
+    events.sort((a,b) => a[0]-b[0]);
+    const counts = [0,0];
+    let best = 0;
+    for (let i=0;i<events.length;) {
+      const time = events[i][0];
+      do {
+        const [,side,delta] = events[i++];
+        counts[side] += delta;
+      } while (events[i]?.[0] === time);
+      if (counts[1]-counts[0] > best) {
+        best = counts[1]-counts[0];
+        row.time = time;
+        row.counts = [...counts];
+      }
+    }
+    return {...row,share:row.loss/gross};
+  });
+  return {rows,gross,count:ranked.length};
+}

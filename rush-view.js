@@ -96,12 +96,14 @@ export function traffic(root, d) {
   part(1.72,0.2,1.75,1.6,-0.25,0xffffee);
   part(1.86,0.35,0.25,0.85,2.35,0xffffea);
   part(1.92,0.4,0.22,0.7,-2.36,0xf62c53);
+  let selectedEdge = null;
   let closeUp = true;
   let tracking = false,
     dirty = true,
     person = -1;
   control.addEventListener("change", () => (dirty = true));
   control.addEventListener("start", () => {
+      selectedEdge = null;
     dirty = true;
     tracking = false;
     person = -1;
@@ -119,6 +121,7 @@ export function traffic(root, d) {
     dirty = true;
   }
   function wide() {
+    selectedEdge = null;
     tracking = false;
     person = -1;
     move(
@@ -156,6 +159,7 @@ export function traffic(root, d) {
         } else moving.push({ a, b, f, id: run.p.id });
       }
       return {
+        local: waiting.get(selectedEdge?.e)?.n ?? 0,
         arrived,
         queued,
         moving,
@@ -184,10 +188,17 @@ export function traffic(root, d) {
     const zoom = control.getDistance(),
       scale = person >= 0 ? 1.7 : Math.min(6.5, Math.max(1.6, zoom / 440));
     frames.forEach(({ moving, groups }, side) => {
-      trails.forEach((mesh,i) => { mesh.visible = person >= 0 && side === i; });
+      trails.forEach((mesh,i) => { mesh.visible = (person >= 0 || !!selectedEdge) && side === i; });
       if (person >= 0) route(trails[side], pair[side].runs[person].path);
       focusCar.visible = person >= 0;
-      pins[side].hidden = person < 0;
+      pins[side].hidden = person < 0 && !selectedEdge;
+      if (selectedEdge) {
+        route(trails[side],selectedEdge);
+        const count = number(frames[side].local);
+        pins[side].dataset.state = "segment";
+        pins[side].style.left = 25 + side * 50 + "%";
+        pins[side].textContent = tr("구간 "+count+"대","Here: "+count,"区間 "+count+"台");
+      }
       if (person >= 0) {
         const run = pair[side].runs[person],
           pt = sample(run, t);
@@ -276,7 +287,7 @@ export function traffic(root, d) {
         const x = ((projected.x + 1) * w) / 4,
           y = ((1 - projected.y) * h) / 2;
         if (
-          (person >= 0 && Math.abs(x-w/4) < 86 && Math.abs(y-h/2) < 76) ||
+          ((person >= 0 || selectedEdge) && Math.abs(x-w/4) < 86 && Math.abs(y-h/2) < 76) ||
           x < 42 ||
           x > w / 2 - 42 ||
           y < 150 ||
@@ -313,19 +324,29 @@ export function traffic(root, d) {
     wide,
     ready,
     followed: () => person,
+    selectedEdge: () => selectedEdge,
+    focusEdge(row) {
+      tracking = false;
+      person = -1;
+      selectedEdge = {...row,ids:[row.from,row.to]};
+      move(nodes[row.from],245,1,6);
+    },
     setCloseUp(value) { closeUp = value; dirty = true; },
     render,
     crossing(node) {
+      selectedEdge = null;
       person = -1;
       tracking = false;
       move(nodes[node], 350);
     },
     follow(i) {
+      selectedEdge = null;
       person = i;
       tracking = false;
       dirty = true;
     },
     track() {
+      selectedEdge = null;
       person = -1;
       tracking = true;
       dirty = true;
