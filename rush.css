@@ -611,3 +611,14 @@ main.testing #hint {display:none}
  #shiftValues {grid-template-columns:1fr}
  #policyTest button {font-size:13px}
 }
+#spanControls[hidden] {display:none}
+#spanControls>div {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#policyTest #spanControls button {font-size:13px;padding:4px}
+#spanSeek {
+  width:100%;height:44px;margin:0;box-sizing:border-box;cursor:ew-resize;
+  appearance:none;accent-color:var(--ink);
+  background:linear-gradient(to right,#8896aa 0 var(--left),#ec9d38 var(--left) var(--right),#8896aa var(--right)) center / 100% 9px no-repeat;
+}
+#spanSeek:focus-visible {outline:2px solid var(--ink)}
+#spanOpen[aria-expanded=true] {background:#15524e;color:white}
+#policyResults {font-variant-numeric:tabular-nums}

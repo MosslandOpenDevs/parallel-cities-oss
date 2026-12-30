@@ -71,11 +71,11 @@ function words() {
       "ソウルの蚕室鉄橋の道路に入る仮想の通りです。予測ではありません。",
     ),
     personLabel: tr(
-      "운전자, 많이 늦어진 순서",
+      "운전자 선택(지연이 큰 순)",
       "Driver, most delayed first",
       "運転者(遅れの大きい順)",
     ),
-    greenLabel: tr("차 초록불", "Green for cars", "車の青信号"),
+    greenLabel: tr("차량 녹색 신호", "Green for cars", "車の青信号"),
     lanesLabel: tr("차로", "Lanes", "車線"),
     base: open(),
     open: open(),
@@ -129,7 +129,7 @@ function words() {
   };
   for (const [id, text] of Object.entries(texts)) $(id).textContent = text;
   head(
-    tr("거리의 신호", "One street signal", "通りの信号"),
+    tr("횡단보도 신호", "One street signal", "通りの信号"),
     texts.question + " " + texts.lede,
   );
   siteLinks($("pages"));
@@ -320,7 +320,7 @@ function flyFrame() {
           )
         : s < 10.8
           ? tr(
-              "민트색 차가 나입니다",
+              "민트색이 내 차입니다",
               "The mint car is me",
               "ミント色の車が私です",
             )
@@ -614,11 +614,11 @@ function report() {
     tr("지금까지 통과", "Crossed so far", "これまでの通過"),
     tr("거리 안의 차", "Cars in the street", "通りの中の車"),
     tr(
-      "180 m 거리 안에 선 줄",
+      "180 m 구간의 대기 행렬 길이",
       "Standing queue in the 180 m street",
       "180 mの通りの停車列",
     ),
-    tr("가장 많이 기다린 때", "Most cars waiting", "待つ車の最多"),
+    tr("대기 차량이 가장 많을 때", "Most cars waiting", "待つ車の最多"),
     tr("평균 대기", "Mean wait", "平均の待ち時間"),
   ].forEach((text, j) => (rows[j][0].textContent = text));
   driver();

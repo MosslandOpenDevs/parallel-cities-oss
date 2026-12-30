@@ -160,6 +160,7 @@ export function traffic(root, d) {
       }
       return {
         local: waiting.get(selectedEdge?.e)?.n ?? 0,
+        original: waiting.get(selectedEdge?.original)?.n ?? 0,
         arrived,
         queued,
         moving,

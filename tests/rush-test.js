@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { queueShift, waitHotspots, tripParts, timeSplit, journey, waited, waitWindow, waitImpact, windowStep, prepare, simulateRush, sample, peak, crossingWaits, longestExcess } from "../rush-model.js";
+import { shiftEpisode, queueShift, waitHotspots, tripParts, timeSplit, journey, waited, waitWindow, waitImpact, windowStep, prepare, simulateRush, sample, peak, crossingWaits, longestExcess } from "../rush-model.js";
 const nodes = JSON.parse(readFileSync("seoul.json", "utf8")).nodes;
 const drivers = prepare(nodes);
 assert.equal(drivers.length, 2040);
@@ -189,3 +189,20 @@ const boundary = queueShift({waits:[wait(1,0,1)]},{waits:[wait(1,1,2),wait(3,1,2
 assert.deepEqual(boundary.local,[0,1]);
 assert.equal(boundary.spill.e,2);
 assert.equal(queueShift(baseline,baseline,e,time).spill,null);
+
+const overlap = shiftEpisode(baseline,capacity,e);
+assert.equal(overlap.e,539905378);
+assert.equal(overlap.peak,10);
+assert.equal(Math.floor(overlap.time),369);
+assert.equal((overlap.end-overlap.start).toFixed(2),"27.26");
+for (const [edge,value] of [[e,overlap.local],[overlap.e,overlap.added],[null,overlap.network]]) {
+  const integrate = r => r.waits.reduce((sum,w)=>sum+(edge===null || w.e===edge ?
+    Math.max(0,Math.min(w.end,overlap.end)-Math.max(w.start,overlap.start)):0),0);
+  assert.ok(Math.abs(integrate(capacity)-integrate(baseline)-value)<1e-6);
+}
+assert.equal(shiftEpisode(baseline,baseline,e),null);
+assert.equal(shiftEpisode({waits:[wait(1,0,1)]},{waits:[wait(2,1,2)]},1),null);
+assert.equal(shiftEpisode({waits:[wait(1,0,1)]},{waits:[wait(2,1,NaN)]},1),undefined);
+const tied = shiftEpisode({waits:[wait(1,0,5)]},
+  {waits:[wait(3,1,2),wait(2,1,2),wait(2,2,3),wait(2,4,5)]},1);
+assert.deepEqual([tied.e,tied.start,tied.end,tied.peak,tied.added],[2,1,3,1,2]);

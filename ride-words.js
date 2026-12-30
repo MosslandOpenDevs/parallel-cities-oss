@@ -39,7 +39,7 @@ export const stories = {
     ["우회 안내 기다리기", "Waiting for directions", "迂回の案内を待つ"],
   ],
   tokyo: [
-    ["차량과 신호 공유", "Cars and people take turns", "車と信号を共用"],
+    ["차와 보행자가 번갈아 통행", "Cars and people take turns", "車と信号を共用"],
     ["신호에 맞춰 건너기", "Crossing on the signal", "信号に合わせて渡る"],
     [
       "보행 전용 · 거리 공연",
@@ -62,7 +62,7 @@ export const stories = {
     ["차량 진입 허용", "Cars allowed", "車の進入を許可"],
     ["옥상 주차장으로", "Up to the rooftop car park", "屋上の駐車場へ"],
     [
-      "차 없는 거리 · 옥상 재활용",
+      "차 없는 거리 · 옥상 스케이트장",
       "Car-free · the roof reused",
       "車のない通り · 屋上を転用",
     ],
@@ -85,12 +85,12 @@ export function words() {
   siteLinks($("pages"));
   const texts = {
     question: tr(
-      "정책 하나로 가는 길이 얼마나 달라질까?",
+      "정책 하나로 일상이 어떻게 달라질까?",
       "How much does one policy change the way there?",
       "政策ひとつで道のりはどれだけ変わる？",
     ),
     introText: tr(
-      "도시를 고르세요. 실제 지도 위의 가상 실험입니다.",
+      "도시를 골라 실제 지도에서 두 가상 시나리오를 비교하세요.",
       "Choose a city. Simulated on real maps.",
       "都市を選んでください。実際の地図上の仮想実験です。",
     ),
@@ -105,7 +105,7 @@ export function words() {
   for (const [id, text] of Object.entries(texts)) $(id).textContent = text;
   const names = {
     traveler: tr(
-      "통행 선택, 차이가 큰 순서",
+      "통행 선택(차이가 큰 순)",
       "Choose a trip, largest difference first",
       "移動を選ぶ(差の大きい順)",
     ),
@@ -115,7 +115,7 @@ export function words() {
     $(id).setAttribute("aria-label", text);
   $("city").title = tr("도시 지도", "City map", "都市の地図");
   $("traffic").title = tr(
-    "선택한 도로의 이용 건수로 만든 신호 대기열입니다. 끄면 일정한 속도로 달립니다.",
+    "도로 이용량에 따라 신호 대기 차량 수를 가정했습니다. 끄면 차량이 일정한 속도로 달립니다.",
     "A queue at the signal, made from the trips on this road. Without it the car keeps one speed.",
     "この道を使う移動の件数から作った信号待ちの列です。消すと一定の速度で走ります。",
   );

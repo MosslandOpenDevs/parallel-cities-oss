@@ -188,17 +188,17 @@ function words(){
   const place=gates[0].place;
   const texts={
     label:tr(...cityNames[key])+" · "+tr(...areas[key])+" · "+tr("가상 실험","Simulation","仮想実験"),
-    reset:tr("시점 복원","Reset view","視点を戻す"),
+    reset:tr("시점 초기화","Reset view","視点を戻す"),
     sideA:"● "+(city.walk?tr("자동차 ","By car, ","車 ")+car+" km/h":place==="crossing"?tr("차가 다님","With cars","車あり"):tr("열림","Open","開通")),
     sideB:"● "+(city.walk?tr("도보 ","On foot, ","徒歩 ")+walk+" km/h":place==="crossing"?tr("차 없음","Car-free","車なし"):tr("닫힘","Closed","閉鎖")),
-    factA:city.walk?tr("평균 자동차","Mean by car","車の平均"):tr("돌아가는 통행","Trips that detour","遠回りする移動"),
-    factB:city.walk?tr("평균 도보","Mean on foot","徒歩の平均"):tr("240건 평균 우회","Mean detour of 240","240件の平均の遠回り"),
+    factA:city.walk?tr("자동차 평균 시간","Mean by car","車の平均"):tr("우회 통행","Trips that detour","遠回りする移動"),
+    factB:city.walk?tr("도보 평균 시간","Mean on foot","徒歩の平均"):tr("평균 우회 거리(240건)","Mean detour of 240","240件の平均の遠回り"),
     factC:tr("선택한 통행의 차이","Chosen trip: difference","選んだ移動の差"),
     arrive:city.walk?tr("자동차 도착 순간","When the car arrives","車が着く瞬間"):tr("먼저 도착한 순간","When the first arrives","先に着く瞬間"),
     how:city.walk?tr("미드타운에서 같은 통행 240건을 자동차와 도보로 비교합니다. 처음에는 가장 긴 통행을 보여 줍니다.",
       "The same 240 trips in Midtown by car and on foot. The longest one opens first.",
       "ミッドタウンの同じ240件の移動を車と徒歩で比べます。最初は一番長い移動を表示します。"):
-      tr("두 지도를 끌거나 확대해 비교하세요. 흰 점은 같은 시각에 출발한 가상 통행 240건이고, 굵은 선은 선택한 통행입니다. 처음에는 가장 멀리 돌아가는 통행을 보여 줍니다.",
+      tr("두 지도를 끌거나 확대해 비교하세요. 흰 점은 같은 시각에 출발한 가상 통행 240건이고, 굵은 선은 선택한 통행입니다. 처음에는 우회 거리가 가장 긴 경로를 보여 줍니다.",
       "Drag or zoom the two maps. The white dots are 240 synthetic trips that start together, and the thick line is the chosen one. The longest detour opens first.",
       "二つの地図をドラッグや拡大で比べてください。白い点は同時に出発した仮想の移動240件、太い線は選んだ移動です。最初は一番遠回りの移動を表示します。"),
     limits:city.walk?tr("두 지도 모두 같은 도로 중심선을 따라갑니다. 보행로와 횡단 제한, 대중교통, 신호, 혼잡은 넣지 않았습니다.",

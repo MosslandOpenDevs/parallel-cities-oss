@@ -18,7 +18,7 @@ function apologize(){
   if(!failed)return;
   const link=document.createElement("a");
   link.href=local("effects.html");
-  link.textContent=tr("정책 효과는 지도 두 장으로 볼 수 있습니다 ›","The policy effects need no 3D ›","政策効果は3Dなしで見られます ›");
+  link.textContent=tr("3D 없이 정책 효과 비교하기 ›","The policy effects need no 3D ›","政策効果は3Dなしで見られます ›");
   $("introText").replaceChildren(tr("3D 지도를 열지 못했습니다. ","The 3D map did not open. ","3D地図を開けませんでした。"),link);
   $("choices").hidden=$("space").hidden=true;
 }
@@ -154,7 +154,7 @@ function draw(){
   if(!sky)$("status").textContent=status(info,walking);
   // The ride leads to the other trips of the policy, and back to where it came from.
   $("outcome").textContent=sky?tr("낮아지는 건물 모두 보기 ›","See every building it lowers ›","低くなる建物をすべて見る ›"):
-    tr("240건과 비교 ›","Compare all 240 trips ›","240件と比べる ›");
+    tr("전체 240건과 비교 ›","Compare all 240 trips ›","240件と比べる ›");
   $("outcome").href=local("effects.html"+here());
   if(daily){
     const [before,person,after,other]=stories[city].map(text=>tr(...text));
@@ -166,7 +166,7 @@ function draw(){
     cards[1].firstElementChild.textContent="B · "+(identical?before:after);
     cards[1].lastElementChild.textContent=identical?person:other;
     $("same").firstElementChild.textContent=tr("같은 사람의 하루, 가상 장면입니다.","One person's day, in made-up scenes.","同じ人の一日を描いた仮想の場面です。");
-    $("mirror").textContent=tr("B도 A와 같은 조건으로","Give B the same conditions as A","BもAと同じ条件にする");
+    $("mirror").textContent=tr("B에 A의 조건 적용","Give B the same conditions as A","BもAと同じ条件にする");
     $("mirror").setAttribute("aria-pressed",identical);
     $("seek").value=(moment-5)*25/6;
     playLabel(moment===11);

@@ -372,3 +372,53 @@ export function queueShift(before, after, edge, time) {
   }
   return {local,network,increases,decreases,spill};
 }
+
+// Compare half-open waits at their actual boundaries. The coincidence of
+// opposite changes is not evidence that the same drivers switched roads.
+export function shiftEpisode(before, after, selected) {
+  const events = [], roads = new Map();
+  for (const [run,sign] of [[before,-1],[after,1]]) {
+    for (const {e,from,to,bridge,start,end} of run.waits) {
+      if (!Number.isFinite(start) || !Number.isFinite(end) || end < start) return undefined;
+      if (end === start) continue;
+      if (!roads.has(e)) roads.set(e,{e,from,to,bridge,delta:0});
+      const road = roads.get(e);
+      events.push({time:start,road,change:sign},{time:end,road,change:-sign});
+    }
+  }
+  const origin = roads.get(selected);
+  if (!origin) return null;
+  events.sort((a,b)=>a.time-b.time);
+  const positive = new Set();
+  let best = null, network = 0;
+  for (let i=0;i<events.length;) {
+    const time = events[i].time;
+    do {
+      const {road,change} = events[i++];
+      network += change;
+      road.delta += change;
+      if (road !== origin && road.delta > 0) positive.add(road);
+      else positive.delete(road);
+    } while (events[i]?.time === time);
+    if (origin.delta >= 0 || i === events.length) continue;
+    const end = events[i].time, dt = end-time;
+    for (const road of positive) {
+      const {e,from,to,bridge,delta} = road;
+      if (road.span?.end !== time) {
+        road.span = {e,from,to,bridge,start:time,peak:0,added:0,local:0,network:0};
+      }
+      const span = road.span;
+      span.end = end;
+      span.added += delta*dt;
+      span.local += origin.delta*dt;
+      span.network += network*dt;
+      if (delta > span.peak) {
+        span.peak = delta;
+        span.time = time;
+      }
+      if (!best || span.peak > best.peak || (span.peak === best.peak &&
+          (span.time < best.time || (span.time === best.time && e < best.e)))) best = span;
+    }
+  }
+  return best;
+}

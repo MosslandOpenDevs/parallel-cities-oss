@@ -107,7 +107,7 @@ function words() {
       "元の建物はOpenStreetMapのデータです。使用権のあるOpen Cityの蚕室ファイル(sel.json)に替えられます。建物を替えても上の経路と時間は変わりません。ファイルはこのブラウザーの中だけで読み、再読み込みすると消えます。",
     ),
     demandTitle: tr(
-      "건물 크기만큼 출근하는 차도 바뀐다면?",
+      "건물 크기에 따라 출근 차량 수도 달라진다면?",
       "What if bigger buildings brought more cars?",
       "建物の規模に合わせて通勤の車も変わるなら？",
     ),
@@ -136,7 +136,7 @@ function words() {
       "九件の移動を合わせると",
     ),
     sumNote: tr(
-      "기존 도로보다 줄어든 거리입니다. 누르면 두 번째 길이 그 다리로 바뀝니다.",
+      "기존 도로를 이용할 때보다 얼마나 짧아지는지 보여 줍니다. 다리를 누르면 두 번째 경로가 그 다리를 지납니다.",
       "Distance saved against the existing roads. Press one to use it for the second route.",
       "今の道路より短くなる距離です。押すと二つ目の経路がその橋に変わります。",
     ),

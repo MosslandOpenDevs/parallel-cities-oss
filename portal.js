@@ -67,7 +67,7 @@ function words() {
       "漢江の橋が消えたら？",
     ),
     lede: tr(
-      "서울 잠실의 도로 위 가상 실험입니다. 예측이 아닙니다.",
+      "서울 잠실 도로망을 이용한 모의실험입니다. 실제 교통 예측은 아닙니다.",
       "Simulated on real roads of Seoul. Not a forecast.",
       "仮想実験です。交通の予測ではありません。",
     ),
@@ -87,7 +87,7 @@ function words() {
     start: tr("처음부터", "From the start", "最初から"),
     method: tr("조건과 한계", "Assumptions and limits", "条件と限界"),
     model: tr(
-      "잠실 일대에서 강을 건너는 도로 연결 8개를 네 묶음으로 나눴습니다. 가상 시민 680명은 두 도시에서 같은 집, 직장, 속도, 출발 시각을 씁니다. 길이 없으면 집에 머물고 평균에서 빠집니다. 시간은 출발한 뒤부터 잽니다.",
+      "잠실 일대에서 강을 건너는 도로 연결 8개를 네 묶음으로 나눴습니다. 두 도시에서 가상 시민 680명의 집과 직장, 이동 속도와 출발 시각은 같습니다. 건널 길이 없는 시민은 집에 머무르며 평균 이동 시간 계산에서 제외됩니다. 시간은 출발한 뒤부터 잽니다.",
       "Eight road links over the river in Jamsil form four groups. 680 synthetic people keep their home, workplace, speed and departure in both cities. Without a route they stay home and are left out of the mean. Times start at the departure.",
       "蚕室一帯で川を渡る道路の接続8本を四つにまとめました。仮想の市民680人は、両方の街で家、職場、速度、出発時刻が同じです。道がなければ家にとどまり、平均から除きます。時間は出発後から測ります。",
     ),
@@ -339,7 +339,7 @@ function labels() {
   playLabel();
   $("pick").textContent = picking
     ? tr("선택 취소", "Cancel", "選択をやめる")
-    : tr("두 지점 직접 찍기", "Pick two points", "二つの地点を選ぶ");
+    : tr("출발지와 목적지 선택", "Pick two points", "二つの地点を選ぶ");
   $("focus").textContent = follow
     ? tr("두 경로 전체", "Both routes", "二つの経路全体")
     : tr("따라가기", "Follow", "追いかける");

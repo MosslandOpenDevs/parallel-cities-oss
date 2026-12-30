@@ -150,12 +150,12 @@ function words() {
       "別の場所なら？",
     ),
     sitesNote: tr(
-      "누르면 오른쪽 도시에 놓입니다. 시간은 주민 9명이 줄이는 합계입니다.",
+      "다리를 누르면 오른쪽 도시에 놓입니다. 표시된 시간은 주민 9명이 아끼는 시간을 합한 값입니다.",
       "Press one to build it in the right city. The time is what the nine residents save together.",
       "押すと右の街に架かります。時間は住民9人が短縮する合計です。",
     ),
     labNote: tr(
-      "투표 방식, 표, 도로 시간, 예산을 바꾸고 다시 투표합니다. 도로 시간은 한 칸을 지나는 데 걸리는 시간입니다.",
+      "투표 방식, 표, 도로 시간, 예산을 바꾸고 다시 투표합니다. 도로 시간은 한 칸을 이동하는 데 걸리는 시간입니다.",
       "Change the rules, a ballot, the roads or the budget, and vote again. Road times are for one block.",
       "投票の方式、票、道路の時間、予算を変えて、もう一度投票します。道路の時間は一区画あたりです。",
     ),
@@ -276,7 +276,7 @@ function words() {
     toSite: tr("비교 대상", "Compare to", "比較の対象"),
     shift: tr("직장을 옮긴 칸", "Blocks moved", "職場を動かす区画"),
     linePlot: tr(
-      "직장을 옮긴 칸에 따라 후보마다 줄이는 시간",
+      "직장 위치에 따른 다리별 단축 시간",
       "Time saved with each bridge, by blocks moved",
       "職場を動かした区画ごとの短縮時間",
     ),
@@ -750,7 +750,7 @@ function report() {
         minutes(signed(trip.delta)),
       ],
       [tr("주민 모두", "Everyone", "住民全員"), minutes(signed(delta))],
-      [tr("한 사람 평균", "Mean", "一人平均"), minutes(signed(average))],
+      [tr("1인당 평균", "Mean", "一人平均"), minutes(signed(average))],
       [tr("공사비", "Cost", "工事費"), signed(extraCost)],
     ].map(([title, value]) => {
       const row = element("div", "");

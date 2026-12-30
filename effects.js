@@ -401,12 +401,12 @@ function profile() {
   $("share").textContent = top.top
     ? view.city.sky
       ? tr(
-          `낮아지는 형상 중 위쪽 10%(${count})가 전체의 ${part}입니다.`,
+          `높이가 줄어든 건물 형상 중 감소 폭이 큰 상위 10%(${count})가 전체 감소량의 ${part}를 차지합니다.`,
           `The top 10% of the lowered shapes (${count}) make up ${part} of the whole cut.`,
           `低くなる形の上位10%(${count})が全体の${part}です。`,
         )
       : tr(
-          `늦어지는 통행 중 위쪽 10%(${count})가 전체 지연의 ${part}입니다.`,
+          `늦어진 통행 중 지연 시간이 긴 상위 10%(${count})가 전체 지연 시간의 ${part}를 차지합니다.`,
           `The top 10% of the delayed trips (${count}) carry ${part} of all delay.`,
           `遅れる移動の上位10%(${count})が遅れ全体の${part}です。`,
         )
@@ -552,7 +552,7 @@ function robust() {
       const counts = grouped(rows({ ...base, guess })).map((r) => r.length);
       const label =
         guess === 1
-          ? tr("추정 그대로", "As estimated", "推定のまま")
+          ? tr("기존 추정값", "As estimated", "推定のまま")
           : tr("추정 높이 ×", "Estimates ×", "推定の高さ×") + number(guess, 1);
       return {
         label,
@@ -565,7 +565,7 @@ function robust() {
     const now = lines[1].number;
     range = [now * 0.9, now * 1.1];
     note = tr(
-      "▲▼ 추정 그대로일 때보다 10% 넘게 다른 값입니다.",
+      "▲▼는 기존 추정값을 썼을 때와 10% 넘게 차이 나는 값입니다.",
       "▲▼ More than 10% away from the estimates as they are.",
       "▲▼ 推定のままより10%を超えて違う値です。",
     );
@@ -707,7 +707,7 @@ function order() {
   if (!several) return;
   if (city.sky) {
     $("orderTitle").textContent = tr(
-      "어떤 제한이 더 많이 낮출까?",
+      "어떤 높이 제한을 적용하면 건물이 더 낮아질까?",
       "Which limit lowers more?",
       "どの制限がより多く下げる？",
     );
@@ -748,7 +748,7 @@ function order() {
     { wins } = areas[1];
   const settled = areas.every(({ wins }) => Math.max(...wins) >= 950);
   $("orderTitle").textContent = tr(
-    "어느 쪽을 닫는 게 더 늦을까?",
+    "어느 쪽을 닫으면 더 늦어질까?",
     "Which closure delays more?",
     "どちらを閉じると遅れが大きい？",
   );
@@ -962,7 +962,7 @@ function words() {
     prev: tr("이전", "Previous", "前へ"),
     next: tr("다음", "Next", "次へ"),
     position: tr(
-      "영향이 큰 순서로 넘기기",
+      "영향이 큰 순서로 보기",
       "Go through all, largest effect first",
       "影響の大きい順にたどる",
     ),

@@ -221,7 +221,7 @@ export function otherPages(node) {
     ],
     ["seoul.html", tr("한강 3D", "Han River in 3D", "漢江3D")],
     ["flow.html", tr("교통 흐름", "Traffic flow", "交通の流れ")],
-    ["street.html", tr("거리의 신호", "One street signal", "通りの信号")],
+    ["street.html", tr("횡단보도 신호", "One street signal", "通りの信号")],
     [
       "street.html#fly",
       tr("한강에서 내 차까지", "From the river to a car", "漢江から車まで"),

@@ -1,4 +1,4 @@
-import { queueShift, prepare, waitHotspots, tripParts, timeSplit, journey, waited, waitWindow, windowStep, waitImpact, simulateRush, crossingWaits, longestExcess, peak } from "./rush-model.js";
+import { shiftEpisode, queueShift, prepare, waitHotspots, tripParts, timeSplit, journey, waited, waitWindow, windowStep, waitImpact, simulateRush, crossingWaits, longestExcess, peak } from "./rush-model.js";
 import {
   arrive,
   duration,
@@ -43,7 +43,7 @@ function words() {
       "橋を閉じると、どこが混む？",
     ),
     lede: tr(
-      "실제 서울 도로 위의 가상 실험입니다. 예측이 아닙니다.",
+      "서울 도로망을 바탕으로 한 모의실험입니다. 실제 교통 예측은 아닙니다.",
       "Simulated on real roads of Seoul. Not a forecast.",
       "仮想実験です。交通の予測ではありません。",
     ),
@@ -54,12 +54,12 @@ function words() {
     fixed: tr("항상 최단 거리", "Always the shortest", "いつも最短距離"),
     base: tr("모두 열림", "All open", "すべて開通"),
     hint: tr(
-      `빨간 차는 줄을 선 차입니다. ${touch ? "두 손가락으로 두 도시를 함께 돌립니다." : "끌면 두 도시가 함께 돕니다."}`,
+      `빨간 차는 도로 진입을 기다리고 있습니다. ${touch ? "두 손가락으로 두 도시를 함께 돌립니다." : "지도를 끌면 두 지도가 함께 회전합니다."}`,
       `Red cars wait in a queue. ${touch ? "Turn both cities with two fingers." : "Drag to turn both cities."}`,
       `赤い車は列で待っています。${touch ? "二本の指で二つの街を一緒に回します。" : "ドラッグすると二つの街が一緒に回ります。"}`,
     ),
     load: tr(
-      "차 2,040대의 길과 대기 시간을 계산하는 중…",
+      "차량 2,040대의 경로와 대기 시간을 계산하고 있습니다…",
       "Working out the routes and queues of 2,040 cars…",
       "車2,040台の道と待ち時間を計算中…",
     ),
@@ -71,18 +71,18 @@ function words() {
     waiting: tr("줄을 선 차", "Cars in a queue", "列で待つ車"),
     detours: tr("어디로 건넜을까?", "Where did they cross?", "どこを渡った？"),
     detourNote: tr(
-      "다리마다 지나간 차, 모두 열림 → 닫힘",
+      "다리별 통과 차량 수 · 모두 열림 → 선택 조건",
       "Cars over each bridge, all open → closed",
       "橋ごとの通過台数、すべて開通 → 閉鎖",
     ),
     method: tr("조건과 한계", "Assumptions and limits", "条件と限界"),
     model: tr(
-      "실제 서울 도로 일부에 가상 차량 2,040대를 배치했습니다. 모든 차는 강을 한 번 건너고, 출발할 때 길을 고른 뒤 바꾸지 않습니다. 줄은 도로에 들어가기 전에 선착순으로 섭니다.",
+      "서울 도로망 일부에서 가상 차량 2,040대가 한강을 한 번씩 건넙니다. 각 차량은 출발할 때 정한 경로를 따라가며, 도로에 먼저 도착한 순서대로 진입합니다.",
       "2,040 synthetic cars drive on part of the real road map of Seoul. Each crosses the river once and keeps the route it chose at the start. Queues form before a road, first come, first served.",
       "ソウルの実際の道路網の一部に仮想の車2,040台を置きました。どの車も川を一度渡り、出発時に選んだ道を変えません。列は道路に入る前に先着順で並びます。",
     ),
     limits: tr(
-      "도로별 용량은 실험용 가정입니다. 줄의 실제 길이와 뒤쪽 교차로가 막히는 일은 계산하지 않습니다. 교통 예측이나 안내에 쓸 수 없습니다.",
+      "도로 용량은 실험을 위해 가정한 값입니다. 대기 행렬의 실제 길이나 뒤쪽 교차로까지 막히는 현상은 반영하지 않았습니다. 교통 예측이나 길 안내에 사용할 수 없습니다.",
       "The capacity of each road is an assumption. The length of a queue and the junctions it would block are not modelled. Not a forecast and not for navigation.",
       "道路ごとの容量は実験用の仮定です。列の実際の長さや後ろの交差点への影響は計算していません。交通の予測や案内には使えません。",
     ),
@@ -299,7 +299,7 @@ function buildCosts(parts) {
   const conditions = [tr("모두 열림","Open","全開通"),tr("선택 조건","Policy","選択条件")];
   const labels = [tr("주행","Driving","走行"),tr("대기","Waiting","待ち")];
   $("costHint").textContent = tr(
-    "숫자를 누르면 가장 긴 주행 도로 구간 또는 대기 장면으로 이동합니다.",
+    "주행이나 대기 시간을 누르면 가장 오래 달리거나 기다린 구간을 볼 수 있습니다.",
     "Select a value to see the longest road segment by driving time or the longest wait.",
     "数値を押すと走行時間が最も長い道路区間または最長の待ち場面に移動します。");
   $("costRows").replaceChildren(...parts.map((part,i) => {
@@ -371,7 +371,7 @@ function drawJourney() {
   }
   const restore = index < 0 && trip && pair[1].runs[trip.index] === trip.run;
   $("resumeCar").hidden = !restore;
-  if (restore) $("resumeCar").textContent = tr("양쪽 추적 복귀","Recenter both","両方を再追跡") + " #" + (trip.index+1);
+  if (restore) $("resumeCar").textContent = tr("두 지도에서 다시 추적","Recenter both","両方を再追跡") + " #" + (trip.index+1);
   $("missingTrip").hidden = true;
   $("journey").hidden = index < 0;
   if (index < 0) return;
@@ -398,7 +398,7 @@ function drawJourney() {
     }
     slider.min = trip.start;
     slider.max = trip.end;
-    $("tripKey").textContent = tr("개인 여정 · 줄무늬는 대기 · 가장 긴 대기 구간으로 이동",
+    $("tripKey").textContent = tr("빗금은 대기 시간입니다. 선택한 조건에서 가장 오래 기다린 구간으로 이동하세요.",
       "Driver timeline · Stripes show waits · Jump to the longest policy wait",
       "個人の行程 · 斜線は待ち時間 · 選択条件の最長待ちへ");
     for (const [id,when,label] of [
@@ -418,7 +418,7 @@ function drawJourney() {
   $("waitClip").hidden = !trip.longest;
   $("waitClip").setAttribute("aria-pressed",String(!!clip && !clip.context));
   if (clip) $("waitClip").style.setProperty("--done", 100*(t-clip.start)/(clip.end-clip.start)+"%");
-  $("waitClip").textContent = clip && !clip.context ? tr("Ⅱ 대기 시연 정지","Ⅱ Pause replay","Ⅱ 再生を停止") :
+  $("waitClip").textContent = clip && !clip.context ? tr("Ⅱ 일시정지","Ⅱ Pause replay","Ⅱ 再生を停止") :
     tr("▶ 대기만 재생","▶ Replay wait","▶ 待ちだけ再生");
   const totals = trip.waits.map(list => waited(list,t));
   const seconds = n => number(n,1)+tr("초"," s","秒");
@@ -501,7 +501,7 @@ function policyOptions() {
 }
 function showOptions() {
   const choices = policyOptions();
-  $("policyTitle").textContent = tr("같은 시각에 한 조건만 바꾸기","Change one setting at this instant","同時刻で条件を一つ変更");
+  $("policyTitle").textContent = tr("같은 시각에 조건 하나만 바꿔 보세요","Change one setting at this instant","同時刻で条件を一つ変更");
   for (const [id,key,label] of [
     ["altCapacity","capacity",$("capLabel").textContent],["altRoute","route",$("routeLabel").textContent],
   ]) {
@@ -512,29 +512,36 @@ function showOptions() {
 }
 function saveTest() {
   const params = new URLSearchParams(location.hash.slice(1));
-  for (const key of ["alt","edge","at","spill"]) params.delete(key);
+  for (const key of ["alt","edge","at","spill","span"]) params.delete(key);
   if (test) {
     params.set("alt",test.key);
     params.set("edge",test.edge.e);
     params.set("at",test.time);
+    if (test.spanAt != null) params.set("span",test.spanAt);
     if (test.away) params.set("spill","1");
   }
   history.replaceState(null,"",location.pathname+location.search+(params.size?"#"+params:""));
 }
-function comparePolicy(key,edge,time,away=false) {
+function comparePolicy(key,edge,time,away=false,scene=null) {
   playing = false;
   t = time;
   const option = policyOptions()[key];
   const alternative = simulateRush(drivers,closed,option.capacity,option.adaptive);
   const shift = queueShift(pair[1],alternative,edge.e,time);
   test = {key,edge,time,shift,runs:[pair[1],alternative],away:away && !!shift.spill};
+  test.span = shiftEpisode(...test.runs,edge.e);
+  if (test.span) {
+    test.lo = Math.max(0,test.span.start-5);
+    test.hi = Math.min(Math.max(...test.runs.map(r=>r.duration)),test.span.end+5);
+    if (scene !== null && scene >= test.lo && scene <= test.hi) test.spanAt = +scene;
+  }
   main.classList.add("testing");
   $("policyTest").hidden = $("policyResults").hidden = false;
   showOptions();
   focusTest();
 }
 function focusTest() {
-  view.focusEdge(test.away ? test.shift.spill : test.edge);
+  view.focusEdge(test.spanAt != null ? {...test.span,original:test.edge.e} : test.away ? test.shift.spill : test.edge);
   saveTest();
   paint();
   frameJourney();
@@ -559,29 +566,93 @@ $("shiftJump").onclick = () => {
   test.away = !test.away;
   focusTest();
 };
+function seekSpan(time) {
+  test.replay = false;
+  test.spanAt = time;
+  saveTest();
+  paint();
+}
+$("spanOpen").onclick = () => {
+  test.replay = false;
+  test.spanAt = test.spanAt == null ? test.span.time : null;
+  focusTest();
+};
+$("spanBefore").onclick = () => seekSpan(test.lo);
+$("spanAfter").onclick = () => seekSpan(test.hi);
+$("spanPeak").onclick = () => seekSpan(test.span.time);
+$("spanSeek").oninput = e => seekSpan(+e.target.value);
+$("spanPlay").onclick = () => {
+  if (test.replay) return seekSpan(test.spanAt);
+  if (test.spanAt === test.span.time || test.spanAt >= test.hi) test.spanAt = test.lo;
+  test.replay = true;
+  last = performance.now();
+  paint();
+};
+function drawSpan(frame) {
+  const {span:s,spanAt:at,lo,hi,replay} = test;
+  const signed = v => (v>0?"+":"")+number(v/60,2);
+  const local = frame[1].local-frame[0].local;
+  const phase = at<s.start ? tr("직전","Before","直前") :
+    at<s.end ? tr("겹침","Overlap","重複中") : tr("직후","After","直後");
+  $("queueGap").textContent = clock(at)+" · "+phase+" · "+(local>0?"+":"")+cars(local);
+  $("shiftElsewhere").textContent = edgeName(s)+" · "+tr("겹친 시간 ","Overlap ","重複時間 ")+
+    number(s.end-s.start,2)+tr("초"," s","秒")+" · "+
+    tr("누적 대기(대·분) 선택 ","Vehicle-min · Selected ","累計（台・分）選択 ")+signed(s.local)+
+    tr(" / 지도 "," / Mapped "," / 地図 ")+signed(s.added)+tr(" / 전체 "," / Network "," / 全体 ")+signed(s.network);
+  const slider = $("spanSeek");
+  slider.min = lo;
+  slider.max = hi;
+  slider.value = at;
+  slider.setAttribute("aria-label",tr("겹친 시간 전후","Before and after overlap","同時増減の前後"));
+  slider.setAttribute("aria-valuetext",$("queueGap").textContent);
+  const pct = v => (v-lo)/(hi-lo)*100+"%";
+  slider.style.setProperty("--left",pct(s.start));
+  slider.style.setProperty("--right",pct(s.end));
+  $("spanBefore").textContent = tr("직전","Before","直前");
+  $("spanPeak").textContent = tr("겹칠 때","Peak","最大")+" +"+s.peak;
+  $("spanAfter").textContent = tr("직후","After","直後");
+  $("spanPlay").textContent = replay ? tr("Ⅱ 정지","Ⅱ Pause","Ⅱ 停止") : tr("▶ 재생","▶ Play","▶ 再生");
+  $("spanPlay").setAttribute("aria-pressed",String(!!replay));
+  $("policyTitle").textContent += tr(" · 모의실험"," · Simulated"," · 模擬実験");
+}
 function paintTest(force) {
-  const {runs,time,key,edge,shift,away} = test;
+  const {runs,key,edge,away,span,spanAt} = test;
+  const time = spanAt ?? test.time;
   const frame = view.render(runs,time,closed,force,true,true);
   if (!frame) return;
+  const shift = spanAt == null ? test.shift : {
+    local:frame.map(f=>f.original),network:frame.map(f=>f.queued),
+  };
+  $("shiftValues").setAttribute("aria-live",test.replay ? "off" : "polite");
   const option = policyOptions()[key];
   showOptions();
   $("base").textContent = option.left;
   $("name").textContent = option.right;
   paintCards(frame,Math.max(1,...shift.network));
-  $("queueGap").textContent = clock(time)+" · "+tr("합성 비교","Simulation","模擬比較");
+  $("queueGap").textContent = clock(time)+" · "+tr("모의실험","Simulation","模擬比較");
   $("policyTitle").textContent = $("close").selectedOptions[0].text+" · "+
-    tr("양쪽 폐쇄","Closed in both","両方で閉鎖")+" · "+option.fixed;
+    tr("두 지도에서 모두 통제","Closed in both","両方で閉鎖")+" · "+option.fixed;
   const diff = ([a,b]) => number(a)+" → "+cars(b)+" ("+(b>a?"+":"")+number(b-a)+")";
-  const current = away ? shift.spill : edge;
-  $("shiftLocal").textContent = edgeName(current)+" · "+diff(away ? current.counts : shift.local);
+  const inSpan = spanAt != null;
+  const current = inSpan ? edge : away ? shift.spill : edge;
+  $("shiftLocal").textContent = edgeName(current)+" · "+diff(away && !inSpan ? current.counts : shift.local);
   $("shiftNetwork").textContent = tr("전체 도로망","Entire network","道路網全体")+" · "+diff(shift.network);
-  $("shiftElsewhere").textContent = tr("원래 선택 구간 제외","Outside original segment","元の選択区間以外")+
+  if (!inSpan) $("shiftElsewhere").textContent = tr("원래 선택 구간 제외","Outside original segment","元の選択区間以外")+
     " · "+tr("증가 ","Increases ","増加 ")+cars(shift.increases)+" / "+tr("감소 ","Decreases ","減少 ")+cars(shift.decreases);
-  $("shiftJump").hidden = !shift.spill;
+  $("spanControls").hidden = !inSpan;
+  $("spanOpen").disabled = !span;
+  $("spanOpen").setAttribute("aria-expanded",String(inSpan));
+  $("spanOpen").textContent = !span ? (span === null ?
+    tr("두 변화가 겹치지 않음","No opposing changes","同時の増減なし") :
+    tr("기록 부족","Missing records","記録不足")) : inSpan ?
+    tr("원래 시각으로","Original instant","元の時刻へ") :
+    tr("선택한 도로가 풀릴 때 대기가 가장 늘어난 곳","Largest rise during relief","選択区間の減少時に最大増加")+" +"+cars(span.peak)+" ↗";
+  if (inSpan) drawSpan(frame);
+  $("shiftJump").hidden = inSpan || !shift.spill;
   if (shift.spill) $("shiftJump").textContent = away ?
-    tr("선택 구간 복귀","Back to original segment","選択区間へ戻る") :
-    tr("다른 구간 최대 증가","Largest increase elsewhere","他の区間の最大増加")+" +"+cars(shift.spill.delta)+" ↗";
-  $("shiftExit").textContent = tr("기존 비교 복귀","Exit comparison","元の比較に戻る");
+    tr("선택한 구간으로 돌아가기","Back to original segment","選択区間へ戻る") :
+    tr("지금 대기가 가장 늘어난 곳","Largest increase elsewhere","他の区間の最大増加")+" +"+cars(shift.spill.delta)+" ↗";
+  $("shiftExit").textContent = tr("기존 비교로 돌아가기","Exit comparison","元の比較に戻る");
 }
 function paint(force = true, instant = false) {
   if (test) return paintTest(force);
@@ -654,7 +725,7 @@ function sentence(closed, late, count) {
   const longest = cars(count);
   if (closed < 0)
     return tr(
-      `닫은 다리가 없어 두 도시가 같습니다. 가장 긴 줄은 **${longest}**입니다.`,
+      `두 도시에서 다리를 모두 열었습니다. 가장 긴 줄은 **${longest}**입니다.`,
       `With no bridge closed the two cities are the same. The longest queue holds **${longest}**.`,
       `閉じた橋がないので二つの街は同じです。一番長い列は**${longest}**です。`,
     );
@@ -670,7 +741,7 @@ function sentence(closed, late, count) {
       `${name}を閉じても、通勤の平均時間は**変わりません**。一番長い列は**${longest}**です。`,
     );
   return tr(
-    `${object} 닫으면 출근이 평균 **${gap}** ${longer ? "길어집니다" : "짧아집니다"}. 가장 긴 줄은 **${longest}**입니다.`,
+    `${object} 닫으면 평균 출근 시간이 **${gap}** ${longer ? "길어집니다" : "짧아집니다"}. 가장 긴 줄은 **${longest}**입니다.`,
     `Closing ${name} makes the commute **${gap} ${longer ? "longer" : "shorter"}** on average. The longest queue holds **${longest}**.`,
     `${name}を閉じると、通勤は平均**${gap}**${longer ? "長く" : "短く"}なります。一番長い列は**${longest}**です。`,
   );
@@ -694,7 +765,7 @@ function moments() {
   if (episode) {
     const span = clock(episode.end - episode.start);
     $("episodeLabel").textContent = tr(
-      "폐쇄 쪽 대기가 더 많았던 최장 구간", "Longest stretch with more cars waiting under closure",
+      "통제 후 대기 차량이 더 많았던 가장 긴 구간", "Longest stretch with more cars waiting under closure",
       "閉鎖時の待ち台数が多い最長区間") + " · " + span;
     for (const [id, when, title] of [
       ["gapStart", episode.start, tr("시작", "Start", "開始")],
@@ -762,13 +833,13 @@ function edgeName({from,to,bridge}) {
 function lossReport() {
   const {rows,count} = waitHotspots(...pair);
   rankedEdges = rows;
-  $("lossTitle").textContent = tr("추가 대기가 집중된 방향별 구간",
+  $("lossTitle").textContent = tr("어느 방향에서 대기 시간이 가장 늘었을까?",
     "Where extra waiting accumulates","追加の待ち時間が集中する方向別区間");
   $("lossKey").textContent = count ? tr(
-    "합성 통행 · 대기가 늘어난 "+number(count)+"개 구간의 증가분 합계 기준입니다. 구간을 누르면 대기 대수 차이가 가장 컸던 시각에 진입점을 표시합니다.",
+    "모의실험에서 대기 시간이 늘어난 "+number(count)+"개 구간의 증가분을 합해 비율을 구했습니다. 구간을 누르면 대기 차량 수 차이가 가장 컸던 순간의 진입 지점을 지도에 표시합니다.",
     "Simulated trips · Shares use only increases across "+number(count)+" directed segments. Select a segment to see its entrance at the largest queue increase.",
     "模擬走行 · 待ち時間が増えた"+number(count)+"区間の増加分合計に対する割合です。選ぶと待ち台数の差が最大の時刻に進入口を表示します。")
-    : tr("합성 통행 · 대기가 늘어난 구간 없음","Simulated trips · No increases","模擬走行 · 増加した区間なし");
+    : tr("모의실험에서 대기 시간이 늘어난 구간 없음","Simulated trips · No increases","模擬走行 · 増加した区間なし");
   $("lossRows").replaceChildren(...rows.map(row => {
     const b = document.createElement("button");
     b.type = "button";
@@ -805,7 +876,7 @@ function waitReport() {
     $("transfer").scrollIntoView({block:"start",behavior:"instant"});
   };
   $("waitKey").textContent = tr(
-    "가상 차량의 진입 대기 합계(대·분) · 모두 열림 → 선택 조건. 각 진입 대기자 중 전체 여정의 대기가 가장 많이 늘어난 사례입니다.",
+    "모든 다리를 열었을 때와 선택한 조건에서 가상 차량들이 진입을 기다린 시간의 합계(대·분)입니다. 각 구간에서 기다린 차량 중 전체 경로의 대기 시간이 가장 많이 늘어난 차를 표시합니다.",
     "Simulated entry waits (vehicle-minutes) · All open → selected policy. Examples show the largest increase in whole-trip waiting among drivers queued here under the policy.",
     "進入待ちの合計（台・分）· 全開通 → 選択条件。選択条件でここに並んだ車のうち、全行程の待ち時間が最も増えた例です。");
   const minutes = s => number(s/60, 2);
@@ -983,7 +1054,7 @@ function run() {
   const edge = rankedEdges.find(row => String(row.e) === params.get("edge"));
   const at = Number(params.get("at")), alt = params.get("alt");
   if (edge && params.get("at") && at >= 0 && at <= end && ["capacity","route"].includes(alt))
-    comparePolicy(alt,edge,at,params.get("spill")==="1");
+    comparePolicy(alt,edge,at,params.get("spill")==="1",params.get("span"));
 }
 $("driver").onclick = () => {
   view.follow(worst);
@@ -1033,6 +1104,7 @@ $("graph").onpointermove = (e) => {
 };
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) {
+    if (test?.replay) seekSpan(test.spanAt);
     playing = false;
     playLabel();
     $("play").setAttribute("aria-pressed", "false");
@@ -1103,6 +1175,19 @@ window.addEventListener("resize", keep);
 // Keep the opening comparison still long enough to read the first two counts.
 let last = performance.now() + 900;
 function tick(now) {
+  if (test?.replay) {
+    if (now-last >= 40 && view.ready()) {
+      const s = test.span, at = test.spanAt;
+      const boundary = [s.start,s.time,s.end,test.hi].find(v=>v>at) ?? test.hi;
+      const rate = at<s.start || at>=s.end ? 2 : (s.end-s.start)/5;
+      test.spanAt = Math.min(boundary,at+rate*Math.min(500,now-last)/1000);
+      if (test.spanAt >= test.hi) seekSpan(test.hi);
+      else paint();
+      last = now;
+    }
+    requestAnimationFrame(tick);
+    return;
+  }
   if (playing && now - last >= 40 && view.ready()) {
     const lastTripTime = t;
     t = clip?.context ? windowStep(clip.context,t,Math.min(now-last,500)/1000) : Math.min(

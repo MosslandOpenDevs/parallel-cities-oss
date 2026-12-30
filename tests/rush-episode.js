@@ -90,6 +90,33 @@ try {
           assert.equal(await page.getAttribute("#altCapacity","aria-pressed"),"true");
           assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
           const at = new URL(page.url()).hash.split("at=")[1];
+          await activate("spanOpen");
+          assert.match(await page.innerText("#shiftLocal"),/119 → 112/);
+          assert.match(await page.innerText("#shiftNetwork"),/437 → 330/);
+          assert.match(await page.innerText("#shiftElsewhere"),/27\.26.*-2\.99.*2\.63.*-39\.63/);
+          assert.match(await page.innerText("#queueGap"),/06:09.*\+10/);
+          if (width===390 && lang==="ko") {
+            await page.reload();
+            await page.waitForSelector("#spanPeak");
+            assert.match(await page.innerText("#queueGap"),/06:09/);
+          }
+          await activate("spanBefore");
+          assert.match(await page.innerText("#queueGap"),/05:55/);
+          await activate("spanAfter");
+          assert.match(await page.innerText("#queueGap"),/06:33/);
+          await activate("spanPlay");
+          await page.waitForTimeout(180);
+          await activate("spanPlay");
+          const frozenTime = await page.inputValue("#spanSeek");
+          await page.waitForTimeout(120);
+          assert.equal(await page.inputValue("#spanSeek"),frozenTime);
+          await page.focus("#spanSeek");
+          await page.keyboard.press("ArrowRight");
+          assert.notEqual(await page.inputValue("#spanSeek"),frozenTime);
+          assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+          await activate("spanPeak");
+          await activate("spanOpen");
+          assert.match(await page.innerText("#queueGap"),/11:59/);
           await activate("altRoute");
           assert.match(await page.innerText("#shiftNetwork"),/968 → 1,409/);
           await activate("shiftJump");

@@ -42,9 +42,19 @@ At 11:59, higher capacity reduces the modeled network queue from 968 to 883 cars
 
 The counters include only cars waiting at that instant, from queue arrival up to but excluding entry. The address retains the exact simulation time in seconds, original edge and alternative, including the alternate location when selected. Copy the address to share. **Exit comparison** restores the original open-versus-closed map. This is a simulation, not live traffic data or road control.
 
-**어디에서 더 기다렸을까?**에서 구간을 고르고 용량 또는 길 고르기 중 하나를 바꾸세요. 두 지도 모두 같은 다리를 닫은 상태입니다. 왼쪽은 기존 설정, 오른쪽은 한 조건만 바꾼 결과입니다. 같은 가상 차량 2,040대로 처음부터 다시 계산합니다. 11:59에 전체 도로 용량을 100%에서 150%로 높인 경우 전체 대기는 968대에서 883대로 줄지만 선택 구간은 541대에서 552대로 늘어납니다. **다른 구간 최대 증가**로 같은 시각에 대기가 가장 많이 늘어난 다른 곳을 확인하세요. 같은 차량이 그곳으로 이동했다는 뜻은 아닙니다. 주소를 복사하면 시각과 조건을 공유할 수 있습니다. 실제 서울 도로망을 활용한 합성 실험이며 실시간 관측이나 실제 도로 제어 기능은 없습니다.
+**어디에서 더 기다렸을까?**에서 구간을 고르고 용량 또는 길 고르기 중 하나를 바꾸세요. 두 지도 모두 같은 다리를 닫은 상태입니다. 왼쪽은 기존 설정, 오른쪽은 한 조건만 바꾼 결과입니다. 같은 가상 차량 2,040대로 처음부터 다시 계산합니다. 11:59에 전체 도로 용량을 100%에서 150%로 높인 경우 전체 대기는 968대에서 883대로 줄지만 선택 구간은 541대에서 552대로 늘어납니다. **지금 대기가 가장 늘어난 곳**로 같은 시각에 대기가 가장 많이 늘어난 다른 곳을 확인하세요. 같은 차량이 그곳으로 이동했다는 뜻은 아닙니다. 주소를 복사하면 시각과 조건을 공유할 수 있습니다. 실제 서울 도로망을 활용한 합성 실험이며 실시간 관측이나 실제 도로 제어 기능은 없습니다.
 
 **どこで待ち時間が増えた？** で区間を選び、道路容量か経路選択の一方だけを変更します。両方とも同じ橋を閉鎖し、左は元の設定、右は変更後の設定で同じ仮想車両2,040台を出発から計算します。11:59に道路網全体の容量を100%から150%にした条件を比べると、全体の待ち台数は968台から883台に減り、選択区間は541台から552台に増えます。**他の区間の最大増加**で同時刻の別の地点を確認できます。同じ車が移ったことを示すものではありません。アドレスをコピーすると時刻と条件を共有できます。ソウルの道路網を使った模擬実験で、実測や実際の交通制御は行いません。
+
+#### When one queue shrinks and another grows
+
+[Replay the overlap](https://mosslandopendevs.github.io/parallel-cities-oss/rush.html?lang=en#alt=capacity&edge=537805399&at=719.8532484053127&span=369.08559634207813) or select **Largest rise during relief** after changing a policy. The maps follow the other directed segment. The counts below still track the original segment and the network. The amber interval on the slider covers the overlap. **Before** and **After** include up to five simulation seconds on either side. **Peak** returns to the largest increase during relief. Play compresses or stretches the overlap to about five seconds. The address retains a paused frame. **Original instant** restores the initial comparison.
+
+Across both complete simulations, compare alternative minus baseline at every queue arrival and entry. Among times when the original segment has fewer waiting vehicles, select the largest simultaneous increase on any other directed segment. Ties use the first timestamp, then the lower edge ID. The interval continues while both signs hold, even if the magnitude changes. Cumulative differences integrate the vehicle counts over that interval only, in vehicle-minutes. Outside it the increase can be larger. No overlap and missing times are distinct. This measures coincidence in simulated queues, not vehicle transfers or observed congestion.
+
+**선택한 도로가 풀릴 때 대기가 가장 늘어난 곳**을 누르면 전체 모의실험에서 선택 도로의 대기가 줄어든 동안 다른 도로에서 가장 많이 늘어난 순간을 보여 줍니다. 지도는 늘어난 도로를, 아래 숫자는 선택 도로와 전체를 보여 줍니다. 주황색은 두 변화가 겹친 시간입니다. **직전**과 **직후**로 앞뒤 5초를 비교하세요. 기본 용량 비교에서 06:09에 선택 도로는 7대 줄고 반대 방향은 10대 늘었습니다. 겹친 27.26초 동안 누적 대기는 각각 −2.99대·분과 +2.63대·분, 전체는 −39.63대·분입니다. 같은 차가 옮겨 갔다는 뜻은 아닙니다. **원래 시각으로**를 누르면 처음 비교로 돌아갑니다.
+
+**選択区間の減少時に最大増加**を押すと、選択区間の待ち台数が減った間に別の区間で最も増えた時点を表示します。地図は増加した区間、下の数値は選択区間と道路網全体です。橙色は両方の変化が続いた時間で、累計はその間の待ち時間の差（台・分）です。**直前**と**直後**で前後最大5秒を比較できます。**元の時刻へ**で最初の比較に戻ります。模擬実験の同時変化であり、同じ車の移動を示すものではありません。
 
 ### Where did waiting increase?
 
@@ -100,7 +110,7 @@ Choose **Driver #581** and **Both arrive**. Each bar uses the same scale. Solid 
 
 **Replay wait** plays only the selected policy’s longest single wait, compressing it to about eight seconds or less. It uses the shared simulation clock and pauses at entry. Tap again to stop early. The replay runs only on request, including with reduced motion. Use **Wait starts** and **Entry** for still frames. The default speed setting remains unchanged.
 
-**양쪽 확대**로 두 지도를 같은 배율로 전환합니다. 보기 쉽게 확대한 차량 표식은 대기 중에는 진입점에, 도착 후에는 목적지에 남습니다. 지도를 움직이거나 전경을 본 뒤 **양쪽 추적 복귀**를 누르면 같은 시각에 같은 차량을 다시 따라갑니다. **대기만 재생**은 선택 조건에서 가장 긴 한 번의 대기를 약 8초 이내로 압축하고 진입 시점에 멈춥니다. 다시 누르면 중간에 멈춥니다. 동작 줄이기에서도 직접 눌러야 시작합니다. 정지 화면은 **대기 시작**과 **진입**으로 비교하세요.
+**양쪽 확대**로 두 지도를 같은 배율로 전환합니다. 보기 쉽게 확대한 차량 표식은 대기 중에는 진입점에, 도착 후에는 목적지에 남습니다. 지도를 움직이거나 전경을 본 뒤 **두 지도에서 다시 추적**을 누르면 같은 시각에 같은 차량을 다시 따라갑니다. **대기만 재생**은 선택 조건에서 가장 긴 한 번의 대기를 약 8초 이내로 압축하고 진입 시점에 멈춥니다. 다시 누르면 중간에 멈춥니다. 동작 줄이기에서도 직접 눌러야 시작합니다. 정지 화면은 **대기 시작**과 **진입**으로 비교하세요.
 
 **両方を拡大**で両地図を同じ倍率に切り替えます。見やすく拡大した車両は待機中は進入口に、到着後は目的地に残ります。地図を動かした後は**両方を再追跡**で同じ時刻の同じ車両に戻れます。**待ちだけ再生**は選択条件で最も長い一回の待ち時間を約8秒以内に縮め、進入時に停止します。もう一度押すと途中で止まります。視差効果を減らす設定でも手動でのみ開始します。静止画は**待ち開始**と**進入**で比較できます。
 
@@ -187,7 +197,7 @@ Node.js 22 이상, npm, WebGL 2 지원 브라우저가 필요합니다. 저장�
 - [정책 효과](http://127.0.0.1:8743/effects.html)에서 자동차 속도, 통행 표본, 구역을 바꿔 결론이 그대로인지 확인하세요. 런던에서는 [어느 다리를 닫을 때 더 늦어지는지](docs/effects-ko.png)가 표본에 따라 바뀝니다.
 - [출근길](http://127.0.0.1:8743/rush.html)에서는 다리 하나를 닫을 때 가상 차량 2,040대가 어디에 줄을 서는지, [한강 다리](http://127.0.0.1:8743/portal.html)에서는 남긴 다리로 몇 명이 강을 건너는지 볼 수 있습니다.
 - [다리 투표](http://127.0.0.1:8743/index.html)에서 한 사람의 2순위를 바꿔 출근길이 달라지는지 보세요.
-- [한강 3D](http://127.0.0.1:8743/seoul.html)에서는 새 다리 두 곳 가운데 어디가 더 빠른지, [교통 흐름](http://127.0.0.1:8743/flow.html)에서는 누가 빨라지는지, [거리의 신호](http://127.0.0.1:8743/street.html)에서는 초록불 한 번에 몇 대가 건너는지 볼 수 있습니다.
+- [한강 3D](http://127.0.0.1:8743/seoul.html)에서는 새 다리 두 곳 가운데 어디가 더 빠른지, [교통 흐름](http://127.0.0.1:8743/flow.html)에서는 누가 빨라지는지, [횡단보도 신호](http://127.0.0.1:8743/street.html)에서는 초록불 한 번에 몇 대가 건너는지 볼 수 있습니다.
 - [잠실 건물 비교](http://127.0.0.1:8743/seoul.html#jamsil)에서는 예제 파일이나 사용 권한이 있는 Open City 파일을 로컬에서 불러올 수 있습니다.
 
 경로 거리는 단순화한 도로망과 합성 통행을 바탕으로 계산합니다. 대기열은 별도 모형입니다. 일상 장면의 통근선 운항이나 옥상 활용은 가정한 선택이며 실제 정책 효과나 교통량을 예측하지 않습니다.
