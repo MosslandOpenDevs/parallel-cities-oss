@@ -78,7 +78,7 @@ const canvases = panels.map((panel) => panel.querySelector("canvas"));
 function words() {
   const texts = {
     question: tr(
-      "새 다리 하나로 누가 더 빨라질까?",
+      "다리를 어디에 놓으면 출근 시간이 더 줄어들까?",
       "One new bridge: who gets there sooner?",
       "橋が一本増えると、誰が早く着く？",
     ),
@@ -95,12 +95,12 @@ function words() {
     peak: tr("모두 이동 중", "All on the move", "全員が移動中"),
     start: tr("처음부터", "From the start", "最初から"),
     where: tr(
-      "어느 지역이 더 빨라질까?",
+      "어느 지역에서 출근 시간 차이가 가장 클까?",
       "Which areas gain more?",
       "どの地区がより早くなる？",
     ),
     listNote: tr(
-      "출발 지역별로 한 사람이 아낀 시간의 평균입니다. 지역을 누르면 두 지도에 표시됩니다.",
+      "새 다리가 없을 때보다 한 사람당 평균 몇 초를 아끼는지 비교합니다. 두 조건의 차이가 큰 출발 지역부터 표시합니다. 지역을 누르면 두 지도에서 볼 수 있습니다.",
       "Mean time saved per person, by starting area. Press one to mark it on both maps.",
       "出発地ごとの一人平均の短縮時間です。押すと二つの地図に示します。",
     ),
@@ -207,7 +207,7 @@ function guide(mode, [left, right, same], area) {
       "一辺100 mのマスごとに、今移動中の人数です。",
     ),
     gain: tr(
-      `더 빠른 지역 수: ${bridge(keys[0])} ${left}, ${bridge(keys[1])} ${right}, 같음 ${same}. 지역을 눌러 보세요.`,
+      `출근 시간이 더 짧은 지역 수: ${bridge(keys[0])} ${left}, ${bridge(keys[1])} ${right}, 같음 ${same}. 지역을 눌러 보세요.`,
       `Areas that gain more: ${bridge(keys[0])} ${left}, ${bridge(keys[1])} ${right}, equal ${same}. Press an area.`,
       `より早い地区の数: ${bridge(keys[0])} ${left}、${bridge(keys[1])} ${right}、同じ ${same}。地区を押してください。`,
     ),
@@ -398,9 +398,9 @@ function table() {
   write($("summary"), largest(rows[0]));
   const names = {
     all: tr("모든 지역", "All areas", "すべての地区"),
-    left: tr("더 빠른 곳: ", "Gains more: ", "より早い所: ") + bridge(keys[0]),
-    right: tr("더 빠른 곳: ", "Gains more: ", "より早い所: ") + bridge(keys[1]),
-    tie: tr("같은 곳", "Equal", "同じ地区"),
+    left: tr("시간을 더 아끼는 곳: ", "Gains more: ", "より早い所: ") + bridge(keys[0]),
+    right: tr("시간을 더 아끼는 곳: ", "Gains more: ", "より早い所: ") + bridge(keys[1]),
+    tie: tr("단축 시간이 같은 곳", "Equal", "同じ地区"),
   };
   for (const option of $("filter").options)
     option.textContent = names[option.value];
@@ -436,7 +436,7 @@ function table() {
         side(r) === "tie"
           ? tr("같음", "Equal", "同じ")
           : tr(
-              `${winner} ${gap} 유리`,
+              `${winner} · ${gap} 더 단축`,
               `${winner} by ${gap}`,
               `${winner}が${gap}有利`,
             );

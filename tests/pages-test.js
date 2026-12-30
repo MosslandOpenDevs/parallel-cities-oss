@@ -410,7 +410,7 @@ const checks = {
   /** The street behind one signal, and the flight from the river to a car. */
   async street() {
     await language("street.html", {
-      ko: "신호 한 번에 몇 대가 건널까?",
+      ko: "초록불 한 번에 차가 몇 대나 지나갈까?",
       en: "How many cars cross on one green?",
       ja: "青信号一回で何台渡れる？",
     });
@@ -458,7 +458,7 @@ const checks = {
   /** 680 people and one new bridge. */
   async flow() {
     await language("flow.html", {
-      ko: "새 다리 하나로 누가 더 빨라질까?",
+      ko: "다리를 어디에 놓으면 출근 시간이 더 줄어들까?",
       en: "One new bridge: who gets there sooner?",
       ja: "橋が一本増えると、誰が早く着く？",
     });
@@ -872,7 +872,7 @@ const checks = {
   },
   async vote() {
     await language("index.html", {
-      ko: "같은 표로 출근길이 달라질까?",
+      ko: "투표 방식에 따라 출근길이 달라질까?",
       en: "Same votes, different commute?",
       ja: "同じ票で、通勤が変わる？",
     });

@@ -126,12 +126,12 @@ function words() {
   siteLinks($("pages"));
   const texts = {
     question: tr(
-      "같은 표로 출근길이 달라질까?",
+      "투표 방식에 따라 출근길이 달라질까?",
       "Same votes, different commute?",
       "同じ票で、通勤が変わる？",
     ),
     lede: tr(
-      "가상 도시의 주민 9명이 새 다리 자리를 투표로 정합니다.",
+      "가상 주민 9명이 던진 같은 표를 두 방식으로 집계합니다. 같은 주민의 출근 경로와 시간을 비교해 보세요.",
       "A made-up city of nine votes on a new bridge.",
       "仮想の街の9人が、橋の場所を投票します。",
     ),
@@ -145,7 +145,7 @@ function words() {
     full: tr("전체 화면", "Full screen", "全画面"),
     snapshot: tr("지도 PNG", "Map as PNG", "地図PNG"),
     sites: tr(
-      "다른 자리에 놓으면?",
+      "다리 위치에 따라 출근 시간이 얼마나 줄어들까?",
       "What about another site?",
       "別の場所なら？",
     ),
@@ -241,7 +241,7 @@ function words() {
       "街と投票を変える",
     ),
     insight: tr(
-      "직장이 옮겨가면 어느 다리가 유리할까?",
+      "직장을 옮기면 어느 다리가 출근 시간을 가장 많이 줄일까?",
       "Which bridge wins if workplaces move?",
       "職場が移ると、どの橋が有利？",
     ),
@@ -648,7 +648,7 @@ function explain() {
     : idx === 6
       ? tr("원래 표로 되돌리기", "Undo the change", "元の票に戻す")
       : tr(
-          "주민 8의 2순위만 바꾸면?",
+          "8번 주민의 2순위를 B에서 A로 바꾸기",
           "What if one second choice changes?",
           "第2希望を一つ変えたら？",
         );
@@ -662,7 +662,7 @@ function explain() {
   $("why").textContent = standard
     ? idx === 6
       ? tr(
-          "주민 8의 2순위가 A가 되면 C의 두 표가 갈려, 결선도 A가 5표로 이깁니다.",
+          "8번 주민이 2순위로 A를 고르면 C의 두 표가 A와 B에 한 표씩 돌아갑니다. 결선에서도 A가 5표로 이깁니다.",
           "With A as resident 8's second choice the two C votes split, and A wins the runoff 5 to 4.",
           "住民8の第2希望がAになるとCの二票が分かれ、決選もAが5票で勝ちます。",
         )

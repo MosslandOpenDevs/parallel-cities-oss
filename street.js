@@ -61,7 +61,7 @@ let dark = matchMedia("(prefers-color-scheme: dark)").matches,
 function words() {
   const texts = {
     question: tr(
-      "신호 한 번에 몇 대가 건널까?",
+      "초록불 한 번에 차가 몇 대나 지나갈까?",
       "How many cars cross on one green?",
       "青信号一回で何台渡れる？",
     ),
@@ -98,7 +98,7 @@ function words() {
     red: tr("보행 신호", "Walk signal", "歩行者信号"),
     go: tr("출발 순간", "Cars start", "車が出る瞬間"),
     same: tr(
-      "같이 출발한 나는 지금 어디에?",
+      "같은 시각에 출발한 내 차는 두 도시에서 어디까지 갔을까?",
       "Same start: where am I now?",
       "同時に出た私は今どこ？",
     ),
@@ -325,7 +325,7 @@ function flyFrame() {
               "ミント色の車が私です",
             )
           : tr(
-              "잠실대교를 닫은 도시의 나는?",
+              "잠실대교를 닫으면 내 차는 어디까지 갈까?",
               "And with the bridge closed?",
               "橋を閉じた街の私は？",
             );
