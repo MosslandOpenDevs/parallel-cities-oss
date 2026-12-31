@@ -1,0 +1,766 @@
+{
+  "places": [
+    {
+      "id": "apia",
+      "code": "WS",
+      "slug": "Apia",
+      "zone": "Pacific/Apia",
+      "region": 5,
+      "ko": "아피아",
+      "en": "Apia",
+      "ja": "アピア"
+    },
+    {
+      "id": "pagopago",
+      "code": "AS",
+      "slug": "Pago Pago",
+      "zone": "Pacific/Pago_Pago",
+      "region": 5,
+      "ko": "파고파고",
+      "en": "Pago Pago",
+      "ja": "パゴパゴ"
+    },
+    {
+      "id": "honolulu",
+      "code": "US",
+      "slug": "Honolulu",
+      "zone": "Pacific/Honolulu",
+      "region": 5,
+      "ko": "호놀룰루",
+      "en": "Honolulu",
+      "ja": "ホノルル"
+    },
+    {
+      "id": "tarawa",
+      "code": "KI",
+      "slug": "Tarawa",
+      "zone": "Pacific/Tarawa",
+      "region": 5,
+      "ko": "타라와",
+      "en": "Tarawa",
+      "ja": "タラワ"
+    },
+    {
+      "id": "papeete",
+      "code": "PF",
+      "slug": "Papeete",
+      "zone": "Pacific/Tahiti",
+      "region": 5,
+      "ko": "파페에테",
+      "en": "Papeete",
+      "ja": "パペーテ"
+    },
+    {
+      "id": "almaty",
+      "code": "KZ",
+      "slug": "Almaty",
+      "zone": "Asia/Almaty",
+      "region": 0,
+      "ko": "알마티",
+      "en": "Almaty",
+      "ja": "アルマトイ"
+    },
+    {
+      "id": "casablanca",
+      "code": "MA",
+      "slug": "Casablanca",
+      "zone": "Africa/Casablanca",
+      "region": 4,
+      "ko": "카사블랑카",
+      "en": "Casablanca",
+      "ja": "カサブランカ"
+    },
+    {
+      "id": "saotome",
+      "code": "ST",
+      "slug": "Sao Tome",
+      "zone": "Africa/Sao_Tome",
+      "region": 4,
+      "ko": "상투메",
+      "en": "São Tomé",
+      "ja": "サントメ"
+    },
+    {
+      "id": "stjohns",
+      "code": "CA",
+      "slug": "St. John's",
+      "zone": "America/St_Johns",
+      "region": 2,
+      "ko": "세인트존스",
+      "en": "St. John's",
+      "ja": "セントジョンズ"
+    },
+    {
+      "id": "windhoek",
+      "code": "NA",
+      "slug": "Windhoek",
+      "zone": "Africa/Windhoek",
+      "region": 4,
+      "ko": "빈트후크",
+      "en": "Windhoek",
+      "ja": "ウィントフック"
+    },
+    {
+      "id": "caracas",
+      "code": "VE",
+      "slug": "Caracas",
+      "zone": "America/Caracas",
+      "region": 3,
+      "ko": "카라카스",
+      "en": "Caracas",
+      "ja": "カラカス"
+    },
+    {
+      "id": "ulaanbaatar",
+      "code": "MN",
+      "slug": "Ulaanbaatar",
+      "zone": "Asia/Ulaanbaatar",
+      "region": 0,
+      "ko": "울란바토르",
+      "en": "Ulaanbaatar",
+      "ja": "ウランバートル"
+    },
+    {
+      "id": "tijuana",
+      "code": "MX",
+      "slug": "Tijuana",
+      "zone": "America/Tijuana",
+      "region": 2,
+      "ko": "티후아나",
+      "en": "Tijuana",
+      "ja": "ティフアナ"
+    },
+    {
+      "id": "nuuk",
+      "code": "GL",
+      "slug": "Nuuk",
+      "zone": "America/Nuuk",
+      "region": 2,
+      "ko": "누크",
+      "en": "Nuuk",
+      "ja": "ヌーク"
+    },
+    {
+      "id": "portauprince",
+      "code": "HT",
+      "slug": "Port-au-Prince",
+      "zone": "America/Port-au-Prince",
+      "region": 2,
+      "ko": "포르토프랭스",
+      "en": "Port-au-Prince",
+      "ja": "ポルトープランス"
+    },
+    {
+      "id": "thimphu",
+      "code": "BT",
+      "slug": "Thimphu",
+      "zone": "Asia/Thimphu",
+      "region": 0,
+      "ko": "팀푸",
+      "en": "Thimphu",
+      "ja": "ティンプー"
+    },
+    {
+      "id": "yangon",
+      "code": "MM",
+      "slug": "Rangoon",
+      "zone": "Asia/Yangon",
+      "region": 0,
+      "ko": "양곤",
+      "en": "Yangon",
+      "ja": "ヤンゴン"
+    },
+    {
+      "id": "kabul",
+      "code": "AF",
+      "slug": "Kabul",
+      "zone": "Asia/Kabul",
+      "region": 0,
+      "ko": "카불",
+      "en": "Kabul",
+      "ja": "カブール"
+    },
+    {
+      "id": "portlouis",
+      "code": "MU",
+      "slug": "Port Louis",
+      "zone": "Indian/Mauritius",
+      "region": 4,
+      "ko": "포트루이스",
+      "en": "Port Louis",
+      "ja": "ポートルイス"
+    },
+    {
+      "id": "male",
+      "code": "MV",
+      "slug": "Male",
+      "zone": "Indian/Maldives",
+      "region": 0,
+      "ko": "말레",
+      "en": "Malé",
+      "ja": "マレ"
+    },
+    {
+      "id": "phoenix",
+      "code": "US",
+      "slug": "Phoenix",
+      "zone": "America/Phoenix",
+      "region": 2,
+      "ko": "피닉스",
+      "en": "Phoenix",
+      "ja": "フェニックス"
+    },
+    {
+      "id": "puntaarenas",
+      "code": "CL",
+      "slug": "Punta Arenas",
+      "zone": "America/Punta_Arenas",
+      "region": 3,
+      "ko": "푼타아레나스",
+      "en": "Punta Arenas",
+      "ja": "プンタ・アレーナス"
+    },
+    {
+      "id": "ankara",
+      "code": "TR",
+      "slug": "Ankara",
+      "zone": "Europe/Istanbul",
+      "region": 0,
+      "ko": "앙카라",
+      "en": "Ankara",
+      "ja": "アンカラ"
+    },
+    {
+      "id": "lapaz",
+      "code": "BO",
+      "slug": "La Paz",
+      "zone": "America/La_Paz",
+      "region": 3,
+      "ko": "라파스",
+      "en": "La Paz",
+      "ja": "ラパス"
+    },
+    {
+      "id": "dili",
+      "code": "TL",
+      "slug": "Dili",
+      "zone": "Asia/Dili",
+      "region": 0,
+      "ko": "딜리",
+      "en": "Dili",
+      "ja": "ディリ"
+    },
+    {
+      "id": "colombo",
+      "code": "LK",
+      "slug": "Colombo",
+      "zone": "Asia/Colombo",
+      "region": 0,
+      "ko": "콜롬보",
+      "en": "Colombo",
+      "ja": "コロンボ"
+    },
+    {
+      "id": "georgetown",
+      "code": "GY",
+      "slug": "Georgetown",
+      "zone": "America/Guyana",
+      "region": 3,
+      "ko": "조지타운",
+      "en": "Georgetown",
+      "ja": "ジョージタウン"
+    },
+    {
+      "id": "chattogram",
+      "code": "BD",
+      "slug": "Chattogram",
+      "zone": "Asia/Dhaka",
+      "region": 0,
+      "ko": "치타공",
+      "en": "Chattogram",
+      "ja": "チッタゴン"
+    },
+    {
+      "id": "juba",
+      "code": "SS",
+      "slug": "Juba",
+      "zone": "Africa/Juba",
+      "region": 4,
+      "ko": "주바",
+      "en": "Juba",
+      "ja": "ジュバ"
+    },
+    {
+      "id": "riobranco",
+      "code": "BR",
+      "slug": "Rio Branco",
+      "zone": "America/Rio_Branco",
+      "region": 3,
+      "ko": "히우브랑쿠",
+      "en": "Rio Branco",
+      "ja": "リオブランコ"
+    },
+    {
+      "id": "tokyo",
+      "code": "JP",
+      "slug": "Tokyo",
+      "zone": "Asia/Tokyo",
+      "region": 0,
+      "ko": "도쿄",
+      "en": "Tokyo",
+      "ja": "東京"
+    },
+    {
+      "id": "losangeles",
+      "code": "US",
+      "slug": "Los Angeles",
+      "zone": "America/Los_Angeles",
+      "region": 2,
+      "ko": "로스앤젤레스",
+      "en": "Los Angeles",
+      "ja": "ロサンゼルス"
+    },
+    {
+      "id": "noumea",
+      "code": "NC",
+      "slug": "Noumea",
+      "zone": "Pacific/Noumea",
+      "region": 5,
+      "ko": "누메아",
+      "en": "Nouméa",
+      "ja": "ヌメア"
+    },
+    {
+      "id": "bishkek",
+      "code": "KG",
+      "slug": "Bishkek",
+      "zone": "Asia/Bishkek",
+      "region": 0,
+      "ko": "비슈케크",
+      "en": "Bishkek",
+      "ja": "ビシュケク"
+    },
+    {
+      "id": "abidjan",
+      "code": "CI",
+      "slug": "Abidjan",
+      "zone": "Africa/Abidjan",
+      "region": 4,
+      "ko": "아비장",
+      "en": "Abidjan",
+      "ja": "アビジャン"
+    },
+    {
+      "id": "accra",
+      "code": "GH",
+      "slug": "Accra",
+      "zone": "Africa/Accra",
+      "region": 4,
+      "ko": "아크라",
+      "en": "Accra",
+      "ja": "アクラ"
+    },
+    {
+      "id": "toronto",
+      "code": "CA",
+      "slug": "Toronto",
+      "zone": "America/Toronto",
+      "region": 2,
+      "ko": "토론토",
+      "en": "Toronto",
+      "ja": "トロント"
+    },
+    {
+      "id": "johannesburg",
+      "code": "ZA",
+      "slug": "Johannesburg",
+      "zone": "Africa/Johannesburg",
+      "region": 4,
+      "ko": "요하네스버그",
+      "en": "Johannesburg",
+      "ja": "ヨハネスブルグ"
+    },
+    {
+      "id": "bogota",
+      "code": "CO",
+      "slug": "Bogota",
+      "zone": "America/Bogota",
+      "region": 3,
+      "ko": "보고타",
+      "en": "Bogotá",
+      "ja": "ボゴタ"
+    },
+    {
+      "id": "mexico",
+      "code": "MX",
+      "slug": "Mexico City",
+      "zone": "America/Mexico_City",
+      "region": 2,
+      "ko": "멕시코시티",
+      "en": "Mexico City",
+      "ja": "メキシコシティ"
+    },
+    {
+      "id": "copenhagen",
+      "code": "DK",
+      "slug": "Kobenhavn",
+      "zone": "Europe/Copenhagen",
+      "region": 1,
+      "ko": "코펜하겐",
+      "en": "Copenhagen",
+      "ja": "コペンハーゲン"
+    },
+    {
+      "id": "kingston",
+      "code": "JM",
+      "slug": "Kingston",
+      "zone": "America/Jamaica",
+      "region": 2,
+      "ko": "킹스턴",
+      "en": "Kingston",
+      "ja": "キングストン"
+    },
+    {
+      "id": "kathmandu",
+      "code": "NP",
+      "slug": "Kathmandu",
+      "zone": "Asia/Kathmandu",
+      "region": 0,
+      "ko": "카트만두",
+      "en": "Kathmandu",
+      "ja": "カトマンズ"
+    },
+    {
+      "id": "bangkok",
+      "code": "TH",
+      "slug": "Bangkok",
+      "zone": "Asia/Bangkok",
+      "region": 0,
+      "ko": "방콕",
+      "en": "Bangkok",
+      "ja": "バンコク"
+    },
+    {
+      "id": "dubai",
+      "code": "AE",
+      "slug": "Dubai",
+      "zone": "Asia/Dubai",
+      "region": 4,
+      "ko": "두바이",
+      "en": "Dubai",
+      "ja": "ドバイ"
+    },
+    {
+      "id": "adelaide",
+      "code": "AU",
+      "slug": "Adelaide",
+      "zone": "Australia/Adelaide",
+      "region": 5,
+      "ko": "애들레이드",
+      "en": "Adelaide",
+      "ja": "アデレード"
+    },
+    {
+      "id": "denver",
+      "code": "US",
+      "slug": "Denver",
+      "zone": "America/Denver",
+      "region": 2,
+      "ko": "덴버",
+      "en": "Denver",
+      "ja": "デンバー"
+    },
+    {
+      "id": "santiago",
+      "code": "CL",
+      "slug": "Santiago",
+      "zone": "America/Santiago",
+      "region": 3,
+      "ko": "산티아고",
+      "en": "Santiago",
+      "ja": "サンティアゴ"
+    },
+    {
+      "id": "athens",
+      "code": "GR",
+      "slug": "Athens",
+      "zone": "Europe/Athens",
+      "region": 1,
+      "ko": "아테네",
+      "en": "Athens",
+      "ja": "アテネ"
+    },
+    {
+      "id": "newyork",
+      "code": "US",
+      "slug": "New York",
+      "zone": "America/New_York",
+      "region": 2,
+      "ko": "뉴욕",
+      "en": "New York",
+      "ja": "ニューヨーク"
+    },
+    {
+      "id": "sydney",
+      "code": "AU",
+      "slug": "Sydney",
+      "zone": "Australia/Sydney",
+      "region": 5,
+      "ko": "시드니",
+      "en": "Sydney",
+      "ja": "シドニー"
+    },
+    {
+      "id": "singapore",
+      "code": "SG",
+      "slug": "Singapore",
+      "zone": "Asia/Singapore",
+      "region": 0,
+      "ko": "싱가포르",
+      "en": "Singapore",
+      "ja": "シンガポール"
+    },
+    {
+      "id": "portofspain",
+      "code": "TT",
+      "slug": "Port-of-Spain",
+      "zone": "America/Port_of_Spain",
+      "region": 2,
+      "ko": "포트오브스페인",
+      "en": "Port of Spain",
+      "ja": "ポートオブスペイン"
+    },
+    {
+      "id": "nairobi",
+      "code": "KE",
+      "slug": "Nairobi",
+      "zone": "Africa/Nairobi",
+      "region": 4,
+      "ko": "나이로비",
+      "en": "Nairobi",
+      "ja": "ナイロビ"
+    },
+    {
+      "id": "saopaulo",
+      "code": "BR",
+      "slug": "Sao Paulo",
+      "zone": "America/Sao_Paulo",
+      "region": 3,
+      "ko": "상파울루",
+      "en": "São Paulo",
+      "ja": "サンパウロ"
+    }
+  ],
+  "routes": [
+    {
+      "city": "apia",
+      "other": "pagopago",
+      "stamp": "2011-12-30T09:00",
+      "count": 0,
+      "view": "harbour"
+    },
+    {
+      "city": "pagopago",
+      "other": "apia",
+      "stamp": "2011-12-30T10:00",
+      "count": 1,
+      "view": "ticket"
+    },
+    {
+      "city": "honolulu",
+      "other": "tokyo",
+      "stamp": "2024-12-31T08:30",
+      "count": 1,
+      "view": "robot"
+    },
+    {
+      "city": "tarawa",
+      "other": "losangeles",
+      "stamp": "2024-01-01T00:15",
+      "count": 1,
+      "view": "stage"
+    },
+    {
+      "city": "papeete",
+      "other": "noumea",
+      "stamp": "2024-02-28T21:45",
+      "count": 1,
+      "view": "garden"
+    },
+    {
+      "city": "almaty",
+      "other": "bishkek",
+      "stamp": "2024-02-29T23:30",
+      "count": 2,
+      "view": "rail"
+    },
+    {
+      "city": "casablanca",
+      "other": "abidjan",
+      "stamp": "2019-05-05T02:30",
+      "count": 2,
+      "view": "market"
+    },
+    {
+      "city": "saotome",
+      "other": "accra",
+      "stamp": "2019-01-01T01:15",
+      "count": 2,
+      "view": "harbour"
+    },
+    {
+      "city": "stjohns",
+      "other": "toronto",
+      "stamp": "2024-11-03T01:30",
+      "count": 2,
+      "view": "ticket"
+    },
+    {
+      "city": "windhoek",
+      "other": "johannesburg",
+      "stamp": "2016-04-03T01:20",
+      "count": 2,
+      "view": "garden"
+    },
+    {
+      "city": "caracas",
+      "other": "bogota",
+      "stamp": "2016-05-01T02:45",
+      "count": 0,
+      "view": "robot"
+    },
+    {
+      "city": "ulaanbaatar",
+      "other": "tokyo",
+      "stamp": "2015-03-28T02:10",
+      "count": 0,
+      "view": "rail"
+    },
+    {
+      "city": "tijuana",
+      "other": "mexico",
+      "stamp": "2024-03-10T02:15",
+      "count": 0,
+      "view": "market"
+    },
+    {
+      "city": "nuuk",
+      "other": "copenhagen",
+      "stamp": "2024-03-30T23:30",
+      "count": 0,
+      "view": "harbour"
+    },
+    {
+      "city": "portauprince",
+      "other": "kingston",
+      "stamp": "2024-03-10T02:35",
+      "count": 0,
+      "view": "stage"
+    },
+    {
+      "city": "thimphu",
+      "other": "kathmandu",
+      "stamp": "2024-03-25T00:05",
+      "count": 1,
+      "view": "garden"
+    },
+    {
+      "city": "yangon",
+      "other": "bangkok",
+      "stamp": "2024-05-15T23:40",
+      "count": 1,
+      "view": "ticket"
+    },
+    {
+      "city": "kabul",
+      "other": "dubai",
+      "stamp": "2024-07-03T08:10",
+      "count": 1,
+      "view": "market"
+    },
+    {
+      "city": "portlouis",
+      "other": "adelaide",
+      "stamp": "2024-07-26T19:05",
+      "count": 1,
+      "view": "harbour"
+    },
+    {
+      "city": "male",
+      "other": "kathmandu",
+      "stamp": "2024-11-11T23:25",
+      "count": 1,
+      "view": "stage"
+    },
+    {
+      "city": "phoenix",
+      "other": "denver",
+      "stamp": "2024-03-10T02:35",
+      "count": 1,
+      "view": "robot"
+    },
+    {
+      "city": "puntaarenas",
+      "other": "santiago",
+      "stamp": "2024-04-07T00:15",
+      "count": 1,
+      "view": "harbour"
+    },
+    {
+      "city": "ankara",
+      "other": "athens",
+      "stamp": "2024-03-31T03:25",
+      "count": 1,
+      "view": "rail"
+    },
+    {
+      "city": "lapaz",
+      "other": "newyork",
+      "stamp": "2024-11-03T02:30",
+      "count": 1,
+      "view": "stage"
+    },
+    {
+      "city": "dili",
+      "other": "sydney",
+      "stamp": "2024-10-06T01:30",
+      "count": 1,
+      "view": "market"
+    },
+    {
+      "city": "colombo",
+      "other": "singapore",
+      "stamp": "2006-04-15T00:10",
+      "count": 2,
+      "view": "ticket"
+    },
+    {
+      "city": "georgetown",
+      "other": "portofspain",
+      "stamp": "1975-08-01T00:20",
+      "count": 0,
+      "view": "garden"
+    },
+    {
+      "city": "chattogram",
+      "other": "bangkok",
+      "stamp": "2009-06-19T23:45",
+      "count": 0,
+      "view": "market"
+    },
+    {
+      "city": "juba",
+      "other": "nairobi",
+      "stamp": "2021-01-31T23:35",
+      "count": 2,
+      "view": "robot"
+    },
+    {
+      "city": "riobranco",
+      "other": "saopaulo",
+      "stamp": "2013-11-09T23:05",
+      "count": 2,
+      "view": "rail"
+    }
+  ]
+}

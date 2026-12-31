@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which landmark is it? · Parallel Cities</title>
+<meta name="description" content="Find a landmark using 24 original 3D miniatures, directions and distance clues from six regions. Read the local histories behind the answers and try the city tours.">
+<link rel="stylesheet" href="world.css">
+<link rel="stylesheet" href="trail-quest.css">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module" src="trail-quest.js"></script>
+</head>
+<body class="quest">
+<header><div class="wrap bar">
+<a class="brand" href="earth.html" id="home"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#096c62"/><path d="m6 23 6-12v8l-6 11zm8 0 7-15v9l-7 13zm9-1 7-13v7l-7 14z" fill="#f2fff6"/></svg><b>Parallel Cities</b></a>
+<nav id="moreNav">
+<a href="discover.html" id="navDiscover"></a>
+<a href="guide.html" id="navGuide" hidden></a>
+<a href="world.html" id="navHome" hidden></a>
+<a href="reach.html" id="navReach" hidden></a>
+<a href="counters.html" id="navCounts" hidden></a>
+<a href="melbourne.html" id="navMel" hidden></a>
+<a href="trail.html" id="toTrail"></a>
+<a href="#quiz" id="navQuest"></a>
+</nav>
+<div class="settings"><button class="tool" id="theme"></button><select id="language" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option></select></div>
+</div></header>
+<main class="wrap" id="quiz">
+ <div class="intro">
+  <div><small id="where"></small><h1 id="cityName"></h1></div>
+  <button id="showAlbum" aria-haspopup="dialog"><span id="badgeIcon" aria-hidden="true"></span><span id="myCards"></span><b id="foundCount"></b></button>
+ </div>
+ <div id="sceneAndQuiz">
+  <section class="paper" id="postcard" aria-labelledby="pictureCaption">
+   <div class="pictureBar">
+    <div id="visualType" role="group"><button id="object"></button><button id="locator"></button></div>
+    <small id="indexText"></small>
+   </div>
+   <div id="stage">
+    <canvas id="artifact" tabindex="0" aria-describedby="pictureCaption"></canvas>
+    <img id="staticPostcard" alt="" hidden>
+    <div id="chart" hidden>
+     <svg id="diagram" aria-hidden="true"></svg>
+     <div id="pins"></div>
+     <span id="compass" aria-hidden="true">N ↑</span>
+    </div>
+    <div id="controlStrip"><button id="motion"></button><div><button id="in">＋</button><button id="out">−</button><button id="reset">↺</button></div></div>
+   </div>
+   <div class="pictureFoot"><b id="pictureCaption"></b><span id="hintText"></span></div>
+  </section>
+  <section class="paper" id="clue" aria-labelledby="question">
+   <div id="instructions"><b id="readFirst"></b><span id="progressMark"></span></div>
+   <h2 id="question" tabindex="-1"></h2>
+   <div id="decision">
+    <div id="answers"></div>
+    <div id="helpBlock" aria-live="polite"><b id="reaction"></b><p id="hint"></p></div>
+    <button id="showHint"></button>
+   </div>
+   <div id="discovery" hidden>
+    <div id="stamp" aria-hidden="true"></div>
+    <div aria-live="polite"><h3 id="foundName" tabindex="-1"></h3><p id="fact"></p></div>
+    <div id="sourceRow"><a id="credit" target="_blank" rel="noopener noreferrer"></a><a id="coordinates" target="_blank" rel="noopener noreferrer"></a></div>
+    <div id="actions"><button id="forward" class="solid"></button><a id="guided"></a></div>
+   </div>
+  </section>
+ </div>
+ <section id="line" aria-labelledby="chapterTitle">
+  <div class="labelRow"><div><small id="chapterNum"></small><h2 id="chapterTitle"></h2></div><button id="nextChapter"></button></div>
+  <div id="choices"></div>
+ </section>
+ <footer><a id="mapLink" href="discover.html"></a><p id="scope"></p></footer>
+</main>
+<dialog id="album" aria-labelledby="albumTitle">
+ <div class="labelRow"><h2 id="albumTitle"></h2><button id="closeAlbum">✕</button></div>
+ <div id="bookRow"><div id="albumSummary"></div><a id="readerLink"></a></div>
+ <div id="collections"></div>
+ <div id="albumActions"><p id="privacy"></p><a id="newGame"></a></div>
+</dialog>
+</body></html>

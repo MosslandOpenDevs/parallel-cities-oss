@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI transfer desk · Parallel Cities</title>
+<meta name="description" content="Two agents buy delay and load reports. Set a shared simulated MOC cap and replay the bus connection in 16 cities.">
+<link rel="stylesheet" href="world.css"><link rel="stylesheet" href="transfer.css"><link rel="stylesheet" href="transfer-desk.css">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module" src="transfer-desk.js"></script></head>
+<body class="desk">
+<header><div class="wrap bar"><a id="home" class="brand" href="earth.html"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#096c62"/><path d="m6 23 6-12v8l-6 11zm8 0 7-15v9l-7 13zm9-1 7-13v7l-7 14z" fill="#f2fff6"/></svg><b>Parallel Cities</b></a>
+<nav id="moreNav"><a id="navDiscover" href="discover.html"></a><a id="navGuide" href="guide.html"></a><a href="world.html" id="navHome"></a><a id="navReach" href="reach.html"></a><a id="navCounts" href="counters.html"></a><a id="navMel" href="melbourne.html"></a><a id="navBus" href="transfer.html"></a><a id="navDesk" href="#top"></a></nav>
+<div class="settings"><button class="tool" id="theme"></button><select id="language" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option></select></div></div></header>
+<main id="top" class="wrap">
+ <div class="opener">
+   <div><p id="topic"></p><h1 id="question"></h1></div>
+   <div class="trip-tools">
+     <button id="prev">←</button><select id="city"></select><button id="next">→</button>
+     <div class="modes" id="periods" role="group"><button id="am"></button><button id="day"></button><button id="pm"></button></div>
+   </div>
+ </div>
+<div class="desk-main">
+<section id="allocation" class="paper">
+  <div class="strip"><h2 id="poolName"></h2><span id="simTag"></span></div>
+  <div class="modes" id="pool" role="group" aria-labelledby="poolName"><button id="narrow"></button><button id="both"></button></div>
+  <div id="funding" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div id="amounts"><span id="spending"></span><span id="reserved"></span><span id="remaining"></span></div>
+  <div id="requests"></div>
+  <div class="pair">
+    <label><span id="orderName"></span><select id="first"><option value="arrival"></option><option value="load"></option><option value="selective"></option></select></label>
+    <label><span id="replyName"></span><select id="incident"><option value="ok"></option><option value="noReply"></option><option value="wrong"></option><option value="decline"></option></select></label>
+  </div>
+</section>
+<section id="action" class="paper" aria-live="polite" aria-atomic="true">
+  <div id="callRow"><div><small id="callName"></small><h2 id="directive"></h2></div><b id="outcomeValue"></b></div>
+  <p id="decision"></p>
+  <button id="challenge" class="solid"></button>
+</section>
+  <section class="paper" id="exhibit">
+    <div class="strip">
+     <div class="location"><small id="stamp"></small><b id="station"></b></div>
+     <div class="modes" id="flip"><button id="toScene" aria-controls="busModel"></button><button id="toMap" aria-controls="routeMap"></button></div>
+    </div>
+    <div id="scene">
+     <canvas id="busModel" tabindex="0"></canvas><canvas id="routeMap" hidden></canvas>
+     <span id="signals"></span><div id="camera"><button id="in">+</button><button id="out">−</button><button id="reset">↺</button></div>
+     <button id="motion"></button>
+    </div>
+    <div id="clockbar">
+     <div><small id="clockText"></small><output id="now"></output></div>
+     <div id="phase"></div><button id="run" class="solid"></button>
+    </div>
+
+ <label id="playback"><input type="range" id="scrub" min="0" max="1000" step="1"></label>
+ <div class="strip smallprint"><span id="realInfo"></span><a href="transfer.html" id="detailLink"></a></div>
+ </section></div>
+ <p id="warning" hidden role="alert"></p>
+ <section class="paper" id="after">
+    <div class="strip"><h2 id="afterHead"></h2><button id="resetCase"></button></div>
+    <div id="modelInputs">
+      <label><span id="lateLabel"></span><output id="lateValue" for="late"></output><input id="late" type="range" min="0" max="12" step="1"></label>
+      <label><span id="loadLabel"></span><output id="ridersValue" for="riders"></output><input id="riders" type="range" min="0" max="65" step="1"></label>
+      <label><span id="peopleLabel"></span><output id="changeValue" for="change"></output><input id="change" type="range" min="1" max="16" step="1"></label>
+      <label><span id="limitLabel"></span><output id="limitValue" for="limit"></output><input id="limit" type="range" min="1" max="3" step="1"></label>
+    </div>
+    <div id="assess"><div id="probe"></div><div id="revealed"></div></div>
+    <p id="readout"></p>
+ </section>
+ <section class="paper" id="comparisons">
+   <div class="strip"><h2 id="acrossTitle"></h2><button id="cityFile">CSV ↓</button></div>
+   <p id="acrossHelp"></p>
+   <div id="bench"></div>
+   <p id="cityHelp"></p>
+   <div id="places"></div>
+ </section>
+ <section class="paper" id="audit">
+   <div class="strip"><h2 id="auditTitle"></h2><span id="replayState"></span></div>
+   <p id="auditMeaning"></p>
+   <ol id="record"></ol>
+   <div id="files"><button id="downloadPolicy"></button><button id="downloadLog"></button></div>
+   <details><summary id="methodTitle"></summary><div id="methodBody"></div></details>
+   <div class="foot-links"><span id="attribution"></span><a href="https://zenodo.org/records/1186215" id="source"></a><a href="https://doi.org/10.1038/sdata.2018.89" id="paper"></a><a id="licence"></a></div>
+ </section>
+ <div id="bottom"><a href="discover.html" id="mapLink"></a><a href="transfer.html" id="other"></a></div>
+</main>
+</body></html>

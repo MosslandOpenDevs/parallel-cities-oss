@@ -1,0 +1,1672 @@
+#view #projection {
+  position: static;
+  transform: none;
+  margin: 0;
+  max-width: 100%;
+  flex-shrink: 0;
+}
+.filtersTop {
+  width: auto;
+}
+#step {
+  display: contents;
+}
+@media (max-width: 759px) {
+  #obIntro {
+    justify-content: stretch !important;
+  }
+  #view #step {
+    display: grid;
+    gap: 6px;
+    padding: 9px 10px 10px;
+    margin: 1px 0 12px;
+    background: var(--wash);
+    border-radius: 12px;
+  }
+  #step #headline {
+    font-size: 18px;
+    margin: 0;
+    text-wrap: pretty;
+  }
+  #step #narration {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  #step #advance {
+    font-size: 14px;
+    min-height: 41px;
+    padding: 8px 10px;
+    width: 100%;
+  }
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  --solo: #087c74;
+  --duo: #435baf;
+  --skip: #a14d18;
+  --empty: #485c72;
+  --field: #e0eff5;
+  --g: clamp(12px, 1.35vw, 19px);
+}
+.dark body {
+  --field: #1a3347;
+  --duo: #7183dc;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+#obIntro,
+.filtersTop,
+.obTools,
+#projection,
+#cameraRow,
+#camera,
+#transport,
+#when,
+#readout,
+#marks,
+#billLine,
+#compareTitle,
+#paths,
+.tabsTop,
+#tabs,
+.introBar,
+.selectionBar,
+.selectionBar > div,
+.billChoices,
+#identifiers > div,
+.sourceLinks,
+#modalTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#obIntro,
+.obTools,
+#cameraRow,
+#readout,
+#marks,
+#billLine,
+#compareTitle,
+.tabsTop,
+.introBar,
+.selectionBar,
+#modalTitle {
+  justify-content: space-between;
+}
+#obIntro {
+  padding: 17px 0;
+  gap: 16px;
+}
+#obIntro h1 {
+  font-size: clamp(21px, 2.23vw, 31px);
+  margin: 4px 0 0;
+  line-height: 1.17;
+}
+#kicker {
+  font-weight: 720;
+  letter-spacing: 0.01em;
+  color: var(--accent);
+}
+.filtersTop {
+  flex-shrink: 0;
+  gap: 10px;
+}
+.filtersTop label {
+  display: grid;
+  gap: 4px;
+  color: var(--sub);
+  font-size: 12px;
+  font-weight: 680;
+}
+.filtersTop select {
+  font-size: 14px;
+  color: var(--ink);
+  min-height: 38px;
+}
+#workshop {
+  display: grid;
+  grid-template-columns: minmax(0, 1.63fr) minmax(389px, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+#view {
+  padding: 12px var(--g) 13px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+#projection,
+#tabs,
+.billChoices {
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--wash);
+  gap: 3px;
+}
+:is(#projection, #tabs, .billChoices) button {
+  background: transparent;
+  padding: 6px 12px;
+  border-color: transparent;
+  min-height: 33px;
+  color: var(--sub);
+  font-size: 13px;
+}
+:is(#projection, #tabs, .billChoices) button[aria-pressed="true"] {
+  background: var(--paper);
+  border-color: var(--border);
+  color: var(--accent);
+  box-shadow: 0 1px 2px #081d3020;
+}
+#utc,
+#directions,
+#colors,
+#readout,
+#marks {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sub);
+}
+#room {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: clamp(300px, 42vh, 458px);
+  background: var(--field);
+  border-radius: 13px;
+  overflow: hidden;
+  margin-top: 9px;
+  isolation: isolate;
+}
+#screen,
+#flat {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#screen {
+  cursor: grab;
+  touch-action: none;
+  display: block;
+  outline-offset: -4px;
+}
+#screen:active {
+  cursor: grabbing;
+}
+#flat {
+  background: var(--wash);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 6px;
+  padding: 13px;
+}
+.keyRow,
+.strip {
+  --key: 48px;
+  display: grid;
+  gap: 2px;
+  align-items: center;
+  grid-template-columns: var(--key) repeat(24, minmax(0, 1fr));
+}
+.keyRow {
+  grid-template-columns: var(--key) repeat(6, minmax(0, 1fr));
+  font-size: 12px;
+  color: var(--sub);
+}
+.keyRow b:first-child {
+  text-align: center;
+}
+.strip.grand {
+  border-top: 1px solid var(--border);
+  padding-top: 9px;
+}
+.strip button,
+#ticks button {
+  padding: 0;
+  line-height: 1.1;
+  min-width: 0;
+  position: relative;
+  border: 0;
+}
+.strip button {
+  font-size: 13px;
+  min-height: 41px;
+  border-radius: 6px;
+}
+.strip .idKey {
+  background: var(--paper);
+  font-weight: 800;
+}
+.strip .idKey:disabled {
+  color: var(--ink);
+  opacity: 1;
+}
+#cameraRow {
+  padding: 6px 0;
+  gap: 5px;
+  min-height: 47px;
+}
+#camera {
+  gap: 4px;
+  flex-shrink: 0;
+}
+#camera button {
+  min-height: 34px;
+  min-width: 35px;
+  font-size: 17px;
+  padding: 3px;
+  color: var(--ink);
+}
+#camera #motion {
+  min-width: 72px;
+  font-size: 12px;
+  padding: 3px 8px;
+  color: var(--sub);
+}
+#ticks {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  gap: 3px;
+}
+#ticks button {
+  font-size: 12px;
+  min-height: 28px;
+  border-radius: 6px;
+}
+.solo {
+  --mark: var(--solo);
+}
+.duo {
+  --mark: var(--duo);
+}
+.skip {
+  --mark: var(--skip);
+}
+.empty {
+  --mark: var(--empty);
+}
+#ticks button,
+.strip button[data-stamp],
+.hours > span,
+#colors span::before {
+  background: var(--mark);
+  color: #fff;
+}
+#ticks .skip,
+.strip .skip,
+.hours > .skip,
+#colors .skip::before {
+  background: repeating-linear-gradient(-45deg, #964415 0 4px, #aa531c 4px 7px);
+}
+#ticks .empty,
+.strip .empty,
+.hours > .empty,
+#colors .empty::before {
+  background:
+    radial-gradient(#ffffff40 1px, transparent 1px) 0 0 / 6px 6px,
+    var(--empty);
+}
+#ticks [aria-pressed="true"],
+.strip .selected {
+  z-index: 1;
+  box-shadow:
+    0 0 0 1.5px var(--paper),
+    0 0 0 3.5px var(--ink);
+}
+#ticks button:hover,
+.strip button[data-stamp]:hover {
+  filter: brightness(1.08);
+  color: white;
+}
+#colors {
+  display: flex;
+  gap: 6px 17px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 0 2px;
+}
+#colors span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+#colors span::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+#transport {
+  gap: 16px;
+  padding: 4px 0 8px;
+}
+#when,
+#play {
+  flex-shrink: 0;
+}
+#time {
+  font-size: 25px;
+  font-weight: 760;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  min-width: 5ch;
+}
+#pickDay {
+  min-width: 87px;
+  padding-inline: 9px;
+}
+#slide {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  align-items: center;
+}
+#marks button {
+  min-height: 22px;
+  background: none;
+  border: none;
+  font-size: 11px;
+  color: var(--sub);
+  padding: 1px 3px;
+}
+#marks button:hover {
+  color: var(--accent);
+}
+#transport #hour {
+  margin: 0;
+  position: relative;
+  opacity: 1;
+  appearance: auto;
+  -webkit-appearance: auto;
+  accent-color: var(--accent);
+  height: 22px;
+  min-width: 0;
+  width: 100%;
+}
+#transport #hour::-webkit-slider-thumb {
+  appearance: auto;
+  -webkit-appearance: auto;
+  width: 16px;
+  height: 16px;
+  background: var(--accent);
+}
+#transport #hour::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background: var(--accent);
+}
+#play {
+  min-width: 87px;
+  min-height: 42px;
+}
+#feeds {
+  display: grid;
+  grid-template-columns: repeat(var(--points), minmax(0, 1fr));
+  gap: 8px;
+}
+#feeds button {
+  display: grid;
+  text-align: left;
+  align-items: center;
+  grid-template-columns: auto 1fr auto;
+  gap: 0 8px;
+  min-height: 49px;
+  padding: 7px 10px;
+  border-radius: 11px;
+}
+#feeds button[data-state="yes"] {
+  background: var(--soft);
+  color: var(--accent);
+  border-color: transparent;
+}
+#feeds [data-state="yes"] small {
+  color: var(--accent);
+}
+#feeds [data-state="empty"] {
+  background: var(--wash);
+}
+#feeds b {
+  font-size: 17px;
+  line-height: 1.12;
+}
+#feeds small {
+  font-size: 12px;
+  font-weight: 570;
+}
+.tagPoint {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  font-weight: 800;
+  font-size: 14px;
+  border-radius: 8px;
+  background: #076b6a;
+  color: white;
+}
+.tag1 {
+  background: #3759b3;
+}
+.tag2 {
+  background: #944726;
+}
+#readout {
+  padding-top: 7px;
+  min-height: 24px;
+}
+#readState {
+  color: var(--accent);
+}
+#readState[data-quality="skip"],
+#readState[data-quality="empty"] {
+  color: var(--orange);
+}
+#decisionBox {
+  padding: var(--g);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+#billLine {
+  color: var(--sub);
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+#cost {
+  font-weight: 660;
+  color: var(--accent);
+}
+#headline {
+  font-size: clamp(22px, 2vw, 30px);
+  line-height: 1.21;
+  margin-top: 5px;
+}
+#narration {
+  font-size: 15px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+#advance {
+  color: #fff;
+  background: #096d64;
+  border-color: transparent;
+  min-height: 46px;
+  font-size: 15px;
+  padding: 10px 14px;
+  border-radius: 11px;
+}
+#advance:hover {
+  color: white;
+  background: #05584f;
+}
+#counts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: var(--wash);
+  border-radius: 12px;
+  padding: 12px 3px;
+  gap: 0;
+  margin: 2px 0 0;
+}
+.metric {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+}
+.metric + .metric {
+  border-left: 1px solid var(--border);
+}
+.metric b {
+  font-size: clamp(24px, 2vw, 31px);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+.metric small {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+.metric.reach b {
+  color: var(--accent);
+}
+#compareTitle {
+  margin-top: auto;
+  padding-top: 4px;
+}
+#targetLabel {
+  font-size: 15px;
+  font-weight: 740;
+}
+.goalLine {
+  display: grid;
+  grid-template-columns: 1.52fr 1fr 1fr 1fr;
+  text-align: right;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  padding: 0 14px;
+}
+.goalLine > :first-child {
+  text-align: left;
+}
+#targetHead {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sub);
+  margin: 0 0 -6px;
+}
+#strategies {
+  display: grid;
+  gap: 5px;
+}
+#strategies button {
+  min-height: 41px;
+  font-size: 14px;
+  padding-block: 6px;
+}
+#strategies [aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--soft);
+  color: var(--accent);
+}
+#strategies .primary {
+  font-weight: 850;
+}
+#ruleNote {
+  font-size: 13px;
+  text-wrap: pretty;
+}
+#paths button {
+  flex: 1;
+  font-size: 13px;
+  color: var(--accent);
+  padding: 9px 6px;
+}
+#inspect {
+  margin-top: 16px;
+  padding: var(--g);
+  scroll-margin: 10px;
+}
+#up {
+  font-size: 13px;
+}
+.pane {
+  border-top: 1px solid var(--border);
+  margin-top: 15px;
+  padding: 18px 0 4px;
+}
+.introBar {
+  margin-bottom: 18px;
+  gap: 14px;
+}
+.introBar h3,
+#methodTitle {
+  font-size: 20px;
+}
+.introBar p {
+  font-size: 14px;
+  line-height: 1.48;
+  margin-top: 6px;
+  max-width: 690px;
+}
+.introBar > button,
+.billChoices {
+  flex-shrink: 0;
+}
+.selectionBar {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  gap: 14px;
+}
+.selectionBar > div {
+  flex-shrink: 0;
+}
+.selectionBar button,
+#recommended,
+#csv,
+#onlyChanged {
+  font-size: 13px;
+}
+.selectionBar b {
+  color: var(--accent);
+}
+#matrix {
+  display: grid;
+  grid-template-columns: minmax(124px, 0.64fr) repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  align-items: center;
+}
+.shiftHead {
+  text-align: center;
+  color: var(--sub);
+  font-size: 13px;
+}
+#matrix > button {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+  min-height: 55px;
+  padding: 13px 6px;
+  border-radius: 11px;
+}
+#matrix > button b {
+  font-size: 18px;
+}
+#matrix > button span {
+  color: var(--sub);
+}
+#matrix > button[aria-pressed="true"] {
+  background: var(--soft);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+#matrix > button[aria-pressed="true"] span {
+  color: var(--accent);
+}
+#matrix > button.pending {
+  background: var(--warn);
+  color: var(--orange);
+  border-color: var(--orange);
+}
+.sideTag {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  min-width: 0;
+}
+.sideTag small {
+  font-size: 11px;
+  line-height: 1.18;
+}
+#groupRows,
+#calendarGrid {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#calendarGrid > button {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 60px minmax(0, 1fr) 40px;
+  align-items: center;
+  font-size: 12px;
+  padding: 7px 10px;
+  min-height: 43px;
+  text-align: left;
+}
+#calendarGrid > button[aria-pressed="true"],
+#groupRows > button[aria-current="true"] {
+  border-color: var(--accent);
+  background: var(--soft);
+}
+.hours {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  gap: 1px;
+}
+.hours > span {
+  height: 20px;
+  border-radius: 2px;
+}
+#calendarGrid strong {
+  text-align: right;
+}
+#groupRows > button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto 34px;
+  gap: 6px 10px;
+  align-items: center;
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 13px;
+}
+.gain {
+  grid-column: 1/-1;
+  border-radius: 10px;
+  height: 5px;
+  background: linear-gradient(
+    to right,
+    var(--accent) 0 var(--before),
+    #e39146 var(--before) var(--after),
+    var(--border) var(--after)
+  );
+}
+.delta {
+  color: var(--accent);
+  text-align: right;
+}
+#accounts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+#accounts > div {
+  display: grid;
+  gap: 3px;
+  padding: 12px 15px;
+  background: var(--wash);
+  border-radius: 11px;
+}
+#accounts b {
+  font-size: clamp(15px, 1.6vw, 22px);
+  letter-spacing: -0.03em;
+}
+#accounts .spent {
+  background: var(--soft);
+  color: var(--accent);
+}
+#accounts .retained {
+  background: var(--warn);
+  color: var(--orange);
+}
+#payments {
+  display: grid;
+  gap: 6px;
+}
+#payments > button {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr 1.2fr 2fr 0.75fr;
+  text-align: left;
+  padding: 12px;
+  gap: 6px;
+}
+#payments button[aria-pressed="true"] {
+  border-color: var(--accent);
+}
+#payments > button[data-status="content"] {
+  border-color: var(--orange);
+}
+#payments button strong {
+  text-align: right;
+}
+#payments button[data-status="content"] strong {
+  color: var(--orange);
+}
+.chain {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+.chain span {
+  background: var(--wash);
+  border-radius: 6px;
+  color: var(--sub);
+  padding: 5px 8px;
+  font-size: 12px;
+}
+.chain .content {
+  color: var(--orange);
+  background: var(--warn);
+}
+.chain .paid {
+  color: var(--accent);
+  background: var(--soft);
+}
+#sourcesPane p {
+  max-width: 850px;
+  margin: 10px 0;
+}
+#identifiers {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+#identifiers > div {
+  background: var(--wash);
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+#identifiers code {
+  font-size: 12px;
+  min-width: 0;
+}
+.sourceLinks {
+  gap: 10px 19px;
+  font-size: 13px;
+  flex-wrap: wrap;
+  margin-top: 13px;
+}
+footer p {
+  max-width: 850px;
+  font-size: 12px;
+}
+footer a {
+  margin-left: auto;
+}
+#point {
+  width: min(456px, 95vw);
+  padding: 20px;
+}
+#pointID,
+#pointScope {
+  margin: 14px 0;
+  font-size: 14px;
+}
+#observation {
+  background: var(--wash);
+  border-radius: 14px;
+  padding: 16px;
+}
+#pointValue {
+  font-size: 26px;
+}
+#pointAction {
+  width: 100%;
+  min-height: 45px;
+}
+@media (max-height: 840px) and (min-width: 954px) {
+  #obIntro {
+    padding: 11px 0;
+  }
+  #room {
+    min-height: clamp(259px, 37.5vh, 320px);
+  }
+  #view {
+    padding-block: 9px;
+  }
+  #decisionBox {
+    gap: 8px;
+    padding: 15px 19px;
+  }
+  #headline {
+    font-size: 24px;
+  }
+  #narration {
+    font-size: 14px;
+  }
+  #counts {
+    padding: 10px 3px;
+  }
+  .metric b {
+    font-size: 24px;
+  }
+  #strategies button {
+    min-height: 38px;
+  }
+  #advance {
+    min-height: 42px;
+  }
+  #transport {
+    padding-block: 0 6px;
+  }
+  #cameraRow {
+    min-height: 44px;
+  }
+  #feeds button {
+    min-height: 44px;
+  }
+  .pane {
+    margin-top: 11px;
+  }
+}
+@media (max-width: 1090px) {
+  #workshop {
+    gap: 12px;
+    grid-template-columns: minmax(0, 1.54fr) minmax(346px, 1fr);
+  }
+  #obIntro h1 {
+    font-size: 24px;
+  }
+  #groupRows,
+  #calendarGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #decisionBox {
+    gap: 9px;
+  }
+  #strategies button {
+    font-size: 13px;
+  }
+  #feeds button {
+    grid-template-columns: auto 1fr;
+    gap: 1px 7px;
+  }
+  #feeds .tagPoint {
+    grid-row: 1/3;
+  }
+  #feeds b {
+    font-size: 15px;
+  }
+  #feeds small {
+    font-size: 11px;
+  }
+  #payments > button {
+    font-size: 13px;
+  }
+  #ticks {
+    gap: 2px;
+  }
+  #ticks button {
+    font-size: 11px;
+  }
+}
+@media (max-width: 943px) {
+  #obIntro {
+    padding: 12px 0;
+  }
+  #obIntro h1 {
+    font-size: 21px;
+  }
+  #workshop {
+    grid-template-columns: minmax(0, 1.4fr) minmax(305px, 1fr);
+    gap: 9px;
+  }
+  #room {
+    min-height: clamp(227px, 34vw, 320px);
+  }
+  #projection button {
+    font-size: 12px;
+    padding-inline: 9px;
+  }
+  #cameraRow {
+    min-height: 50px;
+  }
+  #cameraRow #directions {
+    font-size: 11px;
+  }
+  #camera button {
+    min-width: 32px;
+    min-height: 34px;
+  }
+  #camera #motion {
+    min-width: 66px;
+    padding-inline: 4px;
+  }
+  #transport {
+    gap: 9px;
+  }
+  #time {
+    font-size: 23px;
+  }
+  #pickDay {
+    min-width: 78px;
+    padding-inline: 6px;
+    font-size: 12px;
+  }
+  #play {
+    min-width: 71px;
+    padding-inline: 5px;
+    font-size: 13px;
+  }
+  #ticks button {
+    min-height: 26px;
+    font-size: 10px;
+  }
+  #colors {
+    gap: 5px 10px;
+    font-size: 11px;
+  }
+  #targetLabel {
+    font-size: 14px;
+  }
+  .goalLine {
+    padding-inline: 9px;
+    gap: 3px;
+  }
+  #decisionBox {
+    gap: 8px;
+  }
+  #headline {
+    font-size: 21px;
+  }
+  #narration {
+    font-size: 14px;
+  }
+  .metric small {
+    font-size: 11px;
+  }
+  #ruleNote,
+  .introBar p,
+  .selectionBar b {
+    font-size: 13px;
+  }
+  #strategies button {
+    min-height: 39px;
+    font-size: 13px;
+  }
+  #targetHead {
+    font-size: 11px;
+  }
+  #flat {
+    padding: 10px;
+    gap: 5px;
+  }
+  .keyRow,
+  .strip {
+    --key: 35px;
+    gap: 1px;
+  }
+  .strip button {
+    border-radius: 3px;
+    font-size: 12px;
+  }
+  #accounts > div {
+    padding: 10px 12px;
+  }
+  #payments > button {
+    grid-template-columns: 1.14fr 1.46fr 1.6fr 0.9fr;
+    padding: 9px;
+  }
+  .billChoices button {
+    padding-inline: 7px;
+  }
+  .chain span {
+    font-size: 11px;
+    padding: 4px 6px;
+  }
+}
+
+@media (max-width: 759px) {
+  .wrap {
+    width: calc(100% - 24px);
+  }
+  .filtersTop {
+    gap: 9px;
+  }
+  #obIntro {
+    display: grid;
+    gap: 10px;
+  }
+  #obIntro h1 {
+    font-size: clamp(19px, 5.1vw, 24px);
+  }
+  .filtersTop label {
+    flex: 1;
+    gap: 3px;
+    min-width: 0;
+  }
+  .filtersTop select {
+    width: 100%;
+    font-size: 13px;
+    padding: 7px 9px;
+  }
+  #workshop {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  #view {
+    padding: 10px;
+  }
+  #room {
+    height: clamp(217px, 62vw, 377px);
+    min-height: 0;
+  }
+  #camera button {
+    min-height: 36px;
+  }
+  #cameraRow {
+    padding: 6px 0;
+  }
+  #cameraRow:has(#camera[hidden]) {
+    min-height: 50px;
+  }
+  #ticks {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 4px;
+  }
+  #ticks button {
+    font-size: 11px;
+    min-height: 27px;
+  }
+  #colors {
+    gap: 6px 9px;
+    font-size: 11px;
+  }
+  #colors span {
+    gap: 3px;
+  }
+  #transport {
+    padding: 2px 0 6px;
+    gap: 9px;
+  }
+  #time {
+    font-size: 21px;
+  }
+  #when {
+    gap: 6px;
+  }
+  #pickDay {
+    min-width: 0;
+    width: 80px;
+  }
+  #marks button {
+    padding: 1px;
+    font-size: 10px;
+  }
+  #feeds {
+    gap: 5px;
+  }
+  #feeds button {
+    min-height: 52px;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 2px 5px;
+    padding: 5px 7px;
+  }
+  #feeds b {
+    font-size: 14px;
+  }
+  #feeds .tagPoint {
+    height: 23px;
+    width: 23px;
+    font-size: 12px;
+  }
+  #decisionBox {
+    padding: 15px;
+  }
+  #headline {
+    font-size: 23px;
+  }
+  #narration {
+    font-size: 15px;
+  }
+  #advance {
+    min-height: 46px;
+  }
+  #billLine {
+    font-size: 12px;
+  }
+  #compareTitle {
+    margin-top: 3px;
+  }
+  .metric small {
+    font-size: 12px;
+  }
+  #strategies button {
+    font-size: 14px;
+    min-height: 43px;
+  }
+  #strategies {
+    gap: 6px;
+  }
+  #readout {
+    font-size: 11px;
+  }
+  #paths button {
+    min-height: 42px;
+  }
+  #inspect {
+    padding: 11px;
+  }
+  .tabsTop {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  #tabs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 2px;
+  }
+  #tabs button {
+    padding: 4px 1px;
+    font-size: 12px;
+    min-height: 39px;
+  }
+  #up {
+    text-align: right;
+  }
+  .pane {
+    padding-top: 13px;
+    margin-top: 11px;
+  }
+  .introBar,
+  .selectionBar {
+    display: grid;
+    gap: 11px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .introBar h3,
+  #methodTitle {
+    font-size: 18px;
+  }
+  .introBar button,
+  .selectionBar button {
+    min-height: 41px;
+    flex: 1;
+  }
+  .introBar {
+    margin-bottom: 15px;
+  }
+  .selectionBar > div {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .selectionBar button {
+    padding: 7px 5px;
+    font-size: 13px;
+  }
+  .selectionBar b {
+    text-align: center;
+  }
+  #groupRows,
+  #calendarGrid {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  #groupRows > button {
+    padding-inline: 10px;
+    gap: 5px 8px;
+  }
+  #matrix {
+    grid-template-columns: 32px repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  #matrix .sideTag {
+    justify-content: center;
+  }
+  .sideTag small,
+  #matrix button small {
+    display: none;
+  }
+  #matrix > button {
+    gap: 3px;
+    min-height: 47px;
+    padding: 10px 3px;
+  }
+  #matrix button b {
+    font-size: 17px;
+  }
+  .shiftHead {
+    font-size: 11px;
+    letter-spacing: -0.04em;
+  }
+  #accounts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+  }
+  #accounts > div {
+    padding: 8px 10px;
+  }
+  #accounts small {
+    font-size: 11px;
+  }
+  #accounts b {
+    font-size: 17px;
+  }
+  #payments > button {
+    grid-template-columns: 1fr 1.12fr;
+    gap: 6px;
+  }
+  #payments > button small {
+    text-align: right;
+  }
+  .chain {
+    gap: 3px;
+    grid-column: 1/-1;
+  }
+  #payments > button strong {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  #payments > button small:not(:empty) {
+    grid-column: 1/-1;
+    grid-row: 2;
+    text-align: left;
+  }
+  #payments > button small:empty {
+    display: none;
+  }
+  .billChoices button {
+    font-size: 12px;
+    padding: 5px;
+    flex: 1;
+  }
+  #point {
+    padding: 15px;
+  }
+  footer {
+    margin: 18px 0 6px;
+  }
+}
+@media (max-width: 420px) {
+  #obIntro {
+    padding: 10px 0;
+  }
+  #room {
+    margin-top: 7px;
+  }
+  #colors {
+    font-size: 10.5px;
+    gap: 7px;
+  }
+  #utc {
+    font-size: 11px;
+  }
+  #transport {
+    gap: 7px;
+  }
+  #time {
+    font-size: 19px;
+  }
+  #pickDay {
+    width: 72px;
+    padding: 6px 3px;
+  }
+  #play {
+    min-width: 62px;
+    padding: 6px 4px;
+    font-size: 12px;
+  }
+  #marks button {
+    padding-inline: 1px;
+  }
+  #cameraRow:has(#camera[hidden]) {
+    min-height: 50px;
+  }
+  .keyRow,
+  .strip {
+    --key: 27px;
+  }
+  .strip button {
+    font-size: 11px;
+  }
+  #flat {
+    padding: 7px;
+    gap: 5px;
+  }
+  .strip button {
+    min-height: 34px;
+  }
+  #feeds b {
+    font-size: 13px;
+  }
+  #feeds .tagPoint {
+    height: 20px;
+    width: 20px;
+  }
+  #feeds small {
+    font-size: 11px;
+  }
+  #feeds button {
+    padding: 4px;
+  }
+  #pointID {
+    font-size: 12px;
+  }
+}
+@media (max-width: 359px) {
+  .wrap {
+    width: calc(100% - 16px);
+  }
+  #obIntro h1 {
+    font-size: 18px;
+  }
+  .filtersTop select {
+    padding-inline: 5px;
+    font-size: 12px;
+  }
+  #view {
+    padding: 8px;
+  }
+  #projection button {
+    padding-inline: 5px;
+    font-size: 11px;
+  }
+  #utc {
+    font-size: 10px;
+  }
+  #cameraRow {
+    min-height: 54px;
+  }
+  #cameraRow #directions {
+    font-size: 10px;
+  }
+  #transport {
+    gap: 5px;
+  }
+  #when {
+    gap: 3px;
+  }
+  #time {
+    font-size: 17px;
+  }
+  #pickDay {
+    font-size: 11px;
+    width: 64px;
+  }
+  #ticks button {
+    min-height: 25px;
+  }
+  #marks button {
+    font-size: 9px;
+  }
+  #colors {
+    font-size: 10px;
+    gap: 5px;
+  }
+  #colors span::before {
+    width: 8px;
+    height: 8px;
+  }
+  #play {
+    min-width: 55px;
+    font-size: 11px;
+  }
+  #feeds button {
+    gap: 2px 3px;
+    padding: 4px;
+  }
+  #feeds b {
+    font-size: 11px;
+  }
+  #feeds small {
+    font-size: 10px;
+  }
+  #feeds .tagPoint {
+    width: 17px;
+    height: 20px;
+    border-radius: 5px;
+  }
+  #readout {
+    font-size: 10px;
+  }
+  #decisionBox {
+    padding: 12px;
+  }
+  #headline {
+    font-size: 20px;
+  }
+  #strategies button {
+    font-size: 12px;
+  }
+  #targetHead {
+    font-size: 10px;
+  }
+  #advance {
+    font-size: 13px;
+  }
+  .metric small {
+    font-size: 10px;
+  }
+  #paths button {
+    font-size: 12px;
+  }
+  #tabs button,
+  .billChoices button {
+    font-size: 10.5px;
+  }
+  #matrix {
+    grid-template-columns: 28px repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .shiftHead {
+    font-size: 10px;
+  }
+  .selectionBar button {
+    font-size: 12px;
+  }
+  #calendarGrid > button {
+    grid-template-columns: 49px minmax(0, 1fr) 35px;
+    font-size: 11px;
+  }
+  #groupRows > button {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  button,
+  a {
+    transition: none;
+  }
+}
+
+#chart {
+  --line0: #007363;
+  --line1: #365ba9;
+  --line2: #af491a;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 8px;
+  background: var(--bg);
+  padding: 12px 15px;
+  border-radius: 12px;
+}
+.dark #chart {
+  --line0: #5ed7c2;
+  --line1: #8fb3ff;
+  --line2: #ffc291;
+}
+.chartHead,
+#traceLegend {
+  display: flex;
+  gap: 7px 12px;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+#traceLegend b {
+  white-space: nowrap;
+}
+#traceLegend .point0 {
+  color: var(--line0);
+}
+#traceLegend .point1 {
+  color: var(--line1);
+}
+#traceLegend .point2 {
+  color: var(--line2);
+}
+#maxGap {
+  font-size: 12px;
+  padding: 5px 10px;
+  min-height: 33px;
+  color: var(--accent);
+}
+#curve {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  fill: var(--sub);
+  font:
+    11px system-ui,
+    sans-serif;
+  user-select: none;
+  cursor: crosshair;
+}
+#valueGap {
+  white-space: nowrap;
+  color: var(--ink);
+}
+#view:has(#chart:not([hidden])) #directions {
+  line-height: 1.35;
+}
+@media (max-width: 940px) {
+  #view #projection button {
+    font-size: 12px;
+    padding-inline: 7px;
+  }
+  #utc {
+    font-size: 11px;
+  }
+  #chart {
+    padding: 9px 10px;
+    gap: 5px;
+  }
+  .chartHead,
+  #traceLegend {
+    font-size: 12px;
+    gap: 8px;
+  }
+}
+@media (max-width: 830px) and (min-width: 760px) {
+  #view #projection button {
+    padding-inline: 6px;
+    font-size: 11.5px;
+  }
+  #view .obTools {
+    gap: 5px;
+  }
+  #utc {
+    font-size: 10px;
+  }
+}
+@media (max-width: 446px) {
+  #view .obTools {
+    gap: 4px;
+  }
+  #view #projection button {
+    font-size: 11px;
+    padding-inline: 5px;
+  }
+  #utc {
+    font-size: 10.5px;
+    text-align: right;
+  }
+  .chartHead,
+  #traceLegend {
+    font-size: 11px;
+    gap: 6px;
+  }
+  #chart {
+    padding: 7px;
+  }
+  #curve {
+    font-size: 10px;
+  }
+}
+@media (max-width: 380px) {
+  #view #projection button {
+    padding-inline: 4px;
+    font-size: 10.5px;
+  }
+  #utc {
+    font-size: 10px;
+  }
+  .chartHead,
+  #traceLegend {
+    font-size: 10px;
+    gap: 5px;
+  }
+}
+@media (max-width: 355px) {
+  .chartHead,
+  #traceLegend {
+    font-size: 9.5px;
+    gap: 3px;
+  }
+  #view #projection {
+    gap: 0;
+  }
+  #utc {
+    font-size: 9.5px;
+  }
+}

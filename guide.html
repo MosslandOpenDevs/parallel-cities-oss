@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parallel Cities · 54 city stories</title>
+<meta name="description" content="Compare 108 scenes across 38 international cities. Replay two dates, move a parcel locker or change an energy plan. Explore sources and try the full experiment.">
+<link rel="stylesheet" href="world.css"><link rel="stylesheet" href="guide.css">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module" src="guide.js"></script></head>
+<body>
+<header><div class="wrap bar"><a id="home" class="brand" href="earth.html"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#096c62"/><path d="m6 23 6-12v8l-6 11zm8 0 7-15v9l-7 13zm9-1 7-13v7l-7 14z" fill="#f2fff6"/></svg><b>Parallel Cities</b></a>
+<nav id="moreNav"><a id="navGuide" aria-current="page" href="guide.html"></a><a href="world.html" id="navHome"></a><a id="navReach" href="reach.html"></a><a id="navCounts" href="counters.html"></a><a id="navMel" href="melbourne.html"></a></nav>
+<div class="settings"><button class="tool" id="theme"></button><select id="language" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option></select></div></div></header>
+<main class="wrap">
+ <div class="heading">
+  <div class="cover">
+   <div class="meta">
+    <div id="tripHead" hidden><span id="tripStop"></span><select id="tripList"></select></div><a id="book" href="#explore"></a><span id="where"></span></div>
+   <h1 id="question" tabindex="-1"></h1>
+  </div>
+  <div class="flip"><button id="tripStart"></button><button id="tripExit" hidden></button><a id="browse" href="#explore"></a><button id="previous">←</button><b id="step"></b><button id="next">→</button></div>
+ </div>
+ <div class="feature">
+ <section class="paper" id="visual" aria-labelledby="question">
+   <div id="sky">
+    <div id="sceneBox"><canvas id="model" tabindex="0"></canvas><canvas hidden id="roadModel" tabindex="0"></canvas></div>
+    <div id="fallback" hidden><img id="photo" alt=""><span id="photoLabel"></span></div>
+    <div id="headRow"><div class="stamp"><strong id="clock"></strong><span id="sceneInfo"></span></div>
+     <button id="motion" class="tool"></button></div>
+    <div id="toolbar"><button id="out">−</button><button id="in">+</button><button id="reset">↺</button></div>
+    <div id="caption"></div>
+   </div>
+   <div class="chart">
+    <div class="reading"><b id="measure"></b><div class="pair"><span id="valueA"></span><span id="valueB"></span></div></div>
+    <div class="seriesKey"><small id="fromA"></small><small id="toB"></small></div><div class="scrub">
+     <button id="play" class="solid"></button>
+     <div id="axis"><svg id="curve" role="presentation" viewBox="0 0 600 54" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <input type="range" min="0" step="1" id="slider"><div id="ticks"></div>
+     </div>
+    </div>
+   </div>
+ </section>
+ <section class="paper" id="tripPanel" hidden aria-labelledby="question">
+   <div role="group" id="tripRail"></div>
+   <div id="tripSituation"><strong id="tripDate"></strong><span id="tripTopic"></span></div>
+   <p id="tripHint"></p><div id="tripClues"></div>
+   <div id="tripChoices"></div>
+   <div id="tripReport" hidden>
+    <div id="verdict"><h2 id="tripResult" aria-live="polite" tabindex="-1"></h2><span id="yourPick"></span></div>
+    <div id="tripBars"></div>
+    <p id="tripWhy"></p>
+   </div>
+   <div id="tripFinish" hidden><b id="tripScore"></b><button class="link" id="tripRedo"></button></div>
+   <div id="tripActions" hidden><button id="tripDetail"></button><button class="solid" id="tripNext"></button></div>
+ </section>
+ <section class="paper" id="compare" aria-labelledby="metric">
+  <div class="tag"><b id="city"></b><span id="kind"></span></div>
+  <h2 id="metric"></h2>
+  <p id="scenario"></p>
+  <div id="examples" role="group"></div>
+  <p id="reason"></p><a id="cartPurchase" hidden href="moc-cart.html"></a>
+  <button id="tripExplore" hidden></button>
+  <div class="actions"><a id="try" class="solid" href="world.html"></a><button id="other"></button></div>
+ </section>
+ </div>
+ <div id="scope"><span id="disclaimer"></span><button class="link" id="method"></button></div>
+ <section id="explore" aria-labelledby="find">
+  <div class="library"><div><h2 id="find"></h2><p id="help"></p></div>
+   <div class="filter"><select id="region"></select><label for="search"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><input type="search" id="search" maxlength="70" autocomplete="off"></label></div>
+  </div>
+  <aside id="budgetShelf" class="paper">
+    <a id="pairStart" href="pair.html"><strong id="pairedTitle"></strong><span id="pairedNote"></span></a>
+    <div id="civicBundle"><div><strong id="civicTitle"></strong><span id="civicNote"></span></div>
+    <div id="civicCases"><a id="chooseProjects" href="budget.html"></a><a id="inspectCosts" href="budget.html?city=hel"></a><a id="followWork" href="budget.html?city=paris"></a></div></div>
+  </aside>
+  <div id="subjects" role="group"></div>
+  <div class="match"><span id="matched" aria-live="polite"></span><button class="link" id="clear"></button></div>
+  <div id="gallery"></div>
+  <button id="load"></button>
+ </section>
+ <footer><span>Parallel Cities</span><a id="open" href="world.html"></a><a href="https://github.com/MosslandOpenDevs/parallel-cities-oss">GitHub ↗</a></footer>
+</main>
+<dialog id="notes" aria-labelledby="notesTitle"><div class="dialogHeader"><h2 id="notesTitle"></h2><button class="tool" id="closeNotes">×</button></div><div id="details"></div></dialog>
+</body></html>

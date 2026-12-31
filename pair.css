@@ -1,0 +1,1194 @@
+:root {
+  --a: #08786f;
+  --b: #575cc4;
+  --tint: #d2e8de;
+  --right: #e5e6fc;
+}
+:root.dark {
+  --a: #65dfca;
+  --b: #b5b5ff;
+  --tint: #173d3b;
+  --right: #313561;
+}
+body {
+  font-variant-numeric: tabular-nums;
+}
+main {
+  padding-bottom: 32px;
+}
+#top {
+  scroll-margin-top: 50px;
+}
+button,
+select {
+  font-weight: 650;
+}
+.preamble {
+  padding: 13px 0;
+}
+.eyeline,
+.rowHead,
+.routes,
+#config,
+#configRight,
+.pairTopics,
+.pairTopics button,
+.strips,
+.switch,
+.rig,
+#pairKeys,
+.cityStrip,
+.who,
+.performance,
+.playhead,
+.transport2,
+#pairJumps,
+.ending,
+.lesson,
+.rollup,
+.toolsPair,
+#countKey {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.eyeline {
+  font-size: 12px;
+  color: var(--sub);
+  font-weight: 630;
+  margin-bottom: 6px;
+}
+#identifier {
+  border-left: 1px solid var(--border);
+  padding-left: 10px;
+}
+.rowHead,
+#config,
+.strips,
+.cityStrip,
+.performance,
+.playhead,
+.ending,
+.lesson,
+.rollup,
+.toolsPair {
+  justify-content: space-between;
+}
+#challenge {
+  line-height: 1.2;
+  letter-spacing: -0.036em;
+  text-wrap: balance;
+}
+.routes {
+  gap: 6px;
+  flex-shrink: 0;
+}
+.routes button,
+#pairKeys button {
+  font-size: 19px;
+  min-width: 38px;
+  padding: 2px 7px;
+  min-height: 38px;
+}
+#tour {
+  max-width: 288px;
+}
+#config {
+  margin-bottom: 11px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.pairTopics {
+  gap: 5px;
+}
+.pairTopics button {
+  gap: 6px;
+  min-height: 40px;
+  font-size: 14px;
+}
+.pairTopics [aria-pressed="true"] {
+  background: var(--soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+#configRight {
+  gap: 7px;
+}
+#choiceLabel {
+  color: var(--sub);
+  font-size: 13px;
+  font-weight: 620;
+}
+#theatre {
+  overflow: hidden;
+}
+.strips {
+  padding: 10px 13px;
+}
+.switch,
+#pairKeys {
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--wash);
+}
+.switch button,
+#pairKeys button {
+  border: none;
+  background: none;
+  padding: 4px 12px;
+  font-size: 13px;
+  min-height: 32px;
+  line-height: 1.3;
+}
+.switch button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+#pairKeys button {
+  font-size: 19px;
+  padding: 1px 7px;
+  min-height: 32px;
+}
+.rig {
+  justify-content: end;
+}
+#viewMode {
+  min-height: 40px;
+  font-size: 13px;
+}
+#duet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border-block: 1px solid var(--border);
+}
+.location {
+  background: var(--paper);
+  min-width: 0;
+  --team: var(--a);
+  --mist: var(--tint);
+}
+#city1 {
+  --team: var(--b);
+  --mist: var(--right);
+}
+.cityStrip {
+  background: var(--mist);
+  padding: 10px 15px 6px;
+}
+.who {
+  min-width: 0;
+}
+.who i {
+  background: var(--team);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+#city1 .who i {
+  border-radius: 2px;
+}
+.who select {
+  font-size: 18px;
+  letter-spacing: -0.031em;
+  color: var(--team);
+  border: 0;
+  background: transparent;
+  padding: 0 4px 0 0;
+  min-height: 36px;
+  text-overflow: ellipsis;
+}
+.stamp {
+  font-size: 18px;
+  font-feature-settings: "tnum";
+  line-height: 1.12;
+}
+.skyline {
+  position: relative;
+  height: clamp(226px, 29vh, 322px);
+  background:
+    radial-gradient(ellipse at 50% 46%, var(--paper) 10%, transparent 73%),
+    linear-gradient(var(--mist), var(--wash));
+  overflow: hidden;
+}
+.town,
+.regionMap,
+.regionMap svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline-offset: -4px;
+  touch-action: none;
+}
+.town {
+  cursor: grab;
+}
+.town:active {
+  cursor: grabbing;
+}
+.regionMap {
+  background: var(--sea);
+  position: absolute;
+  inset: 0;
+  touch-action: auto;
+}
+.regionMap small {
+  position: absolute;
+  bottom: 6px;
+  left: 8px;
+  background: var(--panel);
+  color: var(--ink);
+  padding: 4px 7px;
+  font-size: 11px;
+  border-radius: 8px;
+}
+.skyline:has(.town:not([hidden]):not([data-painted]))::after {
+  content: "";
+  position: absolute;
+  top: 43%;
+  left: calc(50% - 12px);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 3px solid var(--border);
+  border-top-color: var(--team);
+  pointer-events: none;
+}
+html:not(.still) .skyline:has(.town:not([hidden]):not([data-painted]))::after {
+  animation: turning 0.94s linear infinite;
+}
+@keyframes turning {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.readout {
+  background: var(--wash);
+  padding: 5px 13px 8px;
+  text-align: center;
+  font-weight: 620;
+  font-size: 13px;
+  line-height: 1.32;
+}
+.performance {
+  padding: 12px 18px 8px;
+  gap: 10px;
+}
+.versus {
+  text-align: right;
+}
+.performance small {
+  display: block;
+  font-weight: 595;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+.performance strong,
+.performance b {
+  display: block;
+  line-height: 1.18;
+  letter-spacing: -0.034em;
+}
+.performance strong {
+  color: var(--team);
+  font-size: clamp(24px, 2.12vw, 32px);
+}
+.performance b {
+  font-size: 18px;
+}
+.ending {
+  padding: 4px 18px 11px;
+  font-size: 13px;
+  font-weight: 660;
+  color: var(--sub);
+  flex-wrap: wrap;
+}
+.inspect {
+  color: var(--team);
+  font-weight: 680;
+}
+.playhead {
+  padding: 12px 16px 14px;
+  gap: 20px;
+}
+.transport2 {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  gap: 7px;
+}
+.transport2 button,
+#counter {
+  background: var(--accent);
+  color: var(--paper);
+  border: 1px solid var(--accent);
+  min-height: 40px;
+}
+#localTag,
+#clockText {
+  font-size: 13px;
+  font-weight: 640;
+  color: var(--sub);
+  text-align: center;
+}
+#clockText {
+  color: var(--ink);
+  font-size: 15px;
+  justify-self: end;
+}
+#run {
+  min-width: 108px;
+  font-size: 14px;
+}
+#speed {
+  min-height: 40px;
+}
+.railPair {
+  flex: 1;
+  min-width: 0;
+  max-width: 825px;
+}
+#metric {
+  font-size: 12px;
+  color: var(--sub);
+  font-weight: 650;
+}
+#pairGraph {
+  position: relative;
+  height: 62px;
+  margin: 2px 8px 0;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(var(--wash) 1px, transparent 1px) 0 0/100% 50%;
+}
+#times {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+}
+#scrub {
+  position: absolute;
+  inset: -3px -10px;
+  width: calc(100% + 20px);
+  height: calc(100% + 10px);
+  opacity: 0;
+  margin: 0;
+  cursor: ew-resize;
+}
+#pairGraph:has(#scrub:focus-visible) {
+  outline: 3px solid #4c8fe5;
+  outline-offset: 4px;
+  border-radius: 5px;
+}
+#scrub::-webkit-slider-thumb {
+  width: 20px;
+}
+#needle {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 2px;
+  background: var(--ink);
+  pointer-events: none;
+}
+#needle:after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  position: absolute;
+  left: -4px;
+  bottom: -3px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.scale {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  font-size: 11px;
+  color: var(--sub);
+  font-weight: 600;
+  padding-top: 4px;
+}
+.scale span {
+  text-align: center;
+}
+.scale span:nth-child(2) {
+  transform: translateX(-17%);
+}
+.scale span:nth-child(4) {
+  transform: translateX(33%);
+}
+.scale span:first-child {
+  text-align: left;
+}
+.scale span:last-child {
+  text-align: right;
+}
+#pairJumps {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+#pairJumps button {
+  font-size: 13px;
+}
+
+.lesson,
+.calendar,
+#helpPanel {
+  padding: 17px 20px;
+  margin-top: 13px;
+}
+.lesson {
+  gap: 20px;
+}
+.lesson strong {
+  line-height: 1.31;
+  font-size: 19px;
+  letter-spacing: -0.025em;
+}
+.lesson p,
+#population {
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 5px 0 0;
+}
+#counter {
+  flex-shrink: 0;
+  font-size: 14px;
+}
+.rollup {
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.rollup h2 {
+  font-size: 19px;
+  line-height: 1.35;
+}
+#shortcuts {
+  flex-shrink: 0;
+}
+#shortcuts button {
+  background: var(--paper);
+}
+#seasonRows {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 24px;
+}
+.monthRow {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  gap: 3px;
+}
+.monthRow button {
+  padding: 3px 0;
+  min-width: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  min-height: 34px;
+  font-size: 12px;
+  background: var(--wash);
+  line-height: 1.2;
+}
+.monthRow button[data-team="a"],
+#countKey [data-team="a"] {
+  background: var(--tint);
+  color: var(--a);
+}
+.monthRow button[data-team="b"],
+#countKey [data-team="b"] {
+  background: var(--right);
+  color: var(--b);
+}
+.monthRow button[aria-pressed="true"] {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.period {
+  grid-column: 1/-1;
+  font-weight: 630;
+  font-size: 13px;
+  padding: 1px 0 3px;
+}
+#countKey {
+  flex-wrap: wrap;
+  font-size: 13px;
+  gap: 7px;
+  margin-top: 12px;
+}
+#countKey b {
+  background: var(--wash);
+  padding: 6px 11px;
+  border-radius: 8px;
+}
+.toolsPair {
+  margin: 13px 0;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.toolsPair p {
+  font-size: 12px;
+  flex: 1;
+}
+.toolsPair button,
+.toolsPair a {
+  font-size: 13px;
+}
+#motion {
+  margin-right: auto;
+}
+#helpPanel {
+  scroll-margin-top: 15px;
+  overflow: hidden;
+}
+#helpPanel summary {
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 650;
+}
+#helpText p {
+  font-size: 14px;
+  margin: 10px 0;
+  max-width: 95ch;
+}
+#matrix {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding-top: 10px;
+}
+#matrix table {
+  border-collapse: collapse;
+  font-size: 12px;
+}
+#matrix th,
+#matrix td {
+  padding: 6px;
+  text-align: right;
+  border-bottom: 1px solid var(--border);
+}
+#matrix caption {
+  text-align: left;
+  font-size: 14px;
+  font-weight: 720;
+  margin-bottom: 5px;
+}
+#matrix tr.now {
+  background: var(--soft);
+}
+@media (max-width: 1060px) {
+  .pairTopics button {
+    font-size: 13px;
+    padding: 5px 9px;
+    gap: 4px;
+  }
+  #config {
+    gap: 7px;
+  }
+  #configRight {
+    gap: 5px;
+  }
+  #choiceLabel {
+    font-size: 12px;
+  }
+  .routes {
+    gap: 4px;
+  }
+  #tour {
+    max-width: 244px;
+  }
+  .playhead {
+    gap: 12px;
+  }
+  .skyline {
+    height: clamp(211px, 23vw, 294px);
+  }
+  .strips {
+    padding: 8px 11px;
+  }
+  .performance {
+    padding: 10px 13px 7px;
+  }
+  .ending {
+    padding: 4px 13px 8px;
+  }
+}
+@media (max-width: 939px) {
+  #navMel {
+    display: none;
+  }
+  .rowHead h1 {
+    font-size: 23px;
+  }
+  #configRight {
+    flex: 1;
+    justify-content: flex-end;
+  }
+  .playhead {
+    padding: 11px 12px;
+    gap: 12px;
+  }
+  .performance strong {
+    font-size: 23px;
+  }
+  .performance b {
+    font-size: 16px;
+  }
+  .lesson,
+  .calendar,
+  #helpPanel {
+    padding: 14px 16px;
+  }
+  #seasonRows {
+    grid-template-columns: 1fr;
+  }
+  .rollup {
+    flex-wrap: wrap;
+  }
+  #matrix {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  #top {
+    scroll-margin-top: 20px;
+  }
+  .preamble {
+    padding: 9px 0;
+  }
+  .eyeline {
+    font-size: 11px;
+    line-height: 1.3;
+  }
+  .rowHead {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .rowHead h1 {
+    font-size: clamp(18px, 5.1vw, 24px);
+    line-height: 1.21;
+  }
+  #tour {
+    min-width: 0;
+    max-width: none;
+    flex: 1;
+    font-size: 13px;
+  }
+  #config {
+    margin-bottom: 7px;
+    gap: 6px;
+  }
+  .pairTopics {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .pairTopics button {
+    justify-content: center;
+    line-height: 1.22;
+    padding: 5px 2px;
+    gap: 3px;
+    min-height: 39px;
+    font-size: 12px;
+  }
+  .pairTopics button svg {
+    height: 15px;
+    width: 15px;
+  }
+  #configRight {
+    justify-content: space-between;
+    min-width: 0;
+    gap: 6px;
+  }
+  #configRight select {
+    font-size: 13px;
+    padding: 5px 8px;
+  }
+  .strips {
+    padding: 6px 7px;
+    gap: 5px;
+  }
+  .rig {
+    gap: 4px;
+  }
+  .switch {
+    padding: 2px;
+    gap: 2px;
+  }
+  .switch button,
+  #viewMode {
+    font-size: 12px;
+    padding: 5px 8px;
+    min-height: 33px;
+  }
+  #pairKeys {
+    gap: 1px;
+    padding: 1px;
+  }
+  #pairKeys button {
+    min-width: 33px;
+    min-height: 32px;
+    padding: 0;
+    font-size: 17px;
+  }
+  .cityStrip {
+    padding: 5px 9px 3px;
+    gap: 3px;
+  }
+  .who {
+    gap: 5px;
+  }
+  .who select {
+    font-size: 16px;
+    min-height: 35px;
+    max-width: 100%;
+    padding: 0;
+  }
+  .stamp {
+    font-size: 14px;
+  }
+  .skyline {
+    height: clamp(119px, 31.7vw, 213px);
+  }
+  .readout {
+    padding: 2px 4px 6px;
+    font-size: 11px;
+    min-height: 2.98em;
+    line-height: 1.32;
+    display: grid;
+    place-items: center;
+    text-wrap: balance;
+  }
+  .performance {
+    padding: 7px 9px 5px;
+    gap: 4px;
+    flex-direction: column;
+    align-items: start;
+  }
+  .versus {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    flex-wrap: wrap;
+    text-align: left;
+    line-height: 1.31;
+  }
+  .performance small {
+    font-size: 11px;
+    margin-bottom: 2px;
+    line-height: 1.28;
+  }
+  .performance strong {
+    font-size: 22px;
+  }
+  .performance b {
+    font-size: 13px;
+  }
+  .ending {
+    font-size: 12px;
+    line-height: 1.29;
+    padding: 0 9px 7px;
+    gap: 4px;
+  }
+  .ending a {
+    padding-block: 3px;
+  }
+  .playhead {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px;
+    padding: 8px;
+  }
+  .transport2 {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    grid-column: 1/-1;
+  }
+  #run {
+    min-width: 85px;
+    min-height: 37px;
+    font-size: 13px;
+    padding: 4px 9px;
+  }
+  #speed {
+    min-height: 37px;
+    font-size: 12px;
+    padding: 4px 6px;
+  }
+  #localTag {
+    font-size: 12px;
+    margin-left: auto;
+  }
+  #clockText {
+    font-size: 14px;
+  }
+  #pairJumps button {
+    font-size: 11px;
+    line-height: 1.16;
+    min-height: 34px;
+    padding: 4px 7px;
+  }
+  #pairJumps {
+    gap: 4px;
+  }
+  #pairGraph {
+    height: 43px;
+    margin: 1px 7px;
+  }
+  #metric {
+    font-size: 11px;
+    font-weight: 600;
+    display: block;
+    line-height: 1.24;
+    margin-bottom: 4px;
+  }
+  .scale {
+    font-size: 10px;
+    padding-top: 1px;
+  }
+  .lesson,
+  .calendar,
+  #helpPanel {
+    padding: 13px;
+    margin-top: 9px;
+    border-radius: 14px;
+  }
+  .lesson {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .lesson strong,
+  .rollup h2 {
+    font-size: 16px;
+  }
+  .lesson p,
+  #population {
+    font-size: 13px;
+  }
+  #counter {
+    font-size: 13px;
+    min-height: 37px;
+  }
+  #countKey {
+    font-size: 12px;
+    gap: 5px;
+  }
+  #countKey b {
+    padding: 4px 6px;
+  }
+  .rollup {
+    gap: 9px;
+    margin-bottom: 8px;
+  }
+  #shortcuts {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #shortcuts button {
+    padding: 4px;
+    font-size: 12px;
+    line-height: 1.23;
+  }
+  #seasonRows {
+    gap: 6px;
+  }
+  .monthRow {
+    gap: 2px;
+  }
+  .dayKey {
+    font-size: 11px;
+  }
+  .monthRow button {
+    font-size: 11px;
+  }
+  .toolsPair {
+    gap: 4px;
+  }
+  .toolsPair button,
+  .toolsPair a {
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+  .toolsPair p {
+    flex: 1 0 100%;
+    order: 3;
+  }
+  #matrix th,
+  #matrix td {
+    padding: 5px 3px;
+  }
+  #matrix table {
+    font-size: 11px;
+  }
+}
+@media (max-width: 550px) {
+  .who select {
+    font-size: 14px;
+  }
+  .strips .switch {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .strips .switch button {
+    padding: 4px 6px;
+    flex: 1;
+  }
+  .performance strong {
+    font-size: 21px;
+  }
+  .stamp {
+    font-size: 12px;
+  }
+  .cityStrip {
+    padding: 4px 6px 0;
+  }
+  .who i {
+    height: 7px;
+    width: 7px;
+  }
+  .routes button {
+    min-width: 37px;
+    min-height: 36px;
+  }
+  .pairTopics button svg {
+    display: none;
+  }
+  #configRight select {
+    font-size: 12px;
+  }
+}
+@media (max-width: 400px) {
+  .performance {
+    padding: 7px 7px 5px;
+  }
+  .performance strong {
+    font-size: 19px;
+  }
+  .ending {
+    font-size: 11px;
+    padding: 1px 7px 6px;
+  }
+  .performance small {
+    font-size: 10.5px;
+  }
+  .performance b {
+    font-size: 12px;
+  }
+  .strips .switch button {
+    padding: 3px;
+    font-size: 11px;
+  }
+  #choiceLabel {
+    font-size: 11px;
+  }
+  #viewMode {
+    padding-inline: 6px;
+  }
+  #pairJumps button {
+    font-size: 11px;
+  }
+  #counter {
+    white-space: normal;
+  }
+  .rig {
+    gap: 3px;
+  }
+}
+@media (max-width: 359px) {
+  .stamp {
+    font-size: 11px;
+  }
+  .who select {
+    font-size: 13px;
+  }
+  .who {
+    gap: 2px;
+  }
+  .who i {
+    width: 6px;
+    height: 6px;
+  }
+  #navReach {
+    display: none;
+  }
+  .toolsPair #motion {
+    width: 100%;
+    text-align: left;
+  }
+  #localTag {
+    font-size: 11px;
+  }
+  #clockText {
+    font-size: 12px;
+  }
+  #choiceLabel {
+    max-width: 72px;
+    line-height: 1.21;
+  }
+  #pairKeys button {
+    min-width: 29px;
+  }
+  .monthRow {
+    gap: 1px;
+  }
+  .monthRow button {
+    border-radius: 4px;
+  }
+}
+
+.spark {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px 8px;
+  flex-wrap: wrap;
+  background: var(--wash);
+  padding: 0 17px 8px;
+}
+.level {
+  background: var(--border);
+  flex-basis: 100%;
+  height: 5px;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.level i {
+  display: block;
+  height: 100%;
+  background: var(--team);
+  border-radius: 5px;
+}
+html:not(.still) .level i {
+  transition: width 0.28s ease-out;
+}
+.spark .readout {
+  font-size: 12.5px;
+  padding: 3px 0 0;
+  text-align: left;
+  min-height: 0;
+}
+.quantity {
+  color: var(--team);
+  font-size: 12.5px;
+  line-height: 1.25;
+  padding-top: 3px;
+}
+#theatre {
+  scroll-margin-top: 10px;
+}
+#speed {
+  max-width: none;
+}
+#pairGraph {
+  touch-action: pan-y;
+}
+.stamp {
+  white-space: nowrap;
+}
+#pairJumps button,
+#run {
+  white-space: nowrap;
+}
+@media (max-width: 940px) {
+  .spark {
+    padding: 0 10px 7px;
+  }
+  .spark .readout,
+  .quantity {
+    font-size: 12px;
+  }
+}
+@media (max-width: 760px) {
+  .spark {
+    padding: 0 8px 6px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+  .spark .readout {
+    display: flex;
+    text-align: left;
+    font-size: 11px;
+    line-height: 1.29;
+    min-height: 2.7em;
+    align-items: center;
+    justify-content: start;
+  }
+  .quantity {
+    font-size: 11px;
+    line-height: 1.24;
+    padding-top: 0;
+  }
+  .playhead {
+    grid-template-columns: minmax(0, 1fr) minmax(67px, auto);
+    column-gap: 11px;
+  }
+  #pairJumps {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  #pairJumps button {
+    white-space: normal;
+    min-width: 67px;
+    max-width: 87px;
+  }
+  .railPair {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .versus {
+    min-height: 2.5em;
+    display: grid;
+    gap: 1px;
+  }
+  .ending {
+    align-items: start;
+    flex-direction: column;
+    font-size: 11.5px;
+    gap: 1px;
+  }
+  #clockText {
+    font-size: 13px;
+  }
+}
+@media (max-width: 410px) {
+  .who select {
+    width: auto;
+    flex: 1;
+    min-width: 0;
+  }
+  .spark .readout {
+    font-size: 10.5px;
+  }
+  .performance small {
+    min-height: 1.2em;
+  }
+  .axis {
+    display: block;
+    text-wrap: balance;
+  }
+}
+
+@media (max-width: 760px) {
+  .monthRow {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .monthRow button {
+    font-size: 13px;
+    min-height: 37px;
+  }
+}
+
+#pairGraph{margin-inline:11px}

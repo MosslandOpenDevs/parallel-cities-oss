@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seven lights on the skyline · Parallel Cities</title>
+<meta name="description" content="Explore 30 real terrain models. Find seven virtual lights, compare three vantage points and buy only missing views with a simulated MOC budget.">
+<link rel="stylesheet" href="world.css">
+<link rel="stylesheet" href="festival.css">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module" src="festival.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+ <a class="brand" href="earth.html" id="home"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#096c62"/><path d="m6 23 6-12v8l-6 11zm8 0 7-15v9l-7 13zm9-1 7-13v7l-7 14z" fill="#f2fff6"/></svg><b>Parallel Cities</b></a>
+ <nav id="moreNav">
+ <a href="discover.html" id="navDiscover"></a><a href="guide.html" id="navGuide" hidden></a>
+ <a href="world.html" id="navHome" hidden></a><a href="reach.html" id="navReach" hidden></a>
+ <a href="counters.html" id="navCounts" hidden></a><a href="melbourne.html" id="navMel" hidden></a>
+ <a href="#cases" id="navCases"></a><a href="#stage" id="navFest"></a>
+ </nav>
+ <div class="settings"><button class="tool" id="theme"></button><select id="language" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option></select></div>
+</div></header>
+
+<main class="wrap" id="ticket">
+ <div id="caseHead">
+   <div id="question"><small id="topic"></small><h1 id="prompt"></h1></div>
+   <p id="mission"></p><div id="trip"><button id="prev">←</button><select id="route"></select><button id="next">→</button></div>
+ </div>
+ <div id="columns">
+  <section id="scene" class="paper" aria-labelledby="navFest">
+   <div id="switch" role="group">
+    <button id="terrain" data-mode="terrain"></button>
+    <button id="eye" data-mode="eye"></button>
+    <button id="plan" data-mode="plan"></button>
+    <button id="profile" data-mode="profile"></button>
+   </div>
+   <div id="stage">
+    <canvas id="landscape" tabindex="0" aria-describedby="hint"></canvas>
+    <canvas id="flatMap" hidden tabindex="0" aria-describedby="hint"></canvas>
+    <div id="sideView" hidden></div>
+    <div id="labels" aria-hidden="true"></div>
+    <div id="stageData"><span id="scaleLabel"></span><span id="perspective"></span></div>
+    <div id="stageTools"><button id="zoomIn">＋</button><button id="zoomOut">−</button><button id="homeView">↺</button><button id="overview">⛶</button></div>
+    <button id="placeA"></button>
+    <button id="tryShape" hidden></button>
+   </div>
+   <div id="cameraBar">
+    <div id="lens" role="group">
+     <button data-seat="A"><b>A</b> <span></span></button>
+     <button data-seat="B"><b>B</b> <span></span></button>
+     <button data-seat="C"><b>C</b> <span></span></button>
+    </div>
+    <div id="rotate">
+     <button id="trueScale"></button><button id="motion"></button>
+    </div>
+   </div>
+   <div id="indicator"><b id="focus"></b><span id="reason"></span></div>
+   <div id="numbers"><div id="beams" role="group"></div><button id="playBeam"></button></div>
+   <div id="stepHeight">
+    <label id="heightTitle" for="elevation"></label><output id="heightValue" for="elevation"></output>
+    <div id="levelStrip"><input type="range" min="5" max="250" step="1" id="elevation"><i></i></div>
+    <button id="raise"></button>
+   </div>
+   <div id="hintLine"><p id="hint"></p><button id="controls"></button></div>
+   <div id="message" role="status" hidden></div>
+  </section>
+  <section id="counter" class="paper" aria-labelledby="shopLabel">
+   <div id="storyLine"><b id="shopLabel"></b><button id="again"></button></div>
+   <p id="lesson"></p>
+   <div id="shots"><div id="keyRow"><b id="viewLabel"></b><span id="ledLegend"></span></div><div id="matrix"></div></div>
+   <div id="shop">
+    <div id="spendCap"><label for="limit" id="budget"></label><select id="limit"></select></div>
+    <div id="offers" role="group" aria-labelledby="budget"></div>
+    <div id="difference">
+     <div id="totalHead"><b id="resultCount"></b><span id="resultFee"></span></div>
+     <div id="slots"></div>
+     <p id="outcome" role="status"></p>
+    </div>
+    <div id="buyTools"><button id="getOrder" class="solid"></button><button id="reachSeven"></button></div>
+   </div>
+   <div id="receipt" hidden>
+    <div id="money"></div>
+    <div id="confirmed"></div>
+    <h2 id="paidTitle" tabindex="-1"></h2><p id="detail" role="status"></p>
+    <div id="payButtons"></div>
+    <div id="extraReceipt"><button id="proof"></button><button id="revise"></button></div>
+   </div>
+   <div id="caseEnd"><button id="photo"></button><button id="nextTown"></button></div>
+  </section>
+ </div>
+ <section class="paper" id="cases" aria-labelledby="citiesTitle">
+  <div class="between"><h2 id="citiesTitle"></h2><span id="chapterHint"></span></div>
+  <div id="regionsList" role="group"></div><div id="lineup"></div>
+ </section>
+ <details id="sources" class="paper"><summary id="sourceTitle"></summary>
+  <p id="sourceSite"></p><p id="sourceStory"></p><p id="sourceGrid"></p><p id="sourceLens"></p><p id="sourceOrder"></p>
+  <div class="sourceLinks">
+   <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener noreferrer">Mapzen Terrain Tiles ↗</a>
+   <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener noreferrer">USGS · NOAA ↗</a>
+   <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth ↗</a>
+   <button id="exportRange"></button><button id="exportProfile"></button>
+  </div>
+ </details>
+ <footer><p id="disclaimer"></p><a id="atlas" href="discover.html"></a></footer>
+</main>
+<dialog id="manual" aria-labelledby="helpTitle">
+ <div class="between"><h2 id="helpTitle"></h2><button id="exitHelp">×</button></div>
+ <ol id="steps"></ol>
+ <p id="helpText"></p>
+ <div class="between"><button id="restoreA"></button><button id="contours"></button></div>
+</dialog>
+<dialog id="ledger" aria-labelledby="ledgerTitle">
+ <div class="between"><h2 id="ledgerTitle"></h2><button id="exitBill">×</button></div>
+ <p id="ledgerInfo"></p>
+ <div id="events"></div>
+ <div id="checkBox"><button id="download"></button><button id="openAudit"></button><input type="file" id="saved" accept=".json,application/json" hidden></div>
+ <p id="auditText" role="status"></p>
+</dialog>
+<dialog id="prints" aria-labelledby="printTitle">
+ <div class="between"><h2 id="printTitle"></h2><button id="exitPrint">×</button></div>
+ <p id="printText"></p>
+ <canvas id="postcard" width="1800" height="1200" role="img"></canvas>
+ <div class="between"><span id="printCredit"></span><button id="printSave" class="solid"></button></div>
+</dialog>
+</body>
+</html>

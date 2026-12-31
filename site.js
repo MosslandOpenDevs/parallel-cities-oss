@@ -191,22 +191,52 @@ export const local = (href) => {
   return page + (named ? "?lang=" + lang : "") + (hash ? "#" + hash : "");
 };
 
+const narrow = matchMedia("(max-width:615px)");
+function sizeNavigation() {
+  for (const link of document.querySelectorAll("#pages a[data-short]"))
+    link.textContent = narrow.matches
+      ? link.dataset.short
+      : link.getAttribute("aria-label");
+}
+narrow.addEventListener("change", sizeNavigation);
+
 /** Names of the pages, in the order of the links in the header. */
 export function siteLinks(nav) {
   nav.setAttribute("aria-label", tr("페이지", "Pages", "ページ"));
   const names = {
     "earth.html": tr("도시 여행", "Cities", "都市の旅"),
+    "discover.html": tr("세계 도시", "City map", "都市マップ"),
     "effects.html": tr("정책 효과", "Effects", "政策効果"),
     // The published site serves this page as ballot.html.
     "index.html": tr("다리 투표", "Bridge vote", "橋の投票"),
     "ballot.html": tr("다리 투표", "Bridge vote", "橋の投票"),
     "rush.html": tr("출근길", "Rush hour", "通勤時間"),
   };
+  if (!nav.querySelector('a[href^="discover.html"]')) {
+    const guide = document.createElement("a");
+    guide.href = "discover.html";
+    const first = nav.querySelector('a[href^="earth.html"]');
+    if (first) first.after(guide);
+    else nav.prepend(guide);
+  }
+  const brief = {
+    "earth.html": tr("도시", "City", "都市"),
+    "discover.html": tr("세계", "World", "世界"),
+    "effects.html": tr("정책", "Policy", "政策"),
+    "index.html": tr("투표", "Vote", "投票"),
+    "ballot.html": tr("투표", "Vote", "投票"),
+    "rush.html": tr("출근", "Rush", "通勤"),
+  };
   for (const link of nav.children) {
     const [page] = link.getAttribute("href").split("?");
     link.textContent = names[page];
+    if (brief[page]) {
+      link.dataset.short = brief[page];
+      link.setAttribute("aria-label", names[page]);
+    }
     link.href = local(page);
   }
+  sizeNavigation();
   document.querySelector(".site .home").href = local("earth.html");
 }
 
@@ -214,6 +244,15 @@ export function siteLinks(nav) {
 export function otherPages(node) {
   const here = location.pathname.split("/").at(-1);
   const pages = [
+    [
+      "discover.html",
+      tr("해외 200곳의 도시 실험", "Explore 200 cities", "200都市の実験"),
+    ],
+    [
+      "guide.html",
+      tr("선택 비교 54개", "54 comparisons", "54の選択比較"),
+    ],
+    ["reach.html", tr("수령함과 거리", "Parcel lockers", "宅配ロッカー")],
     ["atlas.html", tr("여섯 도시 비교", "Six cities", "六つの街")],
     [
       "portal.html",
@@ -228,7 +267,7 @@ export function otherPages(node) {
     ],
   ].filter(([href]) => href.split("#")[0] !== here);
   node.replaceChildren(
-    tr("실제 지도 위의 실험: ", "On real maps: ", "実際の地図の実験: "),
+    tr("다른 실험도 해보세요. ", "Explore more. ", "ほかの実験も試しましょう。 "),
     ...pages.flatMap(([href, text], i) => {
       const link = document.createElement("a");
       link.textContent = text;

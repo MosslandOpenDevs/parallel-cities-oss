@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can both robots leave on time? · Parallel Cities</title>
+<meta name="description" content="Compare three hours of solar power and two robot departures in 36 cities. Test what a delivery robot should spend on energy and a historical report, then replay the simulated MOC orders.">
+<link rel="stylesheet" href="world.css">
+<link rel="stylesheet" href="moc-depot.css">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module" src="moc-depot.js"></script>
+</head>
+<body class="depot">
+<header><div class="wrap bar">
+<a class="brand" href="earth.html" id="home"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#096c62"/><path d="m6 23 6-12v8l-6 11zm8 0 7-15v9l-7 13zm9-1 7-13v7l-7 14z" fill="#f2fff6"/></svg><b>Parallel Cities</b></a>
+<nav id="moreNav">
+<a href="discover.html" id="navDiscover"></a>
+<a href="guide.html" id="navGuide" hidden></a>
+<a href="world.html" id="navHome"></a>
+<a href="reach.html" id="navReach" hidden></a>
+<a href="counters.html" id="navCounts" hidden></a>
+<a href="melbourne.html" id="navMel" hidden></a>
+<a href="#lab" id="navDepot"></a>
+</nav>
+<div class="settings"><button class="tool" id="theme"></button><select id="language" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option></select></div>
+</div></header>
+<main class="wrap" id="lab">
+ <div class="leadline">
+  <div class="identity"><small id="strap"></small><h1 id="title"></h1></div>
+  <div id="pickers">
+   <label class="placeLabel"><span id="placeLabel"></span><select id="city"></select></label>
+   <button id="change" aria-haspopup="dialog"><span id="dateChoice"></span><b id="customize"></b></button>
+  </div>
+ </div>
+ <div id="yard">
+  <section class="paper" id="left" aria-labelledby="sourceInfo">
+   <div class="yardTools">
+    <div class="switch" role="group" id="projectionChoice"><button id="garage3d"></button><button id="diagram"></button></div>
+    <small id="sourceInfo"></small>
+   </div>
+   <div id="scene">
+    <canvas id="robots" tabindex="0" aria-describedby="controlsNote"></canvas>
+    <div id="wires" hidden></div>
+   </div>
+   <div id="sceneTools">
+    <div id="streams"><span id="sunNow"></span><span id="gridNow"></span></div>
+    <div id="camera"><button id="motion"></button><button id="in">＋</button><button id="out">−</button><button id="reset">↺</button></div>
+   </div>
+   <div id="bays">
+    <div class="bay" id="aBay">
+     <div class="bayTitle"><b id="aName"></b><small id="aDeadline"></small></div>
+     <div class="chargeRail"><div id="aBar"></div></div>
+     <div class="bayValue"><b id="aCharge"></b><span id="aStatus"></span></div>
+    </div>
+    <div class="bay" id="bBay">
+     <div class="bayTitle"><b id="bName"></b><small id="bDeadline"></small></div>
+     <div class="chargeRail"><div id="bBar"></div></div>
+     <div class="bayValue"><b id="bCharge"></b><span id="bStatus"></span></div>
+    </div>
+   </div>
+   <div id="timeline">
+    <div class="clock"><small id="timeCaption"></small><strong id="clock"></strong></div>
+    <div id="scrub">
+     <div id="tickLabels"></div>
+     <input type="range" id="minutes" min="0" max="180" step="1" value="180">
+    </div>
+    <button class="solid" id="play"></button>
+   </div>
+   <small class="sr" id="controlsNote"></small>
+  </section>
+  <section class="paper" id="right" aria-labelledby="reason">
+   <div id="brief">
+    <div id="orderLabel"><strong id="runTitle"></strong><span id="limit"></span></div>
+    <h2 id="reason" tabindex="-1" aria-live="polite"></h2>
+    <p id="answer"></p>
+    <button id="tryNext"></button>
+   </div>
+   <div id="decide">
+    <div class="ruleHeader"><span id="ruleLabel"></span><span id="doneLabel"></span><span id="totalLabel"></span></div>
+    <div id="rules" role="group"></div>
+   </div>
+   <div id="sliderBlock">
+    <div class="slackLabel"><label for="margin" id="marginLabel"></label><output id="guideWh" for="margin"></output></div>
+    <div class="nudge"><button id="less">−</button><input type="range" id="margin" min="0" max="150" step="1" value="0"><button id="more">＋</button></div>
+    <p id="marginHint"></p>
+   </div>
+   <div id="ruleFooter"><button id="toOrders"></button><button id="toDates"></button></div>
+  </section>
+ </div>
+ <section id="inspector" class="paper" aria-labelledby="inspectorName">
+  <h2 class="sr" id="inspectorName" tabindex="-1"></h2>
+  <div class="tabRow">
+   <div id="panels" role="group">
+    <button id="tabEnergy" aria-controls="energyPanel"></button>
+    <button id="tabCharges" aria-controls="chargesPanel"></button>
+    <button id="tabHistory" aria-controls="historyPanel"></button>
+    <button id="tabCities" aria-controls="citiesPanel"></button>
+   </div>
+   <a href="#lab" id="backTop"></a>
+  </div>
+  <div id="energyPanel" class="panel">
+   <div class="reading"><div><h3 id="energyTitle"></h3><p id="energyStory"></p></div><div id="legend"></div></div>
+   <div id="steps"></div>
+   <p id="energyFoot"></p>
+   <details id="raw"><summary id="rawTitle"></summary><div id="sourceTable"></div><p id="rawFoot"></p></details>
+  </div>
+  <div id="chargesPanel" class="panel" hidden>
+   <div class="reading"><div><h3 id="ticketTitle"></h3><p id="ticketStory"></p></div><div id="actions">
+    <button id="billOk"></button><button id="billOver"></button><button id="billFixed"></button>
+   </div></div>
+   <div id="ledger" aria-busy="true">
+    <div id="sums"></div><div id="items"></div>
+    <div id="exports"><b id="audit" role="status"></b><div><button id="savePolicy"></button><button id="saveLog"></button></div></div>
+   </div>
+   <p id="meterFoot"></p>
+  </div>
+  <div id="historyPanel" class="panel" hidden>
+   <div class="reading"><div><h3 id="historyTitle"></h3><p id="historyStory"></p></div><div class="historyButtons"><button id="onlyBoth" aria-controls="dates"></button><button id="clearMargin"></button></div></div>
+   <div id="dates"></div><p id="dateLegend"></p><p id="dateFoot"></p>
+  </div>
+  <div id="citiesPanel" class="panel" hidden>
+   <div class="reading"><div><h3 id="citiesTitle"></h3><p id="citiesStory"></p></div><button id="saveMatrix"></button></div>
+   <div id="cityRows"></div>
+  </div>
+ </section>
+ <footer><p id="disclaimer"></p><div><a id="source" target="_blank" rel="noreferrer noopener"></a><a href="discover.html" id="atlas"></a></div></footer>
+</main>
+<dialog id="setup" aria-labelledby="settingsTitle">
+ <div class="settingTitle"><h2 id="settingsTitle"></h2><button id="cancel">✕</button></div>
+ <form id="params">
+  <label><span id="dateLabel"></span><select id="date"></select></label>
+  <label><span id="startLabel"></span><select id="start"></select></label>
+  <label><span id="budgetLabel"></span><select id="budget"></select></label>
+  <label><span id="feeLabel"></span><select id="fee"></select></label>
+  <p id="help"></p>
+  <button type="submit" class="solid" id="apply"></button>
+ </form>
+ <div id="shortcuts"></div>
+</dialog>
+</body>
+</html>

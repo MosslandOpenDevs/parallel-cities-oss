@@ -45,7 +45,7 @@ try {
   await seek(2);
   assert.equal(await p.locator("#outcome").isVisible(),false);
   await seek(19);
-  assert.equal(await p.innerText("#outcome"),"240건과 비교 ›");
+  assert.equal(await p.innerText("#outcome"),"전체 240건과 비교 ›");
   await seek(25);
   assert.equal((await p.innerText("#status")).replaceAll("\u00a0"," "),"3분 26초 늦게 도착합니다");
   // The way back never covers the controls of the map.

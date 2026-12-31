@@ -1,0 +1,994 @@
+[hidden] {
+  display: none !important;
+}
+body[data-moc-kit] #navMel {
+  display: initial;
+}
+#examples,
+.ticket,
+#steps,
+#action,
+.flow,
+.sums,
+.handshake,
+.signal,
+#stationInfo,
+#review,
+#clockBtns,
+#files,
+.totalHead,
+.spread,
+#reference {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+#examples {
+  gap: 6px;
+}
+#examples button {
+  font-size: 13px;
+  color: var(--sub);
+  min-height: 39px;
+}
+#examples [aria-pressed="true"] {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--soft);
+}
+#examples #negative[aria-pressed="true"] {
+  color: var(--orange);
+  background: var(--warn);
+  border-color: currentColor;
+}
+#examples #methodOpen {
+  color: var(--accent);
+}
+.ticket {
+  display: grid;
+  grid-template-columns: 1.2fr 0.92fr 1fr 0.76fr 1.38fr;
+  gap: 10px;
+}
+.ticket label {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+.ticket label > span,
+#moment,
+#retrospective {
+  color: var(--sub);
+  font-size: 12.5px;
+  font-weight: 650;
+}
+.ticket select {
+  width: 100%;
+  font-size: 14px;
+  min-height: 41px;
+}
+#order {
+  display: grid;
+  grid-template-columns: minmax(369px, 0.86fr) minmax(0, 1.28fr);
+  grid-template-areas: "st fi" "jo fi";
+  grid-template-rows: auto 1fr;
+  gap: 9px 14px;
+  margin-top: 16px;
+}
+#steps {
+  grid-area: st;
+  background: var(--wash);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  gap: 3px;
+  padding: 4px;
+  scroll-margin-top: 12px;
+}
+#steps button {
+  flex: 1;
+  border-color: transparent;
+  color: var(--sub);
+  background: none;
+  padding: 8px 2px;
+  font-size: 13px;
+  min-height: 37px;
+}
+#steps button span {
+  font-size: 0.8em;
+  letter-spacing: -0.04em;
+}
+#steps [aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--paper);
+  box-shadow: 0 2px 5px #152a3814;
+}
+#journey {
+  grid-area: jo;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(16px, 1.45vw, 24px);
+  gap: 15px;
+}
+#moment,
+#retrospective {
+  color: var(--accent);
+}
+#headline {
+  font-size: clamp(21px, 1.9vw, 27px);
+  margin: 6px 0 8px;
+}
+#order[data-step="4"] #headline {
+  font-size: clamp(25px, 2.7vw, 37px);
+  line-height: 1.1;
+  font-feature-settings: "tnum";
+}
+#meaning {
+  font-size: 15px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+#clues {
+  display: grid;
+  gap: 12px;
+}
+#action button {
+  height: 45px;
+}
+#proceed {
+  flex: 1;
+  font-size: 15px;
+}
+#back {
+  color: var(--sub);
+}
+.metric {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  flex: 1;
+  padding: 11px 12px;
+}
+.metric small,
+.metric strong {
+  display: block;
+}
+.metric strong {
+  font-size: clamp(16px, 1.51vw, 21px);
+  letter-spacing: -0.035em;
+}
+.metric small {
+  font-weight: 600;
+}
+.chosen {
+  background: var(--soft);
+  color: var(--accent);
+  border-color: transparent;
+}
+.sums {
+  gap: 6px;
+}
+.cost strong {
+  color: var(--orange);
+}
+.handshake {
+  justify-content: space-between;
+  gap: 11px;
+  text-align: center;
+}
+.handshake > b {
+  font-size: 13px;
+  background: var(--wash);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 11px;
+}
+.handshake > span {
+  font-size: 12px;
+  flex: 1;
+  color: var(--accent);
+  font-weight: 680;
+}
+.handshake i {
+  display: block;
+  position: relative;
+  height: 2px;
+  margin: 6px 0;
+  background: linear-gradient(90deg, var(--value), var(--chart), var(--value));
+}
+.handshake i::before,
+.handshake i::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border: solid var(--accent);
+  border-width: 2px 2px 0 0;
+  top: -3px;
+  right: 0;
+  transform: rotate(45deg);
+}
+.handshake i::before {
+  transform: rotate(-135deg);
+  left: 0;
+}
+html:not(.still) .handshake i {
+  background-size: 175% 100%;
+  animation: order-pair 2.2s ease-in-out infinite alternate;
+}
+@keyframes order-pair {
+  to {
+    background-position: 120% 0;
+  }
+}
+html:not(.still) #clues > * {
+  animation: show-order 0.24s ease-out;
+}
+@keyframes show-order {
+  from {
+    opacity: 0.4;
+    transform: translateY(4px);
+  }
+}
+.signal {
+  justify-content: space-between;
+  color: var(--accent);
+  font-size: 13px;
+}
+.signal b span {
+  color: var(--ink);
+  font-weight: 570;
+}
+.remark {
+  text-align: center;
+  font-size: 13px;
+}
+.remark b {
+  color: var(--ink);
+}
+#film {
+  grid-area: fi;
+  min-width: 0;
+}
+#film #set {
+  min-height: clamp(225px, 19.8vw, 296px);
+}
+#stock {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+#stock button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 8px;
+  font-size: 14px;
+}
+#stock button b {
+  display: grid;
+  place-items: center;
+  color: #fff;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--tone);
+}
+#stock button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--soft);
+}
+#stock small {
+  margin-left: auto;
+  font-size: 11px;
+}
+#stock .issue small {
+  color: var(--orange);
+}
+#stationInfo {
+  justify-content: space-between;
+  font-size: 12.5px;
+  gap: 5px;
+}
+#station {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+#activity {
+  color: var(--sub);
+  flex-shrink: 0;
+}
+#review,
+#prelude {
+  min-height: 42px;
+}
+#prelude {
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+}
+#clockBtns {
+  flex: 1;
+  gap: 2px;
+}
+#review button {
+  font-size: 12px;
+  padding: 6px 5px;
+  min-height: 36px;
+}
+#clockBtns button {
+  flex: 1;
+  color: var(--sub);
+  border-color: transparent;
+}
+#clockBtns button[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--soft);
+  border-color: var(--accent);
+}
+#branch {
+  color: var(--accent);
+}
+#audit {
+  padding: 0 16px;
+  margin-top: 11px;
+  border-radius: 13px;
+}
+#proof {
+  padding: 12px 0;
+  color: var(--accent);
+  font-weight: 650;
+  cursor: pointer;
+}
+#records table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+}
+#records th {
+  font-size: 12px;
+  color: var(--sub);
+}
+#records th,
+#records td {
+  padding: 7px 6px;
+  border-bottom: 1px solid var(--border);
+}
+#records :is(th, td):nth-child(2) {
+  text-align: left;
+}
+#files {
+  margin: 12px 0;
+  justify-content: end;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+#files p {
+  margin-right: auto;
+}
+#sweep {
+  margin: 14px 0;
+  padding: 18px 20px;
+}
+.totalHead,
+.spread,
+#reference {
+  justify-content: space-between;
+}
+.totalHead h2 {
+  margin: 4px 0;
+}
+#overall {
+  font-size: clamp(19px, 2vw, 27px);
+  letter-spacing: -0.035em;
+}
+.strip {
+  display: flex;
+  gap: 3px;
+  background: var(--wash);
+  height: 10px;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-top: 12px;
+}
+.strip i {
+  background: currentColor;
+}
+.gain {
+  color: var(--accent);
+}
+.loss {
+  color: var(--orange);
+}
+.same {
+  color: var(--sub);
+}
+.spread {
+  gap: 15px;
+  justify-content: start;
+  font-size: 13px;
+  margin: 7px 0;
+}
+#context,
+#legend {
+  font-size: 13px;
+}
+#context {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+#tradingDays {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  gap: 4px;
+  margin: 10px 0;
+}
+#tradingDays button {
+  display: grid;
+  justify-items: center;
+  padding: 6px 2px;
+  font-size: 13px;
+}
+#tradingDays button[aria-pressed="true"] {
+  border-color: currentColor;
+  background: var(--wash);
+  box-shadow: inset 0 0 0 1px;
+}
+#tradingDays span {
+  position: relative;
+  display: block;
+  height: 65px;
+  width: 100%;
+}
+#tradingDays span::before {
+  content: "";
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  top: 50%;
+  background: var(--border);
+  height: 1px;
+}
+#tradingDays small {
+  color: inherit;
+}
+#tradingDays i {
+  position: absolute;
+  bottom: 50%;
+  width: 40%;
+  max-width: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: currentColor;
+  border-radius: 4px 4px 0 0;
+}
+#tradingDays .loss i {
+  top: 50%;
+  bottom: auto;
+  border-radius: 0 0 4px 4px;
+}
+#reference {
+  font-size: 13px;
+}
+#reference a#full {
+  flex-shrink: 0;
+}
+footer {
+  margin-top: 10px;
+}
+#method h3 {
+  font-size: 16px;
+  color: var(--ink);
+}
+@media (hover: hover) {
+  #examples button:hover,
+  #steps button:hover,
+  #clockBtns button:hover,
+  #tradingDays button:hover,
+  #stock button:hover {
+    border-color: var(--accent);
+  }
+}
+@media (max-width: 1010px) {
+  #order {
+    grid-template-columns: minmax(319px, 0.91fr) minmax(0, 1.2fr);
+    gap: 8px 10px;
+  }
+  #film {
+    padding: 11px;
+  }
+  #film #modelTitle {
+    font-size: 14px;
+  }
+  #film .panelHead button {
+    font-size: 11.5px;
+    padding: 4px 7px;
+  }
+  #steps button span {
+    display: none;
+  }
+  .mast {
+    flex-wrap: wrap;
+  }
+  #examples button {
+    padding: 6px 9px;
+    font-size: 12px;
+  }
+  #review {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px;
+  }
+  #review button {
+    font-size: 11px;
+    padding: 4px 2px;
+  }
+  #stock small {
+    display: none;
+  }
+  #meaning {
+    font-size: 14px;
+  }
+  #stock button {
+    justify-content: center;
+  }
+  .metric {
+    padding: 9px;
+  }
+  #tradingDays {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+  #tradingDays span {
+    height: 38px;
+  }
+  .ticket select {
+    font-size: 13px;
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 820px) {
+  #film .panelHead {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  #review {
+    grid-template-columns: 1fr;
+  }
+  #film #set {
+    min-height: 191px;
+  }
+  #stock button {
+    font-size: 13px;
+  }
+  #stationInfo {
+    font-size: 11px;
+  }
+  .sums,
+  .signal {
+    gap: 4px;
+  }
+  .sums small {
+    font-size: 10.8px;
+  }
+}
+@media (max-width: 739px) {
+  #order {
+    display: flex;
+    flex-direction: column;
+    margin-top: 10px;
+    gap: 8px;
+  }
+  #ask {
+    font-size: 21px;
+  }
+  .mast {
+    align-items: stretch;
+    margin: 0;
+    padding: 11px 0 9px;
+    gap: 9px;
+    flex-direction: column;
+  }
+  #examples {
+    justify-content: start;
+    gap: 4px;
+  }
+  #examples button {
+    padding: 5px 8px;
+    font-size: 12px;
+    min-height: 36px;
+  }
+  .ticket {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 5px;
+  }
+  .ticket label:first-child,
+  .ticket label:nth-child(2) {
+    grid-column: span 3;
+  }
+  .ticket label:nth-child(n + 3) {
+    grid-column: span 2;
+  }
+  .ticket label span {
+    font-size: 11px;
+  }
+  .ticket select {
+    min-height: 37px;
+    font-size: 12px;
+    padding: 5px 3px;
+  }
+  #steps {
+    padding: 3px;
+  }
+  #steps button {
+    font-size: 12.5px;
+    min-height: 35px;
+  }
+  #journey {
+    gap: 10px;
+    padding: 13px 14px;
+  }
+  #headline {
+    font-size: 19px;
+    margin: 4px 0 6px;
+  }
+  #meaning {
+    font-size: 13.5px;
+    line-height: 1.48;
+  }
+  .handshake > b {
+    padding: 11px 7px;
+    font-size: 12px;
+  }
+  #clues {
+    gap: 8px;
+  }
+  .metric {
+    padding: 6px 9px;
+  }
+  .metric strong {
+    font-size: 16px;
+  }
+  .metric small {
+    font-size: 11.5px;
+  }
+  #action button {
+    font-size: 14px;
+    min-height: 40px;
+    height: auto;
+  }
+  #film {
+    padding: 9px;
+    gap: 7px;
+  }
+  #film #set {
+    min-height: clamp(165px, 49vw, 270px);
+  }
+  #review {
+    grid-template-columns: 1fr;
+  }
+  #review button {
+    font-size: 12px;
+    padding: 6px 3px;
+  }
+  #stock button {
+    padding: 6px 2px;
+    gap: 4px;
+  }
+  #stationInfo {
+    font-size: 11.5px;
+  }
+  #sweep {
+    padding: 14px;
+  }
+  #overall {
+    font-size: 21px;
+  }
+  .totalHead {
+    flex-wrap: wrap;
+  }
+  #fortnight {
+    font-size: 15px;
+  }
+  #tradingDays {
+    gap: 4px;
+  }
+  #tradingDays button small {
+    font-size: 10.5px;
+  }
+  #reference {
+    flex-wrap: wrap;
+  }
+  #records th,
+  #records td {
+    padding: 6px 2px;
+    font-size: 12px;
+  }
+  #audit {
+    padding: 0 11px;
+  }
+  #files {
+    justify-content: start;
+  }
+  #files button {
+    font-size: 12px;
+  }
+  #context,
+  #legend {
+    font-size: 12px;
+  }
+}
+@media (max-width: 402px) {
+  #examples button {
+    padding: 5px 4px;
+    font-size: 11px;
+  }
+  .ticket {
+    grid-template-columns: 1.18fr 0.76fr 1.22fr;
+  }
+  .ticket label:first-child {
+    grid-column: span 2;
+  }
+  .ticket label:nth-child(2),
+  .ticket label:nth-child(n + 3) {
+    grid-column: span 1;
+  }
+  .ticket select {
+    font-size: 11.5px;
+  }
+  #steps button {
+    font-size: 11.5px;
+  }
+  #sweep {
+    padding: 12px 9px;
+  }
+  #review button {
+    font-size: 10.5px;
+  }
+  #tradingDays {
+    gap: 2px;
+  }
+  #tradingDays button small {
+    font-size: 10px;
+  }
+  .signal {
+    font-size: 12px;
+  }
+}
+#unserved {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--wash);
+  font-size: 13px;
+}
+#unserved strong {
+  color: var(--accent);
+  margin-left: auto;
+}
+#unserved span b {
+  color: var(--ink);
+}
+#clockBtns .scale {
+  display: block;
+  height: 4px;
+  margin: 4px 0;
+  border-radius: 5px;
+  background: var(--wash);
+  overflow: hidden;
+}
+#clockBtns i {
+  display: block;
+  height: 100%;
+  background: var(--orange);
+}
+#clockBtns button[aria-pressed="true"] .scale {
+  background: var(--paper);
+}
+#clockBtns b {
+  font-size: 13px;
+}
+#clockBtns button {
+  font-variant-numeric: tabular-nums;
+}
+#order[data-step="4"] #film {
+  gap: 7px;
+}
+@media (min-width: 1011px) and (max-width: 1140px) {
+  #stock button {
+    padding: 6px 4px;
+  }
+  #stock small {
+    font-size: 10px;
+  }
+}
+@media (max-width: 819px) {
+  #unserved {
+    gap: 9px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 739px) {
+  #clockBtns button {
+    line-height: 1.1;
+  }
+  #clockBtns b {
+    font-size: 11px;
+  }
+  #order[data-step="4"] #film {
+    gap: 5px;
+  }
+  #review {
+    gap: 5px;
+  }
+  #review #branch {
+    min-height: 34px;
+  }
+  #unserved {
+    padding: 5px;
+    gap: 7px;
+    font-size: 11.5px;
+  }
+  #unserved small {
+    font-size: 11px;
+  }
+}
+@media (max-width: 339px) {
+  #unserved {
+    font-size: 10.8px;
+    gap: 5px;
+  }
+}
+#tie {
+  padding: 9px 12px;
+  background: var(--wash);
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.42;
+}
+#tie small {
+  display: block;
+  margin-top: 3px;
+}
+#metroTitle {
+  padding-top: 17px;
+  border-top: 1px solid var(--border);
+  margin: 16px 0 10px;
+}
+#metros {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+#metros article {
+  display: grid;
+  background: var(--wash);
+  border-radius: 12px;
+  gap: 4px;
+  padding: 8px 10px;
+}
+#metros article > b {
+  padding: 3px 1px;
+}
+#metros button {
+  border-color: transparent;
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  justify-content: space-between;
+  font-size: 13px;
+}
+#metros button:is(:hover, [aria-pressed="true"]) {
+  border-color: var(--accent);
+  background: var(--soft);
+}
+#metros button span {
+  color: var(--sub);
+}
+#contrast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--soft);
+  gap: 16px;
+  margin-top: 13px;
+  padding: 14px 17px;
+  border-radius: 14px;
+}
+#tieNote,
+#contrast p {
+  font-size: 13px;
+  margin-top: 8px;
+}
+#osloBtns {
+  flex-shrink: 0;
+  display: flex;
+  gap: 6px;
+}
+#osloBtns button {
+  font-size: 13px;
+  color: var(--accent);
+}
+@media (max-width: 890px) {
+  #contrast {
+    align-items: start;
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+@media (max-width: 680px) {
+  #metros {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #metros article {
+    padding: 6px;
+  }
+  #metros button {
+    font-size: 12px;
+    padding: 4px 5px;
+  }
+  #contrast {
+    padding: 10px;
+  }
+  #osloBtns button {
+    padding-inline: 6px;
+    font-size: 12px;
+  }
+  #tie {
+    padding: 6px 9px;
+  }
+}
+/* Native WebKit selects size implicit grid columns from the option text. */
+.ticket label {
+  grid-template-columns: minmax(0, 1fr);
+}
+.ticket label span {
+  min-width: 0;
+}
+.ticket select {
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+@media (max-width: 739px) {
+  .ticket {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .ticket label:nth-child(1) {
+    grid-column: span 7;
+  }
+  .ticket label:nth-child(2) {
+    grid-column: span 5;
+  }
+  .ticket label:nth-child(3) {
+    grid-column: span 5;
+  }
+  .ticket label:nth-child(4) {
+    grid-column: span 3;
+  }
+  .ticket label:nth-child(5) {
+    grid-column: span 4;
+  }
+}
+@media (max-width: 365px) {
+  .ticket {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+  }
+  .ticket label:nth-child(1) {
+    grid-column: span 6;
+  }
+  .ticket label:nth-child(2) {
+    grid-column: span 4;
+  }
+  .ticket label:nth-child(3) {
+    grid-column: span 4;
+  }
+  .ticket label:nth-child(4) {
+    grid-column: span 2;
+  }
+  .ticket label:nth-child(5) {
+    grid-column: span 4;
+  }
+}

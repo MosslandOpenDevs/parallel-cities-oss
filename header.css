@@ -144,3 +144,41 @@ body:lang(ja) {
   word-break: normal;
   word-break: auto-phrase;
 }
+
+/* Keep the shared destinations in a single row. */
+.site:has(#pages a[data-short]) {
+  column-gap: clamp(9px, 1.6vw, 20px);
+}
+.site #pages:has(a[data-short]) {
+  column-gap: clamp(7px, 1.4vw, 20px);
+}
+@media (max-width: 940px) {
+  .site:has(#pages a[data-short]) {
+    flex-wrap: wrap;
+  }
+  .site #pages:has(a[data-short]) {
+    width: 100%;
+    order: 2;
+    justify-content: space-between;
+  }
+}
+@media (max-width: 500px) {
+  .site #pages:has(a[data-short]) {
+    column-gap: 2px;
+  }
+  .site #pages a[data-short][href] {
+    font-size: 14px;
+    min-width: 44px;
+    line-height: 44px;
+  }
+}
+@media (max-width: 615px) {
+  .site #pages:has(a[data-short]) {
+    column-gap: 2px;
+  }
+  .site #pages:has(a[data-short]) a[data-short][href] {
+    font-size: 14px;
+    min-width: 44px;
+    flex: 1 1 0;
+  }
+}

@@ -1,14 +1,15 @@
 // Loopback development server. Serve the demo and Three.js modules only.
 import {createServer} from "node:http";
 import {readFile,realpath} from "node:fs/promises";
+import {webAsset} from "./web-assets.js";
 import {extname,resolve} from "node:path";
 import {fileURLToPath} from "node:url";
 
 const root=fileURLToPath(new URL("../",import.meta.url));
-const types={".html":"text/html",".js":"text/javascript",".css":"text/css",".json":"application/json"};
+const types={".txt":"text/plain",".html":"text/html",".js":"text/javascript",".css":"text/css",".json":"application/json",".jpg":"image/jpeg"};
 const data=new Set(["city","effects","seoul","london","newyork","dubai","tokyo","paris","land","plurality","runoff"].map(k=>k+".json"));
 function allowed(path){
-  return data.has(path) || /^[a-z][a-z0-9-]*\.(?:html|css|js)$/.test(path) ||
+  return path==="CDLA-Permissive-2.0.txt" || webAsset(path) || data.has(path) || /^[a-z][a-z0-9-]*\.(?:html|css|js)$/.test(path) ||
     /^node_modules\/three\/(?:build|examples\/jsm)\/(?:[\w-]+\/)*[\w.-]+\.js$/.test(path);
 }
 

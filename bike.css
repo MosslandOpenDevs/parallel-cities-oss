@@ -1,0 +1,1119 @@
+.mast,
+#locate,
+.switchLine,
+#commute,
+.panelHead,
+.tools,
+.clockLine,
+#ticks,
+.stationNote,
+.under,
+.endRow,
+#sensitivity,
+#advice,
+#axis,
+#labels,
+#rackList button .inventory {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.mast,
+.panelHead,
+#ticks,
+.under,
+.stationNote,
+#sensitivity,
+#advice,
+#axis,
+.endRow,
+#rackList button .inventory {
+  justify-content: space-between;
+}
+.mast {
+  padding: 17px 0 14px;
+}
+#chapter {
+  font-weight: 705;
+  color: var(--accent);
+  letter-spacing: 0.01em;
+}
+#ask {
+  font-size: clamp(20px, 2.06vw, 29px);
+  margin-top: 4px;
+}
+#locate {
+  gap: 6px;
+}
+#locate select {
+  font-size: 15px;
+  min-height: 42px;
+}
+#methodOpen {
+  color: var(--accent);
+  min-height: 42px;
+  white-space: nowrap;
+}
+.switchLine {
+  gap: 15px;
+  margin-bottom: 13px;
+}
+#commute {
+  border: 1px solid var(--border);
+  background: var(--paper);
+  border-radius: 13px;
+  padding: 3px;
+  gap: 3px;
+  flex-shrink: 0;
+}
+#commute button {
+  border: none;
+  color: var(--sub);
+  background: transparent;
+  font-size: 14px;
+  padding: 8px 17px;
+}
+#commute button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--paper);
+}
+#hook {
+  font-size: 14px;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+#lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1.59fr) minmax(397px, 1fr);
+  gap: 14px;
+}
+#film,
+#dispatch,
+#month {
+  padding: 15px 18px;
+}
+#film,
+#dispatch {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+#dispatch {
+  justify-content: space-between;
+}
+.panelHead {
+  min-height: 35px;
+}
+#modelTitle,
+.panelHead h2 {
+  font-size: 17px;
+  letter-spacing: -0.03em;
+}
+.panelHead button,
+.tools button,
+#export,
+#apply {
+  font-size: 13px;
+  min-height: 35px;
+  padding: 5px 11px;
+  color: var(--accent);
+}
+.tools {
+  gap: 5px;
+  flex-shrink: 0;
+}
+#set {
+  position: relative;
+  border-radius: 13px;
+  overflow: hidden;
+  isolation: isolate;
+  flex: 1;
+  background: linear-gradient(155deg, #e8f6fb 0%, #d4e7f0 58%, #f8f3e3);
+  min-height: clamp(246px, 22vw, 327px);
+}
+.dark #set {
+  background: linear-gradient(155deg, #19586a, #0a172a 64%, #394454);
+}
+#view,
+#plan {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+#view {
+  outline-offset: -3px;
+  touch-action: none;
+  cursor: grab;
+}
+#view:active {
+  cursor: grabbing;
+}
+#modelBadge {
+  position: absolute;
+  bottom: 9px;
+  left: 10px;
+  max-width: 90%;
+  font-size: 11.5px;
+  color: var(--ink);
+  background: var(--panel);
+  padding: 4px 8px;
+  border-radius: 6px;
+  pointer-events: none;
+}
+.zoom {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  gap: 5px;
+}
+.zoom button {
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 20px;
+  padding: 0;
+  width: 37px;
+}
+#plan {
+  padding: 16px 14px 31px;
+  display: grid;
+  align-content: stretch;
+  gap: 6px;
+}
+#plan button {
+  text-align: left;
+  padding: 6px 13px;
+  display: grid;
+  grid-template-columns: 22% auto;
+  align-items: center;
+  border: 1px solid var(--border);
+}
+#plan button[aria-pressed="true"],
+#rackList button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--soft);
+}
+#plan button b {
+  font-size: 17px;
+  letter-spacing: -0.04em;
+}
+#plan .slots {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 2px;
+}
+#plan i {
+  display: block;
+  border-radius: 3px;
+  height: clamp(6px, 1.3vh, 14px);
+  background: var(--border);
+}
+#plan .filled {
+  background: var(--tone);
+}
+.clockLine {
+  gap: 16px;
+}
+.clockBox {
+  min-width: 76px;
+}
+.clockBox small,
+.clockBox b {
+  display: block;
+  line-height: 1.2;
+}
+.clockBox small {
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 600;
+}
+#clockNow {
+  font-size: 26px;
+  letter-spacing: -0.04em;
+}
+#flow {
+  flex: 1;
+  min-width: 0;
+}
+#moment {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  accent-color: var(--accent);
+  height: 25px;
+}
+#ticks,
+#axis {
+  font-size: 11px;
+  color: var(--sub);
+  gap: 0;
+}
+#ticks b {
+  color: var(--accent);
+}
+#run {
+  padding: 9px 13px;
+  min-width: 101px;
+  font-size: 14px;
+  background: var(--accent);
+  color: var(--paper);
+  border: 0;
+  min-height: 41px;
+}
+#rackList,
+#fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+#rackList button {
+  padding: 9px 12px;
+  text-align: left;
+  position: relative;
+  min-height: 74px;
+  display: grid;
+  gap: 6px;
+}
+#rackList .inventory {
+  display: flex;
+  align-items: center;
+  font-weight: 650;
+}
+#rackList .inventory b {
+  display: block;
+  background: var(--tone);
+  font-weight: 720;
+  color: white;
+  padding: 3px 6px;
+  font-size: 13px;
+  border-radius: 6px;
+}
+#rackList .inventory strong {
+  font-size: 18px;
+}
+#rackList .inventory small {
+  font-size: 12px;
+}
+#rackList .status {
+  font-size: 12px;
+  line-height: 1.28;
+  color: var(--sub);
+}
+#rackList button.issue .status {
+  color: var(--orange);
+}
+.fillBar {
+  display: block;
+  height: 5px;
+  border-radius: 4px;
+  background: var(--border);
+  overflow: hidden;
+}
+.fillBar i {
+  display: block;
+  height: 100%;
+  background: var(--tone);
+  border-radius: 4px;
+}
+html:not(.still) .fillBar i {
+  transition: width 0.29s;
+}
+.stationNote {
+  align-items: baseline;
+  font-size: 12px;
+  color: var(--sub);
+  line-height: 1.45;
+  min-height: 34px;
+}
+.stationNote b {
+  color: var(--ink);
+  font-weight: 650;
+}
+.stationNote span {
+  text-align: right;
+  flex-shrink: 0;
+  max-width: 59%;
+}
+#fields {
+  gap: 7px;
+  grid-template-columns: 1.06fr 0.92fr 1fr;
+}
+#fields small {
+  display: block;
+  font-weight: 580;
+  margin-bottom: 4px;
+}
+#fields label {
+  align-self: end;
+}
+#fields select {
+  display: block;
+  width: 100%;
+  font-size: 14px;
+  min-height: 39px;
+  line-height: 1.3;
+  padding: 5px 9px;
+}
+#advice {
+  font-size: 12.5px;
+  color: var(--sub);
+  min-height: 34px;
+}
+#apply {
+  flex-shrink: 0;
+  padding: 5px 10px;
+}
+#apply[disabled] {
+  opacity: 0.68;
+}
+.score {
+  background: var(--soft);
+  padding: 12px 15px;
+  border-radius: 13px;
+}
+#saving {
+  display: block;
+  font-size: clamp(20px, 2vw, 28px);
+  line-height: 1.34;
+  letter-spacing: -0.04em;
+  color: var(--accent);
+  margin: 2px 0 5px;
+}
+#verdict {
+  font-size: 13px;
+  line-height: 1.45;
+  min-height: 2.9em;
+  color: var(--ink);
+}
+#scoreTitle {
+  font-weight: 600;
+}
+.score.negative {
+  background: var(--warn);
+}
+.score.negative #saving {
+  color: var(--orange);
+}
+.score.same {
+  background: var(--wash);
+}
+.score.same #saving {
+  color: var(--ink);
+}
+#labels {
+  font-size: 12px;
+  gap: 13px;
+  color: var(--sub);
+  font-weight: 630;
+  margin-top: 2px;
+}
+#baseTag::before,
+#newTag::before {
+  content: "";
+  display: inline-block;
+  width: 15px;
+  margin-right: 5px;
+  margin-bottom: 3px;
+  border-bottom: 3px dashed var(--muted);
+}
+#newTag::before {
+  border-bottom: 3px solid var(--accent);
+}
+#unitTag {
+  margin-left: auto;
+  font-weight: 480;
+  font-size: 11px;
+}
+#trend {
+  position: relative;
+  height: clamp(92px, 8.4vw, 127px);
+  margin: 0 12px;
+}
+#trend svg {
+  display: block;
+  overflow: visible;
+  width: 100%;
+  height: 100%;
+}
+#targets {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+#targets button {
+  position: absolute;
+  transform: translateX(-50%);
+  top: 0;
+  height: 100%;
+  width: 16.67%;
+  background: none;
+  padding: 0;
+  border: 0;
+}
+#targets button:focus-visible {
+  outline-offset: 0;
+}
+#targets button:hover {
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+#axis {
+  margin-top: -3px;
+}
+#sensitivity {
+  font-size: 12px;
+  color: var(--sub);
+  border-top: 1px solid var(--border);
+  padding-top: 9px;
+}
+#rule {
+  padding: 4px 9px;
+  min-height: 35px;
+  font-size: 13px;
+  color: var(--ink);
+  max-width: 62%;
+}
+#whatIf {
+  font-size: 12px;
+  line-height: 1.45;
+  min-height: 2.9em;
+}
+#month {
+  margin-top: 14px;
+}
+#recap {
+  font-size: 13px;
+  margin: 3px 0 11px;
+}
+#days {
+  display: grid;
+  grid-template-columns: repeat(21, minmax(0, 1fr));
+  gap: 4px;
+}
+#days button {
+  background: var(--soft);
+  border: 1px solid transparent;
+  text-align: center;
+  color: var(--accent);
+  padding: 7px 1px;
+}
+#days button.negative {
+  color: var(--orange);
+  background: var(--warn);
+}
+#days button.same {
+  color: var(--sub);
+  background: var(--wash);
+}
+#days button[aria-pressed="true"] {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+#days small {
+  color: inherit;
+  display: block;
+  font-weight: 500;
+  font-size: 11px;
+}
+#days b {
+  font-size: 15px;
+  display: block;
+  margin-top: 4px;
+}
+.under {
+  margin-top: 9px;
+}
+.endRow {
+  margin: 14px 0;
+  padding-bottom: 14px;
+  font-size: 12px;
+  line-height: 1.54;
+  color: var(--sub);
+}
+#backMap {
+  flex-shrink: 0;
+}
+#method {
+  max-width: min(650px, calc(100% - 26px));
+  width: 100%;
+  padding: 21px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+}
+#method::backdrop {
+  background: #0f273d86;
+}
+#close {
+  font-size: 21px;
+  min-width: 41px;
+}
+#principles h3 {
+  font-size: 16px;
+  margin: 18px 0 4px;
+}
+#principles p {
+  font-size: 14px;
+  line-height: 1.65;
+}
+@media (hover: hover) {
+  :is(#days, #rackList, #plan, .panelHead, #commute, #advice, .zoom, .under)
+    button:hover {
+    border-color: var(--accent);
+    box-shadow: inset 0 0 0 1px var(--accent);
+  }
+}
+@media (max-width: 1120px) {
+  #navMel {
+    display: none;
+  }
+  #film,
+  #dispatch,
+  #month {
+    padding: 12px 14px;
+  }
+  #lab {
+    gap: 10px;
+    grid-template-columns: minmax(0, 1.4fr) minmax(357px, 1fr);
+  }
+  #days {
+    gap: 3px;
+  }
+  #locate select {
+    font-size: 14px;
+  }
+  .mast {
+    gap: 6px;
+  }
+  #trend {
+    height: 98px;
+  }
+}
+@media (max-width: 950px) {
+  #navReach {
+    display: none;
+  }
+  #lab {
+    grid-template-columns: minmax(0, 1.1fr) minmax(313px, 1fr);
+  }
+  #film,
+  #dispatch,
+  #month {
+    padding: 11px;
+  }
+  #locate select {
+    font-size: 13px;
+    padding: 5px 7px;
+  }
+  #days {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 5px;
+  }
+  #locate {
+    gap: 4px;
+  }
+  #commute button {
+    font-size: 13px;
+    padding: 7px 12px;
+  }
+  #modelTitle,
+  .panelHead h2 {
+    font-size: 15px;
+  }
+  .mast {
+    flex-wrap: wrap;
+  }
+  #rackList,
+  #fields {
+    gap: 5px;
+  }
+  #rackList button {
+    padding: 7px;
+  }
+  #set {
+    min-height: 211px;
+  }
+  #hook {
+    font-size: 12px;
+  }
+  #fields select {
+    font-size: 13px;
+  }
+  #run {
+    min-width: 83px;
+    padding: 8px 10px;
+  }
+  .clockLine {
+    gap: 9px;
+  }
+  #rackList .inventory strong {
+    font-size: 16px;
+  }
+  #film,
+  #dispatch {
+    gap: 8px;
+  }
+  .stationNote {
+    display: block;
+  }
+  .stationNote span,
+  .stationNote b {
+    display: block;
+    max-width: none;
+    text-align: left;
+  }
+  #labels {
+    gap: 10px;
+  }
+  #newTag,
+  #baseTag {
+    font-size: 11px;
+  }
+  .tools button {
+    font-size: 12px;
+    padding: 5px 8px;
+  }
+  #rule {
+    font-size: 12px;
+    max-width: 61%;
+  }
+  #methodOpen {
+    font-size: 13px;
+  }
+  #fields small {
+    font-size: 11px;
+  }
+  #modelBadge {
+    font-size: 10px;
+  }
+  #verdict {
+    font-size: 12px;
+  }
+  #modelTitle,
+  #clockTitle {
+    max-width: 120px;
+  }
+  .clockBox {
+    min-width: 57px;
+  }
+}
+@media (max-width: 739px) {
+  #navCounts {
+    display: none;
+  }
+  nav {
+    gap: 10px;
+    justify-content: space-between;
+  }
+  nav a {
+    font-size: 12px;
+  }
+  .mast {
+    padding: 11px 0 8px;
+    gap: 9px;
+  }
+  #ask {
+    font-size: 20px;
+    line-height: 1.23;
+  }
+  #locate {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr auto;
+    width: 100%;
+  }
+  #locate select,
+  #methodOpen {
+    padding: 6px;
+    font-size: 13px;
+    min-height: 39px;
+  }
+  .switchLine {
+    flex-direction: column;
+    align-items: stretch;
+    margin-bottom: 8px;
+    gap: 6px;
+  }
+  #commute button {
+    flex: 1;
+    font-size: 13px;
+    padding: 6px 7px;
+    min-height: 34px;
+  }
+  #hook {
+    font-size: 12px;
+    line-height: 1.42;
+  }
+  #lab {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  #dispatch {
+    display: contents;
+  }
+  #film,
+  #month {
+    padding: 10px;
+    border-radius: 14px;
+  }
+  #film {
+    order: 1;
+  }
+  #dispatch > .panelHead {
+    order: 2;
+    margin: 0 3px;
+  }
+  #fields {
+    order: 3;
+  }
+  #advice {
+    order: 4;
+  }
+  .score {
+    order: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 1.25fr;
+    align-items: center;
+    gap: 1px 10px;
+    padding: 9px 11px;
+  }
+  #scoreTitle {
+    font-size: 11px;
+    grid-column: 1;
+  }
+  #saving {
+    font-size: 20px;
+    margin: 0;
+  }
+  #verdict {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    font-size: 12px;
+    min-height: 0;
+  }
+  #labels,
+  #trend,
+  #axis,
+  #sensitivity,
+  #whatIf {
+    order: 6;
+  }
+  #labels {
+    margin: 3px 0 0;
+  }
+  #set {
+    min-height: 0;
+    height: clamp(170px, 47vw, 264px);
+    flex: auto;
+  }
+  #modelTitle {
+    max-width: none;
+    font-size: 14px;
+  }
+  #film {
+    gap: 7px;
+  }
+  #moment {
+    height: 25px;
+  }
+  #clockNow {
+    font-size: 23px;
+  }
+  #clockTitle {
+    font-size: 10px;
+  }
+  #rackList button {
+    min-height: 65px;
+    padding: 6px;
+    gap: 5px;
+  }
+  #rackList .inventory strong {
+    font-size: 15px;
+  }
+  #rackList .inventory b {
+    padding: 3px 5px;
+    font-size: 12px;
+  }
+  #rackList .inventory small,
+  #rackList .status {
+    font-size: 11px;
+  }
+  .stationNote {
+    min-height: 0;
+    font-size: 11.5px;
+  }
+  #motion,
+  .panelHead button,
+  #export,
+  #apply {
+    min-height: 36px;
+  }
+  #modelBadge {
+    bottom: 6px;
+    left: 6px;
+  }
+  .zoom {
+    top: 6px;
+    right: 6px;
+    gap: 3px;
+  }
+  .zoom button {
+    width: 34px;
+    min-height: 34px;
+  }
+  #plan {
+    padding: 8px 9px 27px;
+    gap: 3px;
+  }
+  #plan button {
+    min-height: 0;
+    padding: 3px 6px;
+  }
+  #plan button b {
+    font-size: 14px;
+  }
+  #plan i {
+    height: 7px;
+  }
+  .under {
+    gap: 5px;
+  }
+  #whatIf {
+    min-height: 0;
+  }
+  .endRow {
+    display: block;
+  }
+  #backMap {
+    display: inline-block;
+    margin-top: 11px;
+  }
+}
+@media (max-width: 375px) {
+  #locate select,
+  #methodOpen {
+    font-size: 12px;
+  }
+  #film,
+  #month {
+    padding: 8px;
+  }
+  #film .panelHead {
+    gap: 4px;
+  }
+  #ask {
+    font-size: 18px;
+  }
+  #rackList .inventory strong {
+    font-size: 14px;
+  }
+  #rackList .inventory small {
+    display: none;
+  }
+  .clockLine {
+    gap: 5px;
+  }
+  #run {
+    font-size: 13px;
+    min-width: 74px;
+    padding: 6px;
+  }
+  #ticks {
+    font-size: 10px;
+  }
+  #plan i {
+    height: 6px;
+  }
+  #labels {
+    gap: 6px;
+  }
+  #verdict {
+    font-size: 11.5px;
+  }
+  #saving {
+    font-size: 17px;
+  }
+  #film .tools button {
+    font-size: 11px;
+    padding: 4px 6px;
+  }
+}
+
+#rackList button .inventory {
+  justify-content: start;
+  align-items: baseline;
+  gap: 4px;
+}
+#rackList button .inventory strong {
+  margin-left: auto;
+  white-space: nowrap;
+}
+#rackList button {
+  grid-template-rows: auto 5px 1fr;
+}
+#rackList .status {
+  align-self: center;
+}
+#stationDelta {
+  font-size: 12px;
+  font-weight: 660;
+  font-style: normal;
+}
+#stationDelta.positive {
+  color: var(--accent);
+}
+#stationDelta.negative {
+  color: var(--orange);
+}
+.stationNote {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3px 8px;
+}
+#station {
+  overflow-wrap: anywhere;
+}
+.stationNote span {
+  max-width: none;
+}
+#stationDelta {
+  grid-column: 1/-1;
+}
+#verdict {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  gap: 1px 14px;
+  min-height: 2.3em;
+}
+#verdict span {
+  white-space: nowrap;
+}
+#verdict span + span:before {
+  content: "";
+}
+#trend button:active:enabled {
+  transform: translateX(-50%);
+  background: var(--soft);
+  opacity: 0.37;
+}
+#lab {
+  scroll-margin-top: 10px;
+}
+#labels {
+  flex-wrap: wrap;
+  row-gap: 1px;
+}
+#trend {
+  margin-inline: 8px;
+}
+#locate select {
+  min-width: 0;
+}
+#film .panelHead {
+  min-height: 0;
+}
+#routeHead,
+.panelHead h2 {
+  flex: 1;
+}
+#apply,
+#opposite,
+#export {
+  flex-shrink: 0;
+}
+#locate {
+  min-width: 0;
+}
+@media (max-width: 1090px) {
+  #rackList button .inventory small {
+    display: none;
+  }
+  #rackList button .inventory strong {
+    font-size: 16px;
+  }
+}
+@media (max-width: 925px) {
+  #rackList button .inventory strong {
+    font-size: 14px;
+  }
+  #stationNote {
+    font-size: 12px;
+  }
+  .stationNote span {
+    text-align: right;
+  }
+}
+@media (max-width: 739px) {
+  #rackList button .inventory small {
+    display: none;
+  }
+  .score {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.29fr);
+  }
+  #verdict {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  #verdict span {
+    white-space: normal;
+  }
+  #plan button {
+    grid-template-columns: 23% minmax(0, 1fr);
+  }
+  #stationDelta {
+    font-size: 11px;
+  }
+  #rackList button .inventory strong {
+    font-size: 15px;
+  }
+  #rackList button .inventory {
+    gap: 3px;
+  }
+  #rackList button {
+    padding: 6px 7px;
+  }
+  .stationNote {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 5px;
+  }
+  #recorded {
+    font-size: 11px;
+  }
+  #plan {
+    align-items: stretch;
+  }
+}
+@media (max-width: 375px) {
+  #rackList button .inventory strong {
+    font-size: 13px;
+  }
+  #rackList button {
+    padding: 6px;
+  }
+  #rackList button .inventory {
+    gap: 3px;
+  }
+  #film .panelHead,
+  #film .tools {
+    gap: 3px;
+  }
+  #film .panelHead .tools {
+    max-width: 69%;
+  }
+  #film .panelHead .tools button {
+    font-size: 11px;
+    padding: 4px 6px;
+    min-height: 35px;
+  }
+  #modelTitle {
+    font-size: 13px;
+  }
+  #labels {
+    gap: 5px;
+  }
+}

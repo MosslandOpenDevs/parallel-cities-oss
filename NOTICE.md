@@ -4,6 +4,30 @@
 
 [MIT](LICENSE) covers the original program, text, scripts, tests and fictional inputs (`city.json`, `plurality.json`, `runoff.json`). It also covers our original artwork in the previews, subject to the underlying map attribution below. No rights to project names or logos are granted by this notice.
 
+## Parallel Cities · [Three.js](https://github.com/mrdoob/three.js/blob/dev/LICENSE) · [MIT](LICENSE)
+
+| Web | Sources · Δ | Code |
+| --- | --- | --- |
+| [world](https://mosslandopendevs.github.io/parallel-cities-oss/world.html) | [WORLD.md](WORLD.md) | [world-model.js](world-model.js) |
+| [trail](https://mosslandopendevs.github.io/parallel-cities-oss/trail.html) | [TRAIL.md](TRAIL.md) | [trail-model.js](trail-model.js) |
+| [trail-quest](https://mosslandopendevs.github.io/parallel-cities-oss/trail-quest.html) | [TRAIL-QUEST.md](TRAIL-QUEST.md) | [trail-quest.js](trail-quest.js) |
+| [festival](https://mosslandopendevs.github.io/parallel-cities-oss/festival.html) | [FESTIVAL.md](FESTIVAL.md) | [festival-model.js](festival-model.js) |
+| [clocks](https://mosslandopendevs.github.io/parallel-cities-oss/clocks.html) | [CLOCKS.md](CLOCKS.md) | [clock-model.js](clock-model.js) |
+| [midnight](https://mosslandopendevs.github.io/parallel-cities-oss/midnight.html) | [MIDNIGHT.md](MIDNIGHT.md) | [midnight-model.js](midnight-model.js) |
+| [observatory](https://mosslandopendevs.github.io/parallel-cities-oss/observatory.html) | [OBSERVATORY.md](OBSERVATORY.md) | [observatory-model.js](observatory-model.js) |
+| [transfer](https://mosslandopendevs.github.io/parallel-cities-oss/transfer.html) | [TRANSFERS.md](TRANSFERS.md) | [transfer-model.js](transfer-model.js) |
+| [library](https://mosslandopendevs.github.io/parallel-cities-oss/library.html) | [LIBRARY.md](LIBRARY.md) | [library-model.js](library-model.js) |
+| [melbourne](https://mosslandopendevs.github.io/parallel-cities-oss/melbourne.html) | [MELBOURNE.md](MELBOURNE.md) | [melbourne-model.js](melbourne-model.js) |
+| [reach](https://mosslandopendevs.github.io/parallel-cities-oss/reach.html) | [REACH.md](REACH.md) | [reach-model.js](reach-model.js) |
+| [counters](https://mosslandopendevs.github.io/parallel-cities-oss/counters.html) | [COUNTERS.md](COUNTERS.md) | [counters-model.js](counters-model.js) |
+| [bike](https://mosslandopendevs.github.io/parallel-cities-oss/bike.html) | [BIKES.md](BIKES.md) | [bike-model.js](bike-model.js) |
+| [budget](https://mosslandopendevs.github.io/parallel-cities-oss/budget.html) | [BUDGET.md](BUDGET.md) | [budget-model.js](budget-model.js) |
+| [bike-trade](https://mosslandopendevs.github.io/parallel-cities-oss/bike-trade.html) | [BIKE-TRADE.md](BIKE-TRADE.md) | [bike-trade-model.js](bike-trade-model.js) |
+| [plaza](https://mosslandopendevs.github.io/parallel-cities-oss/plaza.html) | [PLAZA.md](PLAZA.md) | [plaza-model.js](plaza-model.js) |
+| [moc-cart](https://mosslandopendevs.github.io/parallel-cities-oss/moc-cart.html) | [MOC-CART.md](MOC-CART.md) | [moc-cart-model.js](moc-cart-model.js) |
+| [moc-depot](https://mosslandopendevs.github.io/parallel-cities-oss/moc-depot.html) | [MOC-DEPOT.md](MOC-DEPOT.md) | [moc-depot-model.js](moc-depot-model.js) |
+| [moc-fair](https://mosslandopendevs.github.io/parallel-cities-oss/moc-fair.html) | [MOC-FAIR.md](MOC-FAIR.md) | [moc-fair-model.js](moc-fair-model.js) |
+
 ## Map databases
 
 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The six modified databases below are distributed under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Individual OSM contents are subject to the [Database Contents License](https://opendatacommons.org/licenses/dbcl/1-0/). Machine-readable copies are included in this repository.

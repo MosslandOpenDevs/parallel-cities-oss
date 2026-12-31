@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parallel Cities · Three stations, two AI agents</title>
+<meta name="description" content="Compare free history and one paid summary in eight bike systems. Replay simulated MOC receipts locally.">
+<link rel="stylesheet" href="world.css"><link rel="stylesheet" href="bike.css"><link rel="stylesheet" href="bike-trade.css">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module" src="bike-trade.js"></script></head>
+<body>
+<header><div class="wrap bar"><a id="home" class="brand" href="earth.html"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#096c62"/><path d="m6 23 6-12v8l-6 11zm8 0 7-15v9l-7 13zm9-1 7-13v7l-7 14z" fill="#f2fff6"/></svg><b>Parallel Cities</b></a>
+<nav id="moreNav"><a id="navDiscover" href="discover.html"></a><a id="navGuide" href="guide.html"></a><a href="world.html" id="navHome"></a><a id="navReach" href="reach.html"></a><a id="navCounts" href="counters.html"></a><a id="navMel" href="melbourne.html"></a><a id="navBike" href="bike.html"></a></nav>
+<div class="settings"><button class="tool" id="theme"></button><select id="language" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option></select></div></div></header>
+<main class="wrap" id="top">
+ <section class="mast">
+  <div><small id="chapter"></small><h1 id="ask"></h1></div>
+  <div id="examples"><button id="positive"></button><button id="negative"></button><button id="methodOpen"></button></div>
+ </section>
+ <div class="ticket">
+  <label><span id="where"></span><select id="town"></select></label>
+  <label><span id="when"></span><select id="day"></select></label>
+  <label><span id="span"></span><select id="shift"></select></label>
+  <label><span id="charge"></span><select id="fee"></select></label>
+  <label><span id="case"></span><select id="mode"></select></label>
+ </div>
+ <div id="order" aria-busy="true">
+  <div id="steps" role="group"><button id="offer"></button><button id="check"></button><button id="route"></button><button id="score"></button></div>
+  <article id="journey" class="paper">
+   <div id="story" aria-live="polite" aria-atomic="true"><small id="moment"></small><h2 id="headline"></h2><p id="meaning"></p></div>
+   <div id="clues"></div>
+   <div id="action"><button id="back"></button><button class="solid" id="proceed"></button></div>
+  </article>
+  <section id="film" class="paper">
+   <div class="panelHead"><b id="modelTitle"></b><div class="tools"><button id="variant"></button><button id="motion"></button></div></div>
+   <div id="set">
+    <canvas id="view" tabindex="0"></canvas><div id="plan" hidden></div>
+    <div class="zoom"><button id="in">+</button><button id="out">−</button><button id="reset"></button></div>
+    <span id="modelBadge"></span>
+   </div>
+   <div id="stock"></div>
+   <div id="stationInfo"><b id="station"></b><span id="activity"></span></div>
+   <div id="unserved" hidden></div>
+   <div id="review" hidden><button id="branch"></button><div id="clockBtns"></div></div>
+   <p id="prelude"></p>
+  </section>
+ </div>
+ <div class="paper" id="audit"><details id="log"><summary id="proof"></summary><div id="records"></div><div id="files"><p id="auditNote"></p><button id="downloadPolicy"></button><button id="downloadReceipt"></button></div></details></div>
+ <section class="paper" id="sweep">
+   <div class="totalHead"><div><small id="retrospective"></small><h2 id="horizon"></h2></div><b id="overall"></b></div>
+   <div id="frequency"></div>
+   <p id="context"></p>
+   <div class="totalHead"><h3 id="fortnight"></h3><button id="export"></button></div>
+   <div id="tradingDays"></div>
+   <p id="legend"></p>
+   <h3 id="metroTitle"></h3><div id="metros"></div><p id="tieNote"></p>
+   <div id="contrast"><div><h3 id="osloHeadline"></h3><p id="osloStory"></p></div><div id="osloBtns"><button id="twenty"></button><button id="twentyOne"></button></div></div>
+ </section>
+ <div id="reference"><p id="source"></p><a id="full" href="bike.html"></a></div>
+ <footer><span id="boundary"></span></footer>
+</main>
+<dialog id="method"><div class="panelHead"><h2 id="methodTitle"></h2><button id="close">×</button></div><div id="principles"></div></dialog></body></html>

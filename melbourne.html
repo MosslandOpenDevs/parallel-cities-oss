@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Melbourne · Parallel Cities</title>
+<link rel="stylesheet" href="melbourne.css"><script type="module" src="melbourne.js"></script>
+</head>
+<body>
+<header><a href="world.html" id="home"></a><button id="motion"></button><button id="theme"></button><select id="language"></select></header>
+<main>
+<div class="row title"><div><b class="kicker">MELBOURNE　/　FEB 2025</b><h1 id="title"></h1></div>
+<div class="options"><select id="date"></select><select id="lag"></select><select id="rate"></select></div></div>
+<p id="intro"></p><p id="error" role="status" hidden></p>
+<section class="stage" id="controlsAnchor">
+<div class="row"><strong id="phase"></strong><span id="clock"></span></div>
+<div id="streets">
+<article><div class="place"><b>A</b><strong>Bourke St Mall</strong></div>
+<canvas id="mall" width="960" height="480" aria-hidden="true"></canvas>
+<div class="stats"><strong id="countA"></strong><span id="unitA"></span></div><button id="chooseA"></button></article>
+<article><div class="place"><b>B</b><strong>Princes Bridge</strong></div>
+<canvas id="bridge" width="960" height="480" aria-hidden="true"></canvas>
+<div class="stats"><strong id="countB"></strong><span id="unitB"></span></div><button id="chooseB"></button></article>
+</div>
+<div id="decision"><div role="status" id="result"></div><button id="advance"></button></div>
+<div id="control"><button id="play"></button><button id="prev">‹</button><input id="timeline" type="range" min="0" step="1"><button id="next">›</button><output id="time"></output></div>
+<p id="key"></p>
+</section>
+<div class="analysis">
+<section>
+<div class="row"><h2 id="chartTitle"></h2><b id="legend"><span>● A</span>　<span>◆ B</span></b></div>
+<svg id="chart" viewBox="0 0 560 210" aria-hidden="true"></svg>
+<div class="row"><button id="jump"></button><span id="hint"></span></div>
+<details><summary id="tableTitle"></summary><table><thead><tr><th id="hour"></th><th>A</th><th>B</th></tr></thead><tbody id="rows"></tbody></table></details>
+</section>
+<section><h2 id="compare"></h2><p id="scope"></p><div id="totals"></div><p id="summary"></p><button id="archive"></button></section>
+</div>
+<footer><p><a href="moc-cart.html" id="mocCart"></a></p><p><a href="guide.html" id="guideLink"></a></p><h2 id="limits"></h2><p id="caveat"></p><p>© City of Melbourne · <a href="https://data.melbourne.vic.gov.au/explore/dataset/pedestrian-counting-system-monthly-counts-per-hour/">Hourly counts</a> · <a href="https://data.melbourne.vic.gov.au/explore/dataset/pedestrian-counting-system-sensor-locations/">Sensor locations</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <span id="credit"></span></p></footer>
+</main>
+</body></html>

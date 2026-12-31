@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Are 696 records enough for 696 hours? · Parallel Cities</title>
+<meta name="description" content="Explore a leap month of European air quality records in 30 cities. Try changing the way an agent allocates a simulated budget across observation points and shifts.">
+<link rel="stylesheet" href="world.css">
+<link rel="stylesheet" href="observatory.css">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module" src="observatory.js"></script>
+</head>
+<body class="observatory">
+<header><div class="wrap bar">
+<a class="brand" href="earth.html" id="home"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#096c62"/><path d="m6 23 6-12v8l-6 11zm8 0 7-15v9l-7 13zm9-1 7-13v7l-7 14z" fill="#f2fff6"/></svg><b>Parallel Cities</b></a>
+<nav id="moreNav">
+<a href="discover.html" id="navDiscover"></a>
+<a href="guide.html" id="navGuide" hidden></a>
+<a href="world.html" id="navHome" hidden></a>
+<a href="reach.html" id="navReach" hidden></a>
+<a href="counters.html" id="navCounts" hidden></a>
+<a href="melbourne.html" id="navMel" hidden></a>
+<a href="moc-depot.html" id="navDepot"></a>
+<a href="#lab" id="navRecords"></a>
+</nav>
+<div class="settings"><button class="tool" id="theme"></button><select id="language" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option></select></div>
+</div></header>
+<main class="wrap" id="lab">
+ <div id="obIntro">
+  <div><small id="kicker"></small><h1 id="title"></h1></div>
+  <div class="filtersTop">
+   <label><span id="areaLabel"></span><select id="area"></select></label>
+   <label><span id="capLabel"></span><select id="cap"></select></label>
+  </div>
+ </div>
+ <div id="workshop">
+  <section class="paper" id="view" aria-labelledby="time">
+   <div class="obTools"><div id="projection" role="group"><button id="garage"></button><button id="sheet"></button><button id="trace"></button></div>
+    <span id="utc">2024.02 · UTC+1</span>
+   </div>
+   <div id="room">
+    <canvas id="screen" tabindex="0" aria-describedby="directions"></canvas>
+    <div id="flat" hidden></div>
+    <div id="chart" hidden>
+     <div class="chartHead"><strong id="curveTitle"></strong><button id="maxGap"></button></div>
+     <svg id="curve" role="img"></svg>
+     <div class="chartHead"><div id="traceLegend"></div><b id="valueGap"></b></div>
+    </div>
+   </div>
+   <div id="cameraRow">
+    <span id="directions"></span>
+    <div id="camera"><button id="motion"></button><button id="in">＋</button><button id="out">−</button><button id="reset">↺</button></div>
+   </div>
+   <div id="ticks" role="group"></div>
+   <div id="colors"></div>
+   <div id="transport">
+    <div id="when"><select id="pickDay"></select><b id="time"></b></div>
+    <div id="slide">
+     <div id="marks"></div><input type="range" id="hour" min="0" max="23" step="1">
+    </div>
+    <button id="play" class="solid"></button>
+   </div>
+   <div id="feeds" role="group"></div>
+   <div id="readout"><span id="readLabel"></span><strong id="readState"></strong></div>
+  </section>
+  <section class="paper" id="decisionBox" aria-labelledby="headline">
+   <div id="billLine"><strong id="period"></strong><span id="cost"></span></div>
+   <div id="step">
+   <h2 id="headline" aria-live="polite"></h2>
+   <p id="narration"></p>
+   <button id="advance"></button>
+   </div>
+   <div id="counts"></div>
+   <div id="compareTitle"><span id="targetLabel"></span><small id="numberTested"></small></div>
+   <div id="targetHead" class="goalLine"></div>
+   <div id="strategies" role="group"></div>
+   <p id="ruleNote"></p>
+   <div id="paths"><button id="builder"></button><button id="toPayments"></button></div>
+  </section>
+ </div>
+ <section id="inspect" class="paper" aria-labelledby="detailTitle">
+  <div class="tabsTop">
+   <h2 id="detailTitle" class="sr" tabindex="-1"></h2>
+   <div id="tabs" role="group">
+    <button id="tabChoose" aria-controls="choosePane"></button>
+    <button id="tabMonth" aria-controls="monthPane"></button>
+    <button id="tabCities" aria-controls="citiesPane"></button>
+    <button id="tabPayments" aria-controls="paymentsPane"></button>
+    <button id="tabSources" aria-controls="sourcesPane"></button>
+   </div>
+   <a href="#lab" id="up"></a>
+  </div>
+  <div id="choosePane" class="pane">
+   <div class="introBar"><div><h3 id="chooseTitle"></h3><p id="chooseHint"></p></div><button id="recommended"></button></div>
+   <div id="matrix"></div>
+   <div class="selectionBar"><b id="chosen" role="status"></b><div><button id="clear"></button><button id="watch"></button></div></div>
+  </div>
+  <div id="monthPane" class="pane" hidden>
+   <div class="introBar"><div><h3 id="monthTitle"></h3><p id="monthHint"></p></div><button id="csv"></button></div>
+   <div id="calendarGrid"></div>
+   <div class="selectionBar"><b id="gapInfo"></b><div><button id="nextHidden"></button><button id="nextEmpty"></button></div></div>
+  </div>
+  <div id="citiesPane" class="pane" hidden>
+   <div class="introBar"><div><h3 id="groupTitle"></h3><p id="groupHint"></p></div><button id="onlyChanged"></button></div>
+   <div id="groupRows"></div>
+  </div>
+  <div id="paymentsPane" class="pane" hidden>
+   <div class="introBar"><div><h3 id="payTitle"></h3><p id="payNote"></p></div>
+    <div class="billChoices" role="group" id="billChoices"><button id="normal"></button><button id="wrong"></button><button id="restored"></button></div>
+   </div>
+   <div id="paymentDetails" aria-busy="true">
+    <div id="accounts"></div>
+    <div id="payments"></div>
+    <div class="selectionBar"><b id="audit" role="status"></b><div><button id="policy"></button><button id="journal"></button><button id="claims"></button></div></div>
+   </div>
+  </div>
+  <div id="sourcesPane" class="pane" hidden>
+   <h3 id="methodTitle"></h3>
+   <p id="coverage"></p>
+   <div id="identifiers"></div>
+   <p id="notices"></p>
+   <p id="sampling"></p>
+   <p id="scope"></p>
+   <p id="licence"></p>
+   <div class="sourceLinks">
+    <a href="https://www.eea.europa.eu/en/datahub/datahubitem-view/778ef9f5-6293-4846-badd-56a29c70880d" rel="noopener noreferrer" target="_blank">EEA · E1a ↗</a>
+    <a id="flags" href="https://www.eionet.europa.eu/aqportal/doc/IPR%20guidance_2.0.1_final.pdf" rel="noopener noreferrer" target="_blank"></a>
+    <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0 ↗</a>
+    <a href="https://www.naturalearthdata.com/" rel="noopener noreferrer" target="_blank">Natural Earth ↗</a>
+   </div>
+  </div>
+ </section>
+ <footer><p id="disclaimer"></p><a href="discover.html" id="atlas"></a></footer>
+</main>
+<dialog id="point" aria-labelledby="detailName">
+ <div id="modalTitle"><h2 id="detailName"></h2><button id="closePoint">✕</button></div>
+ <p id="pointID"></p>
+ <div id="observation"><b id="pointValue"></b><p id="pointStatus"></p></div>
+ <p id="pointScope"></p>
+ <button id="pointAction" class="solid"></button>
+</dialog>
+</body>
+</html>

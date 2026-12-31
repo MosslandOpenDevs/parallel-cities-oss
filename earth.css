@@ -197,8 +197,49 @@ h1 {
   text-wrap: balance;
 }
 #intro p {
-  margin: 8px 0 0;
-  font-size: 17px;
+  margin: 0;
+  font-size: 16px;
+}
+.introRoute {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 18px;
+  margin-top: 4px;
+}
+#international {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  color: var(--accent);
+  font-weight: 700;
+  text-underline-offset: 4px;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent), transparent 55%);
+}
+#international:hover,
+#international:focus-visible {
+  text-decoration-color: currentColor;
+}
+@media (max-width: 660px) {
+  #intro .introRoute {
+    flex-direction: column;
+  }
+  #intro .introRoute p {
+    font-size: 14px;
+  }
+}
+@media (max-height: 700px) {
+  #intro .introRoute p:not(:has(a)) {
+    display: none;
+  }
+}
+@media (max-height: 530px) {
+  #intro .introRoute {
+    display: none;
+  }
 }
 #choices {
   position: absolute;

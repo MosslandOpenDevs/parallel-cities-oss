@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mobile library · Parallel Cities</title>
+<meta name="description" content="Place a second mobile library stop in 36 cities. Compare estimated residents within reach and the mean straight-line distance over five historical years.">
+<link rel="stylesheet" href="world.css"><link rel="stylesheet" href="library.css">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module" src="library.js"></script></head>
+<body>
+<header><div class="wrap bar"><a id="home" class="brand" href="earth.html"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#096c62"/><path d="m6 23 6-12v8l-6 11zm8 0 7-15v9l-7 13zm9-1 7-13v7l-7 14z" fill="#f2fff6"/></svg><b>Parallel Cities</b></a>
+<nav id="moreNav"><a id="navDiscover" href="discover.html"></a><a id="navGuide" href="guide.html"></a><a href="world.html" id="navHome"></a><a id="navReach" href="reach.html"></a><a id="navCounts" href="counters.html"></a><a id="navMel" href="melbourne.html"></a><a id="navBook" href="#top"></a></nav>
+<div class="settings"><button class="tool" id="theme"></button><select id="language" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option></select></div></div></header>
+<main id="top" class="wrap">
+ <div class="mast">
+   <div><p id="pretitle"></p><h1 id="prompt"></h1></div>
+   <div class="tools">
+     <button id="previous" class="square">←</button><select id="city"></select><button id="following" class="square">→</button><button id="methodOpen"></button>
+   </div>
+ </div>
+ <div id="study">
+  <section class="paper" id="exhibit">
+    <div id="heads">
+     <div><strong id="cityPin"></strong><small id="country"></small></div>
+     <div class="tools"><div class="toggle" id="viewModes"><button id="three">3D</button><button id="two">2D</button></div><button id="motion"></button></div>
+    </div>
+    <div id="scene">
+      <canvas id="columns" tabindex="0"></canvas><canvas id="topdown" tabindex="0" hidden></canvas>
+      <span class="pin pinA" hidden>A</span><span class="pin pinB" hidden>B</span>
+      <div id="sceneLabels"><b id="stamp"></b><small id="labelHeight"></small></div>
+      <div id="camera"><button id="in">+</button><button id="out">−</button><button id="reset"></button></div>
+      <span id="instruction"></span>
+    </div>
+    <div id="key"></div>
+    <div id="timeline">
+     <button id="replay" class="solid"></button>
+     <div id="epochs" role="group"></div>
+    </div>
+    <div class="subline"><span id="scale"></span><button class="plain" id="older"></button></div>
+  </section>
+  <aside id="decision" class="paper">
+   <div class="row">
+    <h2 id="chooseTitle"></h2>
+    <select id="radius"></select>
+   </div>
+   <div id="choices" role="group">
+    <button id="base"></button><button id="past"></button><button id="cover"></button><button id="distance"></button>
+   </div>
+   <div id="position">
+    <span id="first"></span><button id="custom"></button>
+   </div>
+   <div id="figures" aria-live="polite" aria-atomic="true">
+     <small id="statTitle"></small>
+     <div class="numberLine"><b id="share"></b><span id="covered"></span></div>
+     <div class="parts"><i id="firstBar"></i><i id="addedBar"></i></div>
+     <div id="summary"></div>
+     <div class="stats"><div><small id="secondTitle"></small><b id="increase"></b></div><div><small id="nearTitle"></small><b id="average"></b></div></div>
+   </div>
+   <p id="hint" role="status"></p>
+   <div class="actions"><button id="switch" class="solid"></button><button id="saveCsv">CSV ↓</button></div>
+  </aside>
+ </div>
+ <section id="lesson" class="paper">
+  <div><small id="what"></small><h2 id="question"></h2><p id="insight"></p></div>
+  <div class="toggle" id="lessonModes"><button id="time"></button><button id="choice"></button></div>
+  <div id="comparison"></div><p id="lessonNote"></p>
+ </section>
+ <section id="otherCases">
+  <div class="row"><h2 id="otherHeading"></h2><a id="mapLink" href="discover.html"></a></div>
+  <div id="recommend"></div>
+ </section>
+ <div class="credits"><span id="ack"></span>
+  <a href="https://hub.worldpop.org/doi/10.5258/SOTON/WP00671" target="_blank" rel="noopener noreferrer">WorldPop ↗</a>
+  <a href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/" target="_blank" rel="noopener noreferrer">Natural Earth ↗</a>
+  <button class="plain" id="source"></button>
+ </div>
+</main>
+<dialog id="method"><div class="row"><h2 id="methodTitle"></h2><button id="close">×</button></div><div id="rules"></div><div id="terms"></div></dialog>
+<dialog id="pinPicker">
+ <div class="row"><h2 id="manualTitle"></h2><button id="cancel">×</button></div>
+ <p id="manualHelp"></p>
+ <div id="letters"><label><span id="longitude"></span><select id="col"></select></label><label><span id="latitude"></span><select id="row"></select></label></div>
+ <p id="gridInfo" role="status"></p>
+ <button id="place" class="solid"></button>
+</dialog></body></html>

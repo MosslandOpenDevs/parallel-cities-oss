@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parallel Cities · Rebalance the bike stations</title>
+<meta name="description" content="Explore real bike rental and return counts in different cities. Move bikes before the shift and replay six hours of station demand.">
+<link rel="stylesheet" href="world.css"><link rel="stylesheet" href="bike.css">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module" src="bike.js"></script></head>
+<body>
+<header><div class="wrap bar"><a id="home" class="brand" href="earth.html"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#096c62"/><path d="m6 23 6-12v8l-6 11zm8 0 7-15v9l-7 13zm9-1 7-13v7l-7 14z" fill="#f2fff6"/></svg><b>Parallel Cities</b></a>
+<nav id="moreNav"><a id="navDiscover" href="discover.html"></a><a id="navGuide" href="guide.html"></a><a href="world.html" id="navHome"></a><a id="navReach" href="reach.html"></a><a id="navCounts" href="counters.html"></a><a id="navMel" href="melbourne.html"></a><a id="navBike" href="#top"></a></nav>
+<div class="settings"><button class="tool" id="theme"></button><select id="language" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option></select></div></div></header>
+<main class="wrap" id="top">
+ <div class="mast">
+  <div><small id="chapter"></small><h1 id="ask"></h1></div>
+  <div id="locate"><select id="town"></select><select id="aug"></select><button id="methodOpen">ⓘ</button></div>
+ </div>
+ <div class="switchLine">
+  <div id="commute" role="group"><button id="am"></button><button id="pm"></button></div>
+  <p id="hook"></p>
+ </div>
+ <div id="lab">
+  <section class="paper" id="film">
+   <div class="panelHead"><b id="modelTitle"></b><div class="tools"><button id="baseline"></button><button id="variant"></button><button id="motion"></button></div></div>
+   <div id="set">
+    <canvas id="view" tabindex="0"></canvas>
+    <div id="plan" hidden></div>
+    <div class="zoom"><button id="in">+</button><button id="out">−</button><button id="reset"></button></div>
+    <span id="modelBadge"></span>
+   </div>
+   <div class="clockLine"><div class="clockBox"><small id="clockTitle"></small><b id="clockNow"></b></div>
+    <div id="flow"><input type="range" id="moment" min="0" max="6" step="1"><div id="ticks"></div></div>
+    <button id="run"></button></div>
+   <div id="rackList" role="group"></div>
+   <div class="stationNote"><b id="station"></b><span id="recorded"></span><em id="stationDelta"></em></div>
+  </section>
+  <section class="paper" id="dispatch">
+   <div class="panelHead"><h2 id="routeHead"></h2><button id="reverse"></button></div>
+   <div id="fields"><label><small id="tripTitle"></small><select id="trip"></select></label>
+    <label><small id="cargoTitle"></small><select id="cargo"></select></label>
+    <label><small id="dockTitle"></small><select id="capacity"></select></label></div>
+   <div id="advice"><span id="suggestion"></span><button id="apply"></button></div>
+   <div class="score" aria-live="polite"><small id="scoreTitle"></small><strong id="saving"></strong><p id="verdict"></p></div>
+   <div id="labels"><span id="baseTag"></span><span id="newTag"></span><span id="unitTag"></span></div>
+   <div id="trend"><svg viewBox="0 0 360 102" preserveAspectRatio="none" aria-hidden="true"></svg><div id="targets"></div></div>
+   <div id="axis"></div>
+   <div id="sensitivity"><label for="rule" id="orderTitle"></label><select id="rule"></select></div>
+   <p id="whatIf"></p>
+  </section>
+ </div>
+ <section id="month" class="paper">
+  <div class="panelHead"><h2 id="monthTitle"></h2><button id="opposite"></button></div>
+  <p id="recap"></p>
+  <div id="days"></div><div class="under"><small id="key"></small><button id="export"></button></div>
+ </section>
+ <div class="endRow"><div><p id="source"></p><a id="citySource" target="_blank" rel="noreferrer"></a> · <a id="licence" target="_blank" rel="noreferrer"></a></div>
+ <a id="tradeLink" href="bike-trade.html"></a><a id="backMap" href="discover.html"></a></div>
+</main>
+<dialog id="method"><div class="panelHead"><h2 id="methodTitle"></h2><button id="close">×</button></div><div id="principles"></div></dialog></body></html>

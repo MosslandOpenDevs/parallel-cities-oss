@@ -1,5 +1,5 @@
 // Every text of the city ride that does not depend on the moment of the ride.
-import { siteLinks, tr } from "./site.js";
+import { local, siteLinks, tr } from "./site.js";
 import { cityNames } from "./words.js";
 
 const $ = (id) => document.getElementById(id);
@@ -83,16 +83,22 @@ export const stories = {
 export function words() {
   document.title = tr("도시 여행", "Cities", "都市の旅") + " · Parallel Cities";
   siteLinks($("pages"));
+  $("international").href = local("discover.html");
+  $("international").textContent = tr(
+    "세계 200개 도시 탐색 →",
+    "Explore 200 cities →",
+    "世界の200都市を探す →",
+  );
   const texts = {
     question: tr(
       "정책 하나로 일상이 어떻게 달라질까?",
-      "How much does one policy change the way there?",
+      "How does one rule change a journey?",
       "政策ひとつで道のりはどれだけ変わる？",
     ),
     introText: tr(
-      "도시를 골라 실제 지도에서 두 가상 시나리오를 비교하세요.",
-      "Choose a city. Simulated on real maps.",
-      "都市を選んでください。実際の地図上の仮想実験です。",
+      "같은 길에서 두 가지 선택을 비교해 보세요.",
+      "Compare two routes on a real map.",
+      "同じ地図で2つのルートを比べよう。",
     ),
     home: tr("‹ 지구", "‹ Globe", "‹ 地球"),
     mini: tr("미니어처", "Miniature", "ミニチュア"),

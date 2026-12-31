@@ -6,6 +6,22 @@
 [![License: mixed](https://img.shields.io/badge/License-mixed-64748b?style=flat)](https://github.com/MosslandOpenDevs/parallel-cities-oss/blob/main/NOTICE.md)
 <!-- opendevs-badges:end -->
 
+## [🌐 200 cities · 267 cases](https://mosslandopendevs.github.io/parallel-cities-oss/discover.html)
+
+[한국어](https://mosslandopendevs.github.io/parallel-cities-oss/discover.html?lang=ko) · [English](https://mosslandopendevs.github.io/parallel-cities-oss/discover.html?lang=en) · [日本語](https://mosslandopendevs.github.io/parallel-cities-oss/discover.html?lang=ja) · [Data sources](NOTICE.md) · [GitHub](https://github.com/MosslandOpenDevs/parallel-cities-oss)
+
+[![Parallel Cities](docs/city-discover.jpg)](https://mosslandopendevs.github.io/parallel-cities-oss/discover.html)
+
+| **[Belfast](https://mosslandopendevs.github.io/parallel-cities-oss/transfer.html?city=belfast&slot=am&late=3&limit=2)** · 5A → 600 | **[Medellín](https://mosslandopendevs.github.io/parallel-cities-oss/festival.html?city=medellin)** · A / B / C |
+| --- | --- |
+| [![Belfast](docs/city-transfer.jpg)](https://mosslandopendevs.github.io/parallel-cities-oss/transfer.html?city=belfast&slot=am&late=3&limit=2) | [![Medellín](docs/city-festival.jpg)](https://mosslandopendevs.github.io/parallel-cities-oss/festival.html?city=medellin) |
+| [한국어](https://mosslandopendevs.github.io/parallel-cities-oss/transfer.html?city=belfast&slot=am&late=3&limit=2&lang=ko) · [English](https://mosslandopendevs.github.io/parallel-cities-oss/transfer.html?city=belfast&slot=am&late=3&limit=2&lang=en) · [日本語](https://mosslandopendevs.github.io/parallel-cities-oss/transfer.html?city=belfast&slot=am&late=3&limit=2&lang=ja) · [Data](TRANSFERS.md) | [한국어](https://mosslandopendevs.github.io/parallel-cities-oss/festival.html?city=medellin&lang=ko) · [English](https://mosslandopendevs.github.io/parallel-cities-oss/festival.html?city=medellin&lang=en) · [日本語](https://mosslandopendevs.github.io/parallel-cities-oss/festival.html?city=medellin&lang=ja) · [Data](FESTIVAL.md) |
+
+| **[Apia · Pago Pago](https://mosslandopendevs.github.io/parallel-cities-oss/midnight.html?city=apia&other=pagopago&minute=-540)** · UTC+13 / UTC−11 | **[Auckland](https://mosslandopendevs.github.io/parallel-cities-oss/moc-depot.html?city=auckland&date=2025-02-12&start=7&method=report&margin=0)** · 07:00 → 09:00 |
+| --- | --- |
+| [![Apia · Pago Pago](docs/city-midnight.jpg)](https://mosslandopendevs.github.io/parallel-cities-oss/midnight.html?city=apia&other=pagopago&minute=-540) | [![Auckland](docs/city-depot.jpg)](https://mosslandopendevs.github.io/parallel-cities-oss/moc-depot.html?city=auckland&date=2025-02-12&start=7&method=report&margin=0) |
+| [한국어](https://mosslandopendevs.github.io/parallel-cities-oss/midnight.html?city=apia&other=pagopago&minute=-540&lang=ko) · [English](https://mosslandopendevs.github.io/parallel-cities-oss/midnight.html?city=apia&other=pagopago&minute=-540&lang=en) · [日本語](https://mosslandopendevs.github.io/parallel-cities-oss/midnight.html?city=apia&other=pagopago&minute=-540&lang=ja) · [Data](MIDNIGHT.md) | [한국어](https://mosslandopendevs.github.io/parallel-cities-oss/moc-depot.html?city=auckland&date=2025-02-12&start=7&method=report&margin=0&lang=ko) · [English](https://mosslandopendevs.github.io/parallel-cities-oss/moc-depot.html?city=auckland&date=2025-02-12&start=7&method=report&margin=0&lang=en) · [日本語](https://mosslandopendevs.github.io/parallel-cities-oss/moc-depot.html?city=auckland&date=2025-02-12&start=7&method=report&margin=0&lang=ja) · [Data](MOC-DEPOT.md) |
+
 ## [▶ Launch the live demo · 설치 없이 바로 체험하기](https://mosslandopendevs.github.io/parallel-cities-oss/)
 
 [Seoul · 한강 다리 우회](https://mosslandopendevs.github.io/parallel-cities-oss/earth.html#mini-seoul)　·　[Tokyo · 시부야의 두 세계](https://mosslandopendevs.github.io/parallel-cities-oss/earth.html#daily-tokyo)　·　[Bridge vote · 교량 투표](https://mosslandopendevs.github.io/parallel-cities-oss/ballot.html)

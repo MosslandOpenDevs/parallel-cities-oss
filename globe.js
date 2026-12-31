@@ -26,8 +26,8 @@ function chart(rings){
   map.wrapS=T.RepeatWrapping;
   return map;
 }
-export async function globe(root){
-  const map=chart(await (await fetch("land.json")).json());
+export async function globe(root,options={}){
+  const map=chart(options.rings ?? await (await fetch("land.json")).json());
   const renderer=new T.WebGLRenderer({alpha:true,antialias:true});
   renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));
   root.prepend(renderer.domElement);
@@ -78,7 +78,7 @@ export async function globe(root){
   const field=new T.Points(stars,new T.PointsMaterial({color:0xadcff4,size:.037,transparent:true,opacity:.68}));
   scene.add(field);
   let w,h;
-  return function render(lon,lat,range,day){
+  function render(lon,lat,range,day){
     if(w!==root.clientWidth||h!==root.clientHeight){
       w=root.clientWidth;h=root.clientHeight;
       renderer.setSize(w,h,false);
@@ -92,12 +92,23 @@ export async function globe(root){
     camera.position.copy(vector(lon,lat)).multiplyScalar(radius);
     camera.lookAt(0,0,0);
     renderer.render(scene,camera);
-    for(const [id,[x,y]] of Object.entries(places)){
+    for(const [id,[x,y]] of Object.entries(options.points ?? places)){
       const el=document.getElementById(id), pt=vector(x,y);
-      el.hidden=pt.dot(camera.position)<1;
+      const front=pt.dot(camera.position)>=1;
+      if(options.project){
+        pt.project(camera);
+        options.project(id,(pt.x+1)*w/2,(1-pt.y)*h/2,front);
+        continue;
+      }
+      el.hidden=!front;
       pt.project(camera);
       el.style.left=(pt.x+1)*w/2+"px";
       el.style.top=(1-pt.y)*h/2+"px";
     }
+   }
+  render.dispose=()=>{
+    for(const item of [field.material,stars,air.material,globe.material,sphere,map,renderer])item.dispose();
+    renderer.domElement.remove();
   };
+  return render;
 }

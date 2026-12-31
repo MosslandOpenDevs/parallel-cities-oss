@@ -1,7 +1,10 @@
 <!doctype html>
 <html lang="ko">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Parallel Cities</title>
+<title>Parallel Cities · Urban simulations on real maps</title>
+<meta name="description" content="Compare two trips on the same street or explore 267 experiments in 200 cities using open data.">
+<meta property="og:title" content="Parallel Cities · What changes when you change one rule?">
+<meta property="og:image" content="https://mosslandopendevs.github.io/parallel-cities-oss/docs/city-discover.jpg">
 <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
 <link rel="stylesheet" href="header.css">
 <link rel="stylesheet" href="earth.css">
@@ -9,6 +12,7 @@
 <a class="home" href="earth.html">Parallel Cities</a>
 <nav id="pages">
 <a href="earth.html" aria-current="page"></a>
+<a href="discover.html"></a>
 <a href="effects.html"></a>
 <a href="index.html"></a>
 <a href="rush.html"></a>
@@ -31,7 +35,7 @@
 <canvas id="air" hidden></canvas>
 <div id="flare"></div>
 <div id="scene">
-<div id="intro"><h1 id="question"></h1><p id="introText"></p></div>
+<div id="intro"><h1 id="question"></h1><div class="introRoute"><p id="introText"></p><a id="international" href="discover.html">Explore 200 cities →</a></div></div>
 <div id="choices"><button id="goSeoul"></button><button id="goLondon"></button><button id="goNewyork"></button><button id="goTokyo"></button><button id="goParis"></button><button id="goDubai"></button></div>
 <div id="pair" hidden><article><small></small><span></span></article><article><small></small><span></span></article></div>
 <div id="seam" hidden></div>

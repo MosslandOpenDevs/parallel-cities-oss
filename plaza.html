@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Market square · Parallel Cities</title>
+<meta name="description" content="Build ten stalls in twelve rounds. Try three ways to share team points and replay historical weather in 36 cities.">
+<link rel="stylesheet" href="world.css"><link rel="stylesheet" href="plaza.css">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module" src="plaza.js"></script></head>
+<body class="square">
+<header><div class="wrap bar"><a id="home" class="brand" href="earth.html"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#096c62"/><path d="m6 23 6-12v8l-6 11zm8 0 7-15v9l-7 13zm9-1 7-13v7l-7 14z" fill="#f2fff6"/></svg><b>Parallel Cities</b></a>
+<nav id="moreNav"><a id="navDiscover" href="discover.html"></a><a id="navGuide" href="guide.html"></a><a href="world.html" id="navHome"></a><a id="navReach" href="reach.html"></a><a id="navCounts" href="counters.html"></a><a id="navMel" href="melbourne.html"></a><a id="navPlaza" href="#top"></a></nav>
+<div class="settings"><button class="tool" id="theme"></button><select id="language" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option></select></div></div></header>
+<main class="wrap" id="top">
+<div class="introBar"><div><p id="district"></p><h1 id="question"></h1></div><div class="headTools"><select id="city"></select><select id="date"></select><button id="pair"></button></div></div>
+<div id="live">
+ <section id="day" class="paper">
+  <div class="barLine"><div class="viewHead"><b id="score"></b><span id="weather"></span></div>
+   <div class="segment" id="mode"><button id="three">3D</button><button id="plan"></button></div>
+  </div>
+  <div id="scene"><canvas id="market" tabindex="0"></canvas><div id="board" hidden></div>
+   <div id="sceneTools"><button id="in">+</button><button id="out">−</button><button id="reset">↺</button></div>
+   <button id="motion"></button><span id="timeHere"></span>
+  </div>
+  <div id="play">
+    <div><small id="turnLabel"></small><output id="now" for="cursor"></output></div>
+    <div id="caption"></div><button id="run" class="solid"></button>
+  </div>
+  <div id="historyChart">
+    <div class="barLine"><b id="chartTitle"></b><span id="cloudKey"></span></div>
+    <div id="spark"></div>
+    <input type="range" min="0" max="11" step="1" id="cursor" aria-labelledby="chartTitle">
+  </div>
+  <div class="barLine" id="timeControls"><button id="previous"></button><button id="event"></button><button id="next"></button></div>
+ </section>
+ <section id="results" class="paper">
+   <div class="barLine"><h2 id="policies"></h2><span id="unit"></span></div>
+   <p id="payoutLabel"></p><div id="payout" role="group" aria-labelledby="policies"></div>
+   <p id="terms"></p>
+   <div class="controlRow"><label><span id="ruleTitle"></span><select id="rule"></select></label>
+   <label><span id="wetTitle"></span><select id="threshold"></select></label></div>
+   <div id="insight"><h2 id="conclusion"></h2><p id="reason"></p></div>
+   <button id="compareDay"></button>
+ </section>
+</div>
+<section id="fork" class="paper" aria-labelledby="forkTitle">
+   <div id="explain"><h2 id="forkTitle"></h2><p id="cause"></p><p id="rainNote"></p>
+     <div id="compareLinks"><button id="startWork"></button><button id="startGap"></button></div>
+   </div>
+   <div id="peer"><div id="rivals"><b id="fixed"></b><button id="switchRow">⇅</button><select id="otherPolicy"></select></div>
+   <div id="race" role="group" aria-labelledby="forkTitle"></div>
+   <p id="compareTip"></p></div>
+</section>
+<div class="secondary">
+ <section class="paper" id="tasks"><div class="barLine"><h2 id="ledgerTitle"></h2><button id="download">CSV ↓</button></div>
+  <div id="ledger"></div><p id="totals"></p></section>
+ <section class="paper" id="walk"><div class="barLine"><h2 id="explore"></h2><span id="focusHint"></span></div>
+ <div id="lotGrid"></div>
+ <div id="detail" aria-live="polite"></div>
+ <button id="jump"></button>
+ </section>
+</div>
+<section class="paper" id="postcards">
+ <div class="barLine"><h2 id="onMap"></h2><button id="chartDownload">CSV ↓</button></div>
+ <p id="tableHelp"></p><div id="stories"></div>
+ <details id="all"><summary id="allHead"></summary><div id="library"></div></details>
+</section>
+<section class="paper" id="source">
+ <div class="barLine"><h2 id="credits"></h2><button id="clear"></button></div><p id="evidence"></p>
+ <details id="paper"><summary id="how"></summary><div id="limits"></div></details>
+ <div id="foot"><a id="weatherLink" href="world.html"></a><a id="power" href="https://power.larc.nasa.gov/">NASA POWER ↗</a><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 ↗</a></div>
+</section>
+<div class="barLine" id="return"><a href="discover.html" id="globe"></a><button id="other"></button></div>
+</main></body></html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bus connections · Parallel Cities</title>
+<meta name="description" content="What happens if the first bus runs late? Compare scheduled transfers with a short hold using archived bus timetables and a shared local clock.">
+<link rel="stylesheet" href="world.css"><link rel="stylesheet" href="transfer.css">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module" src="transfer.js"></script></head>
+<body>
+<header><div class="wrap bar"><a id="home" class="brand" href="earth.html"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#096c62"/><path d="m6 23 6-12v8l-6 11zm8 0 7-15v9l-7 13zm9-1 7-13v7l-7 14z" fill="#f2fff6"/></svg><b>Parallel Cities</b></a>
+<nav id="moreNav"><a id="navDiscover" href="discover.html"></a><a id="navGuide" href="guide.html"></a><a href="world.html" id="navHome"></a><a id="navReach" href="reach.html"></a><a id="navCounts" href="counters.html"></a><a id="navMel" href="melbourne.html"></a><a id="navBus" href="#top"></a></nav>
+<div class="settings"><button class="tool" id="theme"></button><select id="language" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option></select></div></div></header>
+<main id="top" class="wrap">
+ <div class="opener">
+   <div><p id="topic"></p><h1 id="question"></h1></div>
+   <div class="trip-tools">
+     <button id="prev">←</button><select id="city"></select><button id="next">→</button>
+     <div class="modes" id="periods" role="group"><button id="am"></button><button id="day"></button><button id="pm"></button></div>
+   </div>
+ </div>
+ <div class="console">
+  <section class="paper" id="exhibit">
+    <div class="strip">
+     <div class="location"><small id="stamp"></small><b id="station"></b></div>
+     <div class="modes" id="flip"><button id="toAuto"></button><button id="toScene" aria-controls="busModel"></button><button id="toMap" aria-controls="routeMap"></button></div>
+    </div>
+    <div id="scene">
+     <canvas id="busModel" tabindex="0"></canvas><canvas id="routeMap" hidden></canvas>
+     <div id="camera"><button id="in">+</button><button id="out">−</button><button id="reset">↺</button></div>
+     <button id="motion"></button>
+    </div>
+    <div id="clockbar">
+     <div><small id="clockText"></small><output id="now"></output></div>
+     <div id="phase"></div><button id="run" class="solid"></button>
+    </div>
+    <div id="seek">
+      <input id="cursor" type="range" step="1">
+      <div id="stops"><button id="origin"></button><button id="hub"></button><button id="changeHere"></button><button id="dest"></button></div>
+    </div>
+  </section>
+  <section class="paper" id="control">
+   <div class="strip title"><h2 id="dispatch"></h2><button id="restore"></button></div>
+   <div class="feed">
+    <div class="strip"><label id="lateLabel" for="late"></label><output id="lateText" for="late"></output></div>
+    <input type="range" min="0" max="12" step="1" id="late">
+    <div class="strip"><label id="capLabel"></label><span id="need"></span></div>
+    <div id="limits" class="modes" role="group" aria-labelledby="capLabel"><button id="cap0"></button><button id="cap1"></button><button id="cap2"></button><button id="cap3"></button></div>
+   </div>
+   <div id="outcome" aria-live="polite">
+    <div class="strip"><span id="arriveTitle"></span><span id="flag"></span></div>
+    <div id="arrival"><strong id="reach"></strong><b id="difference"></b></div>
+    <p id="explain"></p>
+   </div>
+   <div id="forecast"><div><small id="arrival0"></small><b id="when0"></b></div><div><small id="arrival1"></small><b id="when1"></b></div><div><small id="arrival2"></small><b id="when2"></b></div></div>
+   <button class="solid" id="try"></button>
+   <div class="more"><a href="#impact" id="also"></a><a href="#across" id="citiesQuestion"></a></div>
+  </section>
+ </div>
+ <div class="analysis" id="impact">
+  <section class="paper" id="tradeoff">
+   <div class="strip"><h2 id="tradeTitle"></h2><small id="assumed"></small></div>
+   <p id="tradePrompt"></p>
+   <div id="personRows">
+    <div class="row positive"><div class="strip"><label for="change" id="transferLabel"></label><output id="count1" for="change"></output></div><input id="change" type="range" min="1" max="16" step="1"><div class="meter"><i></i></div><b id="benefit"></b></div>
+    <div class="row negative"><div class="strip"><label for="riders" id="ridersLabel"></label><output id="count2" for="riders"></output></div><input id="riders" type="range" min="0" max="65" step="1"><div class="meter"><i></i></div><b id="cost"></b></div>
+   </div>
+   <div id="bottomLine" aria-live="polite"><strong id="balance"></strong><p id="threshold"></p></div>
+   <button id="switch"></button>
+  </section>
+  <section class="paper" id="chart">
+   <div class="strip"><h2 id="sensitivity"></h2><button id="csv">CSV ↓</button></div>
+   <p id="chartPrompt"></p>
+   <div id="matrix" role="group"></div>
+   <div class="strip" id="scale"><span id="xLabel"></span><span id="yLabel"></span></div>
+   <div id="chartRead"></div>
+  </section>
+ </div>
+ <section class="paper" id="across">
+    <div class="strip"><h2 id="citiesHead"></h2><button id="citiesExport"></button></div>
+    <p id="citiesNote"></p><p id="citiesRule"></p>
+    <div id="citiesTally"></div>
+    <div id="citiesList"></div>
+    <p id="citiesMetric"></p>
+ </section>
+ <section class="paper" id="evidence">
+  <div class="strip"><h2 id="routeName"></h2><button id="methodOpen"></button></div>
+  <div id="journey"></div>
+  <p id="archive"></p>
+  <div class="foot-links"><span id="attribution"></span><a href="https://zenodo.org/records/1186215" id="source"></a><a href="https://doi.org/10.1038/sdata.2018.89" id="paper"></a><a id="licence"></a></div>
+ </section>
+ <a href="transfer-desk.html" id="dispatcher"></a><div id="bottom"><a id="mapLink" href="discover.html"></a><button id="other"></button></div>
+ <dialog id="method" aria-labelledby="dialogTitle"><div class="dialogHeader"><h2 id="dialogTitle"></h2><button id="close">×</button></div><div id="methodText" tabindex="0"></div></dialog>
+</main>
+</body></html>

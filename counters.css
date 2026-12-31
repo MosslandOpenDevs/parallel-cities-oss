@@ -1,0 +1,167 @@
+#headPlace{max-width:222px;min-width:168px}
+#country{display:block;font-weight:760;color:var(--accent);font-size:18px;letter-spacing:-.035em}
+#street{font-weight:600;font-size:13px}
+#cities{gap:7px}
+#cities button{padding:8px 18px}
+#cities .code{font-size:11px;letter-spacing:.04em;color:var(--sub);opacity:.92}
+#cities [aria-pressed=true] .code{color:#d1fff5}
+#sky{min-height:clamp(284px,35vh,400px)}
+#model{top:9%;height:84%}
+#sceneType{max-width:26%}
+#diagram{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:76px 7% 54px;background:linear-gradient(155deg,var(--wash),var(--bg));color:var(--ink)}
+.flatrow{background:var(--paper);border-radius:13px;padding:11px 16px 10px;box-shadow:var(--shadow)}
+.flatrow .topline{font-weight:680;font-size:14px}
+.track{height:20px;display:flex;align-items:center;background:var(--wash);margin-top:6px;border-radius:5px;position:relative;overflow:hidden}
+.track i{height:100%;background:#3b80a3;width:var(--scale);transition:width .23s;border-radius:5px}
+.track.second i{background:#008573}
+.track em{position:absolute;inset:0;background:repeating-linear-gradient(103deg,transparent 0 12px,#fff4 13px 17px,transparent 18px 20px);animation:scroll 2.3s linear infinite}
+.track strong{width:3px;background:var(--ink);height:100%;position:absolute;left:var(--marker)}
+#sky[data-sky=flat] .overlay{max-width:calc(100% - 28px)}
+@keyframes scroll{to{background-position:82px 0}}
+#evidence{border-block:1px solid var(--border);padding:9px 19px}
+#evidence .topline{font-size:11px;font-weight:650;line-height:1.25;color:var(--sub)}
+#observed{color:var(--accent);white-space:nowrap}
+#readings{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:3px}
+#readings div{display:flex;align-items:center;gap:7px;font-weight:650;font-size:14px}
+#readings div:before{content:"";height:12px;width:5px;background:#3b80a3;border-radius:3px;flex-shrink:0}
+#readings div+div:before{background:#008573}
+#readings b{font-size:18px;line-height:1.36;letter-spacing:-.027em;margin-left:auto}
+#policy{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 18px 0}
+#switch{background:var(--wash);min-width:0}
+#switch button{padding-inline:12px;font-size:13px}
+#switch [aria-pressed=true]{color:#fff;background:#006e62}
+#impact{font-weight:710;color:var(--ink);font-size:13px;text-align:right}
+#status{font-size:12px}
+#why{padding:10px 12px;border-radius:10px;background:var(--wash);font-size:13px;color:var(--sub);margin-block:12px;min-height:84px}
+#why strong{display:block;font-size:12px;color:var(--ink);margin-bottom:3px}
+#calendar{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+#calendar.short{grid-template-columns:1fr 1fr}
+#calendar button{padding:2px;font-size:11px;border:0;border-radius:6px;background:var(--wash);min-height:24px;line-height:1.3;width:100%}
+#calendar button.good{color:var(--accent);background:var(--soft)}
+#calendar button.bad{color:var(--orange);background:var(--warn)}
+#calendar button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}
+#calendar button span{margin-right:1px;font-weight:700}
+#calendar.short button{min-height:40px}
+#calendar.short+#keyline{display:none}
+#keyline i.good{background:var(--soft)}
+#keyline i.bad{background:var(--warn)}
+#insight{display:grid;grid-template-columns:1fr 1fr;padding:20px 22px;gap:22px;margin-top:9px}
+#insight section+section{border-left:1px solid var(--border);padding-left:24px}
+#insight h2{font-size:16px;margin-bottom:7px;letter-spacing:-.018em}
+#sourcesTitle{display:block;margin-bottom:7px}
+#citations,.actions{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;margin-top:10px}
+#citations a,.actions button{font-size:13px}
+#values{margin:14px 0 26px}summary{cursor:pointer;font-weight:660;color:var(--accent);line-height:40px}
+.records{max-height:355px;overflow:auto;border-radius:12px;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;font-size:13px;background:var(--paper);text-align:right}
+th,td{border-bottom:1px solid var(--border);padding:9px 14px}
+th{background:var(--wash);position:sticky;top:0;font-size:12px}
+tr.active{background:var(--soft);font-weight:700}
+td button{padding:4px 8px;min-height:32px;font-size:13px}
+#related .topline{align-items:baseline}
+#deck{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#deck button{padding:15px 17px 16px;position:relative}
+#deck b,#deck small{margin:0}#deck small{font-size:12px;color:var(--accent);margin-bottom:6px}#deck b{font-size:14px;line-height:1.43}
+#deck button:after{content:"↗";position:absolute;right:12px;top:12px;color:var(--accent)}
+@media(min-width:940px) and (max-height:845px){
+ #sky{min-height:256px}#policy{padding-top:6px}#why{font-size:12px;min-height:76px;margin-block:8px}
+ #evidence{padding-block:6px}#calendar button{min-height:23px}#calendar{gap:3px}
+ .timeline{padding-block:8px 5px}#plot{height:54px}
+}
+@media(max-width:1120px){
+ #cities button{padding-inline:12px}
+ #evidence{padding-inline:14px}
+ #switch button{padding-inline:9px}#policy{padding-inline:12px}
+ #why{min-height:93px}
+}
+@media(max-width:939px){
+ #cities{gap:4px}
+ #cities button{font-size:13px;padding-inline:9px}
+ #cities .code{display:none}
+ #headPlace{min-width:117px;max-width:155px}
+ #readings{gap:12px}
+ #readings div{font-size:12px;gap:4px}
+ #readings b{font-size:16px}
+ #switch button{font-size:12px;padding:3px 8px}
+ #impact{font-size:12px}
+ #why{margin-block:9px;font-size:12px;padding:8px 9px;min-height:101px}
+ #calendar{gap:3px}
+ #insight{padding:15px;gap:15px;font-size:13px}
+ #insight section+section{padding-left:15px}
+ #result b{font-size:23px}
+ #deck button{padding:10px}
+}
+@media(max-width:739px){
+ #headPlace{max-width:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 11px}
+ #country{font-size:16px}
+ #street{font-size:12px}
+ #sky{min-height:clamp(238px,63vw,347px)}
+ #model{top:13%;height:75%}
+ #cities{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+ #cities button{border-radius:9px;font-size:12px;min-height:37px;padding:4px;line-height:1.17}
+ #diagram{padding:60px 9px 43px;gap:8px}
+ .flatrow{padding:5px 9px}
+ .flatrow .topline{font-size:12px}
+ .track{height:14px;margin-top:3px}
+ #evidence{padding:7px 10px}
+ #readings{margin-top:2px}
+ #policy{padding:6px 9px;}
+ #switch{flex-shrink:0}
+ #switch button{min-width:45px}
+ #impact{font-size:12px}
+ #sceneType{max-width:39%}
+ #why{min-height:0;font-size:13px}
+ #calendar button{min-height:35px;font-size:12px}
+ #sourceBar{align-items:center}
+ #insight{grid-template-columns:1fr;gap:12px}
+ #insight section+section{padding-left:0;border:0;border-top:1px solid var(--border);padding-top:13px}
+ #values{margin-block:10px 16px}th,td{padding:6px 5px;font-size:11px}
+ td button{font-size:11px;padding:3px 4px}
+ #deck{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #deck b{font-size:13px}
+ #localWeather{font-size:12px;text-align:right;max-width:47%}
+ #related h2{font-size:16px}
+}
+@media(max-width:470px){
+ #result{flex-wrap:wrap;gap:3px}
+ #result span{flex-basis:100%;font-size:13px}
+ #cities button{font-size:11.5px}
+ #readings div{font-size:11.5px}
+ #readings b{font-size:15px}
+ #switch button{padding:4px;min-width:36px;font-size:12px;min-height:32px}
+ #travel{display:none}
+ #time{font-size:20px}
+}
+@media(max-width:369px){
+ #cities button{font-size:11px;padding-inline:2px}
+ #readings{gap:8px}
+ #quick{font-size:10px}
+ #calendar button{min-height:32px}
+ #impact{font-size:11px}
+ #diagram{padding-top:56px}
+}
+@media(prefers-reduced-motion:reduce){.track em{animation:none}}
+.still .track em{animation:none}
+
+
+#cities{display:grid;grid-template-columns:repeat(9,auto);justify-content:stretch}
+#cities button{font-size:13px;padding:5px 9px;min-height:40px}
+#readings div{min-width:0}
+#readings div b{white-space:nowrap}
+@media(max-width:1150px){#cities .code{display:none}#cities button{padding-inline:6px}}
+@media(max-width:939px){
+ #cities button{font-size:12px;padding-inline:4px;gap:4px}
+ #readings div{font-size:12px}
+ #switch button{padding-inline:6px}
+}
+@media(max-width:739px){
+ #cities{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ #cities button{padding:3px 4px;font-size:12px;min-height:34px}
+ #readings div{font-size:11px}
+}
+@media(max-width:390px){
+ #cities button{font-size:11.5px}
+ #readings div{font-size:10.5px}#readings div b{font-size:14px}
+ #evidence{padding:6px 9px}
+}
+@media(max-width:339px){#cities button{font-size:11px}}

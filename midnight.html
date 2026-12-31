@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Midnight across 200 cities · Parallel Cities</title>
+<meta name="description" content="Follow New Year across 200 cities. Compare one, two or more online sessions using the time zones for 1 January and 1 July 2027.">
+<link rel="stylesheet" href="world.css"><link rel="stylesheet" href="midnight.css">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type="module" src="midnight.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="earth.html" id="home"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#096c62"/><path d="m6 23 6-12v8l-6 11zm8 0 7-15v9l-7 13zm9-1 7-13v7l-7 14z" fill="#f2fff6"/></svg><b>Parallel Cities</b></a>
+<nav id="moreNav"><a id="navAtlas" href="discover.html"></a><a id="navStory" href="#stage"></a><a id="navList" href="#directory"></a>
+<a id="navGuide" hidden></a><a id="navHome" hidden></a><a id="navReach" hidden></a><a id="navCounts" hidden></a><a id="navMel" hidden></a>
+</nav>
+<div class="settings"><button class="tool" id="theme"></button><select id="language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option></select></div>
+</div></header>
+<main class="wrap" id="stage">
+ <div class="titleRow">
+  <div><small id="kicker"></small><h1 id="question"></h1></div>
+  <div class="switcher"><button id="waves"></button><button id="meeting"></button></div>
+ </div>
+ <div id="card">
+  <div id="charts">
+   <section id="orbit" aria-labelledby="question">
+    <div id="planetPanel">
+     <div id="earthLayer"></div><canvas id="skyMap" tabindex="0"></canvas>
+     <div class="switcher" id="turnMode"><button id="globe3">3D</button><button id="globe2">2D</button></div>
+     <div id="skyTools"><button id="closer">+</button><button id="farther">−</button><button id="reframe">⟲</button></div>
+     <div id="pinNames"><span id="marked"></span><span id="future"></span></div>
+    </div>
+    <div id="watch">
+      <div id="now"><button id="mainToggle"></button><div><small id="ref"></small><b id="utcNow"></b></div><button id="seoul"></button><button id="rightNow" hidden></button></div>
+      <div id="graph"><svg viewBox="0 0 720 62" preserveAspectRatio="none" role="img" id="stripes"></svg><i id="hand"></i>
+       <input type="range" step="1" min="-840" max="660" id="moment">
+      </div>
+      <div id="extremes"><span id="from"></span><span id="until"></span></div>
+    </div>
+   </section>
+   <section id="picks">
+    <div class="picker"><div class="switcher"><button id="january"></button><button id="july"></button></div><button id="motion"></button></div>
+    <div id="lead">
+     <div id="coverageBox"><b id="total"></b><span id="coverageText"></span></div>
+     <h2 id="headline"></h2>
+     <p id="why"></p>
+    </div>
+    <div id="choiceDay">
+     <div id="refCities"></div>
+     <div id="presets"></div>
+    </div>
+    <div id="planning" hidden>
+     <label><span id="availability"></span><select id="window"></select></label>
+     <div id="choices"></div>
+     <button type="button" id="everyone" aria-haspopup="dialog"></button>
+     <div id="footnote"></div>
+    </div>
+    <div id="moveBy"><button id="earlier"></button><button id="where" aria-haspopup="dialog"></button><button id="later"></button></div>
+   </section>
+  </div>
+ </div>
+ <section id="directory">
+  <div id="sorter"><h2 id="locations"></h2><input type="search" id="find" maxlength="70"><select id="only"></select><button id="download">CSV ↓</button></div>
+  <p id="explain"></p><div id="table"></div><p role="status" id="notHere"></p>
+ </section>
+ <details id="credits"><summary id="about"></summary><p id="science"></p>
+ <p><a href="https://www.iana.org/time-zones">IANA tzdb 2026f</a> · <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a> · <a href="https://www.wikidata.org/wiki/Wikidata:Licensing">Wikidata P625</a></p>
+ </details>
+</main>
+<dialog id="timeline" aria-labelledby="timelineTitle">
+  <div id="timeTitle"><h2 id="timelineTitle"></h2><button id="closeTime" autofocus>×</button></div>
+  <p id="timeHint"></p><div id="slotList"></div>
+  <div id="exceptions"><h3 id="missedLabel"></h3><p id="missed"></p></div>
+</dialog>
+</body></html>

@@ -1,0 +1,41 @@
+{
+  "name": "@mossland-lab/moc-spend",
+  "version": "0.2.0",
+  "description": "Policy and evidence checks for simulated MOC purchases by software agents and robots",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    },
+    "./sqlite": {
+      "types": "./sqlite.d.ts",
+      "import": "./sqlite.js"
+    }
+  },
+  "bin": {
+    "moc-replay": "./cli.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "sideEffects": false,
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "sqlite.js",
+    "sqlite.d.ts",
+    "cli.js",
+    "examples",
+    "LICENSE",
+    "README.md",
+    "tests"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "example": "node examples/buy.js",
+    "demo:meter": "node examples/charge.js"
+  },
+  "license": "MIT"
+}

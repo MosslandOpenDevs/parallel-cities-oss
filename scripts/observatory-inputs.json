@@ -1,0 +1,2403 @@
+{
+  "endpoint": "https://eeadmz1-downloads-api-appservice.azurewebsites.net/ParquetFile/dynamic",
+  "start": "2024-02-01T00:00:00Z",
+  "end": "2024-03-01T00:00:00Z",
+  "hours": 696,
+  "audit": [
+    {
+      "id": "aarhus",
+      "param": {
+        "countries": [
+          "DK"
+        ],
+        "cities": [
+          "Århus"
+        ],
+        "pollutants": [
+          "NO2"
+        ],
+        "dataset": 2,
+        "source": "API",
+        "method": "dynamic",
+        "dateTimeStart": "2024-02-01T00:00:00Z",
+        "dateTimeEnd": "2024-03-01T00:00:00Z",
+        "aggregationType": "hour",
+        "compress": true
+      },
+      "inputs": [
+        {
+          "point": "DK/SPO-DK0051A_00008_100",
+          "file": "E1a/SPO-DK0051A_00008_100.parquet",
+          "rows": 696,
+          "valid": 659,
+          "sha256": "7c8ca9c570042e5ad817851cdde18712a5e08e8f335bb3eddbca98c24f275987",
+          "series": "2d41310bc60764c114196a2034d66b181c39306fceb208a9ca575fb542cea9ec"
+        },
+        {
+          "point": "DK/SPO-DK0056A_00008_100",
+          "file": "E1a/SPO-DK0056A_00008_100.parquet",
+          "rows": 696,
+          "valid": 624,
+          "sha256": "85708b9fe657302514f00957f5757c79893baa14b0ae063e9b4293cd5c635d3b",
+          "series": "bbdbb110f0b08c74a9fa4ff7c7bf15ef50d2746734d972b254e8bdaf6b0a48c0"
+        }
+      ],
+      "selected": [
+        "DK/SPO-DK0051A_00008_100",
+        "DK/SPO-DK0056A_00008_100"
+      ]
+    },
+    {
+      "id": "athens",
+      "param": {
+        "countries": [
+          "GR"
+        ],
+        "cities": [
+          "Athina"
+        ],
+        "pollutants": [
+          "NO2"
+        ],
+        "dataset": 2,
+        "source": "API",
+        "method": "dynamic",
+        "dateTimeStart": "2024-02-01T00:00:00Z",
+        "dateTimeEnd": "2024-03-01T00:00:00Z",
+        "aggregationType": "hour",
+        "compress": true
+      },
+      "inputs": [
+        {
+          "point": "GR/SPO-GR0002A_00008_100",
+          "file": "E1a/SPO-GR0002A_00008_100.parquet",
+          "rows": 696,
+          "valid": 696,
+          "sha256": "fade7d69098826e2a6a02d7e39d1d614aecc6e42e1f2858b891f7f76d8a88536",
+          "series": "493a276f957f74f35645dde6044922a56391b397a47720823db69d7fe9491f94"
+        },
+        {
+          "point": "GR/SPO-GR0003A_00008_102",
+          "file": "E1a/SPO-GR0003A_00008_102.parquet",
+          "rows": 696,
+          "valid": 692,
+          "sha256": "a111d3d896b5fabe7bffff773ac4dcf91b6e8a744dd0188514c1eb040536898b",
+          "series": "5405d67913f5003e1ace77b615f36732e1315adf64d93a577319809880a1d0a3"
+        },
+        {
+          "point": "GR/SPO-GR0022A_00008_101",
+          "file": "E1a/SPO-GR0022A_00008_101.parquet",
+          "rows": 696,
+          "valid": 690,
+          "sha256": "b3d7dcd39d3c6e9a60231cc69a5341532a7bd47e55911964814f32b211a9065f",
+          "series": "59e9a02bd9ba2764a2a80930a7208c3e2ce85e9d60234d78506ac61c193ad6cb"
+        },
+        {
+          "point": "GR/SPO-GR0027A_00008_100",
+          "file": "E1a/SPO-GR0027A_00008_100.parquet",
+          "rows": 696,
+          "valid": 0,
+          "sha256": "da9596b254baced997a7d5e13b940a816b2ee6680bcf1b6c16c48e5bfe848868",
+          "series": "744c7ecbfb64dded0624618138479f37ec50a62621b971d2a0992a83c2039e6b"
+        },
+        {
+          "point": "GR/SPO-GR0028A_00008_110",
+          "file": "E1a/SPO-GR0028A_00008_110.parquet",
+          "rows": 696,
+          "valid": 692,
+          "sha256": "3f513a0ea7cc6bf88e2ab01ca68da69e5b4488706f667907422b199330add71a",
+          "series": "54bdb4beebc32abf6208c4156914e5aff677e199333e14ead5c632d5cf20ac0c"
+        },
+        {
+          "point": "GR/SPO-GR0029A_00008_101",
+          "file": "E1a/SPO-GR0029A_00008_101.parquet",
+          "rows": 696,
+          "valid": 696,
+          "sha256": "0accaafa9d84757100806d510ba9f0a5b0bf92e0e0423838c983c92c20d79ef4",
+          "series": "67fd993654dab429eb97b35b18eeb43367a91340ac3be0d82eceb72217e7c905"
+        },
+        {
+          "point": "GR/SPO-GR0030A_00008_120",
+          "file": "E1a/SPO-GR0030A_00008_120.parquet",
+          "rows": 696,
+          "valid": 596,
+          "sha256": "754dbf0ea9a7858290ef1a2111786bad5ac9c5b80867fc63c25316d0d8fba8e5",
+          "series": "1a4a17316672563a2379af285a75fce1a9428d0632db16d3f85e14843213462c"
+        },
+        {
+          "point": "GR/SPO-GR0031A_00008_130",
+          "file": "E1a/SPO-GR0031A_00008_130.parquet",
+          "rows": 696,
+          "valid": 694,
+          "sha256": "27ef8ce8a432af5a10e98790493de57ba3cdada7a831519e7d8bbdbe56710d6a",
+          "series": "e180712f29430c9cb6c31f2497c1e542d8d9c9d71e1be6328fde9f16cdb3ffaa"
+        },
+        {
+          "point": "GR/SPO-GR0032A_00008_130",
+          "file": "E1a/SPO-GR0032A_00008_130.parquet",
+          "rows": 696,
+          "valid": 696,
+          "sha256": "25f0eb683401b16b580c2f8054366489ba7e4e5ea9a66725421d213a563f7597",
+          "series": "30137b4febda7c5c37ebf5db82730256175e2538845fe9b730d6f1f119e8ddaa"
+        },
+        {
+          "point": "GR/SPO-GR0035A_00008_101",
+          "file": "E1a/SPO-GR0035A_00008_101.parquet",
+          "rows": 696,
+          "valid": 691,
+          "sha256": "882714a9cba74fcc0f890623106bfdfb158cccb4998906ac95571c3c9decf04d",
+          "series": "395b56929d510545801b52b628a7c8ab03898858839d32dfd0e91ccf95846cf4"
+        },
+        {
+          "point": "GR/SPO-GR0037A_00008_110",
+          "file": "E1a/SPO-GR0037A_00008_110.parquet",
+          "rows": 696,
+          "valid": 681,
+          "sha256": "0949b031ddb8e060609097a996f7a991a729fa07c0e7fa65c5639fe214160a4f",
+          "series": "39accb0dde9540a85c34ccb70bd4338a049f308f7441faab9d424ab47fc73f41"
+        },
+        {
+          "point": "GR/SPO-GR0039A_00008_101",
+          "file": "E1a/SPO-GR0039A_00008_101.parquet",
+          "rows": 696,
+          "valid": 691,
+          "sha256": "0a188d31a4e63e665d31a8a99fcd531ff09760dc785bf41bb45f63929bbd2926",
+          "series": "bdb01c2d22c9620430eae4f9e29a07696876465d55e288433997a2a124163227"
+        }
+      ],
+      "selected": [
+        "GR/SPO-GR0002A_00008_100",
+        "GR/SPO-GR0003A_00008_102",
+        "GR/SPO-GR0022A_00008_101"
+      ]
+    },
+    {
+      "id": "barcelona",
+      "param": {
+        "countries": [
+          "ES"
+        ],
+        "cities": [
+          "Barcelona"
+        ],
+        "pollutants": [
+          "NO2"
+        ],
+        "dataset": 2,
+        "source": "API",
+        "method": "dynamic",
+        "dateTimeStart": "2024-02-01T00:00:00Z",
+        "dateTimeEnd": "2024-03-01T00:00:00Z",
+        "aggregationType": "hour",
+        "compress": true
+      },
+      "inputs": [
+        {
+          "point": "ES/SP_08015021_8_8",
+          "file": "E1a/SP_08015021_8_8.parquet",
+          "rows": 696,
+          "valid": 688,
+          "sha256": "df2d086ecd2583a6054f9ec8c8a21b02ad7aa05a6148425ea7b26d819076df21",
+          "series": "7803ac35b5020a215dd9c64a937d1c72f5d47d1c4a94bc1e88a3d1b926443e17"
+        },
+        {
+          "point": "ES/SP_08019004_8_8",
+          "file": "E1a/SP_08019004_8_8.parquet",
+          "rows": 696,
+          "valid": 692,
+          "sha256": "aabfe07c2a9b26906f36f84256637cac9e69ac8f09892c8dd990769567be593d",
+          "series": "069a19534c83237184abed9ae2ac7ae7c50ea2f7c5654040fd2df0a20f75445b"
+        },
+        {
+          "point": "ES/SP_08019042_8_8",
+          "file": "E1a/SP_08019042_8_8.parquet",
+          "rows": 696,
+          "valid": 690,
+          "sha256": "3aca62c257186713e46bf7bd0acab318fea689c26be596974c24f6db94ca2224",
+          "series": "9e2a7cbb41017ebbfc6a84792c6372b4527785f0c95f7599e68782ba4b32f7c7"
+        },
+        {
+          "point": "ES/SP_08019043_8_8",
+          "file": "E1a/SP_08019043_8_8.parquet",
+          "rows": 696,
+          "valid": 687,
+          "sha256": "4faaaf1ac7dc44eb079a89d7bbdcde68eecf361a459bff383441cd732ba9bae2",
+          "series": "d6a09b81c3172be712a4d5e7a80027d8c7b68bfdd55e62046cbc562b639fe2fa"
+        },
+        {
+          "point": "ES/SP_08019044_8_8",
+          "file": "E1a/SP_08019044_8_8.parquet",
+          "rows": 696,
+          "valid": 688,
+          "sha256": "701260a3a8ed33b3855aadbe5da48a14450d8e9ef5841d71d1e9e5ce16ff5fa8",
+          "series": "dc72d01021c4edbb394f20f352c4b5f753355ffa0b69b10c091eb1d59a23c605"
+        },
+        {
+          "point": "ES/SP_08019050_8_8",
+          "file": "E1a/SP_08019050_8_8.parquet",
+          "rows": 696,
+          "valid": 693,
+          "sha256": "a93ab51e6c0b7d80051e22ba4045fa0201ba1dc28cb025ccdb65909ae43e5309",
+          "series": "72f465356a35abe723d2c8f96dc31437057cce9a4ad4783382121678b0922c10"
+        },
+        {
+          "point": "ES/SP_08019054_8_8",
+          "file": "E1a/SP_08019054_8_8.parquet",
+          "rows": 696,
+          "valid": 665,
+          "sha256": "7e3afbc50011b89e13a7c1fb161b0778dd7de8d71550c3e9362c0b2eb83816a1",
+          "series": "439b666d5079cfd80bb8e39eeb4c2a54448ce199ebea7efce9bc529aa12e98f3"
+        },
+        {
+          "point": "ES/SP_08019057_8_8",
+          "file": "E1a/SP_08019057_8_8.parquet",
+          "rows": 696,
+          "valid": 685,
+          "sha256": "8dec8fa338c20c9c5e16381c70b5fee782b5472b5eb5c65b7069ecfd8968dbc1",
+          "series": "3461ff521f17b20974bf5db5bd1e19948e73b01c9feb88239d9e47b5d395d9e2"
+        },
+        {
+          "point": "ES/SP_08019058_8_8",
+          "file": "E1a/SP_08019058_8_8.parquet",
+          "rows": 696,
+          "valid": 692,
+          "sha256": "f80dd4ed245aeedad2ea5663d4f98175b1a24419f9068c9d7e4defcc4d255e90",
+          "series": "f8fd8c96ff546bac6cd0c8efb1b8a340f23f9868f5260f4f51debd3f9f87603c"
+        },
+        {
+          "point": "ES/SP_08089005_8_8",
+          "file": "E1a/SP_08089005_8_8.parquet",
+          "rows": 696,
+          "valid": 677,
+          "sha256": "acf8124f05916da625d128a3e7eead59c6c36b259d2a499ddf72e6d52ffa6634",
+          "series": "d0981e1eeb95a8e6531b425ec633996db820c2c952a3c066367a4b70ef684592"
+        },
+        {
+          "point": "ES/SP_08101001_8_8",
+          "file": "E1a/SP_08101001_8_8.parquet",
+          "rows": 696,
+          "valid": 694,
+          "sha256": "b8e407f302051d31572449761b83f6d59bb6ba4eb0e393cdbcddb465f0ac7b86",
+          "series": "3cb53495a5e33b460630a6259cc743d08cb11483c6e7b333130e4508d7547625"
+        },
+        {
+          "point": "ES/SP_08125002_8_8",
+          "file": "E1a/SP_08125002_8_8.parquet",
+          "rows": 696,
+          "valid": 330,
+          "sha256": "cca47832b4792109e9721121412ac2e0b00c4e2afd98949c236d8bb31ef1ed5c",
+          "series": "4978f8092c5ffe2cc861a32271c0dbcd964a6e825c9c1a44e624f35265cd6b27"
+        },
+        {
+          "point": "ES/SP_08169008_8_8",
+          "file": "E1a/SP_08169008_8_8.parquet",
+          "rows": 696,
+          "valid": 682,
+          "sha256": "09c0da1f59d0fa59e0332e22c8cb3ed93c4dbecc6634686f89d0d12fd7160dbd",
+          "series": "205d29177e30ef0689e1b9b70a03c2b634e52585137abebb6884f91741a39de8"
+        },
+        {
+          "point": "ES/SP_08169009_8_8",
+          "file": "E1a/SP_08169009_8_8.parquet",
+          "rows": 696,
+          "valid": 690,
+          "sha256": "4ce4e4ddfc4179e72655f03a419b0e024d874c4a7b560c24b06c384df8d44876",
+          "series": "3c0e65cce4958858960f2daad79f39a55da2c8c936c21f2efcc1b71a3f932983"
+        },
+        {
+          "point": "ES/SP_08184006_8_8",
+          "file": "E1a/SP_08184006_8_8.parquet",
+          "rows": 696,
+          "valid": 689,
+          "sha256": "ca90feafab77f0e9570af1de8aae324f02227f849568a57e4a95545ed35a7c48",
+          "series": "92df2317dac8b690ad78c8104bae4c0a309ad82c9b1f10267b566ea0280d7431"
+        },
+        {
+          "point": "ES/SP_08187012_8_8",
+          "file": "E1a/SP_08187012_8_8.parquet",
+          "rows": 696,
+          "valid": 685,
+          "sha256": "2ad00a228af6eb851617df861116d5785b11dc832f587112ea821e573afdbde6",
+          "series": "ad7df61b10497c64691388db1f2760d5965c7cd7c353c9f1e64efe03e1bb9f10"
+        },
+        {
+          "point": "ES/SP_08194008_8_8",
+          "file": "E1a/SP_08194008_8_8.parquet",
+          "rows": 696,
+          "valid": 638,
+          "sha256": "87791c7cd4ee7d08793dae593c75fa230fd41448e19088b50bc00427d6fbe8bb",
+          "series": "bc992a77bfaab4be2188d389b029a7e0010012a12b1aadd465331bfa29eef61e"
+        },
+        {
+          "point": "ES/SP_08205002_8_8",
+          "file": "E1a/SP_08205002_8_8.parquet",
+          "rows": 696,
+          "valid": 690,
+          "sha256": "b0f3049bc0873a882d8cc990122a9e7662c65123af1ab3e8ad424a78ca9257e3",
+          "series": "8e213414ed5b5cc1b34edb6327bcc8a671c8150efe3a2015951e3516224161e8"
+        },
+        {
+          "point": "ES/SP_08245012_8_8",
+          "file": "E1a/SP_08245012_8_8.parquet",
+          "rows": 696,
+          "valid": 692,
+          "sha256": "65bdd4c3f1068cd1dacd5296f30f85526df53f897692e5f318911d4adeae0ea4",
+          "series": "48c99835a4e20ffa69b6750cc5913dbdb2e832e1784e088adb14876c5b429cda"
+        },
+        {
+          "point": "ES/SP_08252006_8_8",
+          "file": "E1a/SP_08252006_8_8.parquet",
+          "rows": 696,
+          "valid": 692,
+          "sha256": "ce9dcdaac344bdbce63bcfb8fd57ead9c3855f97154aaba00ffc22ccf1acbee1",
+          "series": "45a435fef55dcd9018b1a663c6f25afa7f6a625a692ee8941d32782d5b447524"
+        },
+        {
+          "point": "ES/SP_08279011_8_8",
+          "file": "E1a/SP_08279011_8_8.parquet",
+          "rows": 696,
+          "valid": 689,
+          "sha256": "572015a289ea9dfe28e0c9b1b3af6abe61ea1aef7756ffb420885f97e60736e7",
+          "series": "672f4b8bc48c3c474e34fb9ccf54c25471d02a36bca66c48dc4965a83947b240"
+        },
+        {
+          "point": "ES/SP_08301004_8_8",
+          "file": "E1a/SP_08301004_8_8.parquet",
+          "rows": 696,
+          "valid": 672,
+          "sha256": "57d78c23bbeb0e0a000697becb08ea11ea92c4ad7e1b6228e59b8788c092fdeb",
+          "series": "43811f22921fa449cd0b9d9b3ec3181d2a1cbd424fc7d02bd55752e631365ae6"
+        }
+      ],
+      "selected": [
+        "ES/SP_08015021_8_8",
+        "ES/SP_08019004_8_8",
+        "ES/SP_08019042_8_8"
+      ]
+    },
+    {
+      "id": "bilbao",
+      "param": {
+        "countries": [
+          "ES"
+        ],
+        "cities": [
+          "Bilbao"
+        ],
+        "pollutants": [
+          "NO2"
+        ],
+        "dataset": 2,
+        "source": "API",
+        "method": "dynamic",
+        "dateTimeStart": "2024-02-01T00:00:00Z",
+        "dateTimeEnd": "2024-03-01T00:00:00Z",
+        "aggregationType": "hour",
+        "compress": true
+      },
+      "inputs": [
+        {
+          "point": "ES/SP_48013006_8_8",
+          "file": "E1a/SP_48013006_8_8.parquet",
+          "rows": 696,
+          "valid": 693,
+          "sha256": "b5e155362d5b4dd98d0bc00de63aa7ee62f0eb829a01538c5f3c4c9a3c8cf873",
+          "series": "016615354c99d84076ddb06aa2b1956ff9383b1aaf5b5eff7671a9fc3b828891"
+        },
+        {
+          "point": "ES/SP_48015002_8_8",
+          "file": "E1a/SP_48015002_8_8.parquet",
+          "rows": 696,
+          "valid": 695,
+          "sha256": "6155e3112ddd1e720728bf6cc611037e16f556bcda59dc8c7882a940aeeeee3e",
+          "series": "c85ca23b7f08784b18de38c61856be745d7e940fb9e9cbd941cc759ef361666a"
+        },
+        {
+          "point": "ES/SP_48020003_8_8",
+          "file": "E1a/SP_48020003_8_8.parquet",
+          "rows": 696,
+          "valid": 694,
+          "sha256": "88dcb2a954688c2b520cd91831038ad01eb058b4e9b93d865b0e08d57d0cd267",
+          "series": "fe0f61457c1fc9464369bda9310a4cdece2c26a9d1a22236050fdce7ff58a98b"
+        },
+        {
+          "point": "ES/SP_48020006_8_8",
+          "file": "E1a/SP_48020006_8_8.parquet",
+          "rows": 696,
+          "valid": 670,
+          "sha256": "a95094d32c320c3ea1b077c8b658a3118d8f928c12e5274338aff128427147c2",
+          "series": "5e5a8d20107bf160d9ae8e5f8ff33fae06089fa1eb66728fa63d5ddd7d6218db"
+        },
+        {
+          "point": "ES/SP_48020062_8_8",
+          "file": "E1a/SP_48020062_8_8.parquet",
+          "rows": 696,
+          "valid": 687,
+          "sha256": "c461beb2d3dbcb03c3a48fe6994e5178482130f3679c289bb2f6e38d3620cb12",
+          "series": "5283abd61aa6cd6d52979b51014c97057a4b9d4988f537b568f3043bfc03c68d"
+        },
+        {
+          "point": "ES/SP_48020066_8_8",
+          "file": "E1a/SP_48020066_8_8.parquet",
+          "rows": 696,
+          "valid": 692,
+          "sha256": "49c0b1366cc5709372a97d39f1f4aef08f1d39b55d1189a03b5f4df8ad5d7f8f",
+          "series": "5ca9e6b41e3fb211b90ae439ef72817627eb6c9ec239b33b04180f552ff49840"
+        },
+        {
+          "point": "ES/SP_48044006_8_8",
+          "file": "E1a/SP_48044006_8_8.parquet",
+          "rows": 696,
+          "valid": 690,
+          "sha256": "a148e09dc01b35465546e9ee685831e84a94142372a97a927ef588132eafb150",
+          "series": "3d82de2fc0d04647f0582585a160248f64a52f07bee606abed85a6e02e48e186"
+        },
+        {
+          "point": "ES/SP_48082003_8_8",
+          "file": "E1a/SP_48082003_8_8.parquet",
+          "rows": 696,
+          "valid": 684,
+          "sha256": "4f27bff0dffa1bb8de2440c4dcc838a0818dcfcd52ca8de26838ac9e4d786d04",
+          "series": "b05f51a010c3be79a0d9f6c8f954b14fbe703a9cf47a0a28dc83b5b361fa0885"
+        },
+        {
+          "point": "ES/SP_48082004_8_8",
+          "file": "E1a/SP_48082004_8_8.parquet",
+          "rows": 696,
+          "valid": 693,
+          "sha256": "19b31270ed5e8b9cd3499c8b388135cc478e2d73ebd26b8a0bbb2413f352ef9b",
+          "series": "01f52f572d634b6e8d8cbf5c9f84f7d393cdad4f91be3978235db0e51cadf1e3"
+        },
+        {
+          "point": "ES/SP_48084008_8_8",
+          "file": "E1a/SP_48084008_8_8.parquet",
+          "rows": 696,
+          "valid": 695,
+          "sha256": "d07ebab3db7aa0d5adf72c8d9bff121ae01fdf4bd55e6890a7a193ba108dd6d3",
+          "series": "6f1508b636a87ed9e0496e0ca1ac4b5a1e76adff929dd03a45640df5db015fb9"
+        },
+        {
+          "point": "ES/SP_48902006_8_8",
+          "file": "E1a/SP_48902006_8_8.parquet",
+          "rows": 696,
+          "valid": 693,
+          "sha256": "5cec5a7742d85b98f71de093d6b5065de713b0b0d53106ffcf7818ed8b14f717",
+          "series": "b381ccc8b8ee694e5a7bbfd32ce3dfbb63426aaea04d6acb53753b4cef79476d"
+        }
+      ],
+      "selected": [
+        "ES/SP_48013006_8_8",
+        "ES/SP_48015002_8_8",
+        "ES/SP_48020003_8_8"
+      ]
+    },
+    {
+      "id": "bratislava",
+      "param": {
+        "countries": [
+          "SK"
+        ],
+        "cities": [
+          "Bratislava"
+        ],
+        "pollutants": [
+          "NO2"
+        ],
+        "dataset": 2,
+        "source": "API",
+        "method": "dynamic",
+        "dateTimeStart": "2024-02-01T00:00:00Z",
+        "dateTimeEnd": "2024-03-01T00:00:00Z",
+        "aggregationType": "hour",
+        "compress": true
+      },
+      "inputs": [
+        {
+          "point": "SK/SPO-SK0001A_00008_500",
+          "file": "E1a/SPO-SK0001A_00008_500.parquet",
+          "rows": 670,
+          "valid": 670,
+          "sha256": "3f6cd58873858797c0487dc22f745642a4cdbb4774a5e44f21d5d94b61731a27",
+          "series": "1646df7a0bac50d5c9cf5c606218c847eda50840c100e07f071bc68b37490d96"
+        },
+        {
+          "point": "SK/SPO-SK0002A_00008_500",
+          "file": "E1a/SPO-SK0002A_00008_500.parquet",
+          "rows": 670,
+          "valid": 670,
+          "sha256": "51174b376a422b0ce8cf6dfe155b53d29b9e898237b6defdd8f40187abe39b3c",
+          "series": "8b80493a42521d7a4f178bc2d0f94edf793dd0547a9dc63c5a8abeb3dcca25bb"
+        },
+        {
+          "point": "SK/SPO-SK0048A_00008_101",
+          "file": "E1a/SPO-SK0048A_00008_101.parquet",
+          "rows": 667,
+          "valid": 667,
+          "sha256": "dc1b5fe98956645f519979004a0aeac57edcceb6e393080f675e50d8b991755a",
+          "series": "cc52f8ed26e6a413fba5c848a9159067d06c17c6308bc37708e2df9cb74116ae"
+        },
+        {
+          "point": "SK/SPO-SK0061A_00008_100",
+          "file": "E1a/SPO-SK0061A_00008_100.parquet",
+          "rows": 532,
+          "valid": 532,
+          "sha256": "bdeeeacd6815d4a611f36a59fafb3a2374e26e08d5bf50410170f15fc027ff1c",
+          "series": "2f036b344b6656cf3e6e7b92a28a13e302a725806f42ca32785f68bf5a388f84"
+        }
+      ],
+      "selected": [
+        "SK/SPO-SK0001A_00008_500",
+        "SK/SPO-SK0002A_00008_500",
+        "SK/SPO-SK0048A_00008_101"
+      ]
+    },
+    {
+      "id": "brno",
+      "param": {
+        "countries": [
+          "CZ"
+        ],
+        "cities": [
+          "Brno"
+        ],
+        "pollutants": [
+          "NO2"
+        ],
+        "dataset": 2,
+        "source": "API",
+        "method": "dynamic",
+        "dateTimeStart": "2024-02-01T00:00:00Z",
+        "dateTimeEnd": "2024-03-01T00:00:00Z",
+        "aggregationType": "hour",
+        "compress": true
+      },
+      "inputs": [
+        {
+          "point": "CZ/SPO.CZ_BBDNA_NO2_1193925",
+          "file": "E1a/SPO.CZ_BBDNA_NO2_1193925.parquet",
+          "rows": 696,
+          "valid": 663,
+          "sha256": "a8d58582c96cc582adfaf88617fbbc20b002b8acf708be6cbfd076389cb3b652",
+          "series": "b64e584136d3a9016547341d0c1f1a2e357abafec8f3e69d64f1453c24cbd7a5"
+        },
+        {
+          "point": "CZ/SPO.CZ_BBMAA_NO2_1066510",
+          "file": "E1a/SPO.CZ_BBMAA_NO2_1066510.parquet",
+          "rows": 696,
+          "valid": 696,
+          "sha256": "7eeb3b87838a8a4ac4509acd9042ff90a0f17ee9a47bdfb03b668eb8ca369245",
+          "series": "affe706e0e52394ce49b717828337caa8528cf5eb7c20b2f8249a7a62eccf946"
+        },
+        {
+          "point": "CZ/SPO.CZ_BBMLA_NO2_406726",
+          "file": "E1a/SPO.CZ_BBMLA_NO2_406726.parquet",
+          "rows": 696,
+          "valid": 695,
+          "sha256": "46570686786ae85e8b78adef90d5a8a39c558996489b4b9803606ed4992774e9",
+          "series": "5d25161a9b0205576fe7601f32843b6189db0f6e7b581d4205ea52678f9f1f2b"
+        },
+        {
+          "point": "CZ/SPO.CZ_BBMSA_NO2_406619",
+          "file": "E1a/SPO.CZ_BBMSA_NO2_406619.parquet",
+          "rows": 696,
+          "valid": 696,
+          "sha256": "a44c1ca00b8c00ad06e5205313ec17b6701b2770f1f7f24ba262e1b9d282a173",
+          "series": "8037ec65058d2e924df22853a2350056743d5e449c2fc29d36d90f9a242eb22c"
+        },
+        {
+          "point": "CZ/SPO.CZ_BBNVA_NO2_545110",
+          "file": "E1a/SPO.CZ_BBNVA_NO2_545110.parquet",
+          "rows": 696,
+          "valid": 665,
+          "sha256": "75f6831fe088e1f0c09cd904fd1fb2f91cee520ba204aae2bfb4832073f8a680",
+          "series": "f43045e667c1237ea46a50468e516282f2426273ca9de4606332c55b8e046e26"
+        },
+        {
+          "point": "CZ/SPO.CZ_BBNYA_NO2_40794",
+          "file": "E1a/SPO.CZ_BBNYA_NO2_40794.parquet",
+          "rows": 696,
+          "valid": 626,
+          "sha256": "4150c0106d6f1f827031350ded8161abbede0fab83a335f3ab216e3ec35964a3",
+          "series": "4aa28a74afefd7935a02bd378ef3733faadf16c2fa387366da8f59c02a9ad8d7"
+        }
+      ],
+      "selected": [
+        "CZ/SPO.CZ_BBDNA_NO2_1193925",
+        "CZ/SPO.CZ_BBMAA_NO2_1066510",
+        "CZ/SPO.CZ_BBMLA_NO2_406726"
+      ]
+    },
+    {
+      "id": "brussels",
+      "param": {
+        "countries": [
+          "BE"
+        ],
+        "cities": [
+          "Bruxelles / Brussel"
+        ],
+        "pollutants": [
+          "NO2"
+        ],
+        "dataset": 2,
+        "source": "API",
+        "method": "dynamic",
+        "dateTimeStart": "2024-02-01T00:00:00Z",
+        "dateTimeEnd": "2024-03-01T00:00:00Z",
+        "aggregationType": "hour",
+        "compress": true
+      },
+      "inputs": [
+        {
+          "point": "BE/SPO-BETB001_00008_100",
+          "file": "E1a/SPO-BETB001_00008_100.parquet",
+          "rows": 696,
+          "valid": 686,
+          "sha256": "3f910240eb8971f227c5ec3a3b64e39496503833e272b953dba2c58655aab680",
+          "series": "e0f1dfa548b9d0a866e6da0f63c281310813ad62ae50a1334e8d78b69fef55cd"
+        },
+        {
+          "point": "BE/SPO-BETB004_00008_100",
+          "file": "E1a/SPO-BETB004_00008_100.parquet",
+          "rows": 696,
+          "valid": 684,
+          "sha256": "48ec0428cd773e67c5ebfe41796c92812f96760c147e9589a929ce635ae966e2",
+          "series": "f6f101d2856e07a7b7bce4fc50d87171266a404b421e40f1124b0259b2837c89"
+        },
+        {
+          "point": "BE/SPO-BETB006_00008_100",
+          "file": "E1a/SPO-BETB006_00008_100.parquet",
+          "rows": 696,
+          "valid": 687,
+          "sha256": "a4cd77e89d61c548ed41e1fc0b475a248fc9f24788596d3a6c19dfc771013724",
+          "series": "6a5a2afbae060dc3a1d8b603f24c762769c1c389efcd6809b60bb7969edd0bf4"
+        },
+        {
+          "point": "BE/SPO-BETB008_00008_100",
+          "file": "E1a/SPO-BETB008_00008_100.parquet",
+          "rows": 696,
+          "valid": 687,
+          "sha256": "a2d446af6e622fab580b4e165d6adc56ad238a1ecd2ff324dc3b7d1c3146b2d8",
+          "series": "5060552bf40e5c46b9f102b175f5f501fa0247389c4d560a28630e69a1519c53"
+        },
+        {
+          "point": "BE/SPO-BETB011_00008_100",
+          "file": "E1a/SPO-BETB011_00008_100.parquet",
+          "rows": 696,
+          "valid": 683,
+          "sha256": "30383bdb0cda06cf301e0a47088b17b96a9a3999cb5fff761779d0d51b112bd1",
+          "series": "0093a4e63a5cc5dc256b78bf92aa26033cdd695906a69b669fd04d18ecf74134"
+        },
+        {
+          "point": "BE/SPO-BETBUL1_00008_100",
+          "file": "E1a/SPO-BETBUL1_00008_100.parquet",
+          "rows": 696,
+          "valid": 684,
+          "sha256": "4c5151654f3e6c4ebd54ed4bffb26d623465811b65596c4fd7950db22e99ecba",
+          "series": "decfb237c4e6e5183d6d64dd7d50327bbbfbba6df05798c65a95725867ed0429"
+        },
+        {
+          "point": "BE/SPO-BETCHA1_00008_100",
+          "file": "E1a/SPO-BETCHA1_00008_100.parquet",
+          "rows": 696,
+          "valid": 680,
+          "sha256": "5b798fc0efd11bf4c7bcf87cdd239e98dc093ca6c3c004cceeb360aaba57b85f",
+          "series": "da4e85f127e297e0fa22985001bd5456fd4c402affa13cd4c7aadcd8b39977ba"
+        },
+        {
+          "point": "BE/SPO-BETE013_00008_100",
+          "file": "E1a/SPO-BETE013_00008_100.parquet",
+          "rows": 696,
+          "valid": 635,
+          "sha256": "f460096a2fdb7703d59f01dbe8f6e519edf01df539ba17c078df7f7a5ee41215",
+          "series": "bd6a7a9ce3a03c0be31ea4074bd8d54b2cefa95dbe809ae0e915293bcec6d894"
+        },
+        {
+          "point": "BE/SPO-BETMEU1_00008_100",
+          "file": "E1a/SPO-BETMEU1_00008_100.parquet",
+          "rows": 696,
+          "valid": 687,
+          "sha256": "e6312346cb04bf1b235a8eef688fd54f2401f4ebc03314c5fadcd4b9310f9920",
+          "series": "bb9d4afbcd3be8bc9b5cc771413ec53cd5a36939c0e9642ecc5dee07d1e885ed"
+        },
+        {
+          "point": "BE/SPO-BETN043_00008_100",
+          "file": "E1a/SPO-BETN043_00008_100.parquet",
+          "rows": 696,
+          "valid": 666,
+          "sha256": "99f192f41a549eb61b83020d2a3b8733756c59959080350ad7f9acf1c60586f4",
+          "series": "2cca9293c422bac8058ceaa459745df1bc03199b301269178808354f9d8eff24"
+        },
+        {
+          "point": "BE/SPO-BETR001_00008_100",
+          "file": "E1a/SPO-BETR001_00008_100.parquet",
+          "rows": 696,
+          "valid": 675,
+          "sha256": "1d0f8bad3675a026bc8ff8d8f51771058576cb3156d739d44f814bf6708d4951",
+          "series": "84740dc5dcafad261e48850a314779518c42d4f104da7fcde97434886caaec22"
+        },
+        {
+          "point": "BE/SPO-BETR002_00008_100",
+          "file": "E1a/SPO-BETR002_00008_100.parquet",
+          "rows": 696,
+          "valid": 690,
+          "sha256": "783c936c347feeccb74aa9222fff53962e0d853219c85f13eaf9cc4c035c4ef9",
+          "series": "c7eca1b1cba01191f5f95b38cd611d6b2f62263ba0226f8683f3b7b2653ae035"
+        },
+        {
+          "point": "BE/SPO-BETR012_00008_100",
+          "file": "E1a/SPO-BETR012_00008_100.parquet",
+          "rows": 696,
+          "valid": 684,
+          "sha256": "a956244314252c69a5e14550482f35ab56e156614524145888741ef74089b023",
+          "series": "dced3f09e393186d2428b3b54e779e659a5cdcd4fee387f7e282d0b4f51d77fa"
+        },
+        {
+          "point": "BE/SPO-BETREG1_00008_100",
+          "file": "E1a/SPO-BETREG1_00008_100.parquet",
+          "rows": 696,
+          "valid": 685,
+          "sha256": "be714868652a065217fa6c9d0743cadef17704d0f0fb90b58a86ef6a90154155",
+          "series": "471601f289406c834051d89cfa37411514185e62e180bd7b67dba1593ddaf65f"
+        },
+        {
+          "point": "BE/SPO-BETVBX1_00008_100",
+          "file": "E1a/SPO-BETVBX1_00008_100.parquet",
+          "rows": 696,
+          "valid": 690,
+          "sha256": "cc2b6f4c358e0acec028dc9cf0d2bcb613195939ae212892f8daffc9be9e54d9",
+          "series": "bb9a2b7a4cbe5e3b1cbef871f69344b1339a3869f41c619b2bb0dbcd1e81fe72"
+        },
+        {
+          "point": "BE/SPO-BETVBX2_00008_100",
+          "file": "E1a/SPO-BETVBX2_00008_100.parquet",
+          "rows": 696,
+          "valid": 689,
+          "sha256": "ec70605b71b6c460e0ffe60dc04a3e31a36bc54fcb2f6cb9f60686c6098d8c26",
+          "series": "bd9ff9d64932be7d20367878f8ee57fbc4064d6a8bfa470c94edd623922f5850"
+        },
+        {
+          "point": "BE/SPO-BETVBX3_00008_100",
+          "file": "E1a/SPO-BETVBX3_00008_100.parquet",
+          "rows": 696,
+          "valid": 0,
+          "sha256": "da005871768a83cdd56a2232fb1448712c61f19a14bf843978221c1ab5746219",
+          "series": "d51c634cd649b01fa9c6efdc09b8caa93e16110b5efb3b9d49346a543dc838ee"
+        }
+      ],
+      "selected": [
+        "BE/SPO-BETB001_00008_100",
+        "BE/SPO-BETB004_00008_100",
+        "BE/SPO-BETB006_00008_100"
+      ]
+    },
+    {
+      "id": "bucharest",
+      "param": {
+        "countries": [
+          "RO"
+        ],
+        "cities": [
+          "Bucuresti"
+        ],
+        "pollutants": [
+          "NO2"
+        ],
+        "dataset": 2,
+        "source": "API",
+        "method": "dynamic",
+        "dateTimeStart": "2024-02-01T00:00:00Z",
+        "dateTimeEnd": "2024-03-01T00:00:00Z",
+        "aggregationType": "hour",
+        "compress": true
+      },
+      "inputs": [
+        {
+          "point": "RO/SPO-RO0066A_00008_100",
+          "file": "E1a/SPO-RO0066A_00008_100.parquet",
+          "rows": 696,
+          "valid": 665,
+          "sha256": "9ddc30030246ffdeadf7149bfd314bb3678f1b27bd909594910a719b66a41b87",
+          "series": "828317c825e0562b80da8364641fb3a073d689bc1ac5f93577c8f204e12cd817"
+        },
+        {
+          "point": "RO/SPO-RO0067A_00008_100",
+          "file": "E1a/SPO-RO0067A_00008_100.parquet",
+          "rows": 696,
+          "valid": 622,
+          "sha256": "90464985f11fe180226cdbfc758c38265d278cac69b838416e3e6dd956e76ab1",
+          "series": "0d4c031a8a51a84932220db1aeb0476160fe62e34e6d1c5b1a0c97aea8a44ef5"
+        },
+        {
+          "point": "RO/SPO-RO0068A_00008_100",
+          "file": "E1a/SPO-RO0068A_00008_100.parquet",
+          "rows": 696,
+          "valid": 667,
+          "sha256": "221d2df51f504642f6c0ad8a89379d6677d8455ebb140268b6b87ac8f15ea3a3",
+          "series": "3eff4e3b4a21e60bba76e07b43416f12370fbf409786b660120c49d0f33d3486"
+        },
+        {
+          "point": "RO/SPO-RO0069A_00008_100",
+          "file": "E1a/SPO-RO0069A_00008_100.parquet",
+          "rows": 696,
+          "valid": 666,
+          "sha256": "33894ea7dc7c3701d0ed2390feadce24a7c71e97718fc9b9a2d9c92313a98741",
+          "series": "de3fb9c4b11a583948038f6130408878ab32053b9e7d909654c995fa480f0725"
+        },
+        {
+          "point": "RO/SPO-RO0070A_00008_100",
+          "file": "E1a/SPO-RO0070A_00008_100.parquet",
+          "rows": 696,
+          "valid": 667,
+          "sha256": "bbd360384e255156e383563ffc15db803c502aec681a2038e2ebfc622d393ef3",
+          "series": "1e422acc5c89d4c44a7937809c72e4e708e470f84b419dda099d217ee71e63aa"
+        },
+        {
+          "point": "RO/SPO-RO0229A_00008_100",
+          "file": "E1a/SPO-RO0229A_00008_100.parquet",
+          "rows": 696,
+          "valid": 669,
+          "sha256": "f6b775e5171867aa26ac7068eaf03780b56b7922cc3317e850901d31487570b1",
+          "series": "e3e4afc445e91804a3f38783a5db1c568015099d353daa87a69488216919fa95"
+        }
+      ],
+      "selected": [
+        "RO/SPO-RO0066A_00008_100",
+        "RO/SPO-RO0067A_00008_100",
+        "RO/SPO-RO0068A_00008_100"
+      ]
+    },
+    {
+      "id": "budapest",
+      "param": {
+        "countries": [
+          "HU"
+        ],
+        "cities": [
+          "Budapest"
+        ],
+        "pollutants": [
+          "NO2"
+        ],
+        "dataset": 2,
+        "source": "API",
+        "method": "dynamic",
+        "dateTimeStart": "2024-02-01T00:00:00Z",
+        "dateTimeEnd": "2024-03-01T00:00:00Z",
+        "aggregationType": "hour",
+        "compress": true
+      },
+      "inputs": [
+        {
+          "point": "HU/SPO-HU0022A_00008_100",
+          "file": "E1a/SPO-HU0022A_00008_100.parquet",
+          "rows": 696,
+          "valid": 677,
+          "sha256": "61d750d53c249b90e14a2351bb6b9ec6bd107e903c300cdad28d8aa87d013e64",
+          "series": "1b5e46bf1e44d9cf204a80c688b756e01f4d7e9a60441ef1d225f57a95c20ea1"
+        },
+        {
+          "point": "HU/SPO-HU0036A_00008_100",
+          "file": "E1a/SPO-HU0036A_00008_100.parquet",
+          "rows": 696,
+          "valid": 685,
+          "sha256": "07029501abe5f71215dd07b482505b4e750fb138adf5d216ea0c9ebe013e544b",
+          "series": "af077a72d15792fac31ed441e650b6a5c042c5b7f2181631be5725bacd68f1e4"
+        },
+        {
+          "point": "HU/SPO-HU0041A_00008_100",
+          "file": "E1a/SPO-HU0041A_00008_100.parquet",
+          "rows": 696,
+          "valid": 688,
+          "sha256": "4542177cc952c59c38fde83a788ad7c7b86e0e046ca2d8b92ebd347078ba0fb4",
+          "series": "e0b1cb338297b7acb830585ff6f04f6d696da427c9d2b666bc02ab84e6d3702b"
+        },
+        {
+          "point": "HU/SPO-HU0042A_00008_100",
+          "file": "E1a/SPO-HU0042A_00008_100.parquet",
+          "rows": 696,
+          "valid": 690,
+          "sha256": "7802d1c5197f40916a45cfccf1ad9976b24155dc40d3a4f569897db1d5c23d2b",
+          "series": "352fe1f6b7017837791cafedd1b6faa751c916fdb4be72426a314514c9981872"
+        },
+        {
+          "point": "HU/SPO-HU0045A_00008_100",
+          "file": "E1a/SPO-HU0045A_00008_100.parquet",
+          "rows": 696,
+          "valid": 679,
+          "sha256": "75240e7c9b46b8901f00b24453dde3b6a6a43e27c3cd111fc3e5aeb42deff2f5",
+          "series": "916099e1e8798ca6f5c3ea3a098dfcd1bcd79d12a145f413a96d5717347b1268"
+        }
+      ],
+      "selected": [
+        "HU/SPO-HU0022A_00008_100",
+        "HU/SPO-HU0036A_00008_100",
+        "HU/SPO-HU0041A_00008_100"
+      ]
+    },
+    {
+      "id": "cork",
+      "param": {
+        "countries": [
+          "IE"
+        ],
+        "cities": [
+          "Cork"
+        ],
+        "pollutants": [
+          "NO2"
+        ],
+        "dataset": 2,
+        "source": "API",
+        "method": "dynamic",
+        "dateTimeStart": "2024-02-01T00:00:00Z",
+        "dateTimeEnd": "2024-03-01T00:00:00Z",
+        "aggregationType": "hour",
+        "compress": true
+      },
+      "inputs": [
+        {
+          "point": "IE/SPO.IE.IE001BPSample1_8",
+          "file": "E1a/SPO.IE.IE001BPSample1_8.parquet",
+          "rows": 696,
+          "valid": 696,
+          "sha256": "a88775ea54f5b66cca44588fe8e3d58a4bfd09edc14dc2a02c3063412f4cf043",
+          "series": "0d987364fd8593b21c4306c251921ec1294889c820362976209f2863352d765f"
+        },
+        {
+          "point": "IE/SPO.IE.IE002BPSample1_8",
+          "file": "E1a/SPO.IE.IE002BPSample1_8.parquet",
+          "rows": 696,
+          "valid": 595,
+          "sha256": "5b1d3d1993836a04b6f6819def346c61670fb84d7bd473d1dca196d93e7747d8",
+          "series": "bff8f47b8d1ce7e6063dce947c9fd2248fafa89c286dd781308c71f8dfa59033"
+        },
+        {
+          "point": "IE/SPO.IE.IE004BPSample2_8",
+          "file": "E1a/SPO.IE.IE004BPSample2_8.parquet",
+          "rows": 696,
+          "valid": 646,
+          "sha256": "d45553319665b9443acc50bd58e3c342d00622ead1405fd9b8a8580580d7a5cc",
+          "series": "efc624eb5c60b44cedf681e47cbe5feb9c616185c0b5584c208ebe3b5192fd5d"
+        }
+      ],
+      "selected": [
+        "IE/SPO.IE.IE001BPSample1_8",
+        "IE/SPO.IE.IE002BPSample1_8",
+        "IE/SPO.IE.IE004BPSample2_8"
+      ]
+    },
+    {
+      "id": "geneva",
+      "param": {
+        "countries": [
+          "CH"
+        ],
+        "cities": [
+          "Genève (greater city)"
+        ],
+        "pollutants": [
+          "NO2"
+        ],
+        "dataset": 2,
+        "source": "API",
+        "method": "dynamic",
+        "dateTimeStart": "2024-02-01T00:00:00Z",
+        "dateTimeEnd": "2024-03-01T00:00:00Z",
+        "aggregationType": "hour",
+        "compress": true
+      },
+      "inputs": [
+        {
+          "point": "CH/SPO-CH0046A_00008_100",
+          "file": "E1a/SPO-CH0046A_00008_100.parquet",
+          "rows": 696,
+          "valid": 695,
+          "sha256": "dc110bd538ba9b3c02afc87d8e21166bfc92c695060bdc506dea85646f738e92",
+          "series": "a9cccf38cb2cf6c7a6ad4956627c4975f1f2069490a8fbf4d67f787a9a1a070c"
+        },
+        {
+          "point": "CH/SPO-CH0050A_00008_100",
+          "file": "E1a/SPO-CH0050A_00008_100.parquet",
+          "rows": 696,
+          "valid": 696,
+          "sha256": "ece42cfadea6caa3b251c2511b1feba76fcd88c9363485905ca7c7073e9f1bc8",
+          "series": "62246a1a206da484502388ba34fcd8dce50b24f613ebd6c5f4638c39a697e133"
+        },
+        {
+          "point": "CH/SPO-CH0055A_00008_100",
+          "file": "E1a/SPO-CH0055A_00008_100.parquet",
+          "rows": 696,
+          "valid": 695,
+          "sha256": "66977a653002806de7482510a88bd17dcdf57a64e2a562ca061aa34bbefdef54",
+          "series": "9b617c7b916773f1c667f0bb2cf1cb42692f08a0d4543bd76e4f76fc60ed9b2d"
+        }
+      ],
+      "selected": [
+        "CH/SPO-CH0046A_00008_100",
+        "CH/SPO-CH0050A_00008_100",
+        "CH/SPO-CH0055A_00008_100"
+      ]
+    },
+    {
+      "id": "graz",
+      "param": {
+        "countries": [
+          "AT"
+        ],
+        "cities": [
+          "Graz"
+        ],
+        "pollutants": [
+          "NO2"
+        ],
+        "dataset": 2,
+        "source": "API",
+        "method": "dynamic",
+        "dateTimeStart": "2024-02-01T00:00:00Z",
+        "dateTimeEnd": "2024-03-01T00:00:00Z",
+        "aggregationType": "hour",
+        "compress": true
+      },
+      "inputs": [
+        {
+          "point": "AT/SPO.06.138.272.8.1",
+          "file": "E1a/SPO.06.138.272.8.1.parquet",
+          "rows": 696,
+          "valid": 665,
+          "sha256": "58bc843ebf422cf24f2e1ac1ae5fb8758a4071b29b8a33b671dc7684a6438d03",
+          "series": "89226c3cf4d222740b982292cb48d61e7613df8d25fead6863d243d70bb36581"
+        },
+        {
+          "point": "AT/SPO.06.139.276.8.1",
+          "file": "E1a/SPO.06.139.276.8.1.parquet",
+          "rows": 696,
+          "valid": 665,
+          "sha256": "0893f91c3abe4e03a4623e271f1408b10dff65b637b79ecf2ba65efb706d3b98",
+          "series": "6d3fbd261de4988dd989ac00e8868fd06400f1cdb558eaad1222d1ce3f26949b"
+        },
+        {
+          "point": "AT/SPO.06.164.4068.8.1",
+          "file": "E1a/SPO.06.164.4068.8.1.parquet",
+          "rows": 696,
+          "valid": 666,
+          "sha256": "4b8d308f3d1099820ee4c8bf09500afede5800fc20248c3b15702f4865a7e21f",
+          "series": "a004e4441026c37df6906caebb0218d87728f0b29ce54359391e1eb3d0d57afe"
+        },
+        {
+          "point": "AT/SPO.06.170.5941.8.1",
+          "file": "E1a/SPO.06.170.5941.8.1.parquet",
+          "rows": 696,
+          "valid": 667,
+          "sha256": "e8e96e28e08e83716230de6afb42dce86291c2e9883fe230c4cd9fb7af80b5cd",
+          "series": "fe581ed2a9623d1dfdf9d34f7e330d46c71e21119e05e5ba3313ac1308e6f2a5"
+        },
+        {
+          "point": "AT/SPO.06.171.55881.8.1",
+          "file": "E1a/SPO.06.171.55881.8.1.parquet",
+          "rows": 696,
+          "valid": 667,
+          "sha256": "b1e014452241288f408fe4e6882919f8cd92a79e673bf026f58a5449ce33d31b",
+          "series": "c40b861cb3f7ab7b1800050b9b524c21ebef544145fda6cb233f430e2fea4aeb"
+        },
+        {
+          "point": "AT/SPO.06.172.64039.8.1",
+          "file": "E1a/SPO.06.172.64039.8.1.parquet",
+          "rows": 696,
+          "valid": 667,
+          "sha256": "17768ef07fd54002a56dc845600f5b080394fa41aebde97708ffb61a5354a6ee",
+          "series": "e2ea51e67c1f080693d484f24d12c0fd0852ff3dfe8f930927fa4063878edbd6"
+        }
+      ],
+      "selected": [
+        "AT/SPO.06.138.272.8.1",
+        "AT/SPO.06.139.276.8.1",
+        "AT/SPO.06.164.4068.8.1"
+      ]
+    },
+    {
+      "id": "hamburg",
+      "param": {
+        "countries": [
+          "DE"
+        ],
+        "cities": [
+          "Hamburg"
+        ],
+        "pollutants": [
+          "NO2"
+        ],
+        "dataset": 2,
+        "source": "API",
+        "method": "dynamic",
+        "dateTimeStart": "2024-02-01T00:00:00Z",
+        "dateTimeEnd": "2024-03-01T00:00:00Z",
+        "aggregationType": "hour",
+        "compress": true
+      },
+      "inputs": [
+        {
+          "point": "DE/SPO.DE_DEHH008_NO2_dataGroup1",
+          "file": "E1a/SPO.DE_DEHH008_NO2_dataGroup1.parquet",
+          "rows": 696,
+          "valid": 690,
+          "sha256": "9c6fef3ba02b3321d016bc8f7461002024e2ebd784b16d626e43d20931856638",
+          "series": "87e35fa48774cc4b6705c341fc4097dcb1e1599c929a8aad133ab646015cf77c"
+        },
+        {
+          "point": "DE/SPO.DE_DEHH015_NO2_dataGroup1",
+          "file": "E1a/SPO.DE_DEHH015_NO2_dataGroup1.parquet",
+          "rows": 696,
+          "valid": 690,
+          "sha256": "b8413ef08ec4e42a4c5cd30ee2cc4f1c1015d0a86f6192a705324d815b7cdc8b",
+          "series": "d8bd27643f591a268c9634508228e54eba06945f5907036564a2121e6c127e8d"
+        },
+        {
+          "point": "DE/SPO.DE_DEHH016_NO2_dataGroup1",
+          "file": "E1a/SPO.DE_DEHH016_NO2_dataGroup1.parquet",
+          "rows": 696,
+          "valid": 0,
+          "sha256": "bb97d074d9d1d216c39cc044b4d2adf01fa8d0f9cec5d40414b7c7fa1ab95f41",
+          "series": "039dc8246ee5b78a45e1cde4dfdd503971e50c616f750bab7f65d0ae62189745"
+        },
+        {
+          "point": "DE/SPO.DE_DEHH026_NO2_dataGroup1",
+          "file": "E1a/SPO.DE_DEHH026_NO2_dataGroup1.parquet",
+          "rows": 696,
+          "valid": 688,
+          "sha256": "43c5d8c2782cb878c1ad50b17bc2ddf91e17d9f9064309a3e2c16eb7fa6fcd2a",
+          "series": "aa9b776e5731534c4ae58173ad212fb5e5e911f915fce0f7def62d798f84c8ba"
+        },
+        {
+          "point": "DE/SPO.DE_DEHH047_NO2_dataGroup1",
+          "file": "E1a/SPO.DE_DEHH047_NO2_dataGroup1.parquet",
+          "rows": 696,
+          "valid": 695,
+          "sha256": "d0d4282ae8b77f2404cbefdca2bfa1fcb92545c64cd7aa7f89852ef9c684ff16",
+          "series": "df17acbc02067c1f8dd9925801f6777b929ee3c645ef3feb29c36ee2e8f667c1"
+        },
+        {
+          "point": "DE/SPO.DE_DEHH050_NO2_dataGroup1",
+          "file": "E1a/SPO.DE_DEHH050_NO2_dataGroup1.parquet",
+          "rows": 696,
+          "valid": 692,
+          "sha256": "ae8515776d54d9cd614927bc5d64e2059a5824ad8a0ed6adb632069dde67ef38",
+          "series": "61275ff84fe8a5ff35044ea159ca21ae57e9e155581d91dd8390557e871c3613"
+        },
+        {
+          "point": "DE/SPO.DE_DEHH059_NO2_dataGroup1",
+          "file": "E1a/SPO.DE_DEHH059_NO2_dataGroup1.parquet",
+          "rows": 696,
+          "valid": 691,
+          "sha256": "ec98cc5c3a18a5c0407f2d32986b6316a72f29ded6e6951d85859bc3da05ccf4",
+          "series": "0429c200c5ab53787d632fcfb0d37dc4a2bd996df3f1b1d92da9dfa2b71c1afa"
+        },
+        {
+          "point": "DE/SPO.DE_DEHH064_NO2_dataGroup1",
+          "file": "E1a/SPO.DE_DEHH064_NO2_dataGroup1.parquet",
+          "rows": 696,
+          "valid": 690,
+          "sha256": "d5430ce9c853177fedc6edc75ac842e2114999ad216cee03fc34a35b92c027e6",
+          "series": "e21d4c84114c27f43158fc55e60f405448b3fc8328e6bc3fa573e628c4d01a65"
+        },
+        {
+          "point": "DE/SPO.DE_DEHH068_NO2_dataGroup1",
+          "file": "E1a/SPO.DE_DEHH068_NO2_dataGroup1.parquet",
+          "rows": 696,
+          "valid": 692,
+          "sha256": "bdb711d01f05192a870f417b665e51c509e212a1f611c94d8da299c4666efab3",
+          "series": "04d59181f3d3a4a7807674422e3afd74e74be3e0bb2aa6de028ab5b29ce09cdf"
+        },
+        {
+          "point": "DE/SPO.DE_DEHH070_NO2_dataGroup1",
+          "file": "E1a/SPO.DE_DEHH070_NO2_dataGroup1.parquet",
+          "rows": 696,
+          "valid": 692,
+          "sha256": "1f34f279bc9b0f17298baf0d5d7e28ab209089c73b604f0237c9e403fd2cb105",
+          "series": "ff10aa96539073654139f085bebadea228a4209fde7fef0a0494d34a3cc95606"
+        },
+        {
+          "point": "DE/SPO.DE_DEHH079_NO2_dataGroup1",
+          "file": "E1a/SPO.DE_DEHH079_NO2_dataGroup1.parquet",
+          "rows": 696,
+          "valid": 690,
+          "sha256": "768e6eaf58d1789da3f30af3c43ad21673ce9a0cb066c2e88b89c021852aff1d",
+          "series": "7b8281aa54798211e959007452df7d050ab4b5da9e2311f0610c747dd401d29b"
+        },
+        {
+          "point": "DE/SPO.DE_DEHH081_NO2_dataGroup1",
+          "file": "E1a/SPO.DE_DEHH081_NO2_dataGroup1.parquet",
+          "rows": 696,
+          "valid": 695,
+          "sha256": "386dca783b6a5ae9bf45afb713b65a53434909de85d3f980180ca5558274bd08",
+          "series": "9147d06c23647592cd3574e763eb2a18e777438d3f5d64cbe5304794d042d9bd"
+        }
+      ],
+      "selected": [
+        "DE/SPO.DE_DEHH008_NO2_dataGroup1",
+        "DE/SPO.DE_DEHH015_NO2_dataGroup1",
+        "DE/SPO.DE_DEHH026_NO2_dataGroup1"
+      ]
+    },
+    {
+      "id": "krakow",
+      "param": {
+        "countries": [
+          "PL"
+        ],
+        "cities": [
+          "Kraków"
+        ],
+        "pollutants": [
+          "NO2"
+        ],
+        "dataset": 2,
+        "source": "API",
+        "method": "dynamic",
+        "dateTimeStart": "2024-02-01T00:00:00Z",
+        "dateTimeEnd": "2024-03-01T00:00:00Z",
+        "aggregationType": "hour",
+        "compress": true
+      },
+      "inputs": [
+        {
+          "point": "PL/SPO_PL0012A_8_001",
+          "file": "E1a/SPO_PL0012A_8_001.parquet",
+          "rows": 655,
+          "valid": 650,
+          "sha256": "fe4a5894f37c36e711ebe140b5b0fb77bc2e6b1d462ee7862fba08560db1452a",
+          "series": "e0b7853a827bbad95f6cc63216988bdec1b0dfc419c882278cd300e41bd4aa54"
+        },
+        {
+          "point": "PL/SPO_PL0039A_8_001",
+          "file": "E1a/SPO_PL0039A_8_001.parquet",
+          "rows": 696,
+          "valid": 691,
+          "sha256": "ad4e7d3398a56b15fc2372023d4389f586f85190e6737b952e89440584b53f6e",
+          "series": "7a53ae4fb09560591aa8a01d68046e36bb62b6000ebd68637b8fd5fd023ed80d"
+        },
+        {
+          "point": "PL/SPO_PL0501A_8_001",
+          "file": "E1a/SPO_PL0501A_8_001.parquet",
+          "rows": 696,
+          "valid": 690,
+          "sha256": "b4201b6091082060d835e6d001841c60bee9df0e52a6ee7732014aacaee4f76d",
+          "series": "72b65cbade3a3a771bd917558eb2c3456be4925a69ad7ec23f675b639eaf5a59"
+        }
+      ],
+      "selected": [
+        "PL/SPO_PL0012A_8_001",
+        "PL/SPO_PL0039A_8_001",
+        "PL/SPO_PL0501A_8_001"
+      ]
+    },
+    {
+      "id": "ljubljana",
+      "param": {
+        "countries": [
+          "SI"
+        ],
+        "cities": [
+          "Ljubljana"
+        ],
+        "pollutants": [
+          "NO2"
+        ],
+        "dataset": 2,
+        "source": "API",
+        "method": "dynamic",
+        "dateTimeStart": "2024-02-01T00:00:00Z",
+        "dateTimeEnd": "2024-03-01T00:00:00Z",
+        "aggregationType": "hour",
+        "compress": true
+      },
+      "inputs": [
+        {
+          "point": "SI/SPO-SI0003A_00008_100",
+          "file": "E1a/SPO-SI0003A_00008_100.parquet",
+          "rows": 696,
+          "valid": 663,
+          "sha256": "2dd42422f8404ce402acae50a3ebae899d00255b5cbe7eab81f0ebd0a5d79f5c",
+          "series": "aee33b2e106c30f6eef23e10eaec6f98124185bf55cce2fd6f7ec3c0e94b972b"
+        },
+        {
+          "point": "SI/SPO-SI0072A_00008_100",
+          "file": "E1a/SPO-SI0072A_00008_100.parquet",
+          "rows": 696,
+          "valid": 663,
+          "sha256": "3d69726b575c7136dd3e294b4124b99f066b9b4b410b6764a6dbaed675795744",
+          "series": "f10c03c68e2e414186cc403b7cbf9425da1f55027a0fcc68143040b56f8cdc8c"
+        }
+      ],
+      "selected": [
+        "SI/SPO-SI0003A_00008_100",
+        "SI/SPO-SI0072A_00008_100"
+      ]
+    },
+    {
+      "id": "luxembourg",
+      "param": {
+        "countries": [
+          "LU"
+        ],
+        "cities": [
+          "Luxembourg"
+        ],
+        "pollutants": [
+          "NO2"
+        ],
+        "dataset": 2,
+        "source": "API",
+        "method": "dynamic",
+        "dateTimeStart": "2024-02-01T00:00:00Z",
+        "dateTimeEnd": "2024-03-01T00:00:00Z",
+        "aggregationType": "hour",
+        "compress": true
+      },
+      "inputs": [
+        {
+          "point": "LU/SPO-LU0101A_00008_101",
+          "file": "E1a/SPO-LU0101A_00008_101.parquet",
+          "rows": 696,
+          "valid": 647,
+          "sha256": "20a7f6cf0aa5aad01fab7a8c97d8b5e4adbf999c9d40059d1d33f30bda3fb4ff",
+          "series": "b5a91e3c3237fdccd55bcd25855d806c43c80aa6439e622e4c3e3a690dfeb731"
+        },
+        {
+          "point": "LU/SPO-LU0109A_00008_100",
+          "file": "E1a/SPO-LU0109A_00008_100.parquet",
+          "rows": 696,
+          "valid": 675,
+          "sha256": "4eb360fbdfee6352b55a22cb48647262460e087a27da2e342a7caef167b14dc8",
+          "series": "15d151711083ee69d51ac47cfb12e4ce65a86623e20a4448cd9131e44f0bed9e"
+        },
+        {
+          "point": "LU/SPO-LU0114A_00008_100",
+          "file": "E1a/SPO-LU0114A_00008_100.parquet",
+          "rows": 696,
+          "valid": 672,
+          "sha256": "72cd3e9b2032773004b07adf6dd4e3d22f6e9d011a501e426a50a00e329c4622",
+          "series": "60926ec9ff0c7f96eb8979b82a0396ea83dbbdc385e4b422c22090f915aa7c9b"
+        }
+      ],
+      "selected": [
+        "LU/SPO-LU0101A_00008_101",
+        "LU/SPO-LU0109A_00008_100",
+        "LU/SPO-LU0114A_00008_100"
+      ]
+    },
+    {
+      "id": "marseille",
+      "param": {
+        "countries": [
+          "FR"
+        ],
+        "cities": [
+          "Marseille"
+        ],
+        "pollutants": [
+          "NO2"
+        ],
+        "dataset": 2,
+        "source": "API",
+        "method": "dynamic",
+        "dateTimeStart": "2024-02-01T00:00:00Z",
+        "dateTimeEnd": "2024-03-01T00:00:00Z",
+        "aggregationType": "hour",
+        "compress": true
+      },
+      "inputs": [
+        {
+          "point": "FR/SPO-FR03006_8",
+          "file": "E1a/SPO-FR03006_8.parquet",
+          "rows": 696,
+          "valid": 613,
+          "sha256": "d19c51c8e65760d7a64384aea2537ae63afc5a500ff2cd2be45e6591e0a7f101",
+          "series": "cd4a1a69ff3e8c1ef8cd4fac2ea510f640c3b516955437071509a82829ee0557"
+        },
+        {
+          "point": "FR/SPO-FR03014_8",
+          "file": "E1a/SPO-FR03014_8.parquet",
+          "rows": 696,
+          "valid": 696,
+          "sha256": "c61c36740d044dd5d8347e695c3e6b242acc1884a2d5620864a54c1e8e0be9be",
+          "series": "79908e2d2df32bc19943acde666ee42ee966540a2b83034cbea725c87017b749"
+        },
+        {
+          "point": "FR/SPO-FR03043_8",
+          "file": "E1a/SPO-FR03043_8.parquet",
+          "rows": 696,
+          "valid": 695,
+          "sha256": "0774f921db394f4d99780fcb2ddd1354da4f46e2a1682c914affccaab8297772",
+          "series": "591ad48afcb096ebea2725768ba27b644bde2ed1d4629c2c2b945f06ac66ae3c"
+        }
+      ],
+      "selected": [
+        "FR/SPO-FR03006_8",
+        "FR/SPO-FR03014_8",
+        "FR/SPO-FR03043_8"
+      ]
+    },
+    {
+      "id": "milan",
+      "param": {
+        "countries": [
+          "IT"
+        ],
+        "cities": [
+          "Milano (greater city)"
+        ],
+        "pollutants": [
+          "NO2"
+        ],
+        "dataset": 2,
+        "source": "API",
+        "method": "dynamic",
+        "dateTimeStart": "2024-02-01T00:00:00Z",
+        "dateTimeEnd": "2024-03-01T00:00:00Z",
+        "aggregationType": "hour",
+        "compress": true
+      },
+      "inputs": [
+        {
+          "point": "IT/SPO.IT0477A_8_chemi_1973-11-01_00:00:00",
+          "file": "E1a/SPO.IT0477A_8_chemi_1973-11-01_00_00_00.parquet",
+          "rows": 696,
+          "valid": 696,
+          "sha256": "e939381476284abbcaed5931c59725fac4af97b54844e1fd3277e820fa505dc6",
+          "series": "0cc55dc0a4c1b4518d3c9975bf16bc7d1f8b8ac2ae6a90f9056924ac0d7a4c59"
+        },
+        {
+          "point": "IT/SPO.IT0480A_8_chemi_1974-11-01_00:00:00",
+          "file": "E1a/SPO.IT0480A_8_chemi_1974-11-01_00_00_00.parquet",
+          "rows": 696,
+          "valid": 696,
+          "sha256": "73e59b5124cf501522dab318e47afd58d7653caa0cdf7a208b419de176192032",
+          "series": "958738774f2f889278e4c15ac11364d7d58e0379851fd01fd9f926344b964895"
+        },
+        {
+          "point": "IT/SPO.IT0592A_8_chemi_1982-11-01_00:00:00",
+          "file": "E1a/SPO.IT0592A_8_chemi_1982-11-01_00_00_00.parquet",
+          "rows": 696,
+          "valid": 696,
+          "sha256": "87a4a2a8b473904d34924a991bfe4b8eb934f2dc87a7e81812c7a6cdd7d2c721",
+          "series": "9fd372ec00937f43afa3396c5ef1c71a9185274a00670bcc58bf825d07b820f6"
+        },
+        {
+          "point": "IT/SPO.IT0694A_8_chemi_1988-11-01_00:00:00",
+          "file": "E1a/SPO.IT0694A_8_chemi_1988-11-01_00_00_00.parquet",
+          "rows": 696,
+          "valid": 691,
+          "sha256": "fc07a15ab0a65f8f9c066025e15c73eb84317566b50eafaa206b5463d26c8543",
+          "series": "060b68de71f375e5f78ca0bd7cd1c43fa5d77f7fa965833c1f061576d1784737"
+        },
+        {
+          "point": "IT/SPO.IT0705A_8_chemi_1989-11-01_00:00:00",
+          "file": "E1a/SPO.IT0705A_8_chemi_1989-11-01_00_00_00.parquet",
+          "rows": 696,
+          "valid": 696,
+          "sha256": "f857a13797d21d0c667f2b3a7482a310c450aa7e47bfd5a6fd2ec246b8c04379",
+          "series": "c94e99e9186443a319fe23c4daa73398dac35e42207d97ff44cd2f9eac08e464"
+        },
+        {
+          "point": "IT/SPO.IT0706A_8_chemi_1989-11-01_00:00:00",
+          "file": "E1a/SPO.IT0706A_8_chemi_1989-11-01_00_00_00.parquet",
+          "rows": 696,
+          "valid": 696,
+          "sha256": "63efa5e7dee053c7498c25ba37978e135bb7ea5fca0fb0e0e62a98449abb934d",
+          "series": "3fa8a4d87c2661e62eab8df10e5b5dc41c3f41f957a347f806330d21d1ab3e70"
+        },
+        {
+          "point": "IT/SPO.IT0761A_8_chemi_1991-10-01_00:00:00",
+          "file": "E1a/SPO.IT0761A_8_chemi_1991-10-01_00_00_00.parquet",
+          "rows": 696,
+          "valid": 668,
+          "sha256": "ea2f6c7365699234c03eb2213b7cbeb09b3b67a93f9913b7e47b34c60806798b",
+          "series": "7fcf1ad726a493a5427cdc015efbf8766fec7157a05c883d6edada90199c8f1b"
+        },
+        {
+          "point": "IT/SPO.IT1016A_8_chemi_1995-05-01_00:00:00",
+          "file": "E1a/SPO.IT1016A_8_chemi_1995-05-01_00_00_00.parquet",
+          "rows": 696,
+          "valid": 634,
+          "sha256": "9abd1e89a44bfc7c3284b437e509f6360fac930675ca5920860b9bfe8891237e",
+          "series": "35ca9716d96b0615dbad5c7e34cf7cf418f2884771ce53084269061558d5fe1e"
+        },
+        {
+          "point": "IT/SPO.IT1034A_8_chemi_1995-11-01_00:00:00",
+          "file": "E1a/SPO.IT1034A_8_chemi_1995-11-01_00_00_00.parquet",
+          "rows": 696,
+          "valid": 666,
+          "sha256": "75885a11619844546c55913f0bd0dce6180459772c4892347f1595de11e66445",
+          "series": "15f1e7b8603e0c3da18bdcc2f86fe7969126c8cca85fb2c879bc41a130ee6c68"
+        },
+        {
+          "point": "IT/SPO.IT1290A_8_chemi_1994-02-02_00:00:00",
+          "file": "E1a/SPO.IT1290A_8_chemi_1994-02-02_00_00_00.parquet",
+          "rows": 696,
+          "valid": 696,
+          "sha256": "ce7812ab56c3c9027a186b66696913f36a56975e5e2eccbf77977e9080a71a03",
+          "series": "5f193d9f1c2fc5a265ae0f4a33a7267f7ade2cb745f403b34d29b71cc617f055"
+        },
+        {
+          "point": "IT/SPO.IT1459A_8_chemi_1999-02-01_00:00:00",
+          "file": "E1a/SPO.IT1459A_8_chemi_1999-02-01_00_00_00.parquet",
+          "rows": 696,
+          "valid": 694,
+          "sha256": "a048ad65ae3db36015589f08aada5beada359d35d259dbfce5294b1ce1ffb3ca",
+          "series": "9659bc714715d435b86ae4383ff572121440ce025f0c4ac1edd1a97a5935387d"
+        },
+        {
+          "point": "IT/SPO.IT1650A_8_chemi_2003-12-09_00:00:00",
+          "file": "E1a/SPO.IT1650A_8_chemi_2003-12-09_00_00_00.parquet",
+          "rows": 696,
+          "valid": 696,
+          "sha256": "e9e7c82248969fd32729db9a738904ce7b4a936e9bcb3223754b2c083574f2f6",
+          "series": "3d7209c834b5e18ff420d863d9293ed99732dbcb7c86bf5774fa8a797ab13d76"
+        },
+        {
+          "point": "IT/SPO.IT1692A_8_chemi_2007-06-23_00:00:00",
+          "file": "E1a/SPO.IT1692A_8_chemi_2007-06-23_00_00_00.parquet",
+          "rows": 696,
+          "valid": 696,
+          "sha256": "28058dbbd319cb53a085c3ef884d12d94ca38085058627d55a6e972ae01b5d63",
+          "series": "4dce822fffdb47efef4f20da33d25bd59dab87688e61269e73e0d5efd4594203"
+        },
+        {
+          "point": "IT/SPO.IT1743A_8_chemi_2005-10-20_00:00:00",
+          "file": "E1a/SPO.IT1743A_8_chemi_2005-10-20_00_00_00.parquet",
+          "rows": 696,
+          "valid": 696,
+          "sha256": "5564e6d49854a4b2f16ddf2c4075921b1a1cf0b29756a894416dc3ce5772d5dd",
+          "series": "d3341f2905cedb1fee59de4333a72ec217b0dc1a74a793661f727d9be3f768ab"
+        },
+        {
+          "point": "IT/SPO.IT2098A_8_chemi_2013-02-08_00:00:00",
+          "file": "E1a/SPO.IT2098A_8_chemi_2013-02-08_00_00_00.parquet",
+          "rows": 696,
+          "valid": 696,
+          "sha256": "5bc43e9476f1c1d26819badfafb8b00c4532a85138e089509d077667030cbfa5",
+          "series": "56364b27fc5f4feb23d8ccbfd100a4e34c395af37525fbcfadadaf4662541ef7"
+        },
+        {
+          "point": "IT/SPO.IT2232A_8_chemi_2007-02-23_00:00:00",
+          "file": "E1a/SPO.IT2232A_8_chemi_2007-02-23_00_00_00.parquet",
+          "rows": 696,
+          "valid": 696,
+          "sha256": "f3f34b2a900f5098ddf6aae1c31fa1a4b2a596a70659723c170453d93ee1421c",
+          "series": "8d03ea41a1b2eae3d682444e9df525f5a8145e265f4353a789c7671fa21e831b"
+        }
+      ],
+      "selected": [
+        "IT/SPO.IT0477A_8_chemi_1973-11-01_00:00:00",
+        "IT/SPO.IT0480A_8_chemi_1974-11-01_00:00:00",
+        "IT/SPO.IT0592A_8_chemi_1982-11-01_00:00:00"
+      ]
+    },
+    {
+      "id": "nicosia",
+      "param": {
+        "countries": [
+          "CY"
+        ],
+        "cities": [
+          "Lefkosia"
+        ],
+        "pollutants": [
+          "NO2"
+        ],
+        "dataset": 2,
+        "source": "API",
+        "method": "dynamic",
+        "dateTimeStart": "2024-02-01T00:00:00Z",
+        "dateTimeEnd": "2024-03-01T00:00:00Z",
+        "aggregationType": "hour",
+        "compress": true
+      },
+      "inputs": [
+        {
+          "point": "CY/SPO-CY0004A_00008_100",
+          "file": "E1a/SPO-CY0004A_00008_100.parquet",
+          "rows": 696,
+          "valid": 696,
+          "sha256": "6ac58ac67fd795c0fcc3645e675bfc0f3dcd1cbce32683f2aea223715d1b69ee",
+          "series": "0e5adfc905c1ace15ca0cb667dfaf2bf3f88c2a549e8d05e40bf1b18ddde9a63"
+        },
+        {
+          "point": "CY/SPO-CY0006A_00008_100",
+          "file": "E1a/SPO-CY0006A_00008_100.parquet",
+          "rows": 696,
+          "valid": 696,
+          "sha256": "e159859af2f313e7081ff8ad4589e4049f413e1bb7a1ea3d127c5613d6b07229",
+          "series": "4a46bcae61f4a514363257affab1ad70d26a31749154d5d3d13e5ab9223bf2f4"
+        }
+      ],
+      "selected": [
+        "CY/SPO-CY0004A_00008_100",
+        "CY/SPO-CY0006A_00008_100"
+      ]
+    },
+    {
+      "id": "porto",
+      "param": {
+        "countries": [
+          "PT"
+        ],
+        "cities": [
+          "Porto (greater city)"
+        ],
+        "pollutants": [
+          "NO2"
+        ],
+        "dataset": 2,
+        "source": "API",
+        "method": "dynamic",
+        "dateTimeStart": "2024-02-01T00:00:00Z",
+        "dateTimeEnd": "2024-03-01T00:00:00Z",
+        "aggregationType": "hour",
+        "compress": true
+      },
+      "inputs": [
+        {
+          "point": "PT/SPO-PT01021_00008_100",
+          "file": "E1a/SPO-PT01021_00008_100.parquet",
+          "rows": 696,
+          "valid": 693,
+          "sha256": "e2495b742259b2423f3399b3a5134f434f6dc98f1cdf2ca7b194401a9da73f8f",
+          "series": "388c178079d726061c6052f9cf3a2974cab1f8c0ca042d716cab6cd193688760"
+        },
+        {
+          "point": "PT/SPO-PT01023_00008_100",
+          "file": "E1a/SPO-PT01023_00008_100.parquet",
+          "rows": 696,
+          "valid": 693,
+          "sha256": "019672f6e6bca18c4513b4a7e7a53a493d94868d371fa831ceb19d82edd5949a",
+          "series": "c12cf3383d0ac47ecf96464614a173a59a39264252a817107743c43ba1a28a06"
+        },
+        {
+          "point": "PT/SPO-PT01028_00008_100",
+          "file": "E1a/SPO-PT01028_00008_100.parquet",
+          "rows": 696,
+          "valid": 488,
+          "sha256": "620d4c0cba7b4f71617c52f43f83c9e240341672a23405755e1d6c583ef84ce8",
+          "series": "d1ea1b2950ff7799c2e6ddb4c2e91a997c4118090e2151e659213772f7b7afaa"
+        },
+        {
+          "point": "PT/SPO-PT01030_00008_100",
+          "file": "E1a/SPO-PT01030_00008_100.parquet",
+          "rows": 696,
+          "valid": 369,
+          "sha256": "6890eb1712c286d4c382d8542d78d9b89f1d2ca327078ca0b3666f067f89671b",
+          "series": "3a9b1ff021848066d945751d454c8fd7a3a6929029249aa96c0e029e78d5cc18"
+        },
+        {
+          "point": "PT/SPO-PT01050_00008_100",
+          "file": "E1a/SPO-PT01050_00008_100.parquet",
+          "rows": 696,
+          "valid": 696,
+          "sha256": "c90532ec8855e46a193c8abed080932df9e9d91d3388f7c1cc1e8e855faed1f8",
+          "series": "d5e19d339a0055ed0a7461fff1e77f7a1caece4a7ea78bfaa797c1a5cf1a48ba"
+        },
+        {
+          "point": "PT/SPO-PT01053_00008_100",
+          "file": "E1a/SPO-PT01053_00008_100.parquet",
+          "rows": 696,
+          "valid": 694,
+          "sha256": "e58336a8f3fde5e4e64242922b0fb1d3d46c2f617b011da5b541cff2467ec0d2",
+          "series": "547b27e68088452aad8c622b3ba375fa8b727976482910a08adf3d375eb7aa03"
+        }
+      ],
+      "selected": [
+        "PT/SPO-PT01021_00008_100",
+        "PT/SPO-PT01023_00008_100",
+        "PT/SPO-PT01028_00008_100"
+      ]
+    },
+    {
+      "id": "reykjavik",
+      "param": {
+        "countries": [
+          "IS"
+        ],
+        "cities": [
+          "Reykjavik"
+        ],
+        "pollutants": [
+          "NO2"
+        ],
+        "dataset": 2,
+        "source": "API",
+        "method": "dynamic",
+        "dateTimeStart": "2024-02-01T00:00:00Z",
+        "dateTimeEnd": "2024-03-01T00:00:00Z",
+        "aggregationType": "hour",
+        "compress": true
+      },
+      "inputs": [
+        {
+          "point": "IS/SPO-IS0002A_00008_100",
+          "file": "E1a/SPO-IS0002A_00008_100.parquet",
+          "rows": 696,
+          "valid": 696,
+          "sha256": "6d863d7b3eefedbf54b60008a16db32078ca578607098169c4c77f1e4003771e",
+          "series": "83edf60c99022609fdb1fa85a884370e3cd8ef6272ce75ecc557a18458747556"
+        },
+        {
+          "point": "IS/SPO-IS0005A_00008_102",
+          "file": "E1a/SPO-IS0005A_00008_102.parquet",
+          "rows": 696,
+          "valid": 696,
+          "sha256": "3252e844db063e48c28e79b2d10008672ce90a3993b9c672877f11432d4575b3",
+          "series": "bb14f433e1e6ec7b784345daf8a3bb784420dc452c0c33dca48402904747464c"
+        },
+        {
+          "point": "IS/SPO-IS0006A_00008_100",
+          "file": "E1a/SPO-IS0006A_00008_100.parquet",
+          "rows": 696,
+          "valid": 689,
+          "sha256": "3339601a55475b3776dd8965318cb59974f1ed6c618143ff239267de087c2f80",
+          "series": "caba656d1a2f6fc865c9e4d94cc6316ca23c00406e08b41369acbfd19faba36e"
+        },
+        {
+          "point": "IS/SPO-IS0037A_00008_100",
+          "file": "E1a/SPO-IS0037A_00008_100.parquet",
+          "rows": 696,
+          "valid": 696,
+          "sha256": "74ef8377eb9a3b32bb55a03b5701ebaa3491b537f754bfcd56855465ae611f06",
+          "series": "19d1c522b827b939444d13f73f44a312c05a061c0b29a403bd9e6f47e394b84f"
+        },
+        {
+          "point": "IS/SPO-IS0046A_00008_101",
+          "file": "E1a/SPO-IS0046A_00008_101.parquet",
+          "rows": 696,
+          "valid": 696,
+          "sha256": "f62dba2f39287378501139d3a95a039367a88ee681aaae9f6eb037f8db93d083",
+          "series": "1eb2de6fd9621323bd17ee382461b285e637f549adf97f51d335f1c07ad6e9a6"
+        }
+      ],
+      "selected": [
+        "IS/SPO-IS0002A_00008_100",
+        "IS/SPO-IS0005A_00008_102",
+        "IS/SPO-IS0006A_00008_100"
+      ]
+    },
+    {
+      "id": "riga",
+      "param": {
+        "countries": [
+          "LV"
+        ],
+        "cities": [
+          "Riga"
+        ],
+        "pollutants": [
+          "NO2"
+        ],
+        "dataset": 2,
+        "source": "API",
+        "method": "dynamic",
+        "dateTimeStart": "2024-02-01T00:00:00Z",
+        "dateTimeEnd": "2024-03-01T00:00:00Z",
+        "aggregationType": "hour",
+        "compress": true
+      },
+      "inputs": [
+        {
+          "point": "LV/SPO-LV0RKR9_00008_100",
+          "file": "E1a/SPO-LV0RKR9_00008_100.parquet",
+          "rows": 696,
+          "valid": 689,
+          "sha256": "cc3a520c64117bc68a2a0aacc2497e8b68c5a7ce6227b502180d36d35393c930",
+          "series": "2819eabd6357205a882ac483f11223ffbddd7d18575eee63d497ce2d924d7a36"
+        },
+        {
+          "point": "LV/SPO-LVRVL10_00008_100",
+          "file": "E1a/SPO-LVRVL10_00008_100.parquet",
+          "rows": 696,
+          "valid": 671,
+          "sha256": "f188b55ed91a71185cd0d7f854deaba7d69eae411a2b046d2e2b90c3c5147da8",
+          "series": "21bc5a67996c5c4ba1b176a4866425d6fd3fafb6ae795f546fc92294057052a4"
+        }
+      ],
+      "selected": [
+        "LV/SPO-LV0RKR9_00008_100",
+        "LV/SPO-LVRVL10_00008_100"
+      ]
+    },
+    {
+      "id": "rotterdam",
+      "param": {
+        "countries": [
+          "NL"
+        ],
+        "cities": [
+          "Greater Rotterdam"
+        ],
+        "pollutants": [
+          "NO2"
+        ],
+        "dataset": 2,
+        "source": "API",
+        "method": "dynamic",
+        "dateTimeStart": "2024-02-01T00:00:00Z",
+        "dateTimeEnd": "2024-03-01T00:00:00Z",
+        "aggregationType": "hour",
+        "compress": true
+      },
+      "inputs": [
+        {
+          "point": "NL/SPO-NL00418_00008_111",
+          "file": "E1a/SPO-NL00418_00008_111.parquet",
+          "rows": 696,
+          "valid": 694,
+          "sha256": "7c9d0fa01e21229195faccf6598acb46fec61974b8ffc2f4716db06e2f6b0135",
+          "series": "cd2629305a4722ab1292ca13c948d70cde996482f7e2b4b8d0f3f5117a01ed8d"
+        },
+        {
+          "point": "NL/SPO-NL00442_00008_100",
+          "file": "E1a/SPO-NL00442_00008_100.parquet",
+          "rows": 696,
+          "valid": 666,
+          "sha256": "e56f97aa345a826be53784e81e970c48101a74068e9e38826ef585779d0c97d5",
+          "series": "4b04472df46aaec327c806d620e6651cb7aeb7cffa0ce637da9f16f9a763231b"
+        },
+        {
+          "point": "NL/SPO-NL00449_00008_100",
+          "file": "E1a/SPO-NL00449_00008_100.parquet",
+          "rows": 696,
+          "valid": 687,
+          "sha256": "ceb2f572c1aa2fad0161cd1b84ab98c32e9792b718efc5231a42b80d3b49fbba",
+          "series": "2cbdc6b8046b90323c365ac4887949250caaba0185c9561d64b452dcd006d978"
+        },
+        {
+          "point": "NL/SPO-NL00485_00008_100",
+          "file": "E1a/SPO-NL00485_00008_100.parquet",
+          "rows": 696,
+          "valid": 495,
+          "sha256": "f6eb9f23e872003c85e025aa1698fffac81f2c88f0cf572bafb1206b47de6147",
+          "series": "9ff8415b40fb7826f926605c5efd3be1b95dad50f93178c455cc417cd47a1edf"
+        },
+        {
+          "point": "NL/SPO-NL00487_00008_100",
+          "file": "E1a/SPO-NL00487_00008_100.parquet",
+          "rows": 696,
+          "valid": 693,
+          "sha256": "4ae3bfbdbccded2edb668a9b38a8608d1af73163c7ce26497183d5d8034bd277",
+          "series": "817ab30344acdbe5373a11518ad6562e3b2a4fe1f1b02a7fc6605eefecef459c"
+        },
+        {
+          "point": "NL/SPO-NL00488_00008_100",
+          "file": "E1a/SPO-NL00488_00008_100.parquet",
+          "rows": 696,
+          "valid": 694,
+          "sha256": "c60df80a3ef7107b9d5e60804dba698c04b235d0156a3f4db7716b7a0cccff30",
+          "series": "023ff73a9a7d502151f380538de4c1275ae7a2f326f311ad866db93374d618bd"
+        },
+        {
+          "point": "NL/SPO-NL00489_00008_100",
+          "file": "E1a/SPO-NL00489_00008_100.parquet",
+          "rows": 696,
+          "valid": 673,
+          "sha256": "aea5ed1f66ba2177ee297d3e7b4e6629838da62fc00ade32c78da8057b9d7b93",
+          "series": "7b13da03430cf7bfce6c4a5b906458e7dc6eb9a9bfa800eefbb1a58158a31d4c"
+        },
+        {
+          "point": "NL/SPO-NL00491_00008_100",
+          "file": "E1a/SPO-NL00491_00008_100.parquet",
+          "rows": 696,
+          "valid": 696,
+          "sha256": "88333304d26ac261565f6a13403d6a02318ebf9ba61bb1149f2033188e973834",
+          "series": "e9ee5f3c5ce828999bb1fde69e1a6f9908c974f6e1b10353904838516708c356"
+        },
+        {
+          "point": "NL/SPO-NL00493_00008_100",
+          "file": "E1a/SPO-NL00493_00008_100.parquet",
+          "rows": 696,
+          "valid": 693,
+          "sha256": "950c022d707cf8a0a8450e462002d40d35497ff105d270b6d86f6c1ac20d918e",
+          "series": "a13568d6b49a3fca4a3c9e4ee3565f8b08c2fdadbf407166c1d971a49fa15a08"
+        },
+        {
+          "point": "NL/SPO-NL00494_00008_100",
+          "file": "E1a/SPO-NL00494_00008_100.parquet",
+          "rows": 696,
+          "valid": 690,
+          "sha256": "9c07bab1deb1483304d76c72fd444cf5a75c3d296e53a802682d55b9be22645b",
+          "series": "3e4786952ff5e8c9ef479754816eed09a1dbfa7c2c2d3d8ec4eaa48f7dd4b42e"
+        },
+        {
+          "point": "NL/SPO-NL00496_00008_100",
+          "file": "E1a/SPO-NL00496_00008_100.parquet",
+          "rows": 696,
+          "valid": 667,
+          "sha256": "75b79bc707cd60be0c3e6bdc1127c3b464ce8b842f782304c7c875a50c568a2b",
+          "series": "85388b3932181a5d5e52032c3b03780180e66da6e136017be6e05e48e3785775"
+        }
+      ],
+      "selected": [
+        "NL/SPO-NL00418_00008_111",
+        "NL/SPO-NL00442_00008_100",
+        "NL/SPO-NL00449_00008_100"
+      ]
+    },
+    {
+      "id": "sofia",
+      "param": {
+        "countries": [
+          "BG"
+        ],
+        "cities": [
+          "Sofia"
+        ],
+        "pollutants": [
+          "NO2"
+        ],
+        "dataset": 2,
+        "source": "API",
+        "method": "dynamic",
+        "dateTimeStart": "2024-02-01T00:00:00Z",
+        "dateTimeEnd": "2024-03-01T00:00:00Z",
+        "aggregationType": "hour",
+        "compress": true
+      },
+      "inputs": [
+        {
+          "point": "BG/SPO-BG0040A_00008_500",
+          "file": "E1a/SPO-BG0040A_00008_500.parquet",
+          "rows": 690,
+          "valid": 690,
+          "sha256": "0827a3f454206c6a8e1544fe81b57b172987039296e5f8d339c3928409053b0c",
+          "series": "2f171177cb66e79afcd751fe152b9c981d7e9beb9c6d258bf074da2e6b5a2028"
+        },
+        {
+          "point": "BG/SPO-BG0050A_00008_500",
+          "file": "E1a/SPO-BG0050A_00008_500.parquet",
+          "rows": 691,
+          "valid": 691,
+          "sha256": "be7214d28c8f5b60ff9b37d64cf96d3a7f3362d7ee004892cf5a4b1a98187397",
+          "series": "989d7136b62c85f2d64d17947d14237945bea60894ed14700311a423faefa0a7"
+        },
+        {
+          "point": "BG/SPO-BG0052A_00008_500",
+          "file": "E1a/SPO-BG0052A_00008_500.parquet",
+          "rows": 688,
+          "valid": 688,
+          "sha256": "3f76ccb943d2bb9600e90b6f7b8752060fba32cda7db5540e1c76486f96fc2c8",
+          "series": "71baa16d15cd8e36c7c0f11613ac1b28161ace238f4e0e19e10c7905d7b20c51"
+        },
+        {
+          "point": "BG/SPO-BG0070A_00008_100",
+          "file": "E1a/SPO-BG0070A_00008_100.parquet",
+          "rows": 694,
+          "valid": 694,
+          "sha256": "ebbe08ca9dcc261273bc9d0e5d7d3011f693060823db8c4feff5848c6555f7db",
+          "series": "2eb2fcfb3ef37cb02d92de3c0b9acd1b02827c1c2ae1f005ac3a90e10504958e"
+        },
+        {
+          "point": "BG/SPO-BG0073A_00008_100",
+          "file": "E1a/SPO-BG0073A_00008_100.parquet",
+          "rows": 694,
+          "valid": 694,
+          "sha256": "07f083d7bfee9784078087452459c4b3757e295f2fb0753047dc75b3929da6a2",
+          "series": "716af392e13d5cb8a0463d4b6612638f4e24389c49c1c7e3811163c3b96f7d2e"
+        },
+        {
+          "point": "BG/SPO-BG0079A_00008_100",
+          "file": "E1a/SPO-BG0079A_00008_100.parquet",
+          "rows": 687,
+          "valid": 687,
+          "sha256": "c4b427e6c5ef2f808f4bdf54b248a35f379a59f7d01477a3cc95171ec4e002fc",
+          "series": "763050f6b3050c51462966a4c150e6d8d868c6929b4034c989e99a0fc639f713"
+        }
+      ],
+      "selected": [
+        "BG/SPO-BG0040A_00008_500",
+        "BG/SPO-BG0050A_00008_500",
+        "BG/SPO-BG0052A_00008_500"
+      ]
+    },
+    {
+      "id": "stavanger",
+      "param": {
+        "countries": [
+          "NO"
+        ],
+        "cities": [
+          "Stavanger"
+        ],
+        "pollutants": [
+          "NO2"
+        ],
+        "dataset": 2,
+        "source": "API",
+        "method": "dynamic",
+        "dateTimeStart": "2024-02-01T00:00:00Z",
+        "dateTimeEnd": "2024-03-01T00:00:00Z",
+        "aggregationType": "hour",
+        "compress": true
+      },
+      "inputs": [
+        {
+          "point": "NO/SPO_NO0065A_8_56",
+          "file": "E1a/SPO_NO0065A_8_56.parquet",
+          "rows": 696,
+          "valid": 692,
+          "sha256": "523ee7baad15af113a42c901ee0b5d34b7b3bd8e362a991de2f1340f0a1b0f2d",
+          "series": "3fa0ff5da819d922daa94e626b61d847cd66b50dd359c6585588aaa51295d915"
+        },
+        {
+          "point": "NO/SPO_NO0076A_8_48",
+          "file": "E1a/SPO_NO0076A_8_48.parquet",
+          "rows": 696,
+          "valid": 692,
+          "sha256": "11035fe2e102b3cb6ca5c90d22fdc9a30f8c6e96d743fc00e7ce537ec91209a6",
+          "series": "1c405a0a1c8fe72777031a03ae50d37b909fba190843834aba6dc376c2e3b018"
+        },
+        {
+          "point": "NO/SPO_NO0125A_8_3015",
+          "file": "E1a/SPO_NO0125A_8_3015.parquet",
+          "rows": 696,
+          "valid": 690,
+          "sha256": "873b873065e3c1666d8d7e38f90606a8bd5ae9fa1279a307de07d04ea127e4dc",
+          "series": "e6a3f7465f863b1688eed2ca310d4fafd6826b78d04a3957ca1190cb90e998aa"
+        },
+        {
+          "point": "NO/SPO_NO0141A_8_3176",
+          "file": "E1a/SPO_NO0141A_8_3176.parquet",
+          "rows": 696,
+          "valid": 690,
+          "sha256": "1086e165fbfe7ee6c801c8b76d1e2fc41b9f653e55c3ee6c0ffe801b21541067",
+          "series": "bf156549d6c68ce404a9eb8812901d0981094583fe985a46da1a4c138b4cafc9"
+        }
+      ],
+      "selected": [
+        "NO/SPO_NO0065A_8_56",
+        "NO/SPO_NO0076A_8_48",
+        "NO/SPO_NO0125A_8_3015"
+      ]
+    },
+    {
+      "id": "stockholm",
+      "param": {
+        "countries": [
+          "SE"
+        ],
+        "cities": [
+          "Stockholm (greater city)"
+        ],
+        "pollutants": [
+          "NO2"
+        ],
+        "dataset": 2,
+        "source": "API",
+        "method": "dynamic",
+        "dateTimeStart": "2024-02-01T00:00:00Z",
+        "dateTimeEnd": "2024-03-01T00:00:00Z",
+        "aggregationType": "hour",
+        "compress": true
+      },
+      "inputs": [
+        {
+          "point": "SE/SPO-SE0003A_00008_100",
+          "file": "E1a/SPO-SE0003A_00008_100.parquet",
+          "rows": 696,
+          "valid": 696,
+          "sha256": "8ab020a70bcb99b7dd3a1f282ed50aa7cc6711c8589bff5b3ee9319744862adf",
+          "series": "1497f3c8317d4e5d9ba22b195e6bf0b8fd2503f70dfcf44f14292222154aa7f8"
+        },
+        {
+          "point": "SE/SPO-SE0022A_00008_101",
+          "file": "E1a/SPO-SE0022A_00008_101.parquet",
+          "rows": 694,
+          "valid": 694,
+          "sha256": "878cb036463feba9bd18db38de5eca9c7773349e748b4ec1d8dbb01227b97966",
+          "series": "dd7b86dbe88c76c1bf33be33b49f9adfe5b58feeabf76ebb2511986c6c9fad3e"
+        },
+        {
+          "point": "SE/SPO-SE0027A_00008_100",
+          "file": "E1a/SPO-SE0027A_00008_100.parquet",
+          "rows": 696,
+          "valid": 696,
+          "sha256": "c62e9dc85cb272bc596a1c19cab2676c55497352e401cd1f875cb1f54c2083fb",
+          "series": "74e38867f44de065a9472d0e47409fbdf3ffd2067ec4f5206ade8ebeba54d9af"
+        },
+        {
+          "point": "SE/SPO-SE0071A_00008_100",
+          "file": "E1a/SPO-SE0071A_00008_100.parquet",
+          "rows": 695,
+          "valid": 695,
+          "sha256": "418cebc175113b92dc962af6b0fe9adc4a758adf71a442a3a76253a569250ca0",
+          "series": "9e984f483e866e9c0d5a9694ba526de0f25985aa0a43f86f9ae71f532e18adff"
+        },
+        {
+          "point": "SE/SPO-SE0087A_00008_100",
+          "file": "E1a/SPO-SE0087A_00008_100.parquet",
+          "rows": 696,
+          "valid": 696,
+          "sha256": "16a098d160aba72108037da3076f7a668735125614da48d2d3a6d8bc6cb3cb47",
+          "series": "b36a55c0d2d6e37414f05deddb46772245ea629210e00bdd2c0fd1ee5014f8fc"
+        },
+        {
+          "point": "SE/SPO-SE157992_00008_100",
+          "file": "E1a/SPO-SE157992_00008_100.parquet",
+          "rows": 696,
+          "valid": 696,
+          "sha256": "41c326e118073d2ea387e1aca817082bda76f66fa0fe50496117c6360f8531cc",
+          "series": "3baec4895f553b07ae1665024ff07f2eb99f879ad46cbc1ce207ead9b477fa10"
+        },
+        {
+          "point": "SE/SPO-SE164905_00008_100",
+          "file": "E1a/SPO-SE164905_00008_100.parquet",
+          "rows": 696,
+          "valid": 696,
+          "sha256": "71fee923e6b5220e5a08c2dfca482730f12961fc42ca1285a49c288ca4217c98",
+          "series": "892880d4c81a96b6213f7281c2c5139991dbce3ac0dcf9be32956a0ef1e851d8"
+        },
+        {
+          "point": "SE/SPO-SE18641_00008_100",
+          "file": "E1a/SPO-SE18641_00008_100.parquet",
+          "rows": 296,
+          "valid": 296,
+          "sha256": "4e69701e983b588f4e62ccbb41b4ff76b9593c513c97e37f4e037deb733baa65",
+          "series": "301f736b9c0693d125820b289293c441bd7b1a870d3446a6f80636de2b12a9ef"
+        },
+        {
+          "point": "SE/SPO-SE274650_00008_100",
+          "file": "E1a/SPO-SE274650_00008_100.parquet",
+          "rows": 695,
+          "valid": 695,
+          "sha256": "62a2f5dcf0b16356a3705037d61c179befc147c74d59b8766652adfbf6552e9c",
+          "series": "7962195137486d72139ccfeb1ee6524a6d443813da575fdba961176e6c950605"
+        },
+        {
+          "point": "SE/SPO-SE301757_00008_100",
+          "file": "E1a/SPO-SE301757_00008_100.parquet",
+          "rows": 626,
+          "valid": 626,
+          "sha256": "d8fb72c3446c221f19568e00dfbc055f438f2f7c59bc948883572279853f2290",
+          "series": "a7fdfb37384259ea6c5711c3af9c3b827d7e87bf9f90a01d36b51e1fc9a3d7cd"
+        },
+        {
+          "point": "SE/SPO-SE344250_00008_100",
+          "file": "E1a/SPO-SE344250_00008_100.parquet",
+          "rows": 672,
+          "valid": 672,
+          "sha256": "1c30002a7cf553d1a58e36d93fe500615431d6f9f41219144ba726681d1b03b1",
+          "series": "0c5fe92c0de4b627223a168709c7d1a640b7b1ea0d3ecf6740bac96ff5510dda"
+        }
+      ],
+      "selected": [
+        "SE/SPO-SE0003A_00008_100",
+        "SE/SPO-SE0022A_00008_101",
+        "SE/SPO-SE0027A_00008_100"
+      ]
+    },
+    {
+      "id": "tallinn",
+      "param": {
+        "countries": [
+          "EE"
+        ],
+        "cities": [
+          "Tallinn"
+        ],
+        "pollutants": [
+          "NO2"
+        ],
+        "dataset": 2,
+        "source": "API",
+        "method": "dynamic",
+        "dateTimeStart": "2024-02-01T00:00:00Z",
+        "dateTimeEnd": "2024-03-01T00:00:00Z",
+        "aggregationType": "hour",
+        "compress": true
+      },
+      "inputs": [
+        {
+          "point": "EE/SPO-EE0015A_00008_501",
+          "file": "E1a/SPO-EE0015A_00008_501.parquet",
+          "rows": 696,
+          "valid": 696,
+          "sha256": "d6390add68573a69806cd8079cf7ee9bb6bd2f065fb589c9be4d35ceb70396ae",
+          "series": "72ea4b1ee95e31697e463fbca1c8cbab4776614856af727e7965763b90dc076b"
+        },
+        {
+          "point": "EE/SPO-EE0018A_00008_100",
+          "file": "E1a/SPO-EE0018A_00008_100.parquet",
+          "rows": 696,
+          "valid": 696,
+          "sha256": "9c3221b2676b9b75e4d5bdddd178474f1685da457e8ab9d391836fdcb6fd74b8",
+          "series": "5e888dab87be1d3d91de4d1a33871146bdb65a512ce9ca3d8f8f9c8f7e5ba2ff"
+        },
+        {
+          "point": "EE/SPO-EE0020A_00008_100",
+          "file": "E1a/SPO-EE0020A_00008_100.parquet",
+          "rows": 696,
+          "valid": 696,
+          "sha256": "6699ca5b8ae26d8ed877ad636ebc930a7f5f9f6705e5ab6f3cd23c9f6d336fa8",
+          "series": "45832dc74868d0ee14dbdbc9354017c0ae92393b02a7ac76544b883138d45f97"
+        }
+      ],
+      "selected": [
+        "EE/SPO-EE0015A_00008_501",
+        "EE/SPO-EE0018A_00008_100",
+        "EE/SPO-EE0020A_00008_100"
+      ]
+    },
+    {
+      "id": "tampere",
+      "param": {
+        "countries": [
+          "FI"
+        ],
+        "cities": [
+          "Tampere / Tammerfors"
+        ],
+        "pollutants": [
+          "NO2"
+        ],
+        "dataset": 2,
+        "source": "API",
+        "method": "dynamic",
+        "dateTimeStart": "2024-02-01T00:00:00Z",
+        "dateTimeEnd": "2024-03-01T00:00:00Z",
+        "aggregationType": "hour",
+        "compress": true
+      },
+      "inputs": [
+        {
+          "point": "FI/SPO-FI00549_00008_100",
+          "file": "E1a/SPO-FI00549_00008_100.parquet",
+          "rows": 696,
+          "valid": 694,
+          "sha256": "07a8a8b1d6578f665ef2ee2580bd04bc5e23b1acdf03fcd0d312c068226db6aa",
+          "series": "071ed9ee2707574f9a568e4a992d9f7e0e09102230a03f6c56eca9cf29680f6a"
+        },
+        {
+          "point": "FI/SPO-FI00721_00008_100",
+          "file": "E1a/SPO-FI00721_00008_100.parquet",
+          "rows": 696,
+          "valid": 696,
+          "sha256": "5c3b46c9b21aa2b682af917a8f6b63e99238406e7a7f758e40c1706121de79f8",
+          "series": "0eaaf97a7c9c87d8b78469d2d5d32770d9f5fb955a509cdc6c9afab8086df4ed"
+        },
+        {
+          "point": "FI/SPO-FI00801_00008_100",
+          "file": "E1a/SPO-FI00801_00008_100.parquet",
+          "rows": 696,
+          "valid": 691,
+          "sha256": "788da9f962b0c5d06d7fce03cecbb73e39231de3810e1bbffd4e98dd35321bfa",
+          "series": "3676e985fff1787ffb3fbf510f3a5563d82ec486f86c873775072c75dccaa8a8"
+        }
+      ],
+      "selected": [
+        "FI/SPO-FI00549_00008_100",
+        "FI/SPO-FI00721_00008_100",
+        "FI/SPO-FI00801_00008_100"
+      ]
+    },
+    {
+      "id": "vilnius",
+      "param": {
+        "countries": [
+          "LT"
+        ],
+        "cities": [
+          "Vilnius"
+        ],
+        "pollutants": [
+          "NO2"
+        ],
+        "dataset": 2,
+        "source": "API",
+        "method": "dynamic",
+        "dateTimeStart": "2024-02-01T00:00:00Z",
+        "dateTimeEnd": "2024-03-01T00:00:00Z",
+        "aggregationType": "hour",
+        "compress": true
+      },
+      "inputs": [
+        {
+          "point": "LT/SPO-LT00001_00008_101",
+          "file": "E1a/SPO-LT00001_00008_101.parquet",
+          "rows": 696,
+          "valid": 695,
+          "sha256": "e4f0f555f49d76a57c56fc6b9408e66ce3764b17774bfaa8851ce3babcb73e25",
+          "series": "f2322acd24d6a975fc87fba4187fb7a79e152ea2ccf3391ccb7cb8ea0f174cf6"
+        },
+        {
+          "point": "LT/SPO-LT00002_00008_100",
+          "file": "E1a/SPO-LT00002_00008_100.parquet",
+          "rows": 696,
+          "valid": 695,
+          "sha256": "fcc4abf4dee967278c57b3eaafe094e716d0c1af24c0db7cf4d5b8338fee53ac",
+          "series": "031848ad84abab2a92e06a11a15b1062bd35705e865c064aa3cb6f8f12c28f16"
+        },
+        {
+          "point": "LT/SPO-LT00003_00008_100",
+          "file": "E1a/SPO-LT00003_00008_100.parquet",
+          "rows": 696,
+          "valid": 695,
+          "sha256": "122cc7b71919f81508c0c1cfce226cff3124ceed306f00330b6861fc4aadf112",
+          "series": "c28ca90f97750183498c5bf15e33072f3178f2ff59d610d034d68cd95bb893d9"
+        },
+        {
+          "point": "LT/SPO-LT00004_00008_100",
+          "file": "E1a/SPO-LT00004_00008_100.parquet",
+          "rows": 696,
+          "valid": 669,
+          "sha256": "018ab8914252c84797b2cf4a6cbb0754a3b2df1f169fa68733555274e95cedf1",
+          "series": "2b2d58debbbbfb98c8523089d1cfb8268aa92b962c89cdfe51fc6d0acd99df6a"
+        }
+      ],
+      "selected": [
+        "LT/SPO-LT00001_00008_101",
+        "LT/SPO-LT00002_00008_100",
+        "LT/SPO-LT00003_00008_100"
+      ]
+    },
+    {
+      "id": "zagreb",
+      "param": {
+        "countries": [
+          "HR"
+        ],
+        "cities": [
+          "Zagreb"
+        ],
+        "pollutants": [
+          "NO2"
+        ],
+        "dataset": 2,
+        "source": "API",
+        "method": "dynamic",
+        "dateTimeStart": "2024-02-01T00:00:00Z",
+        "dateTimeEnd": "2024-03-01T00:00:00Z",
+        "aggregationType": "hour",
+        "compress": true
+      },
+      "inputs": [
+        {
+          "point": "HR/HR_DOC_TYPE_D_SPO_402",
+          "file": "E1a/HR_DOC_TYPE_D_SPO_402.parquet",
+          "rows": 696,
+          "valid": 681,
+          "sha256": "7541742fc40b166a56972f9ccc1169e01d6ff9710bfc675345d4b2394e6cd5af",
+          "series": "8f337d1e43f83d536a3713962aab372252d7e8894b43013baec353318790eae2"
+        },
+        {
+          "point": "HR/HR_DOC_TYPE_D_SPO_412",
+          "file": "E1a/HR_DOC_TYPE_D_SPO_412.parquet",
+          "rows": 696,
+          "valid": 689,
+          "sha256": "a5672c2e6b05fd6840fef500311f294ebf0911db0167881bbac449b4305db828",
+          "series": "5cf239c179f28f9e9ccaa5900f54f027d4c4b78c551189cd05a4ebbdeaf23a7c"
+        }
+      ],
+      "selected": [
+        "HR/HR_DOC_TYPE_D_SPO_402",
+        "HR/HR_DOC_TYPE_D_SPO_412"
+      ]
+    }
+  ]
+}

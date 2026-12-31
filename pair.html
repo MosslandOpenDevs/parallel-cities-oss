@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Two cities. One plan. · Parallel Cities</title>
+    <meta
+      name="description"
+      content="Compare the same charging, water, delivery or film schedule in two cities. Replay 56 days of historical hourly weather in 36 locations."
+    />
+    <link rel="stylesheet" href="world.css" />
+    <link rel="stylesheet" href="pair.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./node_modules/three/build/three.module.js",
+          "three/addons/": "./node_modules/three/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="pair.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a id="home" class="brand" href="earth.html"
+          ><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true">
+            <rect width="36" height="36" rx="11" fill="#096c62" />
+            <path
+              d="m6 23 6-12v8l-6 11zm8 0 7-15v9l-7 13zm9-1 7-13v7l-7 14z"
+              fill="#f2fff6"
+            /></svg
+          ><b>Parallel Cities</b></a
+        >
+        <nav id="moreNav">
+          <a id="navGuide" href="guide.html"></a
+          ><a href="world.html" id="navHome"></a
+          ><a id="navReach" href="reach.html"></a
+          ><a id="navCounts" href="counters.html"></a
+          ><a id="navMel" href="melbourne.html"></a
+          ><a id="navPair" href="#top"></a>
+        </nav>
+        <div class="settings">
+          <button class="tool" id="theme"></button
+          ><select id="language" aria-label="Language">
+            <option value="ko">한국어</option>
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="wrap">
+      <div class="preamble">
+        <div class="eyeline">
+          <a id="originLink" href="guide.html"></a><span id="identifier"></span>
+        </div>
+        <div class="rowHead">
+          <h1 id="challenge"></h1>
+          <div class="routes">
+            <button id="earlier">←</button
+            ><select id="tour"></select
+            ><button id="later">→</button>
+          </div>
+        </div>
+      </div>
+      <div id="config">
+        <div class="pairTopics" id="questions" role="group"></div>
+        <div id="configRight">
+          <label for="capacity" id="choiceLabel"></label
+          ><select id="capacity"></select>
+          <select id="day"></select>
+        </div>
+      </div>
+      <div class="paper" id="theatre">
+        <div class="strips">
+          <div class="switch" role="group" id="variant">
+            <button id="plain"></button><button id="test"></button>
+          </div>
+          <div class="rig">
+            <button id="viewMode"></button>
+            <div id="pairKeys">
+              <button id="out">−</button><button id="in">+</button
+              ><button id="reset">↺</button>
+            </div>
+          </div>
+        </div>
+        <div id="duet">
+          <div class="location" id="city0"></div>
+          <div class="location" id="city1"></div>
+        </div>
+        <div class="playhead">
+          <div class="transport2">
+            <button id="run"></button
+            ><select id="speed">
+              <option value="0.5">½×</option>
+              <option selected value="1">1×</option>
+              <option value="2">2×</option>
+              <option value="4">4×</option>
+            </select>
+            <span id="localTag"></span><b id="clockText"></b>
+          </div>
+          <div class="railPair">
+            <span id="metric"></span>
+            <div id="pairGraph">
+              <svg
+                id="times"
+                aria-hidden="true"
+                viewBox="0 0 720 74"
+                preserveAspectRatio="none"
+              ></svg
+              ><i id="needle"></i>
+              <input
+                id="scrub"
+                type="range"
+                min="0"
+                max="23"
+                step="1"
+                value="12"
+              />
+            </div>
+            <div class="scale" aria-hidden="true">
+              <span>00</span><span>06</span><span>12</span><span>18</span
+              ><span>23</span>
+            </div>
+          </div>
+          <div id="pairJumps">
+            <button id="bestHour"></button><button id="endHour"></button>
+          </div>
+        </div>
+      </div>
+      <div class="lesson paper">
+        <div>
+          <strong id="dayHeadline"></strong>
+          <p id="rationale"></p>
+        </div>
+        <button id="counter"></button>
+      </div>
+      <div class="calendar paper">
+        <div class="rollup">
+          <div>
+            <h2 id="lookBack"></h2>
+            <p id="population"></p>
+          </div>
+          <div class="switch" id="shortcuts" role="group">
+            <button id="maxGap"></button><button id="minGap"></button
+            ><button id="swap"></button>
+          </div>
+        </div>
+        <div id="seasonRows"></div>
+        <div id="countKey"></div>
+      </div>
+      <div class="toolsPair">
+        <button id="motion" class="link"></button><button id="explain"></button
+        ><button id="data"></button>
+      </div>
+      <details id="helpPanel" class="paper">
+        <summary id="methods"></summary>
+        <div id="helpText"></div>
+        <div id="matrix"></div>
+      </details>
+      <div class="toolsPair">
+        <a
+          id="source"
+          href="https://power.larc.nasa.gov/"
+          rel="noopener noreferrer"
+          target="_blank"
+          >NASA POWER ↗</a
+        >
+        <p id="truth"></p>
+        <a id="backStories" href="guide.html"></a>
+      </div>
+    </main>
+    <template id="location"
+      ><div class="cityStrip">
+        <div class="who">
+          <i></i
+          ><select class="place"></select>
+        </div>
+        <b class="stamp"></b>
+      </div>
+      <div class="skyline">
+        <canvas class="town" role="img" tabindex="0"></canvas>
+        <div class="regionMap" hidden></div>
+      </div>
+      <div class="spark">
+        <div class="level" aria-hidden="true"><i></i></div>
+        <p class="readout"></p>
+        <b class="quantity"></b>
+      </div>
+      <div class="performance">
+        <div><small class="axis"></small><strong class="gain"></strong></div>
+        <div class="versus">
+          <small class="given"></small><b class="used"></b>
+        </div>
+      </div>
+      <div class="ending">
+        <span class="dayTotal"></span><a class="inspect" href="world.html"></a>
+      </div>
+    </template>
+  </body>
+</html>

@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Melbourne · AI data purchases · Parallel Cities</title>
+    <meta
+      name="description"
+      content="Can an ice cream cart use a paid AI summary to beat free historical counts? Test a simulated MOC transaction, inspect the receipt and compare three rules on Melbourne pedestrian records."
+    />
+    <link rel="stylesheet" href="world.css" />
+    <link rel="stylesheet" href="moc-cart.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./node_modules/three/build/three.module.js",
+          "three/addons/": "./node_modules/three/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="moc-cart.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a id="home" class="brand" href="earth.html"
+          ><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true">
+            <rect width="36" height="36" rx="11" fill="#096c62" />
+            <path
+              d="m6 23 6-12v8l-6 11zm8 0 7-15v9l-7 13zm9-1 7-13v7l-7 14z"
+              fill="#f2fff6"
+            /></svg
+          ><b>Parallel Cities</b></a
+        >
+        <nav id="moreNav">
+          <a id="navGuide" href="guide.html"></a
+          ><a href="world.html" id="navHome" ></a
+          ><a id="navReach" href="reach.html"></a
+          ><a id="navCounts" href="counters.html"></a
+          ><a id="navMel" href="melbourne.html"></a>
+        </nav>
+        <div class="settings">
+          <button class="tool" id="theme"></button
+          ><select id="language" aria-label="Language">
+            <option value="ko">한국어</option>
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+          </select>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <span id="kicker"></span>
+          <h1 id="title"></h1>
+          <p id="intro"></p>
+        </div>
+        <div class="tabs" role="group" id="studyNav">
+          <button id="one"></button><button id="month"></button
+          ><button id="log"></button>
+        </div>
+      </div>
+      <div class="config paper">
+        <div class="quick">
+          <b id="rangeNote" hidden></b>
+          <button id="demoOne"></button><button id="demoTwo"></button
+          ><label class="datePick"
+            ><span id="dateTitle"></span
+            ><select id="date"></select></label
+          ><button
+            id="adjust"
+            aria-controls="settings"
+            aria-expanded="false"
+          ></button>
+        </div>
+        <div id="settings">
+          <label
+            ><span id="slotLabel"></span
+            ><select id="slot"></select
+          ></label>
+          <label
+            ><span id="lagLabel"></span
+            ><select id="lag"></select
+          ></label>
+          <label
+            ><span id="rateLabel"></span
+            ><select id="rate"></select
+          ></label>
+          <label
+            ><span id="feeLabel"></span
+            ><select id="fee"></select
+          ></label>
+          <label
+            ><span id="baseLabel"></span
+            ><select id="base"></select
+          ></label>
+        </div>
+      </div>
+      <section id="session" class="grid">
+        <div class="paper left">
+          <div id="street">
+            <canvas id="model" tabindex="0"></canvas>
+            <div id="diagram" hidden>
+              <img
+                src="assets/stories/cart-melbourne-0.jpg"
+                id="still"
+                alt=""
+              /><span id="stillNote"></span>
+            </div>
+            <div id="stamp"><b id="clock"></b><span id="stampDate"></span></div>
+            <button id="view"></button>
+            <span id="smallGuide"></span>
+            <div id="toolbar">
+              <button id="out">−</button><button id="in">+</button
+              ><button id="reset">↺</button>
+            </div>
+            <div id="traded"></div>
+          </div>
+          <div class="sites">
+            <div id="locA">
+              <div class="row">
+                <b class="letter">A</b><b id="labelA"></b
+                ><span id="badgeA"></span>
+              </div>
+              <div class="row">
+                <strong id="figureA"></strong><span id="quantityA"></span>
+              </div>
+              <div class="rail"><i id="barA"></i></div>
+            </div>
+            <div id="locB">
+              <div class="row">
+                <b class="letter">B</b><b id="labelB"></b
+                ><span id="badgeB"></span>
+              </div>
+              <div class="row">
+                <strong id="figureB"></strong><span id="quantityB"></span>
+              </div>
+              <div class="rail"><i id="barB"></i></div>
+            </div>
+          </div>
+          <div class="storySteps">
+            <div id="steps"></div>
+            <div class="prompt">
+              <div>
+                <h2 id="stepTitle"></h2>
+                <p id="stepIntro"></p>
+              </div>
+              <button class="solid" id="advance"></button>
+            </div>
+          </div>
+        </div>
+        <aside class="paper decision">
+          <div class="hero">
+            <div class="row"><span id="metric"></span><b id="tag"></b></div>
+            <div class="net"><strong id="net"></strong><span>MOC</span></div>
+            <div class="row ledger">
+              <span><small id="reserveLabel"></small><b id="held"></b></span
+              ><span><small id="paidLabel"></small><b id="spent"></b></span
+              ><span
+                ><small id="fundsLabel"></small><b id="available"></b
+              ></span>
+            </div>
+          </div>
+          <div id="scopeNote"></div>
+          <div id="tests">
+            <h3 id="casesLabel"></h3>
+            <div id="variants"></div>
+          </div>
+          <div class="row resultActions">
+            <button id="runAll"></button
+            ><button id="compare" class="link"></button>
+          </div>
+        </aside>
+      </section>
+      <section class="grid" id="comparison" hidden>
+        <div class="left paper sheet">
+          <h2 id="compTitle"></h2>
+          <p id="compNote"></p>
+          <div id="keys"></div>
+          <div id="lines">
+            <svg
+              viewBox="0 0 600 240"
+              id="chart"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            ></svg
+            ><input type="range" id="point" min="0" max="13" step="1" />
+          </div>
+          <div id="axis"></div>
+          <div id="summary"></div>
+          <p id="reading"></p>
+          <div id="inspector">
+            <div class="row"><label for="inspectHour" id="inspectLabel"></label><select id="inspectHour"></select></div>
+            <div id="advice" aria-live="polite" aria-atomic="true"><b id="choice"></b><span id="evidence"></span><span id="observed"></span></div>
+            <button class="link" id="sample"></button>
+          </div>
+        </div>
+        <aside class="paper sheet">
+          <h2 id="compareTitle"></h2>
+          <div id="ranking"></div>
+          <div id="winner"></div>
+          <div id="breakdown">
+            <b id="distLabel"></b>
+            <div id="track" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div id="parts"></div>
+            <div class="outliers"><button id="largest"></button><button id="smallest"></button></div>
+          </div>
+          <p id="calendarNote"></p>
+          <div class="row actions">
+            <button id="csv"></button>
+          </div>
+        </aside>
+      </section>
+      <section id="ledger" class="grid" hidden>
+        <div class="paper sheet">
+          <h2 id="checks"></h2>
+          <p id="flowNote"></p>
+          <div id="events"></div>
+          <div class="row actions">
+            <button id="receipt"></button><button id="rule"></button
+            ><button class="link" id="again"></button>
+          </div>
+        </div>
+        <aside class="paper sheet">
+          <h2 id="why"></h2>
+          <p id="verifyNote"></p>
+          <div id="proof"></div>
+          <pre id="report"></pre>
+          <label class="inputLabel"
+            ><span id="labelCheck"></span
+            ><input
+              type="file"
+              accept=".json,application/json"
+              id="readReceipt" /></label
+          ><span role="status" id="feedback"></span>
+        </aside>
+      </section>
+      <div id="notice" role="status"></div>
+      <div class="bottom">
+        <div>
+          <button id="rules" class="link"></button
+          ><button class="link" id="motion"></button>
+        </div>
+        <div>
+          <a id="cart" href="melbourne.html"></a
+          ><a id="relatedMoc" href="moc-fair.html"></a>
+        </div>
+      </div>
+      <footer>
+        <p>
+          © City of Melbourne ·
+          <a
+            href="https://data.melbourne.vic.gov.au/explore/dataset/pedestrian-counting-system-monthly-counts-per-hour/"
+            >Pedestrian counts</a
+          >
+          ·
+          <a
+            href="https://data.melbourne.vic.gov.au/explore/dataset/pedestrian-counting-system-sensor-locations/"
+            >Sensors</a
+          >
+          · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+        </p>
+        <span id="limit"></span>
+      </footer>
+    </main>
+    <dialog id="about" aria-labelledby="how">
+      <div class="dialogHeader">
+        <h2 id="how"></h2>
+        <button id="dismiss">×</button>
+      </div>
+      <div id="method"></div>
+    </dialog>
+  </body>
+</html>

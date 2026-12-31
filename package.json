@@ -19,7 +19,22 @@
     "effects": "node scripts/effects-data.js --write && node scripts/effects-capture.js",
     "start": "node scripts/serve.js",
     "test:browser": "node tests/browser-test.js && node tests/pages-test.js && node tests/effects-test.js && node scripts/daily-capture.js && node scripts/open-city-capture.js && node tests/descent-test.js",
-    "film:daily": "node scripts/seasons-film.js --daily"
+    "film:daily": "node scripts/seasons-film.js --daily",
+    "test:world": "node tests/world.js && node tests/reach.js && node tests/guide.js && node tests/guide-route.js && node tests/budget.js && node tests/pair.js && node tests/discover.js && node tests/bike.js && node tests/bike-trade.js && node tests/library.js && node tests/transfer.js && node tests/transfer-desk.js && node tests/plaza.js && node tests/plaza-study.js && node tests/trail.js && node tests/trail-sensitivity.js && node tests/trail-quiz.js && node tests/moc-depot.js && node tests/observatory.js && node tests/clock.js && node tests/festival.js && node tests/moc-fair.js && node tests/midnight.js && node tests/melbourne.js && node tests/moc-cart.js",
+    "test:world:browser": "node tests/world-browser.js && node tests/guide-browser.js && node tests/guide-route-browser.js && node tests/budget-browser.js && node tests/pair-browser.js && node tests/discover-browser.js && node tests/bike-browser.js && node tests/bike-trade-browser.js && node tests/library-browser.js && node tests/transfer-browser.js && node tests/transfer-desk-browser.js && node tests/plaza-browser.js && node tests/trail-browser.js && node tests/trail-quest-browser.js && node tests/trail-book.js && node tests/moc-depot-browser.js && node tests/observatory-browser.js && node tests/clock-browser.js && node tests/festival-browser.js && node tests/moc-fair-browser.js && node tests/midnight-browser.js && node tests/melbourne-browser.js && node tests/moc-cart-browser.js",
+    "test:observatory:full": "node tests/observatory.js --full",
+    "capture:festival": "node scripts/festival-capture.js",
+    "capture:clocks": "node scripts/clock-capture.js",
+    "capture:observatory": "node scripts/observatory-capture.js",
+    "test:depot:full": "node tests/moc-depot.js --full",
+    "capture:landmarks": "node scripts/trail-postcards.js",
+    "capture:trail": "node scripts/trail-capture.js",
+    "test:trail:full": "node tests/trail.js --full",
+    "capture:plaza": "node scripts/plaza-capture.js",
+    "capture:transfer": "node scripts/transfer-capture.js",
+    "capture:library": "node scripts/library-capture.js",
+    "capture:stories": "node scripts/guide-capture.js",
+    "test:spend": "npm --prefix sdk/moc-spend test"
   },
   "devDependencies": {
     "playwright": "^1.66.1"

@@ -1,0 +1,252 @@
+body.quest{background:var(--bg)}
+.quest .wrap{max-width:1230px}
+.quest main{padding:19px 0 30px}
+#quiz,.quest dialog{overflow-wrap:anywhere}
+.quest #moreNav{display:flex;gap:21px}
+.quest .intro,.labelRow,.pictureBar,.pictureFoot,#controlStrip,#controlStrip>div,#instructions,#showAlbum,#visualType,#sourceRow,.quest footer,#albumActions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.quest .intro{padding-bottom:16px}
+.quest small,.pictureFoot,#hintText,.quest footer{font-weight:540;color:var(--sub);font-size:13px}
+#where,#chapterNum,#readFirst{font-weight:725;color:var(--accent)}
+#cityName{font-size:28px;letter-spacing:-.031em;margin-top:4px;line-height:1.16}
+#showAlbum{padding:8px 12px;border-radius:13px;flex-shrink:0;gap:8px;line-height:1.21}
+#foundCount{font-size:14px;font-variant-numeric:tabular-nums;font-weight:765;background:var(--soft);color:var(--accent);padding:5px 9px;border-radius:9px}
+#badgeIcon{color:var(--accent)}
+#sceneAndQuiz{display:grid;grid-template-columns:minmax(0,1.51fr) minmax(370px,1fr);gap:14px;align-items:stretch}
+#sceneAndQuiz>.paper{padding:17px;display:flex;flex-direction:column;min-width:0}
+#visualType{border-radius:13px;background:var(--wash);padding:3px;gap:3px}
+#visualType button{background:transparent;border:1px solid transparent;min-height:33px;color:var(--sub);font-size:13px;padding:6px 12px}
+#visualType button[aria-pressed=true]{background:var(--paper);color:var(--accent);box-shadow:0 1px 6px #152d4613}
+#stage{isolation:isolate;position:relative;overflow:hidden;width:100%;height:clamp(300px,43vh,454px);flex:1 0 auto;border-radius:15px;margin:12px 0 10px;background:linear-gradient(150deg,#fff4db 1%,#d9edeb 68%,#b8dee2)}
+.dark #stage{background:linear-gradient(155deg,#314454,#193546 64%,#124052)}
+#artifact,#staticPostcard,#chart,#diagram,#pins{position:absolute;inset:0;width:100%;height:100%;display:block}
+#artifact{touch-action:none;cursor:grab}
+#artifact:active{cursor:grabbing}
+#artifact:focus-visible{outline-offset:-4px}
+#staticPostcard{object-fit:contain}
+#chart{background:var(--wash);overflow:hidden;isolation:isolate}
+#compass{font-size:11px;color:var(--sub);font-weight:720;position:absolute;right:11px;top:9px;pointer-events:none}
+#diagram .compassArc{stroke:var(--border);stroke-width:1;fill:none}
+#diagram .leader{stroke-width:1.3;stroke:var(--sub)}
+#diagram .possible,#diagram .target,#diagram .dim{stroke-width:2.2;stroke:var(--sub);stroke-dasharray:6 4;fill:none}
+#diagram .target{stroke:var(--accent);stroke-dasharray:none;stroke-width:4}
+#diagram .dim{stroke:var(--border)}
+#diagram .homePin{fill:#a4411d;stroke:var(--paper);stroke-width:2}
+#diagram .reference{fill:var(--ink);stroke:var(--paper);stroke-width:1.5}
+#pins button{position:absolute;width:40px;height:40px;min-height:0;margin:-20px 0 0 -20px;display:grid;place-items:center;line-height:1;border-radius:50%;font-size:16px;color:white;background:#173c56;border:2px solid var(--paper);box-shadow:0 2px 8px #122b431b;transition:background-color .17s}
+#pins button[data-mark=yes]{background:#007165;opacity:1}
+#pins button[data-mark=miss]{background:var(--muted);opacity:.77}
+#controlStrip{position:absolute;inset:auto 10px 10px;pointer-events:none}
+#controlStrip button{background:var(--panel);color:var(--ink);min-width:35px;height:35px;min-height:0;padding:6px;font-size:18px;border-color:transparent;pointer-events:auto;box-shadow:0 1px 6px #13293c0d;line-height:1;border-radius:10px}
+#controlStrip>div{gap:5px}
+#controlStrip #motion{font-size:12px;padding-inline:10px;line-height:1.2}
+.pictureFoot{line-height:1.4}
+#pictureCaption{color:var(--ink);font-size:13px;font-weight:660;flex:1}
+#hintText{font-size:12px;text-align:right}
+#sceneAndQuiz #clue{padding:23px;justify-content:center;position:relative}
+#question{font-size:clamp(21px,1.83vw,27px);line-height:1.32;font-weight:780;letter-spacing:-.032em;text-wrap:pretty;margin:10px 0 18px}
+#readFirst{font-size:13px}
+#answers{display:grid;gap:7px}
+#answers button{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:57px;border-radius:14px;padding:8px 14px 8px 12px;background:var(--wash);border:1px solid transparent;text-align:left}
+#answers button i{display:grid;place-items:center;min-width:32px;height:32px;border-radius:11px;background:var(--paper);font-size:14px;font-variant-numeric:tabular-nums;font-style:normal;color:var(--accent);box-shadow:0 1px 2px #12283b12}
+#answers button:disabled{opacity:1;background:transparent;border-color:var(--border);color:var(--sub)}
+#answers button:disabled i,#answers button:disabled .endSymbol{color:var(--orange)}
+#answers button:disabled i{background:var(--warn)}
+#answers button:enabled:focus-visible{border-color:var(--accent)}
+.optionText{display:grid;gap:2px;flex:1;min-width:0}
+.optionText b{font-size:15px;line-height:1.29;font-weight:685}
+.optionText small{font-size:12px;line-height:1.3}
+.endSymbol{font-size:20px;color:var(--sub)}
+#helpBlock{font-size:13px;padding:12px 15px;border-radius:12px;margin-top:12px;background:var(--soft);color:var(--accent);line-height:1.45}
+#helpBlock p{font-weight:690;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.35;margin-top:4px}
+#showHint{font-size:14px;margin-top:12px;min-height:42px;width:100%;color:var(--accent);background:transparent;border:0}
+#discovery{position:relative;display:grid;gap:14px}
+#discovery h3{font-size:23px;color:var(--accent);line-height:1.26;margin:0}
+#fact{margin-top:10px;font-size:15px;line-height:1.65;color:var(--ink);text-wrap:pretty}
+#sourceRow{justify-content:flex-start;flex-wrap:wrap;gap:6px 15px}
+#sourceRow a{font-size:13px;line-height:1.4}
+#actions{display:grid;gap:8px;border-top:1px solid var(--border);padding-top:16px}
+#actions .solid{min-height:46px;font-size:15px;border-radius:12px}
+#actions a{display:flex;align-items:center;justify-content:center;min-height:36px;font-weight:670;font-size:14px}
+#stamp,#progressMark{display:none}
+#clue[data-done=true] #progressMark{display:block;color:var(--accent);background:var(--soft);border-radius:50%;height:25px;width:25px;text-align:center;line-height:25px;font-weight:800}
+#clue[data-done=true] #progressMark::before{content:"✓"}
+#clue[data-done=true] #question{font-size:14px;line-height:1.48;font-weight:575;letter-spacing:0;color:var(--sub);margin:9px 0 13px}
+#question:focus,#foundName:focus{outline:none}
+#line{margin-top:21px}
+#chapterTitle{margin-top:3px;font-size:19px;line-height:1.3}
+#nextChapter{color:var(--accent);border-color:transparent;background:transparent;flex-shrink:0;font-size:14px}
+.quest .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+.quest .row button{border-radius:16px;background:var(--paper);padding:0;overflow:hidden;position:relative}
+.quest .row img{display:block;width:100%;height:auto;aspect-ratio:584/332;object-fit:cover;background:var(--wash)}
+.quest .row button>span{display:block;text-align:left;font-size:14px;line-height:1.29;padding:11px 34px 11px 13px}
+.quest .row b{position:absolute;right:11px;bottom:9px;color:var(--sub);font-size:15px}
+.quest .row [aria-current]{border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.quest .row .earned b{display:grid;place-items:center;color:var(--accent);background:var(--soft);border-radius:50%;width:23px;height:23px;font-size:14px}
+.quest footer{justify-content:flex-start;margin-top:22px;gap:20px;line-height:1.53}
+.quest footer a{flex-shrink:0}
+.quest dialog{background:var(--paper);color:var(--ink);width:min(880px,95vw);max-height:90vh;padding:0;border-radius:21px;overscroll-behavior:contain}
+.quest dialog::backdrop{background:#08172890;backdrop-filter:blur(3px)}
+#album .labelRow{padding:17px 21px 8px;background:var(--paper);position:sticky;top:0;z-index:1}
+#album .labelRow h2{font-size:21px}
+#albumSummary{padding:0 21px 16px;color:var(--sub);font-size:14px}
+#collections{padding:0 21px 18px}
+#collections .row{margin-top:6px}
+#collections section+section{margin-top:19px}
+#collections h3{font-size:16px;line-height:1.32;margin:0}
+#albumActions{border-top:1px solid var(--border);padding:16px 20px}
+#albumActions a{flex-shrink:0}
+#privacy{font-size:13px;color:var(--sub)}
+html:has(#album[open]){overflow:hidden}
+@media(hover:hover){
+ #answers button:enabled:hover,#showHint:hover{color:var(--accent);border-color:var(--accent);background:var(--soft)}
+ .quest .row button:hover{border-color:var(--accent)}
+}
+@media(prefers-reduced-motion:no-preference){
+ :root:not(.still) #clue[data-done=true] #progressMark{animation:collect .32s ease-out}
+ :root:not(.still) #clue[data-done=true] #discovery{animation:entry .24s ease-out}
+ :root:not(.still) .quest .row button:hover{transform:translateY(-2px)}
+}
+@keyframes entry{from{opacity:.45;transform:translateY(5px)}}
+@keyframes collect{0%{opacity:0;transform:scale(.6) rotate(-21deg)}75%{transform:scale(1.14) rotate(3deg)}}
+
+
+#pins button:disabled{opacity:1}
+#pins button[data-mark=miss]{background:var(--wash);color:var(--orange);border:2px dashed var(--orange);box-shadow:none}
+#instructions{min-height:25px}
+.quest #decision{padding:0}
+#album .row button>span{white-space:normal}
+.quest [hidden]{display:none!important}
+.quest button,.quest a{scroll-margin-block:12px}
+.quest #quiz{scroll-margin-top:5px}
+@media(max-width:1080px){
+ #sceneAndQuiz{grid-template-columns:minmax(0,1.42fr) minmax(340px,1fr);gap:12px}
+ #sceneAndQuiz>.paper{padding:13px}
+ #sceneAndQuiz #clue{padding:18px}
+ #visualType button{padding-inline:10px}
+ #stage{height:clamp(290px,36vh,398px)}
+ .quest .row{gap:9px}
+ #badgeIcon{display:none}
+}
+@media(max-width:870px){
+ .quest #moreNav{gap:15px}
+ #sceneAndQuiz{grid-template-columns:minmax(0,1.2fr) minmax(304px,1fr);gap:9px}
+ #sceneAndQuiz>.paper{padding:11px;border-radius:15px}
+ #sceneAndQuiz #clue{padding:13px}
+ #visualType button{font-size:12px;padding-inline:8px}
+ #stage{height:clamp(260px,33vh,370px)}
+ .pictureFoot{flex-wrap:wrap;gap:4px 8px}
+ #answers button{gap:9px;min-height:54px;padding:9px}
+ #question{font-size:19px;margin:6px 0 13px}
+ #cityName{font-size:24px}
+ #fact{font-size:14px}
+ .quest .row button>span{font-size:13px;padding:10px 29px 10px 10px}
+ .quest .row b{right:8px;bottom:8px}
+ #album .row .earned b,.quest .row .earned b{width:19px;height:19px}
+ #hintText{font-size:11px}
+}
+@media(max-width:720px){
+ .quest .intro{padding-bottom:10px}
+ .quest main{padding-top:11px}
+ #sceneAndQuiz{grid-template-columns:minmax(0,1fr)}
+ #stage{height:clamp(176px,53vw,318px);margin:7px 0;border-radius:12px}
+ #sceneAndQuiz>.paper{padding:9px}
+ #cityName{font-size:22px}
+ #showAlbum{font-size:13px;padding:6px 7px 6px 10px;border-radius:11px;gap:5px}
+ #foundCount{padding:5px 6px;font-size:13px}
+ #visualType{padding:2px}
+ #visualType button{padding:5px 10px;min-height:33px;font-size:13px}
+ .quest small,#pictureCaption{font-size:12px}
+ #instructions{min-height:21px}
+ #readFirst{font-size:12px}
+ #sceneAndQuiz #clue{padding:11px 13px}
+ #clue[data-done=true] #question{margin:6px 0 10px;line-height:1.38}
+ #question{font-size:18px;line-height:1.3;margin:4px 0 10px}
+ #foundName{font-size:21px}
+ #discovery{gap:11px}
+ #answers{gap:5px}
+ #answers button{min-height:46px;padding:6px 10px;gap:10px;border-radius:12px}
+ #answers button i{min-width:29px;height:29px;border-radius:10px}
+ .optionText b{font-size:14px}
+ #showHint{font-size:13px;margin-top:5px;min-height:38px}
+ #helpBlock{margin-top:7px;padding:9px 11px}
+ #controlStrip{inset:auto 7px 7px}
+ #controlStrip button{height:34px}
+ #line{margin-top:16px}
+ #chapterTitle{font-size:16px}
+ #nextChapter{font-size:13px;padding-inline:5px}
+ .quest .row{margin-top:9px;gap:9px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #album .labelRow{padding:12px 14px 7px}
+ #album .labelRow h2{font-size:18px}
+ #albumSummary{font-size:13px;padding:0 14px 12px}
+ #collections{padding:0 14px 13px}
+ #collections h3{font-size:14px}
+ #albumActions{padding:12px 14px;flex-wrap:wrap}
+ .quest footer{align-items:flex-start;flex-direction:column;gap:8px}
+}
+@media(max-width:490px){
+ #pins button{width:40px;height:40px;margin:-20px 0 0 -20px;padding:4px}
+ .quest #moreNav{gap:14px}
+}
+@media(max-width:365px){
+ .quest #moreNav{gap:10px}
+ .quest #moreNav a{font-size:11.5px}
+ #showAlbum{padding:4px 5px 4px 8px;font-size:12px}
+ #where,#indexText{font-size:11px}
+ #foundCount{font-size:12px}
+ #cityName{font-size:20px}
+ #controlStrip>div{gap:4px}
+ #pictureCaption,#hintText{font-size:11px}
+ #sceneAndQuiz #clue{padding:10px}
+ #question{font-size:17px}
+ .quest .row{gap:6px}
+ #album .row button>span{font-size:12px}
+}
+@media(max-height:520px) and (min-width:640px){
+ .quest main{padding-top:7px}
+ .quest .intro{padding-bottom:6px}
+ #where{margin-right:7px}
+ #cityName{display:inline;font-size:19px}
+ #sceneAndQuiz{grid-template-columns:minmax(0,1.2fr) minmax(290px,1fr)}
+ #sceneAndQuiz>.paper,#sceneAndQuiz #clue{padding:9px}
+ #stage{height:clamp(161px,46vh,243px);margin:6px 0}
+ #answers{gap:4px}
+ #answers button{min-height:43px;padding:5px 8px}
+ #question{font-size:16px;margin:3px 0 7px}
+ #showHint{min-height:34px;margin-top:4px}
+ #instructions{min-height:20px}
+}
+
+
+#postcard{container-type:inline-size}
+@container(max-width:530px){
+ #stage{min-height:224px}
+ #stage[data-display=model] #artifact{height:calc(100% - 42px)}
+ #controlStrip{inset:auto 7px 7px}
+ #stage[data-display=model] #controlStrip button{min-height:36px;min-width:36px}
+ #pictureCaption{flex:1 1 auto}
+ #hintText{flex:1 1 auto}
+ #stage[data-display=map]+.pictureFoot #pictureCaption{flex:1 0 40%}
+ #stage[data-display=map]+.pictureFoot #hintText{flex:1 0 44%}
+}
+@media(max-height:520px) and (min-width:640px){
+ #stage{min-height:182px}
+ #stage[data-display=model] #artifact{height:calc(100% - 38px)}
+ #controlStrip{bottom:4px}
+}
+
+@media(max-width:490px) and (max-height:771px){
+ .quest .intro{padding-bottom:7px}
+ .quest main{padding-top:7px}
+ #stage{height:clamp(174px,27vh,204px);min-height:0}
+ #stage[data-display=model]+.pictureFoot #pictureCaption{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+ #stage[data-display=model]+.pictureFoot #hintText{text-align:center}
+ #sceneAndQuiz{gap:7px}
+ #question{font-size:17px;margin:3px 0 7px}
+ #answers button{min-height:44px;padding:6px 9px}
+ #sceneAndQuiz #clue{padding:9px}
+}
+
+#bookRow{display:flex;gap:7px 16px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin:2px 21px 17px}
+#bookRow #albumSummary{padding:0}
+#readerLink{display:inline-flex;align-items:center;font-size:13px;min-height:36px;padding-inline:12px;background:var(--soft);border-radius:10px}
+@media(max-width:720px){#bookRow{margin:0 14px 12px}}
