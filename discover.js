@@ -416,6 +416,8 @@ function render() {
       "該当する都市がありません。条件をリセットするか、別の言葉で検索してください。",
     ),
   );
+  $("purpose").href = t("why-ko.html", "why.html?lang=en", "why-ja.html");
+  put("purpose", t("왜 오픈소스인가", "Why open source?", "公開する理由"));
   put("sourceTitle", t("실험을 직접 만들려면", "Build your own experiment", "実験を作ってみる"));
   put("repoData", t("데이터 출처", "Data sources", "データ出典") + " ↗");
   put("beginning", t("맨 위로", "Back to top", "最上部へ") + " ↑");

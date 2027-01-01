@@ -6,6 +6,8 @@
 [![License: mixed](https://img.shields.io/badge/License-mixed-64748b?style=flat)](https://github.com/MosslandOpenDevs/parallel-cities-oss/blob/main/NOTICE.md)
 <!-- opendevs-badges:end -->
 
+**Why open source?** &nbsp; [When a bus waits, who saves time?](https://mosslandopendevs.github.io/parallel-cities-oss/why.html?lang=en) · [한국어](https://mosslandopendevs.github.io/parallel-cities-oss/why-ko.html) · [日本語](https://mosslandopendevs.github.io/parallel-cities-oss/why-ja.html)
+
 ## [🌐 200 cities · 267 cases](https://mosslandopendevs.github.io/parallel-cities-oss/discover.html)
 
 [한국어](https://mosslandopendevs.github.io/parallel-cities-oss/discover.html?lang=ko) · [English](https://mosslandopendevs.github.io/parallel-cities-oss/discover.html?lang=en) · [日本語](https://mosslandopendevs.github.io/parallel-cities-oss/discover.html?lang=ja) · [Data sources](NOTICE.md) · [GitHub](https://github.com/MosslandOpenDevs/parallel-cities-oss)

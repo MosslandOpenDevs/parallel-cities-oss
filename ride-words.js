@@ -84,6 +84,8 @@ export function words() {
   document.title = tr("도시 여행", "Cities", "都市の旅") + " · Parallel Cities";
   siteLinks($("pages"));
   $("international").href = local("discover.html");
+  $("purpose").href = tr("why-ko.html", "why.html?lang=en", "why-ja.html");
+  $("purpose").textContent = tr("왜 오픈소스인가", "Why open source?", "公開する理由");
   $("international").textContent = tr(
     "세계 200개 도시 탐색 →",
     "Explore 200 cities →",

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko" class="no-js" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>버스가 2분 더 기다리면, 누구의 시간이 줄어들까? · Parallel Cities · Mossland</title>
+<meta name="description" content="누군가는 버스를 놓치지 않는다. 먼저 탄 사람은 제시간에 출발할 기회를 잃는다. 모스랜드가 도시의 선택을 두 번 실행할 수 있게 만든 이유가 여기에 있다.">
+<link rel="canonical" href="https://mosslandopendevs.github.io/parallel-cities-oss/why-ko.html">
+<link rel="alternate" hreflang="ko" href="https://mosslandopendevs.github.io/parallel-cities-oss/why-ko.html">
+<link rel="alternate" hreflang="en" href="https://mosslandopendevs.github.io/parallel-cities-oss/why.html?lang=en">
+<link rel="alternate" hreflang="ja" href="https://mosslandopendevs.github.io/parallel-cities-oss/why-ja.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="버스가 2분 더 기다리면, 누구의 시간이 줄어들까? · Parallel Cities · Mossland">
+<meta property="og:description" content="누군가는 버스를 놓치지 않는다. 먼저 탄 사람은 제시간에 출발할 기회를 잃는다. 모스랜드가 도시의 선택을 두 번 실행할 수 있게 만든 이유가 여기에 있다.">
+<meta property="og:image" content="https://mosslandopendevs.github.io/parallel-cities-oss/why.webp">
+<meta property="og:image:alt" content="벨파스트 5A번과 600번 버스의 환승 상황을 재구성한 축소 모형">
+<meta property="og:site_name" content="Parallel Cities">
+<meta property="og:url" content="https://mosslandopendevs.github.io/parallel-cities-oss/why-ko.html">
+<script>
+(() => {
+    const root = document.documentElement;
+    root.classList.remove("no-js");
+    try {
+      const theme = localStorage.getItem("moss.essay.theme");
+      if (theme === "light" || theme === "dark") root.dataset.theme = theme;
+    } catch {}
+})();
+</script>
+<link rel="stylesheet" href="why.css">
+<script defer src="why-data.js"></script>
+<script defer src="why.js"></script>
+</head>
+<body class="city">
+<a class="skip" href="#part-1">본문으로</a>
+<header class="mast">
+  <div class="page row">
+    <a class="brand" rel="home" href="https://mosslandopendevs.github.io/parallel-cities-oss/?lang=ko" translate="no"><svg class="icon back" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg><b>Mossland</b><span>Parallel Cities</span></a>
+    <div class="controls"><nav class="languages" aria-label="언어"><a href="why-ko.html" hreflang="ko" lang="ko" aria-current="true">한국어</a><a href="why.html?lang=en" hreflang="en" lang="en">English</a><a href="why-ja.html" hreflang="ja" lang="ja">日本語</a></nav><button id="theme" title="화면 밝기 전환" aria-label="화면 밝기 전환"><svg class="icon day" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2M12 21v2M23 12h-2M3 12H1M19.78 4.22l-1.42 1.42M5.64 18.36l-1.42 1.42M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42"/></svg><svg class="icon night" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M20.6 14.1A9 9 0 0 1 9.9 3.4 9 9 0 1 0 20.6 14.1Z"/></svg></button></div>
+  </div>
+  <div id="progress"></div>
+</header>
+<main>
+<article aria-labelledby="title">
+<div class="hero"><div class="page cover">
+  <div class="lead">
+    <div class="eyeline"><i></i><span>모스랜드가 소스를 공개하는 이유</span><em>01</em></div>
+    <h1 id="title"><span>버스가 2분 더 기다리면,</span><span>누구의 시간이 줄어들까?</span></h1>
+    <p>누군가는 버스를 놓치지 않는다. 먼저 탄 사람은 제시간에 출발할 기회를 잃는다. 모스랜드가 도시의 선택을 두 번 실행할 수 있게 만든 이유가 여기에 있다.</p>
+    <div class="actions"><a class="primary" href="#part-1">본문으로<svg class="icon down" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a><a class="secondary" href="https://mosslandopendevs.github.io/parallel-cities-oss/?lang=ko" target="_blank" rel="noopener noreferrer">프로젝트 열기<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+  </div>
+  <figure class="model"><div class="dots"></div><img src="why.webp" width="1560" height="1287" alt="벨파스트 5A번과 600번 버스의 환승 상황을 재구성한 축소 모형" fetchpriority="high">
+    <figcaption><span aria-hidden="true">01 / 03</span> <b translate="no">Parallel Cities</b></figcaption>
+  </figure>
+</div></div>
+<div class="page inside">
+  <aside><nav aria-label="이 글의 순서"><h2>이 글의 순서</h2><ol><li><a href="#part-1"><span>01</span>정류장의 시계가 8시 44분을 가리킨다</a></li><li><a href="#part-2"><span>02</span>숫자가 결론처럼 보이는 순간</a></li><li><a href="#part-3"><span>03</span>모스랜드가 지도를 다시 쓰는 이유</a></li><li><a href="#part-4"><span>04</span>사진 일곱 장과 조명 일곱 개의 차이</a></li><li><a href="#part-5"><span>05</span>반례를 보낼 수 있는 주소</a></li><li><a href="#sources"><span>↳</span>근거와 코드</a></li></ol>
+    <a class="toc-source" href="https://github.com/MosslandOpenDevs/parallel-cities-oss" target="_blank" rel="noopener noreferrer">소스 코드<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav>
+    <details><summary>이 글의 순서</summary><ol><li><a href="#part-1"><span>01</span>정류장의 시계가 8시 44분을 가리킨다</a></li><li><a href="#part-2"><span>02</span>숫자가 결론처럼 보이는 순간</a></li><li><a href="#part-3"><span>03</span>모스랜드가 지도를 다시 쓰는 이유</a></li><li><a href="#part-4"><span>04</span>사진 일곱 장과 조명 일곱 개의 차이</a></li><li><a href="#part-5"><span>05</span>반례를 보낼 수 있는 주소</a></li><li><a href="#sources"><span>↳</span>근거와 코드</a></li></ol></details>
+  </aside>
+  <div class="copy">
+  <section id="part-1" class="part"><h2>정류장의 시계가 8시 44분을 가리킨다</h2>
+<p>벨파스트 옥스퍼드 스트리트. 600번 버스에 이미 탄 사람에게 가장 반가운 소리는 출입문이 닫히는 소리일 것이다. 같은 정류장으로 오고 있는 5A번 버스 안에서 그 소리를 듣고 싶은 사람은 드물다.</p>
+<p>이 장면을 두 번 돌려 보자. 첫 번째에는 600번이 정시에 떠난다. 5A번이 3분 늦었다고 가정하면, 갈아타려던 사람들은 다음 차를 타고 9시 21분에 목적지에 닿는다. 두 번째에는 운전자가 2분을 기다린다. 이번에는 환승에 성공한다. 도착 시각은 8시 55분이다.</p>
+<p>2분을 기다렸는데 도착은 26분 빨라진다. 버스가 더 빨리 달린 구간은 없다. 다음 차가 오기까지의 간격이 길었을 뿐이다.</p>
+<p>이 실험에는 2016년 9월 5일의 공개 운행 시간표를 썼다. 지연 시간과 승객 수, 환승에 필요한 1분은 우리가 정한 조건이다. 그날 누가 실제로 버스를 놓쳤는지는 이 자료로 알 수 없다.</p>
+<figure id="transfer" class="plate transfer" aria-labelledby="transferTitle">
+ <figcaption><span class="tag"><i></i>직접 해보기 &nbsp;01</span>
+ <h3 id="transferTitle">누구를 위해 2분을 기다릴까</h3>
+ <p>환승객을 4명에서 3명으로 줄여 보자. 같은 인원으로 디트로이트에서도 비교할 수 있다.</p></figcaption>
+ <div class="panel"><div class="pair"><div role="group" class="switches" id="timetable" aria-label="시간표"><button type="button" data-v="belfast" aria-pressed="true">벨파스트</button><button type="button" data-v="detroit" aria-pressed="false">디트로이트</button></div><span id="route" class="date"></span></div>
+    <div class="route-line"><div><span>정시 출발</span><strong id="leave1">08:44</strong></div>
+    <div class="track" aria-hidden="true"><span>+2 분</span><svg viewBox="0 0 60 32" fill="currentColor"><rect y="2" x="1" rx="5" width="58" height="24"/><path d="M5 6h9v10H5zm13 0h9v10h-9zm13 0h9v10h-9zm13 0h10v15H44z" fill="var(--panel)"/><circle cx="12" cy="26" r="5"/><circle cx="47" cy="26" r="5"/></svg></div>
+    <div><span>기다린 뒤 출발</span><strong id="leave2">08:46</strong></div></div>
+    <div class="stepper">
+ <label for="riders">환승객 수 <b id="ridersValue">4명</b></label>
+ <div class="range"><button type="button" data-down="riders" aria-label="환승객 수 · 줄이기">−</button>
+ <input id="riders" type="range" min="1" max="8" step="1" value="4">
+ <button type="button" data-up="riders" aria-label="환승객 수 · 늘리기">+</button></div></div>
+    <div class="balances">
+      <div><div class="pair"><span>먼저 탄 승객이 기다린 시간</span><b id="cost"></b></div><div class="bar"><i id="costBar"></i></div></div>
+      <div><div class="pair"><span>환승객이 아낀 시간</span><b id="savings"></b></div><div class="bar"><i id="saveBar"></i></div></div>
+    </div>
+    <div class="outcome" role="status"><strong id="balance"></strong><div id="arrival"></div></div>
+    <div class="unit">2016년 시간표에 가정한 승객 수와 지연을 적용했다. 승객별 소요 시간을 합산했다.</div></div>
+ <noscript><p>아래 링크에서 실험을 열 수 있습니다. 이 글에서 조작하려면 JavaScript를 켜세요.</p></noscript>
+ <div class="plate-end"><a class="go" href="https://mosslandopendevs.github.io/parallel-cities-oss/transfer.html?city=belfast&amp;slot=am&amp;late=3&amp;limit=2&amp;change=4&amp;riders=42&amp;lang=ko" target="_blank" rel="noopener noreferrer">이 조건으로 환승 실험 열기<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+ </figure>
+</section>
+<section id="part-2" class="part"><h2>숫자가 결론처럼 보이는 순간</h2>
+<p>이미 탄 42명이 2분씩 기다리면 모두 84분이다. 네 사람이 26분씩 절약하면 104분이다. 한 사람의 1분에 같은 무게를 두면, 기다린 쪽에서 승객 전체가 쓴 시간이 20분 줄어든다.</p>
+<p>넷 중 한 사람이 버스를 타지 않는다면 어떻게 될까. 이 한 사람의 부재만으로 20분 절약은 6분 손해로 바뀐다. 이번에는 네 사람을 그대로 두고 시간표만 디트로이트로 바꿔 보자. 그곳에서 고른 연결편으로는 한 사람이 18분을 아낀다. 네 사람을 합쳐도 72분이다. 두 도시에서 출발을 늦춘 시간은 똑같다.</p>
+<p>여기서 잠깐, 먼저 탄 승객 중 한 사람에게도 다음 환승이 있다고 해 보자. 그가 2분 차이로 마지막 연결편을 놓친다면, 우리가 계산한 84분에 그 사람의 손실은 얼마나 들어 있을까. 정확히 2분이다. 이 모형에서 그의 여정은 600번에서 내리는 순간 끝나기 때문이다.</p>
+<blockquote>모형이 어디서 끝나는지는 누가 계산에서 빠지는지를 결정한다.</blockquote>
+<p>우리가 계산을 공개하는 이유는 이 경계를 다른 사람도 옮길 수 있게 하려는 것이다. 이용자는 시간표를 바꿀 수 있고, 개발자는 한 번 더 갈아타는 여정을 덧붙일 수 있다. 먼저 탄 승객의 사정을 아는 사람에게는 ‘그 가정을 바꾸면 결과가 달라진다’고 보여 줄 방법이 생긴다.</p>
+</section>
+<section id="part-3" class="part"><h2>모스랜드가 지도를 다시 쓰는 이유</h2>
+<p>모스랜드는 2018년, 실제 장소를 찾아가는 일이 게임 속 행동이 되는 위치 기반 게임에서 출발했다. 지도에 표시한 건물 하나가 사람을 움직이게 했다. 같은 장소라도 무엇을 할 수 있게 했는지에 따라 사람들이 찾아갈 이유가 달라졌다.</p>
+<p>지금 모스랜드가 다루는 문제에는 AI가 데이터를 고르고, 사람이 그 자료로 제안을 검토하는 과정이 있다. 지도에서 무엇을 보여 줄지 정하던 때와 닮은 점이 있다. 선택지를 만든 쪽은 무엇을 생략했는지 안다. 그중 하나를 고르는 사람에게는 생략된 부분이 좀처럼 보이지 않는다.</p>
+<p>콜롬비아 메데인은 연말이면 강변과 도심을 <a class="inline" href="https://www.epm.com.co/institucional/sala-de-prensa/noticias-y-novedades/alumbrados-navidenos-epm-medellin-pesebre-luz/" target="_blank" rel="noopener noreferrer">크리스마스 조명</a>으로 꾸민다. 이 도시에서 가상의 빛 축제를 준비한다고 해 보자. 행사 기록을 맡은 사람이 AI에게 부탁한다. ‘일곱 곳에 설치한 조명이 사진에 다 나왔는지 확인해 주세요.’ 사진 묶음을 파는 쪽은 장수를 쉽게 증명할 수 있다. 구매자에게 필요한 사실은 한 장을 더 얻으면 지금까지 보지 못한 조명이 하나라도 새로 보이느냐다.</p>
+<figure id="ridge" class="plate ridge" aria-labelledby="ridgeTitle">
+ <figcaption><span class="tag"><i></i>직접 해보기 &nbsp;02</span>
+ <h3 id="ridgeTitle">언덕 너머로 3번이 보이는 높이</h3>
+ <p>조명 높이를 73m에서 74m로 바꿔 보자. 단면에는 카메라 A에서 3번까지의 시선을 표시했다.</p></figcaption>
+ <div class="panel"><div class="relief">
+   <div class="pair"><b>Medellín</b><span id="sight"></span></div>
+   <svg class="section" aria-hidden="true" viewBox="0 0 640 200">
+    <path d="M26 46H615M26 98H615M26 150H615" stroke="#799e9a" stroke-opacity=".35" stroke-dasharray="3 6"/>
+    <path id="hill" fill="#297266"/><path id="summit" fill="none" stroke="#7bcdb7" stroke-width="2"/>
+    <path id="tower" stroke="#f9dc96" stroke-width="3"/><path id="ray" stroke-width="2.7" stroke="#ffd487" fill="none"/>
+    <circle id="eye" r="7" fill="#9cdefa"/><circle id="tip" r="8" fill="#ffda79"/><circle id="where" r="8" fill="#fa835c" stroke="white" stroke-width="2"/>
+    <text id="cameraTag" x="19">A</text><text id="lampTag" x="582">3</text>
+   </svg>
+   <div class="pair"><span>A + C</span><div id="visible" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i></div><b id="lamps"></b></div></div>
+   <div class="stepper">
+ <label for="height">조명 높이 <b id="heightValue">65 m</b></label>
+ <div class="range"><button type="button" data-down="height" aria-label="조명 높이 · 줄이기">−</button>
+ <input id="height" type="range" min="65" max="80" step="1" value="65">
+ <button type="button" data-up="height" aria-label="조명 높이 · 늘리기">+</button></div></div>
+   <div role="group" class="switches" id="heights" aria-label="높이 바로 선택"><button type="button" data-v="65" aria-pressed="true">65 m</button><button type="button" data-v="73" aria-pressed="false">73 m</button><button type="button" data-v="74" aria-pressed="false">74 m</button></div>
+   <p class="status" id="lineResult" role="status"></p>
+   <div class="unit">높이를 강조한 지형 단면 · 가상 조명<br>Mapzen Terrain Tiles · USGS · NOAA · Natural Earth</div></div>
+ <noscript><p>아래 링크에서 실험을 열 수 있습니다. 이 글에서 조작하려면 JavaScript를 켜세요.</p></noscript>
+ <div class="plate-end"><a class="go" href="https://mosslandopendevs.github.io/parallel-cities-oss/festival.html?city=medellin&amp;camera=A&amp;light=3&amp;height=65&amp;choice=C&amp;mode=terrain&amp;lang=ko" target="_blank" rel="noopener noreferrer">이 시야를 지형에서 확인하기<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+ </figure>
+</section>
+<section id="part-4" class="part"><h2>사진 일곱 장과 조명 일곱 개의 차이</h2>
+<p>실험에서는 메데인의 실제 지형 위에 조명 일곱 개의 위치를 임의로 정했다. 처음 촬영한 A 지점에서 1번, 2번, 7번이 보인다. B 지점의 사진 다섯 장을 더 얻으면 그중 세 장이 겹친다. C 지점은 네 장뿐이지만 겹치는 건 한 장이다. 더 작은 묶음이 한 곳을 더 보여 준다.</p>
+<p>그런데 A와 C를 합쳐도 3번은 없다. 조명 높이를 65m에서 74m로 올리면 A에서 3번이 보이기 시작한다. 실제 도시에서 필요한 설치 높이를 구한 것은 아니다. 이 계산은 100m 간격으로 표본을 잡은 지형과 직선 시야를 쓰며, 건물이나 나무는 고려하지 않는다. 이처럼 근거가 남아 있어야 답이 바뀌는 이유와 답을 적용해도 되는 범위를 구분할 수 있다.</p>
+<p>모의 거래에서는 판매자가 보낸 조명 번호를 위치·높이와 대조하고, 빠진 항목이 있으면 지급을 보류할 수 있다. 가격은 모스코인(MOC)으로 표시하지만 이 실험에서 실제 자산은 오가지 않는다. 우리가 확인하려는 것은 AI에게 어디까지 결정을 맡겨도 될지, 그리고 누락을 발견한 사람이 어떤 기록을 보고 지급에 이의를 제기할 수 있을지다.</p>
+</section>
+<section id="part-5" class="part"><h2>반례를 보낼 수 있는 주소</h2>
+<p>누군가 첫 번째 실험이 틀렸다고 말할 때, 가장 듣고 싶은 다음 말은 ‘이 정류장을 하나 더 넣어 보세요’다. 그 말에는 놓친 사람과 고칠 방법이 함께 들어 있다.</p>
+<p>Parallel Cities에서 실험을 공유할 때는 출발 조건을 주소에 남긴다. 같은 링크를 연 두 사람이 서로 다른 의견을 갖고 있어도 어느 버스가 몇 시에 왔는지부터 다시 합의할 필요는 없다. 시간의 합을 줄일지, 마지막 연결편을 지킬지에 더 긴 시간을 쓸 수 있다.</p>
+<p>앞으로 모스랜드가 AI를 활용한 조사 결과를 내놓을 때도 이 실험을 기준으로 삼고 싶다. 가령 ‘이 도시에서는 버스를 기다리는 편이 낫다’는 문장 옆에, 결론이 뒤집히는 조건까지 열어 볼 수 있는 링크를 두는 것이다. 제안을 처음 만든 사람과 그 결과를 감수하는 사람이 같은 자료를 열 수 있어야 한다. 더 나아가 두 번째 사람이 첫 번째 사람의 계산을 고쳐서 돌려줄 수 있어야 한다. 그래서 우리는 결과를 보여 주는 화면과 함께, 한 사람을 더 태우거나 한 정거장을 더 갈 수 있도록 계산을 공개한다.</p>
+<div class="question"><span class="tag">독자에게</span><p>600번에 이미 탄 42명 가운데 당신이 있다면, 어떤 조건에서 2분을 기다리겠는가?</p></div>
+</section>
+  <section id="sources" class="sources"><h2>근거와 코드</h2><dl><div><dt>모스랜드가 하는 일</dt><dd><a class="" href="https://moss.land/" target="_blank" rel="noopener noreferrer">모스랜드 소개<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="" href="https://github.com/MosslandOpenDevs" target="_blank" rel="noopener noreferrer">MosslandOpenDevs<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="" href="https://agora.moss.land/" target="_blank" rel="noopener noreferrer">Agora<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="" href="https://disclosure.moss.land/" target="_blank" rel="noopener noreferrer">공시<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></dd></div><div><dt>2016년 대중교통 시간표</dt><dd><a class="" href="https://zenodo.org/records/1186215" target="_blank" rel="noopener noreferrer">Kujala, Weckström &amp; Darst · Zenodo v1.2<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="" href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODI Belfast · ODbL 1.0<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="" href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">Detroit Department of Transportation · CC0<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="" href="https://github.com/MosslandOpenDevs/parallel-cities-oss/blob/main/TRANSFERS.md" target="_blank" rel="noopener noreferrer">TRANSFERS.md<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="" href="https://github.com/MosslandOpenDevs/parallel-cities-oss/blob/main/transfer-model.js" target="_blank" rel="noopener noreferrer">transfer-model.js<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></dd></div><div><dt>메데인의 연말 조명과 가상 시야 실험</dt><dd><a class="" href="https://www.epm.com.co/institucional/sala-de-prensa/noticias-y-novedades/alumbrados-navidenos-epm-medellin-pesebre-luz/" target="_blank" rel="noopener noreferrer">EPM · Alumbrados Navideños<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="" href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener noreferrer">Mapzen Terrain Tiles · USGS / NOAA<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="" href="https://github.com/MosslandOpenDevs/parallel-cities-oss/blob/main/FESTIVAL.md" target="_blank" rel="noopener noreferrer">FESTIVAL.md<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="" href="https://github.com/MosslandOpenDevs/parallel-cities-oss/blob/main/festival-model.js" target="_blank" rel="noopener noreferrer">festival-model.js<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="" href="https://github.com/MosslandOpenDevs/parallel-cities-oss/blob/main/NOTICE.md" target="_blank" rel="noopener noreferrer">NOTICE.md<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></dd></div></dl>
+    <div class="actions"><a class="primary" href="https://mosslandopendevs.github.io/parallel-cities-oss/?lang=ko" target="_blank" rel="noopener noreferrer">프로젝트 열기<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="secondary" href="https://github.com/MosslandOpenDevs/parallel-cities-oss" target="_blank" rel="noopener noreferrer">GitHub<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="secondary" href="https://github.com/MosslandOpenDevs/parallel-cities-oss/blob/main/README.md" target="_blank" rel="noopener noreferrer">README<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+    <p class="disclosure"><a class="" href="https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md" target="_blank" rel="noopener noreferrer">AI 보조 · 사람 검토<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></p>
+  </section>
+  </div>
+</div>
+</article>
+<div class="page"><div class="related"><h3>다른 주제로 읽기</h3><div><a href="https://mosslandopendevs.github.io/voting-lab/why-ko.html"><span>02 &nbsp; Voting Lab</span><strong>같은 아홉 표로 세 후보가 이긴 이유 <svg class="icon right" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></strong></a><a href="https://mosslandopendevs.github.io/physical-sim-lab/why-ko.html"><span>03 &nbsp; Physical Simulation Lab</span><strong>24.80mm나 들어갔는데 왜 실패일까? <svg class="icon right" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></strong></a></div></div></div>
+</main>
+<footer><div class="page row"><a class="series" href="https://moss.land/" target="_blank" rel="noopener noreferrer">Mossland<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a href="#top">맨 위로<svg class="icon up" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></div></footer>
+</body>
+</html>

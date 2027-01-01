@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ja" class="no-js" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>バスが2分待つと、誰の時間が浮くのか · Parallel Cities · Mossland</title>
+<meta name="description" content="乗り継ぎに間に合う人がいる。定刻に出発できなくなる人もいる。モスランドが Parallel Cities で同じ朝を二度試せるようにしたのには、理由がある。">
+<link rel="canonical" href="https://mosslandopendevs.github.io/parallel-cities-oss/why-ja.html">
+<link rel="alternate" hreflang="ko" href="https://mosslandopendevs.github.io/parallel-cities-oss/why-ko.html">
+<link rel="alternate" hreflang="en" href="https://mosslandopendevs.github.io/parallel-cities-oss/why.html?lang=en">
+<link rel="alternate" hreflang="ja" href="https://mosslandopendevs.github.io/parallel-cities-oss/why-ja.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="バスが2分待つと、誰の時間が浮くのか · Parallel Cities · Mossland">
+<meta property="og:description" content="乗り継ぎに間に合う人がいる。定刻に出発できなくなる人もいる。モスランドが Parallel Cities で同じ朝を二度試せるようにしたのには、理由がある。">
+<meta property="og:image" content="https://mosslandopendevs.github.io/parallel-cities-oss/why.webp">
+<meta property="og:image:alt" content="ベルファストのバス停で5A系統から600系統に乗り継ぐ場面を再現した模型。">
+<meta property="og:site_name" content="Parallel Cities">
+<meta property="og:url" content="https://mosslandopendevs.github.io/parallel-cities-oss/why-ja.html">
+<script>
+(() => {
+    const root = document.documentElement;
+    root.classList.remove("no-js");
+    try {
+      const theme = localStorage.getItem("moss.essay.theme");
+      if (theme === "light" || theme === "dark") root.dataset.theme = theme;
+    } catch {}
+})();
+</script>
+<link rel="stylesheet" href="why.css">
+<script defer src="why-data.js"></script>
+<script defer src="why.js"></script>
+</head>
+<body class="city">
+<a class="skip" href="#part-1">本文を読む</a>
+<header class="mast">
+  <div class="page row">
+    <a class="brand" rel="home" href="https://mosslandopendevs.github.io/parallel-cities-oss/?lang=ja" translate="no"><svg class="icon back" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg><b>Mossland</b><span>Parallel Cities</span></a>
+    <div class="controls"><nav class="languages" aria-label="言語"><a href="why-ko.html" hreflang="ko" lang="ko">한국어</a><a href="why.html?lang=en" hreflang="en" lang="en">English</a><a href="why-ja.html" hreflang="ja" lang="ja" aria-current="true">日本語</a></nav><button id="theme" title="配色を切り替える" aria-label="配色を切り替える"><svg class="icon day" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2M12 21v2M23 12h-2M3 12H1M19.78 4.22l-1.42 1.42M5.64 18.36l-1.42 1.42M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42"/></svg><svg class="icon night" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M20.6 14.1A9 9 0 0 1 9.9 3.4 9 9 0 1 0 20.6 14.1Z"/></svg></button></div>
+  </div>
+  <div id="progress"></div>
+</header>
+<main>
+<article aria-labelledby="title">
+<div class="hero"><div class="page cover">
+  <div class="lead">
+    <div class="eyeline"><i></i><span>ソースを公開する理由</span><em>01</em></div>
+    <h1 id="title"><span>バスが2分待つと、</span><span>誰の時間が浮くのか</span></h1>
+    <p>乗り継ぎに間に合う人がいる。定刻に出発できなくなる人もいる。モスランドが Parallel Cities で同じ朝を二度試せるようにしたのには、理由がある。</p>
+    <div class="actions"><a class="primary" href="#part-1">本文を読む<svg class="icon down" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a><a class="secondary" href="https://mosslandopendevs.github.io/parallel-cities-oss/?lang=ja" target="_blank" rel="noopener noreferrer">プロジェクトを開く<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+  </div>
+  <figure class="model"><div class="dots"></div><img src="why.webp" width="1560" height="1287" alt="ベルファストのバス停で5A系統から600系統に乗り継ぐ場面を再現した模型。" fetchpriority="high">
+    <figcaption><span aria-hidden="true">01 / 03</span> <b translate="no">Parallel Cities</b></figcaption>
+  </figure>
+</div></div>
+<div class="page inside">
+  <aside><nav aria-label="目次"><h2>目次</h2><ol><li><a href="#part-1"><span>01</span>停留所の時計は8時44分</a></li><li><a href="#part-2"><span>02</span>数字が結論に見えてくるとき</a></li><li><a href="#part-3"><span>03</span>モスランドが地図に立ち返る理由</a></li><li><a href="#part-4"><span>04</span>写真が7枚あっても照明は7つ写らない</a></li><li><a href="#part-5"><span>05</span>反例を送り返せるリンク</a></li><li><a href="#sources"><span>↳</span>出典とコード</a></li></ol>
+    <a class="toc-source" href="https://github.com/MosslandOpenDevs/parallel-cities-oss" target="_blank" rel="noopener noreferrer">ソースコード<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav>
+    <details><summary>目次</summary><ol><li><a href="#part-1"><span>01</span>停留所の時計は8時44分</a></li><li><a href="#part-2"><span>02</span>数字が結論に見えてくるとき</a></li><li><a href="#part-3"><span>03</span>モスランドが地図に立ち返る理由</a></li><li><a href="#part-4"><span>04</span>写真が7枚あっても照明は7つ写らない</a></li><li><a href="#part-5"><span>05</span>反例を送り返せるリンク</a></li><li><a href="#sources"><span>↳</span>出典とコード</a></li></ol></details>
+  </aside>
+  <div class="copy">
+  <section id="part-1" class="part"><h2>停留所の時計は8時44分</h2>
+<p>ベルファストのオックスフォード通り。600系統のバスに乗っていると、ドアの閉まる音にほっとする。これで出発できる。少し遅れて同じ停留所に向かっている5A系統の車内では、その音を聞きたい人はまずいない。</p>
+<p>この朝を二度過ごしてみよう。一度目、600系統は定刻に出る。5A系統が3分遅れたとすると、乗り継ぐはずだった人は次の便を待つことになり、目的地に着くのは9時21分だ。二度目は、運転手が出発を2分待つ。今度は乗り継ぎに間に合い、8時55分に到着する。</p>
+<p>2分待ったおかげで、到着が26分早まった。どの区間も走る速さは変わっていない。次の便までの間隔が長かったのだ。</p>
+<p>使ったのは2016年9月5日の公開時刻表だ。遅れと乗客数、乗り継ぎにかかる1分は、私たちが設定した。あの日、実際に誰かが乗り遅れたかどうかは時刻表からは分からない。</p>
+<figure id="transfer" class="plate transfer" aria-labelledby="transferTitle">
+ <figcaption><span class="tag"><i></i>試してみる &nbsp;01</span>
+ <h3 id="transferTitle">誰のために2分待つか</h3>
+ <p>乗り継ぐ人数を4人から3人に減らしてみよう。人数をそのままにして、デトロイトの便とも比べられる。</p></figcaption>
+ <div class="panel"><div class="pair"><div role="group" class="switches" id="timetable" aria-label="時刻表"><button type="button" data-v="belfast" aria-pressed="true">ベルファスト</button><button type="button" data-v="detroit" aria-pressed="false">デトロイト</button></div><span id="route" class="date"></span></div>
+    <div class="route-line"><div><span>定刻の出発</span><strong id="leave1">08:44</strong></div>
+    <div class="track" aria-hidden="true"><span>+2 分</span><svg viewBox="0 0 60 32" fill="currentColor"><rect y="2" x="1" rx="5" width="58" height="24"/><path d="M5 6h9v10H5zm13 0h9v10h-9zm13 0h9v10h-9zm13 0h10v15H44z" fill="var(--panel)"/><circle cx="12" cy="26" r="5"/><circle cx="47" cy="26" r="5"/></svg></div>
+    <div><span>待った後の出発</span><strong id="leave2">08:46</strong></div></div>
+    <div class="stepper">
+ <label for="riders">乗り継ぐ人数 <b id="ridersValue">4人</b></label>
+ <div class="range"><button type="button" data-down="riders" aria-label="乗り継ぐ人数 · 減らす">−</button>
+ <input id="riders" type="range" min="1" max="8" step="1" value="4">
+ <button type="button" data-up="riders" aria-label="乗り継ぐ人数 · 増やす">+</button></div></div>
+    <div class="balances">
+      <div><div class="pair"><span>先に乗った人の待ち時間</span><b id="cost"></b></div><div class="bar"><i id="costBar"></i></div></div>
+      <div><div class="pair"><span>乗り継ぐ人の短縮時間</span><b id="savings"></b></div><div class="bar"><i id="saveBar"></i></div></div>
+    </div>
+    <div class="outcome" role="status"><strong id="balance"></strong><div id="arrival"></div></div>
+    <div class="unit">2016年の時刻表に仮の乗客数と遅れを適用。時間は乗客全員の合計。</div></div>
+ <noscript><p>下のリンクから実験を開けます。このページで操作するにはJavaScriptを有効にしてください。</p></noscript>
+ <div class="plate-end"><a class="go" href="https://mosslandopendevs.github.io/parallel-cities-oss/transfer.html?city=belfast&amp;slot=am&amp;late=3&amp;limit=2&amp;change=4&amp;riders=42&amp;lang=ja" target="_blank" rel="noopener noreferrer">この条件で乗り継ぎを試す<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+ </figure>
+</section>
+<section id="part-2" class="part"><h2>数字が結論に見えてくるとき</h2>
+<p>すでに乗っている42人が2分ずつ待つと、合わせて84分。乗り継ぐ4人が26分ずつ節約すれば、計104分。誰の1分にも同じ重みを置くなら、待つことで全員の所要時間の合計は20分短くなる。</p>
+<p>4人のうち1人がその日、バスに乗らなかったとしよう。それだけで20分の節約が6分の損失に変わる。今度は4人に戻して、時刻表をデトロイトのものに替えてみる。こちらで選んだ便では、1人が節約できるのは18分。4人合わせても72分だ。どちらの街でもバスが待った時間は同じだった。</p>
+<p>もう一つ考えてみたい。600系統に乗っていた人にも、その先に乗り継ぎがあったとする。2分の遅れでその日の最終便を逃したら、先ほどの84分には、その人の損失がどれだけ含まれているだろう。ちょうど2分だ。このモデルの中で、その人の旅は600系統を降りたところで終わる。</p>
+<blockquote>旅のどこまでをモデルに含めるか。その線の引き方で、計算からこぼれ落ちる人が決まる。</blockquote>
+<p>だからこそ、この境目を誰でも動かせるようにしておきたい。利用者は抜けている乗り継ぎを指摘できる。路線を知る開発者は、その先の区間を計算に加えられる。同じ朝に戻って、旅の続きを考慮すると結論がどう変わるかを示せる。</p>
+</section>
+<section id="part-3" class="part"><h2>モスランドが地図に立ち返る理由</h2>
+<p>モスランドは2018年、実際の場所を訪ねることがゲームの中の行動になる位置情報ゲームから出発した。地図に建物を一つ載せると、そこに足を運ぶ理由が生まれた。同じ建物でも、そこで何ができるかで人の動きは変わった。</p>
+<p>いま私たちが取り組んでいる課題の一つは、AIが資料を選び、人がそれを読んで提案を判断するまでの過程にある。地図を作っていた頃と重なる点がある。作り手は地図に載せなかった場所を覚えている。その地図を使って行き先を決める人に、載らなかった場所は見えにくい。</p>
+<p>コロンビアのメデジンでは、年末になると川沿いや街なかを<a class="inline" href="https://www.epm.com.co/institucional/sala-de-prensa/noticias-y-novedades/alumbrados-navidenos-epm-medellin-pesebre-luz/" target="_blank" rel="noopener noreferrer">クリスマスの光</a>が彩る。この街で架空の光の祭りを開くとして、記録係がAIに「7か所の照明がすべて写真に収まっているか確認してほしい」と頼んだとしよう。写真を販売する側は、何枚そろえたかを簡単に示せる。買い手が知りたいのは、追加で買うと、今まで写っていなかった照明がいくつ見つかるかだ。</p>
+<figure id="ridge" class="plate ridge" aria-labelledby="ridgeTitle">
+ <figcaption><span class="tag"><i></i>試してみる &nbsp;02</span>
+ <h3 id="ridgeTitle">3番の照明が丘の上に見える高さ</h3>
+ <p>73 mと74 mを比べてみよう。断面図の線は、カメラAから3番の照明までの視線を示す。</p></figcaption>
+ <div class="panel"><div class="relief">
+   <div class="pair"><b>Medellín</b><span id="sight"></span></div>
+   <svg class="section" aria-hidden="true" viewBox="0 0 640 200">
+    <path d="M26 46H615M26 98H615M26 150H615" stroke="#799e9a" stroke-opacity=".35" stroke-dasharray="3 6"/>
+    <path id="hill" fill="#297266"/><path id="summit" fill="none" stroke="#7bcdb7" stroke-width="2"/>
+    <path id="tower" stroke="#f9dc96" stroke-width="3"/><path id="ray" stroke-width="2.7" stroke="#ffd487" fill="none"/>
+    <circle id="eye" r="7" fill="#9cdefa"/><circle id="tip" r="8" fill="#ffda79"/><circle id="where" r="8" fill="#fa835c" stroke="white" stroke-width="2"/>
+    <text id="cameraTag" x="19">A</text><text id="lampTag" x="582">3</text>
+   </svg>
+   <div class="pair"><span>A + C</span><div id="visible" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i></div><b id="lamps"></b></div></div>
+   <div class="stepper">
+ <label for="height">照明の高さ <b id="heightValue">65 m</b></label>
+ <div class="range"><button type="button" data-down="height" aria-label="照明の高さ · 減らす">−</button>
+ <input id="height" type="range" min="65" max="80" step="1" value="65">
+ <button type="button" data-up="height" aria-label="照明の高さ · 増やす">+</button></div></div>
+   <div role="group" class="switches" id="heights" aria-label="高さを選ぶ"><button type="button" data-v="65" aria-pressed="true">65 m</button><button type="button" data-v="73" aria-pressed="false">73 m</button><button type="button" data-v="74" aria-pressed="false">74 m</button></div>
+   <p class="status" id="lineResult" role="status"></p>
+   <div class="unit">高さを強調した地形断面図・仮想の照明<br>Mapzen Terrain Tiles · USGS · NOAA · Natural Earth</div></div>
+ <noscript><p>下のリンクから実験を開けます。このページで操作するにはJavaScriptを有効にしてください。</p></noscript>
+ <div class="plate-end"><a class="go" href="https://mosslandopendevs.github.io/parallel-cities-oss/festival.html?city=medellin&amp;camera=A&amp;light=3&amp;height=65&amp;choice=C&amp;mode=terrain&amp;lang=ja" target="_blank" rel="noopener noreferrer">地形の上で確かめる<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+ </figure>
+</section>
+<section id="part-4" class="part"><h2>写真が7枚あっても照明は7つ写らない</h2>
+<p>メデジンの実際の地形データに、私たちが位置を決めた7つの照明を置いた。撮影地点Aから見えるのは1番、2番、7番。Bで撮った写真を5枚買うと、3枚はAと重なる。Cの写真は4枚だが、重なるのは1枚だけだ。枚数の少ないほうが、新たに見える照明は一つ多い。</p>
+<p>それでもAとCには、3番が写っていない。照明の高さを65メートルから74メートルに上げると、Aから3番が見え始める。ここでは100メートル間隔で標高を取り、視線を直線で結んだ。建物や木は考慮していない。実際の設置に必要な高さを決めるには、もっと細かい資料が要る。計算の過程を残すと、なぜ答えが変わるのか、どこまでその答えを使えるのかを分けて考えられる。</p>
+<p>模擬取引では、売り手が送った照明の番号を位置と高さから照合し、不足があれば支払いを保留できる。価格の単位にはモスコイン（MOC）を使う。実際の資産は動かない。AIにどこまで判断を任せ、後で不足に気づいた人はどの記録をもとに支払いを問い直せるか。そこを確かめたい。</p>
+</section>
+<section id="part-5" class="part"><h2>反例を送り返せるリンク</h2>
+<p>最初のバスの実験に異論がある人から、こんなひと言が返ってきたらありがたい。「この停留所をもう一つ足してみてください」。それだけで、私たちが見落とした人のことも、確かめ方も分かる。</p>
+<p>Parallel Cities では、実験を始めたときの条件が共有リンクに残る。同じリンクを開いた二人は、意見が違っても、バスが何時に来たかを一から確認し合わずに済む。全員の所要時間を短くするのか、最終便への乗り継ぎを守るのか。そこに時間を使える。</p>
+<p>モスランドは、AIを活用した調査にもこの考え方を生かしたい。たとえば「この街ではバスの出発を待ったほうがよい」という提案のすぐ隣に、結論が逆転する条件を試せるリンクを添える。提案の影響を受ける人が、提案をした人と同じ資料を開けること。できれば、その計算に手を入れて送り返せること。だから、結果が見える画面と一緒に、もう一人を乗せ、もう一つ先の停留所まで旅を延ばせるよう、計算の中身を公開している。</p>
+<div class="question"><span class="tag">読者へ</span><p>あなたが600系統に乗っている42人の一人なら、どんなときに2分待とうと思うだろうか。</p></div>
+</section>
+  <section id="sources" class="sources"><h2>出典とコード</h2><dl><div><dt>モスランドの取り組み</dt><dd><a class="" href="https://moss.land/" target="_blank" rel="noopener noreferrer">モスランドについて<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="" href="https://github.com/MosslandOpenDevs" target="_blank" rel="noopener noreferrer">MosslandOpenDevs<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="" href="https://agora.moss.land/" target="_blank" rel="noopener noreferrer">Agora<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="" href="https://disclosure.moss.land/" target="_blank" rel="noopener noreferrer">開示情報<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></dd></div><div><dt>2016年の公共交通時刻表</dt><dd><a class="" href="https://zenodo.org/records/1186215" target="_blank" rel="noopener noreferrer">Kujala, Weckström &amp; Darst · Zenodo v1.2<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="" href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODI Belfast · ODbL 1.0<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="" href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">Detroit Department of Transportation · CC0<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="" href="https://github.com/MosslandOpenDevs/parallel-cities-oss/blob/main/TRANSFERS.md" target="_blank" rel="noopener noreferrer">TRANSFERS.md<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="" href="https://github.com/MosslandOpenDevs/parallel-cities-oss/blob/main/transfer-model.js" target="_blank" rel="noopener noreferrer">transfer-model.js<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></dd></div><div><dt>メデジンのクリスマスと架空の照明の見通し</dt><dd><a class="" href="https://www.epm.com.co/institucional/sala-de-prensa/noticias-y-novedades/alumbrados-navidenos-epm-medellin-pesebre-luz/" target="_blank" rel="noopener noreferrer">EPM · Alumbrados Navideños<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="" href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener noreferrer">Mapzen Terrain Tiles · USGS / NOAA<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="" href="https://github.com/MosslandOpenDevs/parallel-cities-oss/blob/main/FESTIVAL.md" target="_blank" rel="noopener noreferrer">FESTIVAL.md<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="" href="https://github.com/MosslandOpenDevs/parallel-cities-oss/blob/main/festival-model.js" target="_blank" rel="noopener noreferrer">festival-model.js<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="" href="https://github.com/MosslandOpenDevs/parallel-cities-oss/blob/main/NOTICE.md" target="_blank" rel="noopener noreferrer">NOTICE.md<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></dd></div></dl>
+    <div class="actions"><a class="primary" href="https://mosslandopendevs.github.io/parallel-cities-oss/?lang=ja" target="_blank" rel="noopener noreferrer">プロジェクトを開く<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="secondary" href="https://github.com/MosslandOpenDevs/parallel-cities-oss" target="_blank" rel="noopener noreferrer">GitHub<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="secondary" href="https://github.com/MosslandOpenDevs/parallel-cities-oss/blob/main/README.md" target="_blank" rel="noopener noreferrer">README<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+    <p class="disclosure"><a class="" href="https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md" target="_blank" rel="noopener noreferrer">AI翻訳・人による確認済み<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></p>
+  </section>
+  </div>
+</div>
+</article>
+<div class="page"><div class="related"><h3>シリーズのほかの記事</h3><div><a href="https://mosslandopendevs.github.io/voting-lab/why-ja.html"><span>02 &nbsp; Voting Lab</span><strong>同じ9票なのに、なぜ勝者が3人いるのか <svg class="icon right" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></strong></a><a href="https://mosslandopendevs.github.io/physical-sim-lab/why-ja.html"><span>03 &nbsp; Physical Simulation Lab</span><strong>24.80 mm入ったのに、なぜ失敗なのか <svg class="icon right" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></strong></a></div></div></div>
+</main>
+<footer><div class="page row"><a class="series" href="https://moss.land/" target="_blank" rel="noopener noreferrer">Mossland<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a href="#top">先頭へ<svg class="icon up" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></div></footer>
+</body>
+</html>

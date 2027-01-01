@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en" class="no-js" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>When a bus waits, who saves time? · Parallel Cities · Mossland</title>
+<meta name="description" content="A passenger makes a connection. Forty-two lose their on-time departure. We built Parallel Cities so you can run that morning twice.">
+<link rel="canonical" href="https://mosslandopendevs.github.io/parallel-cities-oss/why.html?lang=en">
+<link rel="alternate" hreflang="ko" href="https://mosslandopendevs.github.io/parallel-cities-oss/why-ko.html">
+<link rel="alternate" hreflang="en" href="https://mosslandopendevs.github.io/parallel-cities-oss/why.html?lang=en">
+<link rel="alternate" hreflang="ja" href="https://mosslandopendevs.github.io/parallel-cities-oss/why-ja.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="When a bus waits, who saves time? · Parallel Cities · Mossland">
+<meta property="og:description" content="A passenger makes a connection. Forty-two lose their on-time departure. We built Parallel Cities so you can run that morning twice.">
+<meta property="og:image" content="https://mosslandopendevs.github.io/parallel-cities-oss/why.webp">
+<meta property="og:image:alt" content="A model of the interchange between the 5A and the 600 in Belfast.">
+<meta property="og:site_name" content="Parallel Cities">
+<meta property="og:url" content="https://mosslandopendevs.github.io/parallel-cities-oss/why.html?lang=en">
+<script>
+(() => {
+    const urls={"ko": "why-ko.html", "ja": "why-ja.html"};
+    const to=new URLSearchParams(location.search).get('lang')||(navigator.language||'en').slice(0,2);
+    if(Object.hasOwn(urls,to))location.replace(urls[to]+location.hash);
+    const root = document.documentElement;
+    root.classList.remove("no-js");
+    try {
+      const theme = localStorage.getItem("moss.essay.theme");
+      if (theme === "light" || theme === "dark") root.dataset.theme = theme;
+    } catch {}
+})();
+</script>
+<link rel="stylesheet" href="why.css">
+<script defer src="why-data.js"></script>
+<script defer src="why.js"></script>
+</head>
+<body class="city">
+<a class="skip" href="#part-1">Read the essay</a>
+<header class="mast">
+  <div class="page row">
+    <a class="brand" rel="home" href="https://mosslandopendevs.github.io/parallel-cities-oss/?lang=en" translate="no"><svg class="icon back" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg><b>Mossland</b><span>Parallel Cities</span></a>
+    <div class="controls"><nav class="languages" aria-label="Language"><a href="why-ko.html" hreflang="ko" lang="ko">한국어</a><a href="why.html?lang=en" hreflang="en" lang="en" aria-current="true">English</a><a href="why-ja.html" hreflang="ja" lang="ja">日本語</a></nav><button id="theme" title="Toggle light or dark mode" aria-label="Toggle light or dark mode"><svg class="icon day" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2M12 21v2M23 12h-2M3 12H1M19.78 4.22l-1.42 1.42M5.64 18.36l-1.42 1.42M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42"/></svg><svg class="icon night" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M20.6 14.1A9 9 0 0 1 9.9 3.4 9 9 0 1 0 20.6 14.1Z"/></svg></button></div>
+  </div>
+  <div id="progress"></div>
+</header>
+<main>
+<article aria-labelledby="title">
+<div class="hero"><div class="page cover">
+  <div class="lead">
+    <div class="eyeline"><i></i><span>Why open source</span><em>01</em></div>
+    <h1 id="title"><span>When a bus waits,</span><span>who saves time?</span></h1>
+    <p>A passenger makes a connection. Forty-two lose their on-time departure. We built Parallel Cities so you can run that morning twice.</p>
+    <div class="actions"><a class="primary" href="#part-1">Read the essay<svg class="icon down" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a><a class="secondary" href="https://mosslandopendevs.github.io/parallel-cities-oss/?lang=en" target="_blank" rel="noopener noreferrer">Explore the project<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+  </div>
+  <figure class="model"><div class="dots"></div><img src="why.webp" width="1560" height="1287" alt="A model of the interchange between the 5A and the 600 in Belfast." fetchpriority="high">
+    <figcaption><span aria-hidden="true">01 / 03</span> <b translate="no">Parallel Cities</b></figcaption>
+  </figure>
+</div></div>
+<div class="page inside">
+  <aside><nav aria-label="In this essay"><h2>In this essay</h2><ol><li><a href="#part-1"><span>01</span>The clock at the stop reads 8:44</a></li><li><a href="#part-2"><span>02</span>When a number starts to sound like a verdict</a></li><li><a href="#part-3"><span>03</span>Why Mossland keeps coming back to maps</a></li><li><a href="#part-4"><span>04</span>Seven pictures can still miss a light</a></li><li><a href="#part-5"><span>05</span>A link someone can disagree with</a></li><li><a href="#sources"><span>↳</span>Sources and code</a></li></ol>
+    <a class="toc-source" href="https://github.com/MosslandOpenDevs/parallel-cities-oss" target="_blank" rel="noopener noreferrer">Source code<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav>
+    <details><summary>In this essay</summary><ol><li><a href="#part-1"><span>01</span>The clock at the stop reads 8:44</a></li><li><a href="#part-2"><span>02</span>When a number starts to sound like a verdict</a></li><li><a href="#part-3"><span>03</span>Why Mossland keeps coming back to maps</a></li><li><a href="#part-4"><span>04</span>Seven pictures can still miss a light</a></li><li><a href="#part-5"><span>05</span>A link someone can disagree with</a></li><li><a href="#sources"><span>↳</span>Sources and code</a></li></ol></details>
+  </aside>
+  <div class="copy">
+  <section id="part-1" class="part"><h2>The clock at the stop reads 8:44</h2>
+<p>Oxford Street, Belfast. If you’re already on the 600, the sound of the doors closing means you’re on your way. If you’re looking out of a late 5A and can see the 600 up ahead, it’s the last sound you want to hear.</p>
+<p>Let’s run the morning twice. The first time, the 600 leaves on schedule. Suppose the 5A runs three minutes late. Anyone hoping to transfer has to take the next bus and gets to the destination at 9:21. The second time, the driver holds the 600 for two minutes. The same people make the connection and arrive at 8:55.</p>
+<p>Two minutes of waiting bought a 26-minute head start. Neither bus went any faster. There was simply a long gap until the next departure.</p>
+<p>The public timetable is from September 5, 2016. We chose the delay, the number of passengers and the minute it takes to change buses. The schedule can’t tell us who actually missed a ride that morning.</p>
+<figure id="transfer" class="plate transfer" aria-labelledby="transferTitle">
+ <figcaption><span class="tag"><i></i>Try it &nbsp;01</span>
+ <h3 id="transferTitle">Who gains from a two-minute wait?</h3>
+ <p>Try three transfers instead of four. Keep the count and switch to Detroit.</p></figcaption>
+ <div class="panel"><div class="pair"><div role="group" class="switches" id="timetable" aria-label="Timetable"><button type="button" data-v="belfast" aria-pressed="true">Belfast</button><button type="button" data-v="detroit" aria-pressed="false">Detroit</button></div><span id="route" class="date"></span></div>
+    <div class="route-line"><div><span>Scheduled departure</span><strong id="leave1">08:44</strong></div>
+    <div class="track" aria-hidden="true"><span>+2 min</span><svg viewBox="0 0 60 32" fill="currentColor"><rect y="2" x="1" rx="5" width="58" height="24"/><path d="M5 6h9v10H5zm13 0h9v10h-9zm13 0h9v10h-9zm13 0h10v15H44z" fill="var(--panel)"/><circle cx="12" cy="26" r="5"/><circle cx="47" cy="26" r="5"/></svg></div>
+    <div><span>Held departure</span><strong id="leave2">08:46</strong></div></div>
+    <div class="stepper">
+ <label for="riders">People changing buses <b id="ridersValue">4</b></label>
+ <div class="range"><button type="button" data-down="riders" aria-label="People changing buses · Decrease">−</button>
+ <input id="riders" type="range" min="1" max="8" step="1" value="4">
+ <button type="button" data-up="riders" aria-label="People changing buses · Increase">+</button></div></div>
+    <div class="balances">
+      <div><div class="pair"><span>Time spent waiting on board</span><b id="cost"></b></div><div class="bar"><i id="costBar"></i></div></div>
+      <div><div class="pair"><span>Time saved by transfers</span><b id="savings"></b></div><div class="bar"><i id="saveBar"></i></div></div>
+    </div>
+    <div class="outcome" role="status"><strong id="balance"></strong><div id="arrival"></div></div>
+    <div class="unit">2016 timetables with assumed riders and delays. Minutes are summed across passengers.</div></div>
+ <noscript><p>Use the link to open the experiment. Enable JavaScript to try it on this page.</p></noscript>
+ <div class="plate-end"><a class="go" href="https://mosslandopendevs.github.io/parallel-cities-oss/transfer.html?city=belfast&amp;slot=am&amp;late=3&amp;limit=2&amp;change=4&amp;riders=42&amp;lang=en" target="_blank" rel="noopener noreferrer">Open this connection<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+ </figure>
+</section>
+<section id="part-2" class="part"><h2>When a number starts to sound like a verdict</h2>
+<p>For 42 people on board, two minutes each adds up to 84 minutes. Four people changing buses save 104 minutes between them. Give every minute the same weight, whoever it belongs to, and holding the bus saves 20 minutes in total.</p>
+<p>Now imagine one of those four people stayed home. The same decision costs six minutes overall. Put the fourth person back and try the Detroit timetable. The connection we chose there saves each passenger 18 minutes. Four people save 72. The driver waited exactly as long in both cities.</p>
+<p>Here’s a detail we left out. Suppose someone already on the 600 has a connection of her own. A two-minute delay costs her the last bus home. How much of that loss appears in the 84 minutes we charged to the people on board? Precisely two minutes. In our model, her journey ends when she steps off the 600.</p>
+<blockquote>Where we stop modelling a journey determines whose costs disappear.</blockquote>
+<p>This is a good reason to open the code. A rider can point to a missing connection. Someone who knows the routes can add that leg to the model. Both can return to the same morning and show what including the rest of her trip does to the result.</p>
+</section>
+<section id="part-3" class="part"><h2>Why Mossland keeps coming back to maps</h2>
+<p>Mossland began in 2018 with a location-based game. Putting a building on the map could give somebody a reason to visit it. What mattered was what the game let you do there.</p>
+<p>Today, some of the questions we work on concern the information an AI system selects and how people use it to judge a proposal. We recognise an old asymmetry. The person who drew the map remembers the places they left off. The person choosing where to go may never see them.</p>
+<p>Every Christmas, <a class="inline" href="https://www.epm.com.co/institucional/sala-de-prensa/noticias-y-novedades/alumbrados-navidenos-epm-medellin-pesebre-luz/" target="_blank" rel="noopener noreferrer">lights line the river and streets</a> in Medellín, Colombia. Imagine organising a festival of your own there. You have seven light installations and you ask an AI agent to check that each one appears in the photographic record. A seller can tell the agent exactly how many photos are in a package. A buyer needs a different piece of information. How many lights would this purchase reveal that we haven’t seen already?</p>
+<figure id="ridge" class="plate ridge" aria-labelledby="ridgeTitle">
+ <figcaption><span class="tag"><i></i>Try it &nbsp;02</span>
+ <h3 id="ridgeTitle">When does light 3 clear the ridge?</h3>
+ <p>Compare 73 m with 74 m. The section tracks the sight line from camera A to light 3.</p></figcaption>
+ <div class="panel"><div class="relief">
+   <div class="pair"><b>Medellín</b><span id="sight"></span></div>
+   <svg class="section" aria-hidden="true" viewBox="0 0 640 200">
+    <path d="M26 46H615M26 98H615M26 150H615" stroke="#799e9a" stroke-opacity=".35" stroke-dasharray="3 6"/>
+    <path id="hill" fill="#297266"/><path id="summit" fill="none" stroke="#7bcdb7" stroke-width="2"/>
+    <path id="tower" stroke="#f9dc96" stroke-width="3"/><path id="ray" stroke-width="2.7" stroke="#ffd487" fill="none"/>
+    <circle id="eye" r="7" fill="#9cdefa"/><circle id="tip" r="8" fill="#ffda79"/><circle id="where" r="8" fill="#fa835c" stroke="white" stroke-width="2"/>
+    <text id="cameraTag" x="19">A</text><text id="lampTag" x="582">3</text>
+   </svg>
+   <div class="pair"><span>A + C</span><div id="visible" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i></div><b id="lamps"></b></div></div>
+   <div class="stepper">
+ <label for="height">Light height <b id="heightValue">65 m</b></label>
+ <div class="range"><button type="button" data-down="height" aria-label="Light height · Decrease">−</button>
+ <input id="height" type="range" min="65" max="80" step="1" value="65">
+ <button type="button" data-up="height" aria-label="Light height · Increase">+</button></div></div>
+   <div role="group" class="switches" id="heights" aria-label="Height presets"><button type="button" data-v="65" aria-pressed="true">65 m</button><button type="button" data-v="73" aria-pressed="false">73 m</button><button type="button" data-v="74" aria-pressed="false">74 m</button></div>
+   <p class="status" id="lineResult" role="status"></p>
+   <div class="unit">Terrain section with exaggerated relief · simulated lights<br>Mapzen Terrain Tiles · USGS · NOAA · Natural Earth</div></div>
+ <noscript><p>Use the link to open the experiment. Enable JavaScript to try it on this page.</p></noscript>
+ <div class="plate-end"><a class="go" href="https://mosslandopendevs.github.io/parallel-cities-oss/festival.html?city=medellin&amp;camera=A&amp;light=3&amp;height=65&amp;choice=C&amp;mode=terrain&amp;lang=en" target="_blank" rel="noopener noreferrer">View this line on the terrain<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+ </figure>
+</section>
+<section id="part-4" class="part"><h2>Seven pictures can still miss a light</h2>
+<p>We chose seven fictional locations for lights on a model of the city’s terrain. Camera A sees lights 1, 2 and 7. Of the five pictures available from B, three repeat lights we already have. Camera C offers only four pictures, with one repeat. The smaller set shows us one more light.</p>
+<p>Even A and C together miss number 3. Raise the lights from 65 to 74 metres and A can see it. This is a result about a particular model. We sampled the terrain at 100-metre intervals and tested straight lines of sight. Trees and buildings are absent. Anyone considering a real installation would need much better evidence.</p>
+<p>The mock purchase checks the delivered light numbers against the positions and height. An incomplete delivery can put payment on hold. Prices are expressed in Moss Coin (MOC) for the experiment. No funds move. The question is how much authority to give an agent and what evidence someone could use to dispute the payment.</p>
+</section>
+<section id="part-5" class="part"><h2>A link someone can disagree with</h2>
+<p>When someone says our first experiment is wrong, one of the most useful things they can say next is, “Try adding this stop.” In one sentence, we have a clue about who we missed and a way to test the effect.</p>
+<p>Parallel Cities carries the starting conditions of an experiment in its link. Two people opening that link can disagree from the outset and still have a shared record of when the bus arrived. They can spend their time on the harder question of whether to minimise the minutes everyone spends travelling or protect the last connection.</p>
+<p>We want to carry this idea into the research Mossland does with AI. Imagine a report that recommends holding buses in a particular city. Right beside the recommendation would be a link to the conditions under which it reverses. A person who has to live with a recommendation should be able to open the same evidence as the person who made it. Better still, they should be able to change the calculation and send it back. That’s why the screen showing the result comes with the code to carry a passenger one stop further.</p>
+<div class="question"><span class="tag">Over to you</span><p>If you were one of the 42 people on the bus, when would you want the driver to wait?</p></div>
+</section>
+  <section id="sources" class="sources"><h2>Sources and code</h2><dl><div><dt>Mossland’s work</dt><dd><a class="" href="https://moss.land/" target="_blank" rel="noopener noreferrer">About Mossland<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="" href="https://github.com/MosslandOpenDevs" target="_blank" rel="noopener noreferrer">MosslandOpenDevs<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="" href="https://agora.moss.land/" target="_blank" rel="noopener noreferrer">Agora<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="" href="https://disclosure.moss.land/" target="_blank" rel="noopener noreferrer">Disclosures<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></dd></div><div><dt>2016 public transport schedules</dt><dd><a class="" href="https://zenodo.org/records/1186215" target="_blank" rel="noopener noreferrer">Kujala, Weckström &amp; Darst · Zenodo v1.2<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="" href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODI Belfast · ODbL 1.0<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="" href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">Detroit Department of Transportation · CC0<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="" href="https://github.com/MosslandOpenDevs/parallel-cities-oss/blob/main/TRANSFERS.md" target="_blank" rel="noopener noreferrer">TRANSFERS.md<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="" href="https://github.com/MosslandOpenDevs/parallel-cities-oss/blob/main/transfer-model.js" target="_blank" rel="noopener noreferrer">transfer-model.js<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></dd></div><div><dt>Medellín’s Christmas lights and the simulated sight lines</dt><dd><a class="" href="https://www.epm.com.co/institucional/sala-de-prensa/noticias-y-novedades/alumbrados-navidenos-epm-medellin-pesebre-luz/" target="_blank" rel="noopener noreferrer">EPM · Alumbrados Navideños<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="" href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener noreferrer">Mapzen Terrain Tiles · USGS / NOAA<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="" href="https://github.com/MosslandOpenDevs/parallel-cities-oss/blob/main/FESTIVAL.md" target="_blank" rel="noopener noreferrer">FESTIVAL.md<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="" href="https://github.com/MosslandOpenDevs/parallel-cities-oss/blob/main/festival-model.js" target="_blank" rel="noopener noreferrer">festival-model.js<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="" href="https://github.com/MosslandOpenDevs/parallel-cities-oss/blob/main/NOTICE.md" target="_blank" rel="noopener noreferrer">NOTICE.md<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></dd></div></dl>
+    <div class="actions"><a class="primary" href="https://mosslandopendevs.github.io/parallel-cities-oss/?lang=en" target="_blank" rel="noopener noreferrer">Explore the project<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="secondary" href="https://github.com/MosslandOpenDevs/parallel-cities-oss" target="_blank" rel="noopener noreferrer">GitHub<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="secondary" href="https://github.com/MosslandOpenDevs/parallel-cities-oss/blob/main/README.md" target="_blank" rel="noopener noreferrer">README<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+    <p class="disclosure"><a class="" href="https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md" target="_blank" rel="noopener noreferrer">AI translation · reviewed by a person<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></p>
+  </section>
+  </div>
+</div>
+</article>
+<div class="page"><div class="related"><h3>More in this series</h3><div><a href="https://mosslandopendevs.github.io/voting-lab/why.html?lang=en"><span>02 &nbsp; Voting Lab</span><strong>Nine ballots, three different winners <svg class="icon right" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></strong></a><a href="https://mosslandopendevs.github.io/physical-sim-lab/why.html?lang=en"><span>03 &nbsp; Physical Simulation Lab</span><strong>It went in 24.80 mm. Why did it fail? <svg class="icon right" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></strong></a></div></div></div>
+</main>
+<footer><div class="page row"><a class="series" href="https://moss.land/" target="_blank" rel="noopener noreferrer">Mossland<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a href="#top">Back to top<svg class="icon up" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></div></footer>
+</body>
+</html>
