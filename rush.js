@@ -1,4 +1,4 @@
-import { shiftEpisode, queueShift, prepare, waitHotspots, tripParts, timeSplit, journey, waited, waitWindow, windowStep, waitImpact, simulateRush, crossingWaits, longestExcess, peak } from "./rush-model.js";
+import { arrivalBudget, shiftEpisode, queueShift, prepare, waitHotspots, tripParts, timeSplit, journey, waited, waitWindow, windowStep, waitImpact, simulateRush, crossingWaits, longestExcess, peak } from "./rush-model.js";
 import {
   arrive,
   duration,
@@ -233,6 +233,77 @@ function chart() {
 }
 let trip, clip = null;
 let closeUp = true;
+let minutesAllowed=15;
+function dueDuration(seconds){
+  const n=Math.abs(seconds);
+  if(n>0&&n<.05)return tr("<0.1초","<0.1 s","0.1秒未満");
+  const tenths=Math.round(n*10);
+  return Math.floor(tenths/600)+":"+String(Math.floor(tenths/10)%60).padStart(2,"0")+"."+tenths%10;
+}
+function setBudget(){
+  const [a,b]=trip.parts;
+  const budget=arrivalBudget(a,b,minutesAllowed);
+  trip.budget=budget;
+  const result=$("dueResult");
+  result.replaceChildren();
+  const names=[tr("모두 열림","Open","全開通"),tr("선택 조건","Policy","選択条件")];
+  budget.margins.forEach((margin,i)=>{
+    const side=document.createElement("span");
+    const outcome=document.createElement("b");
+    const early=margin>=0;
+    outcome.textContent=early?tr("✓ 정시","✓ On time","✓ 間に合う"):tr("× 지각","× Late","× 遅刻");
+    side.append(names[i]+" ",outcome,document.createElement("br"),
+      margin===0?tr("정각 도착","Exactly on time","期限ちょうど"):
+      dueDuration(margin)+(early?tr(" 여유"," spare"," 余裕"):tr(" 부족"," late"," 遅れ")));
+    result.append(side);
+  });
+  $("dueSplit").textContent=a.finish===b.finish?tr("동시 도착","Same arrival","同時到着"):
+    tr("정시 여부가 갈릴 때","First on-time arrival","最初の到着時点");
+}
+function buildBudget(){
+  const select=$("dueMinutes");
+  $("dueLabel").textContent=tr("모의실험 · 출발 후","Simulated limit","模擬・出発から");
+  select.setAttribute("aria-label",tr("모의실험에서 출발 후 몇 분 안에 도착해야 하나요?",
+    "Simulated deadline in minutes after departure","出発から到着までの制限時間（分・シミュレーション）"));
+  const first=Math.min(...trip.parts.map(p=>p.finish))-trip.start;
+  select.replaceChildren(new Option(tr("첫 도착 ","First ","先着 ")+dueDuration(first),"first"));
+  const max=Math.max(60,Math.ceil((trip.end-trip.start)/60),minutesAllowed);
+  for(let m=1;m<=max;m++)select.add(new Option(m+tr("분"," min","分"),String(m)));
+  select.value=minutesAllowed===null?"first":String(minutesAllowed);
+  setBudget();
+}
+function jumpBudget(minutes){
+  if(!trip)return;
+  minutesAllowed=minutes;
+  $("dueMinutes").value=minutes===null?"first":String(minutes);
+  setBudget();
+  seekTrip(Math.min(trip.end,trip.budget.due));
+  frameJourney();
+}
+$("dueMinutes").onchange=e=>jumpBudget(e.target.value==="first"?null:+e.target.value);
+$("dueSplit").onclick=()=>jumpBudget(null);
+function drawBudget(g,x){
+  const {due}=trip.budget;
+  const beyond=due>trip.end;
+  const delta=due-t;
+  const stamp=delta===0?tr("약속 시각","Deadline","期限"):
+    dueDuration(delta)+(delta>0?tr(" 남음"," left"," 前"):tr(" 지남"," past"," 超過"));
+  const label=(beyond?"→ ":"◆ ")+stamp;
+  if($("dueClock").textContent!==label)$("dueClock").textContent=label;
+  const at=Math.max(17,Math.min(g.canvas.width-17,x(due)));
+  g.save();
+  g.fillStyle="#ffe368";
+  if(!beyond){
+    g.strokeStyle="#ffe368";g.lineWidth=6;g.setLineDash([9,6]);
+    g.beginPath();g.moveTo(at,0);g.lineTo(at,88);g.stroke();
+  }
+  g.translate(at,44);
+  g.beginPath();
+  g.moveTo(0,-12);g.lineTo(15,0);g.lineTo(0,12);
+  g.lineTo(-15,beyond?12:0);if(beyond)g.lineTo(-15,-12);
+  g.closePath();g.fill();g.setLineDash([]);g.strokeStyle="#162736";g.lineWidth=3;g.stroke();
+  g.restore();
+}
 function frameJourney() {
   $("arena").scrollIntoView({block:"start",behavior:"instant"});
 }
@@ -380,7 +451,7 @@ function drawJourney() {
   const slider = $("tripSeek");
   if (trip?.run !== runs[1] || trip.lang !== lang) {
     const parts = runs.map(tripParts);
-    if (!parts.every(Boolean)) {
+    if (!parts.every(Boolean) || parts[0].depart!==parts[1].depart) {
       trip = null;
       $("journey").hidden = true;
       $("missingTrip").textContent = tr("기록이 불완전해 비교할 수 없습니다.",
@@ -390,6 +461,7 @@ function drawJourney() {
     }
     trip = {...journey(...runs),run:runs[1],index,lang,parts};
     buildCosts(parts);
+    buildBudget();
     trip.window = waitWindow(trip,runs[1].finish);
     $("waitContext").hidden = !trip.window;
     if (trip.window) {
@@ -398,9 +470,9 @@ function drawJourney() {
     }
     slider.min = trip.start;
     slider.max = trip.end;
-    $("tripKey").textContent = tr("빗금은 대기 시간입니다. 선택한 조건에서 가장 오래 기다린 구간으로 이동하세요.",
-      "Driver timeline · Stripes show waits · Jump to the longest policy wait",
-      "個人の行程 · 斜線は待ち時間 · 選択条件の最長待ちへ");
+    $("tripKey").textContent = tr("빗금은 대기 시간, ◆는 약속 시각입니다. 두 차가 모두 먼저 도착하면 →로 표시합니다.",
+      "Stripes show waits. ◆ marks the deadline. → means both cars arrive before it.",
+      "斜線は待ち時間、◆は到着期限です。両方とも期限より早く着く場合は→で示します。");
     for (const [id,when,label] of [
       ["fork",trip.fork,tr("경로 분기","Route split","分岐")],
       ["waitBegin",trip.longest?.start,tr("대기 시작","Wait starts","待ち開始")],
@@ -485,6 +557,7 @@ function drawJourney() {
   g.fillRect(cursor-6,0,12,88);
   g.fillStyle = "white";
   g.fillRect(cursor-3,0,6,88);
+  drawBudget(g,x);
 }
 let test = null;
 let rankedEdges = [];

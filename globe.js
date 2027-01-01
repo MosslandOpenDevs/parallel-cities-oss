@@ -8,6 +8,38 @@ export const places = {
   london: [-.1155,51.504],
   seoul: [127.101,37.526]
 };
+// Keep the projected dots on their coordinates. Give each label a separate
+// touch target, even when two cities project to nearly the same position.
+function placeLabels(anchors, width, height) {
+  const placed = [];
+  for (const {el, x, y} of anchors) {
+    const above = ["london", "tokyo", "newyork"].includes(el.id);
+    const sign = above ? -1 : 1;
+    let best, cost = Infinity;
+    for (const dy of [26, 48, -26, -48, 72, -72, 96, -96]) {
+      for (const dx of [0, -32, 32, -66, 66, -96, 96]) {
+        const left = Math.max(40, Math.min(width - 40, x + dx));
+        const top = Math.max(23, Math.min(height - 23, y + dy * sign));
+        const overlap = placed.some(p => Math.abs(p.left - left) < 78 && Math.abs(p.top - top) < 46);
+        const covers = anchors.some(p => Math.abs(p.x - left) < 39 && Math.abs(p.y - top) < 20);
+        const score = Math.hypot(left - x, top - y) + (dy < 0 ? 16 : 0) +
+          (covers ? 150 : 0) + (overlap ? 500 : 0);
+        if (score < cost) {
+          cost = score;
+          best = {left, top};
+        }
+      }
+    }
+    placed.push(best);
+    const dx = x - best.left, dy = y - best.top;
+    el.style.left = best.left + "px";
+    el.style.top = best.top + "px";
+    el.style.setProperty("--dot-x", dx + "px");
+    el.style.setProperty("--dot-y", dy + "px");
+    el.style.setProperty("--leader", Math.hypot(dx, dy) + "px");
+    el.style.setProperty("--bearing", Math.atan2(dy, dx) + "rad");
+  }
+}
 function vector(lon,lat) {
   return new T.Vector3(Math.sin(lon*rad)*Math.cos(lat*rad),Math.sin(lat*rad),Math.cos(lon*rad)*Math.cos(lat*rad));
 }
@@ -92,6 +124,7 @@ export async function globe(root,options={}){
     camera.position.copy(vector(lon,lat)).multiplyScalar(radius);
     camera.lookAt(0,0,0);
     renderer.render(scene,camera);
+    const anchors=[];
     for(const [id,[x,y]] of Object.entries(options.points ?? places)){
       const el=document.getElementById(id), pt=vector(x,y);
       const front=pt.dot(camera.position)>=1;
@@ -102,9 +135,15 @@ export async function globe(root,options={}){
       }
       el.hidden=!front;
       pt.project(camera);
-      el.style.left=(pt.x+1)*w/2+"px";
-      el.style.top=(1-pt.y)*h/2+"px";
+      if(!front)continue;
+      const left=(pt.x+1)*w/2,top=(1-pt.y)*h/2;
+      if(!root.inert)anchors.push({el,x:left,y:top});
+      else {
+        el.style.left=left+"px";
+        el.style.top=top+"px";
+      }
     }
+    if(anchors.length)placeLabels(anchors,w,h);
    }
   render.dispose=()=>{
     for(const item of [field.material,stars,air.material,globe.material,sphere,map,renderer])item.dispose();

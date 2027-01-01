@@ -332,11 +332,41 @@ h1 {
   font-size: 13px;
   transform: translateX(-50%);
 }
-/* Neighbours on the globe: London over Paris, Tokyo over Seoul. */
-#london span,
-#tokyo span,
-#newyork span {
-  top: -12px;
+#space:not([inert]) .pin {
+  width: 76px;
+  cursor: pointer;
+}
+#space:not([inert]) .pin span {
+  top: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+}
+#space:not([inert]) .pin::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  top: 50%;
+  left: 50%;
+  width: var(--leader);
+  height: 1.5px;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: rotate(var(--bearing));
+}
+#space:not([inert]) .pin i {
+  position: absolute;
+  top: calc(50% + var(--dot-y));
+  left: calc(50% + var(--dot-x));
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+}
+#space:not([inert]) .pin i::after {
+  inset: -6px;
+  pointer-events: none;
+}
+#space:not([inert]) .pin:is(:hover, :focus-visible) span {
+  outline: 2px solid var(--accent);
 }
 .pin svg {
   display: none;

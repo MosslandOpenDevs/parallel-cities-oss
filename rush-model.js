@@ -303,6 +303,18 @@ export function tripParts(run) {
   return parts;
 }
 
+// A null budget sets the deadline at the first arrival, without rounding it.
+export function arrivalBudget(a,b,minutes=null) {
+  if(!a || !b || a.depart!==b.depart || !Number.isFinite(a.depart) ||
+    ![a,b].every(p=>Number.isFinite(p.finish)&&p.finish>p.depart) ||
+    (minutes!==null && (!Number.isInteger(minutes)||minutes<1)))return null;
+  const first=Math.min(a.finish,b.finish);
+  const due=minutes===null?first:a.depart+60*minutes;
+  if(!Number.isFinite(due))return null;
+  const margins=[due-a.finish,due-b.finish];
+  return {due,margins,split:(margins[0]>=0)!==(margins[1]>=0)};
+}
+
 export function timeSplit(parts,t) {
   if (!parts || !Number.isFinite(t)) return null;
   const drive = waited(parts.drive,t), wait = waited(parts.wait,t);

@@ -152,7 +152,7 @@ body:lang(ja) {
 .site #pages:has(a[data-short]) {
   column-gap: clamp(7px, 1.4vw, 20px);
 }
-@media (max-width: 940px) {
+@media (max-width: 1100px) {
   .site:has(#pages a[data-short]) {
     flex-wrap: wrap;
   }
@@ -178,7 +178,14 @@ body:lang(ja) {
   }
   .site #pages:has(a[data-short]) a[data-short][href] {
     font-size: 14px;
-    min-width: 44px;
-    flex: 1 1 0;
+    min-width: 40px;
+    flex: 1 1 auto;
+    padding-inline: 1px;
+    text-align: center;
   }
+}
+
+@media (max-width: 389px) {
+  .site #pages:has(a[data-short]) { column-gap: 1px; }
+  .site #pages:has(a[data-short]) a[data-short][href] { padding-inline: 0; letter-spacing: -0.025em; }
 }

@@ -24,6 +24,26 @@
 | [![Apia · Pago Pago](docs/city-midnight.jpg)](https://mosslandopendevs.github.io/parallel-cities-oss/midnight.html?city=apia&other=pagopago&minute=-540) | [![Auckland](docs/city-depot.jpg)](https://mosslandopendevs.github.io/parallel-cities-oss/moc-depot.html?city=auckland&date=2025-02-12&start=7&method=report&margin=0) |
 | [한국어](https://mosslandopendevs.github.io/parallel-cities-oss/midnight.html?city=apia&other=pagopago&minute=-540&lang=ko) · [English](https://mosslandopendevs.github.io/parallel-cities-oss/midnight.html?city=apia&other=pagopago&minute=-540&lang=en) · [日本語](https://mosslandopendevs.github.io/parallel-cities-oss/midnight.html?city=apia&other=pagopago&minute=-540&lang=ja) · [Data](MIDNIGHT.md) | [한국어](https://mosslandopendevs.github.io/parallel-cities-oss/moc-depot.html?city=auckland&date=2025-02-12&start=7&method=report&margin=0&lang=ko) · [English](https://mosslandopendevs.github.io/parallel-cities-oss/moc-depot.html?city=auckland&date=2025-02-12&start=7&method=report&margin=0&lang=en) · [日本語](https://mosslandopendevs.github.io/parallel-cities-oss/moc-depot.html?city=auckland&date=2025-02-12&start=7&method=report&margin=0&lang=ja) · [Data](MOC-DEPOT.md) |
 
+## Would an AI pay for better information?
+
+Replay a Saturday near two subway stations in Jamsil. Pick a site before you know the turnout. Then see whether buying the event calendar would have helped the agent hand out more postcards. Exits and event listings come from public records. Customers, fees and payments are simulated. No funds move.
+
+| [Choose a site](https://mosslandopendevs.github.io/parallel-cities-oss/market.html?lang=en&date=2024-09-21) | [Set a spending limit](https://mosslandopendevs.github.io/parallel-cities-oss/agent.html?lang=en) |
+| --- | --- |
+| [![Two Jamsil stations and Saturday exits](docs/jamsil-popup.png)](https://mosslandopendevs.github.io/parallel-cities-oss/market.html?lang=en&date=2024-09-21) | [![The agent's budget and decision log](docs/agent-spend.png)](https://mosslandopendevs.github.io/parallel-cities-oss/agent.html?lang=en) |
+| [한국어](https://mosslandopendevs.github.io/parallel-cities-oss/market.html?lang=ko) · [日本語](https://mosslandopendevs.github.io/parallel-cities-oss/market.html?lang=ja) · [Data and model](MARKET.md) | [한국어](https://mosslandopendevs.github.io/parallel-cities-oss/agent.html?lang=ko) · [日本語](https://mosslandopendevs.github.io/parallel-cities-oss/agent.html?lang=ja) · [Decision rules](AGENT.md) |
+
+**잠실에서 엽서를 나눠 준다면 어느 역이 좋을까요?** [행사 일정에 돈을 쓸지 결정한 뒤](https://mosslandopendevs.github.io/parallel-cities-oss/signal.html?lang=ko&date=2025-04-12) 무료 정보만 쓴 경우와 비교하세요. 지하철 하차 인원과 행사 일정은 공개 기록이고, 엽서 배포와 결제는 모의실험입니다.
+
+**蚕室でポストカードを配るなら、どちらの駅を選びますか。** [イベント情報を買うか決めて](https://mosslandopendevs.github.io/parallel-cities-oss/signal.html?lang=ja&date=2025-04-12)、無料の情報だけを使った場合と比べてください。地下鉄の降車人数とイベント日程には公開記録を使っています。配布と支払いはシミュレーションです。
+
+| Question | Replay | Method |
+| --- | --- | --- |
+| Would the schedule change the choice? | [Reveal the outcome](https://mosslandopendevs.github.io/parallel-cities-oss/signal.html?lang=en&date=2025-04-12) | [Historical comparison](SIGNAL.md) |
+| What should an agent pay for? | [Calendar or robot charging](https://mosslandopendevs.github.io/parallel-cities-oss/moc.html?lang=en) · [Compare prices](https://mosslandopendevs.github.io/parallel-cities-oss/moc-refresh.html?lang=en) | [Local SDK](sdk/moc-spend/README.md) |
+| Which request gets the last charging slot? | [Change arrival order](https://mosslandopendevs.github.io/parallel-cities-oss/reservation.html?case=conflict&lang=en) · [Delay confirmation](https://mosslandopendevs.github.io/parallel-cities-oss/reservation.html?case=delivery&lang=en) | [Event order](RESERVATION.md) |
+| What evidence supports a payment? | [Energy](https://mosslandopendevs.github.io/parallel-cities-oss/moc-explore.html?study=grid&lang=en) · [Museum guide](https://mosslandopendevs.github.io/parallel-cities-oss/moc-explore.html?study=label&lang=en) · [Lift status](https://mosslandopendevs.github.io/parallel-cities-oss/moc-explore.html?study=route&lang=en) | [Sources and limitations](MOC-STUDIES.md) |
+
 ## [▶ Launch the live demo · 설치 없이 바로 체험하기](https://mosslandopendevs.github.io/parallel-cities-oss/)
 
 [Seoul · 한강 다리 우회](https://mosslandopendevs.github.io/parallel-cities-oss/earth.html#mini-seoul)　·　[Tokyo · 시부야의 두 세계](https://mosslandopendevs.github.io/parallel-cities-oss/earth.html#daily-tokyo)　·　[Bridge vote · 교량 투표](https://mosslandopendevs.github.io/parallel-cities-oss/ballot.html)
@@ -231,3 +251,5 @@ Original code, documentation and fictional examples use the [MIT License](LICENS
 작성 방식: **AI 보조 · 사람 검토 예정** · [AI 생성 콘텐츠 표시 정책 v1.0](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)
 
 Authoring: **AI-assisted · human review pending** · [AI-Generated Content Labelling Policy v1.0](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)
+
+AI-assisted · human-reviewed / AI-translated · human-reviewed (the Jamsil, agent spending and charging studies) · [AI content labelling policy](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)

@@ -27,6 +27,7 @@ export function webAsset(file) {
     ) ||
     /^assets\/budget-(?:newyork|paris|helsinki)\.jpg$/.test(file) ||
     file === "sdk/moc-spend/index.js" ||
+    /^assets\/moc\/(436535|45434|437853)\.jpg$/.test(file) ||
     file === "why.webp" ||
     file === "docs/city-discover.jpg" ||
     /^assets\/stories\/(?:counts|streets|cart|water|solar|courier|cinema)-[a-z]+-[01]\.jpg$/.test(

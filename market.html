@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Which station for a Jamsil pop-up? · Parallel Cities</title>
+    <meta
+      name="description"
+      content="Choose a station for a Saturday pop-up in Seoul. Compare two residents' decisions with subway exits and a limited supply of postcards."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23563ac2'/%3E%3Cpath d='M6 21V9L15 4V16ZM17 28V16L26 11V23Z' fill='%23fff'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="market.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./node_modules/three/build/three.module.js",
+          "three/addons/": "./node_modules/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      style="position: absolute; width: 0; height: 0; overflow: hidden"
+    >
+      <defs>
+        <symbol id="i-city" viewBox="0 0 32 32">
+          <rect width="32" height="32" rx="9" fill="#5139bb" />
+          <path
+            d="M6 21V9L15 4V16ZM17 28V16L26 11V23Z"
+            stroke="none"
+            fill="white"
+          />
+        </symbol>
+        <symbol id="i-right" viewBox="0 0 24 24">
+          <path d="M4 12h16m-7-7 7 7-7 7" />
+        </symbol>
+        <symbol id="i-left" viewBox="0 0 24 24">
+          <path d="M19 12H4m7-7-7 7 7 7" />
+        </symbol>
+        <symbol id="i-prev" viewBox="0 0 24 24">
+          <path d="m15 5-7 7 7 7" />
+        </symbol>
+        <symbol id="i-next" viewBox="0 0 24 24">
+          <path d="m9 5 7 7-7 7" />
+        </symbol>
+        <symbol id="i-location" viewBox="0 0 24 24">
+          <path d="M9 3H3v6m0 6v6h6m6 0h6v-6m0-6V3h-6" />
+          <circle cx="12" cy="12" r="4" />
+        </symbol>
+        <symbol id="i-close" viewBox="0 0 24 24">
+          <path d="m5 5 14 14M19 5 5 19" />
+        </symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24">
+          <path d="M4 12h16M12 4v16" />
+        </symbol>
+        <symbol id="i-minus" viewBox="0 0 24 24"><path d="M4 12h16" /></symbol>
+        <symbol id="i-play" viewBox="0 0 24 24">
+          <path d="M6 4 20 12 6 20Z" fill="currentColor" />
+        </symbol>
+        <symbol id="i-pause" viewBox="0 0 24 24">
+          <path d="M8 5v14m8-14v14" stroke-width="4" />
+        </symbol>
+        <symbol id="i-help" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 11v5m0-9v.25" />
+        </symbol>
+        <symbol id="i-save" viewBox="0 0 24 24">
+          <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
+        </symbol>
+        <symbol id="i-return" viewBox="0 0 24 24">
+          <path d="M4 5v6h6M5 10a8 8 0 1 1 2 8" />
+        </symbol>
+        <symbol id="i-more" viewBox="0 0 24 24">
+          <path d="m5 9 7 7 7-7" />
+        </symbol>
+        <symbol id="i-mark" viewBox="0 0 24 24">
+          <path d="M4 4H20V20H4ZM8 8l4 3 4-3m-8 7h4" />
+        </symbol>
+        <symbol id="i-person" viewBox="0 0 24 24">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 20a8 7 0 0 1 16 0" />
+        </symbol>
+        <symbol id="i-alternate" viewBox="0 0 24 24">
+          <path d="M4 7h15l-4-4m5 14H5l4 4" />
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24">
+          <path d="m5 12 5 5L20 6" />
+        </symbol>
+      </defs>
+    </svg>
+    <div class="shell">
+      <header class="mast">
+        <a class="home" id="home" aria-label="Parallel Cities" href="earth.html"
+          ><svg aria-hidden="true"><use href="#i-city" /></svg
+          ><span>Parallel Cities</span></a
+        >
+        <nav>
+          <a id="goHome" href="earth.html"
+            ><svg aria-hidden="true"><use href="#i-left" /></svg
+            ><span id="goHomeText" data-t="back"></span
+          ></a>
+          <button id="method" type="button">
+            <svg aria-hidden="true"><use href="#i-help" /></svg
+            ><span data-t="method"></span>
+          </button>
+          <select id="language"></select>
+        </nav>
+      </header>
+      <main>
+        <div class="hero">
+          <section>
+            <div class="eyebrow">
+              <span class="stationLine">2</span><span data-t="seoul"></span>
+            </div>
+            <h1 data-t="title"></h1>
+            <p data-t="task"></p>
+          </section>
+          <div class="setup">
+            <label
+              ><span data-t="year"></span
+              ><select id="target"></select
+            ></label>
+            <div>
+              <span id="stockLabel" data-t="stock"></span>
+              <div
+                class="segmented"
+                id="stocks"
+                role="group"
+                aria-labelledby="stockLabel"
+              >
+                <button data-stock="100"></button
+                ><button data-stock="250"></button
+                ><button data-stock="275"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="board">
+          <section id="left" class="plate">
+            <div class="tools">
+              <div class="segmented" id="units">
+                <button data-unit="exits" data-t="exits"></button
+                ><button data-unit="post" data-t="post"></button>
+              </div>
+              <div class="camera">
+                <div class="segmented" id="modes">
+                  <button data-view="3d">3D</button
+                  ><button data-view="2d">2D</button>
+                </div>
+                <div class="lenses">
+                  <button id="minus" data-icon="minus"></button
+                  ><button id="plus" data-icon="plus"></button
+                  ><button id="restore" data-icon="location"></button>
+                </div>
+              </div>
+            </div>
+            <div class="stage">
+              <div id="map"></div>
+              <div id="loading" role="status">
+                <span></span><b data-t="loading"></b>
+              </div>
+              <a
+                id="osm"
+                href="https://www.openstreetmap.org/copyright"
+                target="_blank"
+                rel="noreferrer"
+                >© OpenStreetMap contributors · ODbL</a
+              >
+            </div>
+            <div id="glance" hidden></div>
+            <div id="summary">
+              <div class="time">
+                <div><b id="date"></b><span id="hour">13:00 – 14:00</span></div>
+                <div class="transport">
+                  <button data-icon="prev" id="prev"></button
+                  ><button id="play"></button
+                  ><button data-icon="next" id="next"></button>
+                </div>
+              </div>
+              <div id="plot">
+                <div class="legend">
+                  <span id="lineA" class="a"></span><b id="plotKey"></b
+                  ><span id="lineB" class="b"></span>
+                </div>
+                <div id="rail">
+                  <canvas id="chart" aria-hidden="true"></canvas>
+                  <input
+                    id="week"
+                    type="range"
+                    min="0"
+                    max="51"
+                    step="1"
+                    value="0"
+                  />
+                </div>
+                <div class="axis">
+                  <span id="jan"></span><span id="mid"></span
+                  ><span id="dec"></span>
+                </div>
+              </div>
+              <div class="jumps">
+                <button id="usual" data-t="usual"></button
+                ><button id="peak" data-t="peak"></button>
+                <button id="change"></button>
+              </div>
+              <div class="mapLine">
+                <span id="dayMessage"></span
+                ><button id="calendar">
+                  <svg aria-hidden="true"><use href="#i-help" /></svg
+                  ><span id="venueText"></span>
+                </button>
+              </div>
+            </div>
+          </section>
+          <aside class="plate" id="right">
+            <button id="switchMode" class="swapMode"></button>
+            <section id="council" hidden>
+              <div class="stepLine">
+                <span class="flag" id="councilTag"></span
+                ><button id="samples"></button>
+              </div>
+              <h2 id="councilTitle" tabindex="-1"></h2>
+              <p id="councilHelp"></p>
+              <button id="applyVote"></button>
+              <div id="policySet"></div>
+              <div class="miniRow">
+                <b id="advice"></b><button id="nextSplit"></button>
+              </div>
+              <div class="price">
+                <div class="between">
+                  <label for="cost" id="costPrompt"></label
+                  ><b id="costValue"></b>
+                </div>
+                <input
+                  id="cost"
+                  type="range"
+                  min="0"
+                  max="50"
+                  step="1"
+                  value="0"
+                />
+                <div class="axis">
+                  <span>0</span><span>25</span><span>50</span>
+                </div>
+                <div class="between">
+                  <button id="costZero"></button
+                  ><button id="costExample"></button>
+                </div>
+              </div>
+              <div class="net">
+                <b id="netLabel"></b><span id="breakdown"></span
+                ><span id="netRule"></span>
+              </div>
+            </section>
+            <section id="plan">
+              <div class="stepLine">
+                <span class="flag" id="phase"></span
+                ><button id="whyPeople" data-t="why"></button>
+              </div>
+              <h2 id="opinions"></h2>
+              <div id="people"></div>
+              <div class="ledger">
+                <div class="ledgerHeading">
+                  <b id="dayHeading"></b><span id="storeRule"></span>
+                </div>
+                <div id="allocation"></div>
+              </div>
+              <div class="pick">
+                <h3 id="decision"></h3>
+                <div class="selectSite">
+                  <button id="siteA" class="a"></button
+                  ><button id="siteB" class="b"></button>
+                </div>
+                <button id="wait" data-t="wait"></button>
+              </div>
+            </section>
+            <section id="review" hidden>
+              <div class="stepLine">
+                <span class="flag" id="resultTag"></span
+                ><button id="again">
+                  <svg aria-hidden="true"><use href="#i-return" /></svg
+                  ><span data-t="again"></span>
+                </button>
+              </div>
+              <h2 id="outcome" tabindex="-1" role="status"></h2>
+              <p id="feedback"></p>
+              <div id="yearCompare"></div>
+              <div id="sensitivity">
+                <b id="stableLabel"></b><span id="stableDetail"></span>
+              </div>
+              <div class="tell">
+                <b id="shift"></b>
+                <p id="story"></p>
+              </div>
+              <button id="switchDay" class="action"></button>
+              <div id="whyClose" hidden></div>
+            </section>
+          </aside>
+        </div>
+        <div id="assumptions">
+          <span data-t="caption"></span
+          ><button id="details" data-t="source"></button>
+        </div>
+        <section id="patterns" class="plate panel">
+          <div class="panelTop">
+            <div>
+              <span class="kicker" data-t="modeled"></span>
+              <h2 data-t="patterns"></h2>
+            </div>
+            <button id="learn" data-t="learn"></button>
+          </div>
+          <div class="sides">
+            <div>
+              <p id="patternNote"></p>
+              <div id="clusters"></div>
+              <div class="scaleLegend" id="clusterLegend"></div>
+            </div>
+            <div class="thought">
+              <div class="between">
+                <label id="daysLabel" for="count" data-t="busyDays"></label
+                ><b id="currentDays"></b>
+              </div>
+              <input type="range" min="0" max="52" id="count" />
+              <div class="axis">
+                <span>0</span><span>26</span><span>52</span>
+              </div>
+              <strong id="projection"></strong>
+              <div class="adjust">
+                <button id="cross"></button
+                ><button id="undo" data-t="observed"></button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section id="listings" class="plate panel">
+          <div class="panelTop">
+            <div>
+              <span class="kicker" id="listKicker"></span>
+              <h2 id="listQ"></h2>
+            </div>
+            <button id="listInspect"></button>
+          </div>
+          <div class="eventGrid">
+            <div id="periodBars"></div>
+            <div>
+              <p id="coincidence"></p>
+              <p id="listCaution"></p>
+            </div>
+          </div>
+        </section>
+        <section id="records" class="plate panel">
+          <div class="panelTop">
+            <div>
+              <span class="kicker" data-t="replay"></span>
+              <h2 data-t="verify"></h2>
+            </div>
+            <span id="fileCaption"></span>
+          </div>
+          <div class="recordLine">
+            <p data-t="fileHint"></p>
+            <div class="adjust">
+              <button id="save" class="action">
+                <svg aria-hidden="true"><use href="#i-save" /></svg
+                ><span id="saveText"></span></button
+              ><button id="openFile" data-t="openFile"></button
+              ><input
+                id="import"
+                type="file"
+                accept=".json,application/json"
+                hidden
+              />
+            </div>
+          </div>
+          <p id="recordStatus" role="status" hidden></p>
+        </section>
+        <details class="plate panel" id="compare">
+          <summary>
+            <span data-t="outside"></span
+            ><svg aria-hidden="true"><use href="#i-more" /></svg>
+          </summary>
+          <section id="pairs"></section>
+        </details>
+        <footer>
+          <a id="aiCost" href="agent.html"></a>
+          <a id="moreSites" href="rush.html" data-t="other"></a>
+          <span>Mossland · Parallel Cities</span>
+          <a
+            id="repo"
+            href="https://github.com/MosslandOpenDevs/parallel-cities-oss"
+            rel="noreferrer"
+            >GitHub ↗</a
+          >
+        </footer>
+      </main>
+    </div>
+    <dialog id="dialog" aria-labelledby="dialogTitle">
+      <div class="between">
+        <h2 id="dialogTitle"></h2>
+        <button id="close" data-icon="close"></button>
+      </div>
+      <div id="body"></div>
+    </dialog>
+    <noscript>This interactive date comparison requires JavaScript.</noscript>
+    <script type="module" src="market.js"></script>
+  </body>
+</html>

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { shiftEpisode, queueShift, waitHotspots, tripParts, timeSplit, journey, waited, waitWindow, waitImpact, windowStep, prepare, simulateRush, sample, peak, crossingWaits, longestExcess } from "../rush-model.js";
+import { arrivalBudget, shiftEpisode, queueShift, waitHotspots, tripParts, timeSplit, journey, waited, waitWindow, waitImpact, windowStep, prepare, simulateRush, sample, peak, crossingWaits, longestExcess } from "../rush-model.js";
 const nodes = JSON.parse(readFileSync("seoul.json", "utf8")).nodes;
 const drivers = prepare(nodes);
 assert.equal(drivers.length, 2040);
@@ -64,10 +64,28 @@ for (const closed of [-1, 0, 1, 2, 3]) {
   if (closed === 0) {
     const a = original.runs[580], b = result.runs[580];
     const trip = journey(a,b);
+    const early=tripParts(a), late=tripParts(b);
+    const boundary=arrivalBudget(early,late);
+    assert.equal(boundary.due,a.finish);
+    assert.equal(boundary.split,true);
+    assert.deepEqual(boundary.margins,[0,a.finish-b.finish]);
+    assert.equal(arrivalBudget(late,early).split,true);
+    assert.equal(arrivalBudget(early,early).split,false);
+    assert.equal(arrivalBudget(early,{...late,depart:early.depart+1}),null);
+    for(const m of [0,-1,1.2,Infinity,NaN])assert.equal(arrivalBudget(early,late,m),null);
+    for(const m of [1,15,60]){
+      const {due,margins}=arrivalBudget(early,late,m);
+      assert.equal(due,a.p.depart+60*m);
+      assert.deepEqual(margins,[due-a.finish,due-b.finish]);
+    }
+    const at={depart:7,finish:67};
+    assert.equal(arrivalBudget(at,{...at,finish:67.001},1).split,true);
+    assert.equal(arrivalBudget(at,{...at,finish:66.999},1).split,false);
     for (const bad of [{finish:null},{finish:NaN},{entry:b.entry.slice(1)},
       {arrival:b.arrival.slice(0,-1)},{entry:[]},{wait:NaN},{seconds:0},
       {entry:[-1,...b.entry.slice(1)]}]) {
       assert.equal(timeSplit(tripParts({...b,...bad}),trip.end),null);
+      assert.equal(arrivalBudget(early,tripParts({...b,...bad})),null);
     }
     const parts = tripParts(b);
     assert.equal(timeSplit(parts,b.p.depart-1).state,"pending");

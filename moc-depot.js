@@ -380,7 +380,7 @@ function render() {
   $("atlas").href = standalone ? "index.html" + args() : "discover.html" + path;
   $("navDiscover").href = $("atlas").href;
   $("navHome").href = standalone
-    ? "moc-fair.html" + args()
+    ? "moc.html" + args() + "&scene=robot"
     : "world.html" + path + "&topic=solar&date=" + c.date + "&hour=" + c.start;
   put("dateChoice", c.date);
   ticks.forEach((el, i) => (el.textContent = m.stamps[i]));

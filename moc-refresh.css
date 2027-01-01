@@ -1,0 +1,593 @@
+.bar {
+  justify-content: space-between;
+}
+.wrap {
+  width: min(1120px, calc(100% - 56px));
+}
+main {
+  padding-bottom: 48px;
+}
+.bench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(285px, 1fr);
+  gap: 16px;
+}
+.cardboard {
+  background: var(--panel);
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  padding: 22px;
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+.options,
+.exports,
+#rfDates {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+#rfDates {
+  margin: 12px 0 16px;
+}
+#rfDates button {
+  font-size: 13px;
+  border-radius: 24px;
+  min-height: 35px;
+}
+#rfDates [aria-pressed="true"] {
+  background: var(--soft);
+  color: var(--purple);
+  border-color: transparent;
+}
+#question,
+#guide,
+#term,
+#calls,
+#lesson,
+#pattern,
+.reading p,
+#saved {
+  font-size: 13px;
+  color: var(--muted);
+}
+#calendar {
+  background: var(--tint2);
+  padding: 14px;
+  border-radius: 14px;
+}
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+.key span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.key i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 4px;
+  background: var(--line);
+}
+.key .yes i {
+  background: var(--teal);
+}
+.key .fresh i {
+  outline: 2px solid var(--purple);
+  outline-offset: 1px;
+  background: var(--mint);
+}
+.ribbon {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 12px 0 6px;
+  gap: 10px;
+}
+.ribbon button {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  padding: 10px 8px 9px;
+  border-radius: 13px;
+  color: var(--ink);
+  line-height: 1.32;
+}
+.ribbon b {
+  font-size: 16px;
+  letter-spacing: -0.04em;
+}
+.ribbon small {
+  font-weight: 500;
+  margin: 1px 0 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.ribbon [aria-current="true"] {
+  box-shadow:
+    0 0 0 2px var(--purple),
+    0 4px 10px #5946d621;
+  border-color: transparent;
+}
+.ribbon .flag {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--muted);
+  border-radius: 7px;
+  background: var(--tint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 37px;
+  gap: 6px;
+  margin: 3px 0;
+}
+.flag svg {
+  width: 21px;
+  height: 21px;
+}
+.ribbon .yes {
+  background: var(--mint);
+  color: var(--teal);
+}
+.ribbon .fresh {
+  box-shadow: inset 0 0 0 2px var(--purple);
+}
+.ribbon time {
+  color: var(--purple);
+  font-weight: 700;
+}
+.ribbon .later {
+  opacity: 0.66;
+  border-style: dashed;
+}
+#track {
+  height: 4px;
+  border-radius: 5px;
+  margin: 14px 10% 9px;
+  background: linear-gradient(
+    to right,
+    var(--purple) 0 var(--at),
+    var(--line) var(--at) 100%
+  );
+  position: relative;
+}
+#track:after {
+  content: "";
+  height: 11px;
+  width: 11px;
+  border-radius: 10px;
+  background: var(--purple);
+  border: 2px solid var(--panel);
+  position: absolute;
+  top: 2px;
+  left: var(--at);
+  transform: translate(-50%, -50%);
+  transition: left 0.35s;
+}
+#control {
+  margin-top: 17px;
+}
+#rfPlay,
+#rfNext {
+  min-width: 88px;
+}
+#rfPlay {
+  background: var(--purple);
+  color: var(--panel);
+  border-color: transparent;
+}
+#guide {
+  text-align: center;
+  font-size: 12px;
+}
+#situation {
+  padding: 14px 0 0;
+  min-height: 80px;
+}
+#situation strong {
+  color: var(--ink);
+  font-size: 16px;
+}
+#reason {
+  font-size: 13px;
+  margin-top: 3px;
+}
+#tariffs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  margin: 14px 0 20px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--tint);
+}
+#tariffs button {
+  font-size: 13px;
+  border-color: transparent;
+  padding: 4px;
+  background: transparent;
+  color: var(--muted);
+  line-height: 1.26;
+}
+#tariffs [aria-pressed="true"] {
+  background: var(--panel);
+  color: var(--purple);
+  box-shadow: 0 2px 4px #15243d0a;
+}
+#paid {
+  font-weight: 650;
+}
+#total {
+  font-weight: 750;
+  font-size: 18px;
+  line-height: 1.28;
+  color: var(--purple);
+}
+#balance {
+  font-size: 42px;
+  letter-spacing: -0.045em;
+}
+.billBar {
+  height: 9px;
+  margin: 9px 0 5px;
+  border-radius: 18px;
+  background: var(--tint);
+  overflow: hidden;
+}
+.billBar div {
+  background: var(--purple);
+  height: 100%;
+  border-radius: 18px;
+  transition: width 0.35s;
+}
+#progress {
+  background: var(--teal);
+}
+#saved {
+  color: var(--teal);
+  font-weight: 650;
+}
+#saved + span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.lines {
+  margin: 14px 0 10px;
+}
+.lines > div {
+  display: grid;
+  grid-template-columns: 1fr 1.8fr 1fr;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  line-height: 1.3;
+  min-height: 40px;
+  gap: 4px;
+}
+.lines b {
+  text-align: right;
+}
+.lines .muted {
+  color: var(--muted);
+}
+.lines .reused {
+  color: var(--teal);
+}
+.lines .active {
+  font-weight: 700;
+}
+#aggregate {
+  margin: 16px 0;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  align-items: center;
+  gap: 12px 36px;
+}
+#pattern {
+  margin-top: 4px;
+}
+#lesson {
+  grid-column: 1/-1;
+}
+#bars .spread {
+  font-size: 13px;
+  font-weight: 600;
+}
+#bars .billBar {
+  margin: 3px 0 8px;
+}
+#bars > div:nth-child(2) .billBar div {
+  background: var(--teal);
+}
+.reading {
+  display: grid;
+  gap: 10px;
+  padding: 14px 0;
+}
+.exports {
+  gap: 9px;
+}
+.exports button {
+  font-size: 13px;
+}
+@media (max-width: 1000px) {
+  .wrap {
+    width: calc(100% - 32px);
+  }
+  .bench {
+    grid-template-columns: minmax(0, 1.63fr) minmax(279px, 1fr);
+    gap: 10px;
+  }
+  .cardboard {
+    padding: 14px;
+  }
+  #calendar {
+    padding: 10px;
+  }
+  .ribbon {
+    gap: 6px;
+  }
+  .ribbon button {
+    padding: 8px 4px;
+  }
+  .ribbon .flag {
+    gap: 1px;
+    font-size: 12px;
+  }
+  .flag svg {
+    width: 15px;
+  }
+  .key {
+    font-size: 12px;
+    gap: 9px;
+  }
+}
+@media (max-width: 810px) {
+  .bench,
+  #aggregate {
+    grid-template-columns: 1fr;
+  }
+  #situation {
+    min-height: 65px;
+  }
+  .cardboard {
+    border-radius: 15px;
+  }
+  .intro {
+    gap: 4px;
+  }
+  #statement {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 14px;
+    align-items: center;
+  }
+  #tariffs,
+  #term,
+  .lines {
+    grid-column: 2;
+  }
+  #tariffs {
+    grid-row: 1;
+    margin: 0;
+  }
+  .lines {
+    grid-row: 2/6;
+    margin: 0;
+  }
+  .lines > div {
+    min-height: 33px;
+  }
+  #term {
+    grid-column: 1/-1;
+  }
+  .billBar {
+    margin: 3px 0;
+  }
+  #aggregate {
+    margin: 10px 0;
+  }
+}
+@media (max-width: 540px) {
+  .wrap {
+    width: calc(100% - 20px);
+  }
+  .cardboard {
+    padding: 12px;
+  }
+  #calendar {
+    margin: 0 -5px;
+    padding: 10px 7px;
+  }
+  #statement {
+    display: block;
+  }
+  #tariffs {
+    margin: 9px 0 12px;
+  }
+  #rfDates {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    margin: 8px 0 11px;
+  }
+  #rfDates button {
+    font-size: 12px;
+    padding: 2px;
+    line-height: 1.2;
+  }
+  .ribbon {
+    gap: 5px;
+  }
+  .ribbon .flag {
+    min-height: 38px;
+    flex-direction: column;
+    font-size: 11px;
+    line-height: 1.2;
+    padding: 2px;
+  }
+  .ribbon b {
+    font-size: 13px;
+  }
+  .ribbon time,
+  .ribbon small {
+    font-size: 11px;
+  }
+  .ribbon button {
+    padding: 7px 3px 6px;
+  }
+  .key {
+    font-size: 11px;
+  }
+  .key span {
+    gap: 4px;
+  }
+  #guide {
+    font-size: 11px;
+  }
+  #control {
+    gap: 6px;
+  }
+  #rfPlay,
+  #rfNext {
+    min-width: 72px;
+    font-size: 13px;
+    padding: 0 8px;
+  }
+  #balance {
+    font-size: 34px;
+  }
+  .lines {
+    margin: 11px 0;
+  }
+  .lines > div {
+    min-height: 36px;
+  }
+  #question {
+    display: none;
+  }
+  #rfDate {
+    font-size: 13px;
+    min-height: 36px;
+    padding: 0 4px;
+  }
+  #situation {
+    min-height: 85px;
+  }
+  #situation strong {
+    font-size: 15px;
+  }
+  .options h2 {
+    font-size: 15px;
+  }
+  #bars .spread {
+    font-size: 12px;
+  }
+  #bars b {
+    flex-shrink: 0;
+  }
+  .reading {
+    padding-bottom: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::after {
+    transition: none !important;
+  }
+}
+
+#rfPlay,
+#rfNext {
+  white-space: nowrap;
+  font-size: 13px;
+  min-width: 96px;
+  padding: 0 10px;
+  font-weight: 700;
+  min-height: 40px;
+}
+#rfDate {
+  font-variant-numeric: tabular-nums;
+}
+#rfPlay:hover {
+  filter: brightness(1.05);
+}
+#rfHeadline {
+  display: block;
+}
+@media (max-width: 540px) {
+  #rfPlay,
+  #rfNext {
+    font-size: 12px;
+    min-width: 76px;
+    padding: 0 5px;
+  }
+  #rfDates button {
+    min-height: 38px;
+  }
+}
+@media (max-width: 355px) {
+  #guide {
+    display: none;
+  }
+}
+
+#compactBill {
+  display: none;
+}
+@media (max-width: 810px) {
+  #compactBill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 7px;
+    margin: 8px 0 12px;
+  }
+  #compactChoice {
+    flex: 1;
+    max-width: 380px;
+  }
+  #compactTotal {
+    font-weight: 760;
+    font-size: 16px;
+    color: var(--purple);
+    white-space: nowrap;
+  }
+  #compactBill #tariffs {
+    margin: 0;
+  }
+  #compactBill #tariffs button {
+    font-size: 12px;
+    min-height: 38px;
+  }
+  #statement {
+    display: block;
+  }
+  #statement .lines {
+    margin: 10px 0;
+  }
+  #agreement {
+    margin-bottom: 9px;
+  }
+}
+@media (max-width: 355px) {
+  #compactTotal {
+    font-size: 13px;
+  }
+  #compactBill #tariffs button {
+    font-size: 11px;
+    padding: 1px;
+  }
+}

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Mossland · Data subscriptions</title>
+    <meta
+      name="description"
+      content="Replay 104 Saturdays of public Jamsil event schedules. Compare paying per lookup with paying for changed information in a simulated MossCoin subscription."
+    />
+    <link rel="stylesheet" href="moc.css" />
+    <link rel="stylesheet" href="moc-refresh.css" />
+    <script type="module" src="moc-refresh.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar wrap">
+        <a id="home" class="brand" href="moc.html"
+          ><svg viewBox="0 0 32 32" width="29" height="29" aria-hidden="true">
+            <rect width="32" height="32" rx="9" fill="#5946d6" />
+            <path d="M6 21V9L15 4V16ZM17 28V16L26 11V23Z" fill="#fff" /></svg
+          >Mossland</a
+        >
+        <div class="settings">
+          <button id="theme" class="text"></button
+          ><select id="language" aria-label="Language">
+            <option value="ko">한국어</option>
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+          </select>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <div class="label"><span id="tag"></span><span id="safe"></span></div>
+          <h1 id="title"></h1>
+          <p id="intro"></p>
+        </div>
+        <a id="back" href="moc.html" class="text"></a>
+      </div>
+      <div role="alert" hidden id="error"></div>
+      <div class="bench">
+        <section class="cardboard">
+          <div class="spread options">
+            <div>
+              <h2 id="venue"></h2>
+              <p id="question"></p>
+            </div>
+            <select id="rfDate"></select>
+          </div>
+          <div id="rfDates"></div>
+          <div id="compactBill">
+            <div id="compactChoice"></div>
+            <output id="compactTotal"></output>
+          </div>
+          <div id="calendar">
+            <div class="key" id="key"></div>
+            <div class="ribbon" id="ribbon"></div>
+            <div id="track"></div>
+            <div class="spread" id="control">
+              <button id="rfPlay"></button>
+              <div id="guide"></div>
+              <button id="rfNext"></button>
+            </div>
+          </div>
+          <div id="situation" aria-live="polite">
+            <strong id="rfHeadline"></strong>
+            <p id="reason"></p>
+          </div>
+        </section>
+        <section class="cardboard" id="statement">
+          <h2 id="agreement"></h2>
+          <div id="tariffs">
+            <button id="changes"></button><button id="each"></button>
+          </div>
+          <div class="spread">
+            <span id="paid"></span><span id="calls"></span>
+          </div>
+          <div id="total"><strong id="balance"></strong> MOC</div>
+          <div class="billBar"><div id="progress"></div></div>
+          <div class="spread"><span id="saved"></span><span>1.200</span></div>
+          <div class="lines" id="ledger"></div>
+          <p id="term"></p>
+        </section>
+      </div>
+      <section class="cardboard" id="aggregate">
+        <div>
+          <h2 id="season"></h2>
+          <p id="pattern"></p>
+        </div>
+        <div id="bars"></div>
+        <p id="lesson"></p>
+      </section>
+      <details>
+        <summary id="more"></summary>
+        <div class="reading">
+          <p id="method"></p>
+          <p id="limit"></p>
+          <div class="exports">
+            <button id="policySave"></button><button id="logSave"></button
+            ><button id="history"></button>
+            <a
+              id="source"
+              class="text"
+              href="https://data.seoul.go.kr/dataList/OA-15497/A/1/datasetView.do"
+            ></a>
+          </div>
+        </div>
+      </details>
+    </main>
+  </body>
+</html>

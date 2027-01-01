@@ -830,7 +830,7 @@ function paint() {
       tripSuffix(q);
     if (tripSuffix(q)) put("navGuide", t("도시 미션", "Trip", "旅へ"));
   }
-  if (!$("relatedMoc").hidden) $("relatedMoc").href = "moc-fair.html" + args();
+  if (!$("relatedMoc").hidden) $("relatedMoc").href = "moc.html" + args();
   visibility();
   url();
 }

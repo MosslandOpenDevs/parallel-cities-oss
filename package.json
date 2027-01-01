@@ -9,7 +9,7 @@
   "type": "module",
   "scripts": {
     "build:pages": "node scripts/pages.js",
-    "test": "node tests/snapshots.js && node tests/test.js && node tests/han-test.js && node tests/flow-test.js && node tests/portal-test.js && node tests/rush-test.js && node tests/street-test.js && node tests/open-city-test.js && node tests/skyline-test.js && node tests/atlas-test.js && node tests/effects-data-test.js && node tests/block-test.js",
+    "test": "node tests/snapshots.js && node tests/test.js && node tests/han-test.js && node tests/flow-test.js && node tests/portal-test.js && node tests/rush-test.js && node tests/street-test.js && node tests/open-city-test.js && node tests/skyline-test.js && node tests/atlas-test.js && node tests/effects-data-test.js && node tests/block-test.js && node tests/market-model.js && node tests/agent.js && node tests/agent-pool.js && node tests/agent-restart.js && node tests/reservation.js",
     "render": "node scripts/render.js",
     "seoul": "node scripts/capture.js && node scripts/han-film.js",
     "flow": "node scripts/flow-capture.js && node scripts/flow-film.js",
@@ -34,7 +34,13 @@
     "capture:transfer": "node scripts/transfer-capture.js",
     "capture:library": "node scripts/library-capture.js",
     "capture:stories": "node scripts/guide-capture.js",
-    "test:spend": "npm --prefix sdk/moc-spend test"
+    "test:spend": "npm --prefix sdk/moc-spend test",
+    "test:moc": "node tests/moc.js && node tests/moc-cart.js && node tests/moc-studies.js && node tests/moc-versions.js && node tests/signal.js && node --test sdk/moc-spend/tests/*.test.js",
+    "test:moc:browser": "node tests/moc-browser.js && node tests/moc-cart-browser.js && node tests/signal-browser.js",
+    "test:market": "node tests/market-view.js && node tests/market-browser.js",
+    "test:agent": "node scripts/agent-http.js && node tests/agent-browser.js && node tests/reservation-browser.js",
+    "test:restart": "node tests/agent-restart.js --workers",
+    "audit:agent": "node scripts/agent-audit.js"
   },
   "devDependencies": {
     "playwright": "^1.66.1"

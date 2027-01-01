@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Mossland · Evidence studies</title>
+    <meta
+      name="description"
+      content="Experiment with forecast timing, translated art labels and a route report. Replay evidence decisions with simulated MOC."
+    />
+    <link rel="stylesheet" href="moc.css" />
+    <link rel="stylesheet" href="moc-explore.css" />
+    <script type="module" src="moc-explore.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar wrap">
+        <a class="brand" id="home" href="moc.html"
+          ><svg width="29" height="29" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="9" fill="#5946d6" />
+            <path d="M6 21V9L15 4V16ZM17 28V16L26 11V23Z" fill="#fff" /></svg
+          ><span>Mossland</span></a
+        >
+        <nav id="scenes" class="seg">
+          <button id="grid"></button><button id="label"></button
+          ><button id="route"></button>
+        </nav>
+        <div class="settings">
+          <button id="theme" class="text"></button
+          ><select id="language" aria-label="Language">
+            <option value="ko">한국어</option>
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+          </select>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <div class="label"><span id="tag"></span><span id="safe"></span></div>
+          <h1 id="title"></h1>
+          <p id="intro"></p>
+        </div>
+        <a class="text" id="back" href="moc.html"></a>
+      </div>
+      <div role="alert" id="error" hidden></div>
+      <div class="decision">
+        <section class="playground">
+          <div id="g">
+            <div class="spread chartHeader">
+              <h2 id="timeTitle"></h2>
+              <select id="date"></select>
+            </div>
+            <div id="legend">
+              <span id="forecast"></span><span id="observed"></span>
+            </div>
+            <div class="chart">
+              <svg viewBox="0 0 680 290" role="img" id="trace"></svg>
+            </div>
+            <div id="observe">
+              <span id="slot"></span><b id="slotValues"></b>
+            </div>
+            <input
+              id="scrub"
+              type="range"
+              min="0"
+              max="47"
+              step="1"
+              value="36"
+            />
+            <div id="hours">
+              <label
+                ><span id="earliest"></span
+                ><select id="start"></select></label
+              ><span aria-hidden="true">→</span
+              ><label
+                ><span id="departure"></span
+                ><select id="finish"></select></label
+              ><button id="watch"></button>
+            </div>
+          </div>
+          <div id="art" hidden>
+            <div class="gallery">
+              <img id="picture" alt="" /><span id="catalog"></span>
+            </div>
+            <div id="des">
+              <div>
+                <h2 id="artTitle"></h2>
+                <p id="creator"></p>
+              </div>
+              <div id="thumbs"></div>
+            </div>
+          </div>
+          <div id="station" hidden>
+            <div class="spread chartHeader">
+              <h2 id="planTitle"></h2>
+              <span id="planTag"></span>
+            </div>
+            <div id="drawing"></div>
+            <div id="report"></div>
+          </div>
+          <div id="presets"></div>
+        </section>
+        <section class="facts">
+          <div class="price">
+            <div class="spread">
+              <b id="amountLabel"></b><span id="gate"></span>
+            </div>
+            <strong id="due"></strong> <span>MOC</span>
+            <div id="subamount"></div>
+          </div>
+          <div class="reading">
+            <h2 id="why"></h2>
+            <p id="answer"></p>
+            <div id="metrics"></div>
+            <p id="meaning"></p>
+          </div>
+        </section>
+      </div>
+      <section class="evidence">
+        <div class="spread">
+          <h2 id="context"></h2>
+          <button class="text" id="example"></button>
+        </div>
+        <div id="insight"></div>
+        <p id="limits"></p>
+      </section>
+      <details id="audit">
+        <summary id="details"></summary>
+        <p id="checkNote"></p>
+        <div class="actions">
+          <button id="logSave"></button><button id="policySave"></button>
+        </div>
+        <div id="sources"></div>
+      </details>
+      <footer>
+        <a id="again" href="moc.html" class="text"></a>
+        <p id="credit"></p>
+      </footer>
+    </main>
+  </body>
+</html>

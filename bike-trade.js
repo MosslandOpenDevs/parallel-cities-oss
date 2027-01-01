@@ -115,7 +115,7 @@ function links() {
       $(id).hidden = true;
       $(id).href = "index.html" + args();
     }
-    $("navGuide").href = "moc-fair.html" + args();
+    $("navGuide").href = "moc.html" + args();
     put("navGuide", t("거래 연습", "Payments", "取引"));
     $("navMel").href = "moc-cart.html" + args();
   }

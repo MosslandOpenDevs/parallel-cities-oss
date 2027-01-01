@@ -28,14 +28,38 @@
 | [moc-depot](https://mosslandopendevs.github.io/parallel-cities-oss/moc-depot.html) | [MOC-DEPOT.md](MOC-DEPOT.md) | [moc-depot-model.js](moc-depot-model.js) |
 | [moc-fair](https://mosslandopendevs.github.io/parallel-cities-oss/moc-fair.html) | [MOC-FAIR.md](MOC-FAIR.md) | [moc-fair-model.js](moc-fair-model.js) |
 
+## MOC replay
+
+The two-agent and charging scenes use original procedural models with [Three.js](https://github.com/mrdoob/three.js/blob/dev/LICENSE) (MIT). The 3D stadium is schematic. The [calendar comparison](SIGNAL.md) uses the Seoul Metro and Seoul venue records credited in [MARKET.md](MARKET.md). Input prices, handouts and robot traces are educational examples. No token exchange rate is used.
+
+The [three follow-up studies](MOC-STUDIES.md) use adapted NESO Carbon Intensity data (CC BY 4.0), a graph adapted from the GTFS.org Pathways tutorial (CC BY 3.0), and three unaltered Open Access JPEGs from The Metropolitan Museum of Art (CC0). See the linked study notes for individual credits and original records.
+
+## Jamsil station records and event listings
+
+The following tables are separate from the map databases. The counts are aggregated and joined by station code. The program's MIT license does not replace the sources' terms.
+
+- [Seoul Metro via Seoul Open Data Plaza, OA-12921](https://data.seoul.go.kr/dataList/OA-12921/A/1/datasetView.do). Saturday exits from 13:00 to 14:00, 2023–2025. The extracted two-site series is in [market-observations.js](market-observations.js) and the disjoint comparison pairs are in [market-network.js](market-network.js).
+- [Seoul Metropolitan Government, Seoul T Data, 지하철역_GEOM (역사마스터)](https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=36). Station locations, attribution required. The two station points were extracted into the observations table. Source and coordinates are credited in the map's information panel.
+- [Seoul Metropolitan Government, Sports Facilities Management Office, OA-15497](https://data.seoul.go.kr/dataList/OA-15497/A/1/datasetView.do). The two venue schedules are reduced to record numbers, category codes, dates and the latest filing or update day. Record titles, links, contact information and ticketing details are excluded.
+- The three Jamsil images under [docs](docs/) show the same datasets over OpenStreetMap. © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+
+See [MARKET.md](MARKET.md) for source files, checksums, geographic limitations and the simulation rules.
+
+## Decision replay and derived summaries
+
+- The station results and illustrations use the Seoul sources described above. The fee, two-agent reservation policies and slot drawings are simulation inputs. The numeric results in the agent screenshots use the same attribution as the station experiment.
+- Counts and direction masks in [agent-pairs.js](agent-pairs.js) are derived from the [G1 workspace](https://github.com/MosslandOpenDevs/physical-sim-lab/tree/main/web/public/robots/workspace) and [pulse study](https://github.com/MosslandOpenDevs/physical-sim-lab/tree/main/web/public/robots/balance) by Mossland OpenDevs, Physical Simulation Lab, [Apache License 2.0](https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/LICENSE). The tables are reduced to grouped outcomes and fall bits. The restart test includes one G1 job report with four time samples per run. The matcher checks seven exact report digests. This project does not package the robot model or simulator.
+- [Helium Mobile public data](https://docs.helium.com/network-data/mobile-network-data/) provides the daily usage report partitions listed in scripts/network-partitions.csv. The inventory contains source object names, checksums and row counts only. Use the original provider terms for data retrieval and redistribution. See [AGENT.md](AGENT.md) for the aggregation rules and limits.
+
 ## Map databases
 
-© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The six modified databases below are distributed under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Individual OSM contents are subject to the [Database Contents License](https://opendatacommons.org/licenses/dbcl/1-0/). Machine-readable copies are included in this repository.
+© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The modified databases below are distributed under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Individual OSM contents are subject to the [Database Contents License](https://opendatacommons.org/licenses/dbcl/1-0/). Machine-readable copies are included in this repository.
 
 | Files | Transformations and sources |
 | --- | --- |
 | [seoul.json](seoul.json) | [Seoul extraction notes](SEOUL.md). Projected and rounded OSM ways, estimated heights, building parts and a connected road graph. The editable Jamsil layer was generated directly from OSM XML. |
 | [london.json](london.json), [tokyo.json](tokyo.json), [paris.json](paris.json), [newyork.json](newyork.json), [dubai.json](dubai.json) | [Atlas bounds and checksums](ATLAS.md). Selected local geometries and transport links where applicable. Some heights are estimated. |
+| [market-stadium.js](market-stadium.js) | [Jamsil bounding box](https://api.openstreetmap.org/api/0.6/map?bbox=127.0698,37.5104,127.0815,37.5186). The [extractor](scripts/market-stadium.py) projects the ballpark, main stadium and arena outlines and pitch geometry into the Seoul scene. Derived geometry © OpenStreetMap contributors, ODbL 1.0. |
 | [land.json](land.json) | Public domain [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) land outlines at 1:110m, simplified to exterior rings. This file is separate from the OSM databases. |
 
 Preserve attribution and license links when sharing maps. When redistributing a modified OSM database or publicly using a work made from it, review [ODbL sections 4.2–4.6](https://opendatacommons.org/licenses/odbl/1-0/) for notice, share-alike and database access obligations. For images and video include a visible credit and the [OSM copyright link](https://www.openstreetmap.org/copyright) in the accompanying text. See the [OSMF attribution guidelines](https://osmfoundation.org/wiki/Licence/Attribution_Guidelines).
@@ -66,3 +90,5 @@ The lockfile identifies [Three.js](https://github.com/mrdoob/three.js/blob/dev/L
 작성 방식: **AI 보조 · 사람 검토 예정** · [AI 생성 콘텐츠 표시 정책 v1.0](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)
 
 Authoring: **AI-assisted · human review pending** · [AI-Generated Content Labelling Policy v1.0](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)
+
+AI-assisted · human-reviewed (MOC replay, Jamsil records and decision replay attributions) · [AI content labelling policy](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)

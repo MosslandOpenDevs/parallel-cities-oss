@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Test a delegated budget against Saturday subway exits in Seoul, then audit what an agent reports."
+    />
+    <title>What did the agent buy? · Parallel Cities</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23563ac2'/%3E%3Cpath d='M6 21V9L15 4V16ZM17 28V16L26 11V23Z' fill='%23fff'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="agent.css" />
+    <script type="module" src="agent.js"></script>
+  </head>
+  <body>
+    <div class="frame">
+      <header>
+        <a id="home" href="earth.html"
+          ><svg viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="9" fill="#6241db" />
+            <path d="M6 21V9L15 4V16ZM17 28V16L26 11V23Z" fill="white" /></svg
+          >Parallel Cities</a
+        >
+        <nav id="tabs">
+          <a id="spend" href="agent.html?view=spend" data-t="audit"></a
+          ><a id="trust" href="agent.html?view=trust" data-t="report"></a>
+          <a id="booking" href="reservation.html" data-t="booking"></a>
+          <a
+            id="delivery"
+            href="reservation.html?case=delivery"
+            data-t="delivery"
+          ></a>
+        </nav>
+        <div class="utilities">
+          <button id="theme" class="icon"></button
+          ><select id="language"></select>
+        </div>
+      </header>
+      <main>
+        <div class="intro">
+          <div>
+            <div class="tagline" id="tag"></div>
+            <h1 id="question"></h1>
+            <p id="story"></p>
+          </div>
+          <div class="compact">
+            <div id="years" class="switch" role="group">
+              <button data-year="2024">2024</button
+              ><button data-year="2025">2025</button>
+            </div>
+            <button
+              id="reset"
+              class="icon"
+              data-icon="reset"
+              data-label="reset"
+            ></button>
+          </div>
+        </div>
+        <div id="purchase">
+          <div class="bar panel">
+            <label class="mode"
+              ><span data-t="when"></span
+              ><select id="mode"></select
+            ></label>
+            <div class="price">
+              <div>
+                <label for="price" data-t="fee"></label><b id="charge"></b>
+              </div>
+              <div class="sliderbox">
+                <button
+                  class="mini icon"
+                  id="less"
+                  data-icon="minus"
+                  data-label="less"
+                ></button>
+                <input id="price" type="range" min="0" max="20" step="1" />
+                <button
+                  class="mini icon"
+                  id="more"
+                  data-icon="plus"
+                  data-label="more"
+                ></button>
+              </div>
+            </div>
+            <div class="shortcuts">
+              <button class="soft" id="one"></button
+              ><button class="outline" id="terms">
+                <span data-icon="settings"></span><span id="conditions"></span>
+              </button>
+            </div>
+          </div>
+          <div class="comparison">
+            <section class="panel earnings">
+              <div class="inline">
+                <h2 data-t="net"></h2>
+                <span class="unit" id="scale" data-t="scale"></span>
+              </div>
+              <div class="inline baseline">
+                <strong class="figure" id="net"></strong>
+                <div id="breakeven"></div>
+              </div>
+              <dl class="math">
+                <div>
+                  <dt data-t="cards"></dt>
+                  <dd id="benefit"></dd>
+                </div>
+                <div>
+                  <dt data-t="spent"></dt>
+                  <dd id="cost"></dd>
+                </div>
+                <div>
+                  <dt data-t="switch"></dt>
+                  <dd id="deltaMove"></dd>
+                </div>
+              </dl>
+              <p id="scoreline" class="note"></p>
+              <div class="inline graphhead">
+                <h3 data-t="chart"></h3>
+                <div class="subswitch">
+                  <button data-axis="cumulative" data-t="total"></button
+                  ><button data-axis="swing" data-t="week"></button>
+                </div>
+              </div>
+              <div class="plot" id="plot">
+                <div id="canvas"></div>
+                <input
+                  type="range"
+                  min="0"
+                  max="51"
+                  step="1"
+                  id="seek"
+                  data-label="scrub"
+                />
+              </div>
+              <div class="inline controls">
+                <div class="compact">
+                  <button
+                    id="prev"
+                    class="icon"
+                    data-label="prev"
+                    data-icon="left"
+                  ></button>
+                  <button id="play" class="filled"></button>
+                  <button
+                    id="next"
+                    class="icon"
+                    data-label="next"
+                    data-icon="right"
+                  ></button>
+                </div>
+                <div class="subswitch">
+                  <button id="worst" data-t="loss"></button
+                  ><button id="best" data-t="gain"></button>
+                </div>
+              </div>
+            </section>
+            <section class="panel snapshot">
+              <div class="inline">
+                <h2 id="date"></h2>
+                <b id="swing"></b>
+              </div>
+              <div id="stations"></div>
+              <div id="rows"></div>
+              <div class="summary">
+                <span id="decision"></span><span id="signalInfo"></span>
+              </div>
+              <div class="inline">
+                <button class="text" id="why">
+                  <span data-t="why"></span><span data-icon="right"></span>
+                </button>
+                <a id="map" href="market.html"
+                  ><span data-t="map"></span><span data-icon="link"></span
+                ></a>
+              </div>
+            </section>
+          </div>
+          <section class="panel wallet">
+            <div class="walletLeft">
+              <div class="inline">
+                <h2 data-t="budget"></h2>
+                <span id="budget" class="unit"></span>
+              </div>
+              <div id="balance"></div>
+              <dl class="math">
+                <div>
+                  <dt data-t="paid"></dt>
+                  <dd id="paid"></dd>
+                </div>
+                <div>
+                  <dt data-t="held"></dt>
+                  <dd id="held"></dd>
+                </div>
+                <div>
+                  <dt data-t="left"></dt>
+                  <dd id="left"></dd>
+                </div>
+              </dl>
+              <p id="counts"></p>
+              <div class="poolLinks">
+                <button id="journal" class="text">
+                  <span data-t="journal"></span><span data-icon="right"></span>
+                </button>
+                <button
+                  id="shared"
+                  class="text"
+                  aria-haspopup="dialog"
+                ></button>
+              </div>
+            </div>
+            <div class="charges">
+              <div class="inline">
+                <label for="fault" id="faultTitle"></label
+                ><select id="fault"></select>
+              </div>
+              <div id="path"></div>
+              <p id="caseNote"></p>
+            </div>
+          </section>
+          <div class="twoup">
+            <section class="panel">
+              <h2 data-t="holdout"></h2>
+              <p id="validation"></p>
+              <div id="matrix"></div>
+              <p class="note" data-t="matrixNote"></p>
+            </section>
+            <section class="panel archive">
+              <h2 data-t="check"></h2>
+              <p data-t="checkInfo"></p>
+              <div id="receiptInfo"></div>
+              <div class="archiveBtns">
+                <button class="filled" id="save">
+                  <span data-icon="save"></span><span data-t="save"></span>
+                </button>
+                <button class="outline" id="load">
+                  <span data-icon="open"></span><span data-t="load"></span>
+                </button>
+                <input
+                  id="file"
+                  type="file"
+                  accept="application/json,.json"
+                  hidden
+                />
+              </div>
+              <button class="text" id="tamper" data-t="corrupt"></button>
+              <div id="proof" role="status"></div>
+              <a id="reportLink"
+                ><span data-t="also"></span><span data-icon="right"></span
+              ></a>
+            </section>
+          </div>
+        </div>
+        <div id="reputation" hidden>
+          <section class="bar panel">
+            <div class="switch" id="domains" role="group">
+              <button data-domain="city" data-t="pop"></button
+              ><button data-domain="robot" data-t="g1"></button>
+            </div>
+            <div class="price">
+              <div>
+                <label for="omit" data-t="omit"></label><b id="portion"></b>
+              </div>
+              <input id="omit" type="range" min="0" max="100" step="1" />
+            </div>
+            <div class="shortcuts">
+              <button id="showAll" class="outline" data-t="show"></button
+              ><button id="perfect" class="soft" data-t="perfect"></button>
+            </div>
+          </section>
+          <section class="panel answer">
+            <div class="inline">
+              <div class="tagline" id="resultTitle"></div>
+              <select id="weeks"></select>
+            </div>
+            <h2 id="spin"></h2>
+            <p id="spinNote"></p>
+            <div id="profiles"></div>
+            <div class="legend" id="legend"></div>
+          </section>
+          <div class="twoup">
+            <section class="panel">
+              <h2 data-t="scope"></h2>
+              <p id="denominator"></p>
+              <div id="ranges"></div>
+              <label class="check"
+                ><input id="defer" type="checkbox" /><span
+                  id="deferLabel"
+                ></span
+              ></label>
+            </section>
+            <section class="panel">
+              <h2 id="triage"></h2>
+              <div id="botFilter">
+                <label
+                  ><span data-t="width"></span
+                  ><select id="width"></select></label
+                ><label
+                  ><span data-t="force"></span
+                  ><select id="force"></select
+                ></label>
+              </div>
+              <div id="extra"></div>
+              <a id="sourceLink"
+                ><span id="sourceText"></span><span data-icon="right"></span
+              ></a>
+            </section>
+          </div>
+        </div>
+        <section class="panel auditItems" id="followup" hidden>
+          <h2 id="followTitle"></h2>
+          <p id="windowNote"></p>
+          <div id="instances"></div>
+        </section>
+        <details class="panel" id="method">
+          <summary data-t="method"></summary>
+          <div id="explain"></div>
+        </details>
+        <footer>
+          <div>
+            <b>Parallel Cities</b>
+            <p data-t="simulation"></p>
+          </div>
+          <nav>
+            <a id="goBack" href="earth.html" data-t="home"></a>
+            <a id="mocLab" href="moc.html"></a>
+            <a id="reserve" href="reservation.html" data-t="nextLab"></a>
+            <a href="https://github.com/MosslandOpenDevs/parallel-cities-oss"
+              >GitHub ↗</a
+            >
+          </nav>
+        </footer>
+        <div class="sr" id="live" role="status"></div>
+      </main>
+    </div>
+    <dialog id="dialog" aria-labelledby="dialogTitle">
+      <div class="inline">
+        <h2 id="dialogTitle"></h2>
+        <button
+          id="close"
+          class="icon"
+          data-icon="close"
+          data-label="close"
+        ></button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+  </body>
+</html>

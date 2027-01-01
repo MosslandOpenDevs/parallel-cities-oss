@@ -211,6 +211,8 @@ export function siteLinks(nav) {
     "index.html": tr("다리 투표", "Bridge vote", "橋の投票"),
     "ballot.html": tr("다리 투표", "Bridge vote", "橋の投票"),
     "rush.html": tr("출근길", "Rush hour", "通勤時間"),
+    "market.html": tr("잠실 팝업", "Pop-up", "出店"),
+    "agent.html": tr("AI 실험", "AI lab", "AI実験"),
   };
   if (!nav.querySelector('a[href^="discover.html"]')) {
     const guide = document.createElement("a");
@@ -219,6 +221,13 @@ export function siteLinks(nav) {
     if (first) first.after(guide);
     else nav.prepend(guide);
   }
+  for (const page of ["market.html", "agent.html"]) {
+    if (!nav.querySelector('a[href^="' + page + '"]')) {
+      const a = document.createElement("a");
+      a.href = page;
+      nav.append(a);
+    }
+  }
   const brief = {
     "earth.html": tr("도시", "City", "都市"),
     "discover.html": tr("세계", "World", "世界"),
@@ -226,6 +235,8 @@ export function siteLinks(nav) {
     "index.html": tr("투표", "Vote", "投票"),
     "ballot.html": tr("투표", "Vote", "投票"),
     "rush.html": tr("출근", "Rush", "通勤"),
+    "market.html": tr("팝업", "Pop-up", "出店"),
+    "agent.html": tr("AI", "AI", "AI"),
   };
   for (const link of nav.children) {
     const [page] = link.getAttribute("href").split("?");
@@ -253,6 +264,7 @@ export function otherPages(node) {
       tr("선택 비교 54개", "54 comparisons", "54の選択比較"),
     ],
     ["reach.html", tr("수령함과 거리", "Parcel lockers", "宅配ロッカー")],
+    ["market.html", tr("잠실 팝업", "Jamsil pop-up", "蚕室で出店")],
     ["atlas.html", tr("여섯 도시 비교", "Six cities", "六つの街")],
     [
       "portal.html",

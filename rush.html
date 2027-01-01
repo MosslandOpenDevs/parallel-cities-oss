@@ -103,6 +103,13 @@
       <div id="tripRail"><canvas id="tripPlot" width="1200" height="88" aria-hidden="true"></canvas>
         <input id="tripSeek" type="range" step="any" aria-labelledby="tripKey">
       </div>
+      <div id="deadline">
+        <label for="dueMinutes" id="dueLabel"></label>
+        <select id="dueMinutes"></select>
+        <button type="button" id="dueSplit"></button>
+        <span id="dueClock"></span>
+        <div id="dueResult" role="status"></div>
+      </div>
       <small id="tripKey"></small>
       <div id="waitContext" hidden>
         <div id="phaseRow">
