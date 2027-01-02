@@ -29,3 +29,12 @@ export function compare(records,lag,rate){
   }
   return {totals,usable,missed,swaps,skipped};
 }
+
+// Keep missing observations distinct from ties and true zero counts.
+export function windowAt(rows,start,lag){
+  const ends=[rows[start],rows[start+lag]];
+  const leads=ends.map(pair=>!complete(pair)?null:pair[0]===pair[1]?"=":pair[0]>pair[1]?"A":"B");
+  const kind=leads.includes(null)?"gap":leads.includes("=")?"tie":
+    leads[0]===leads[1]?"steady":"switch";
+  return {start,leads,kind};
+}

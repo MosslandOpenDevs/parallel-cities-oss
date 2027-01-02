@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {sites,records} from "../melbourne-data.js";
-import {trial,pick,compare,sales} from "../melbourne-model.js";
+import {windowAt,trial,pick,compare,sales} from "../melbourne-model.js";
 
 assert.deepEqual(sites.map(r=>r[0]),[1,5]);
 assert.equal(Object.keys(records).length,28);
@@ -37,3 +37,14 @@ assert.equal(trial(first,1,1,2,null),null);
 assert.equal(compare({x:[[1,0],[null,8],[10,20]]},1,2).skipped,2);
 assert.equal(compare({x:[[1,0],[null,8],[10,20]]},2,2).usable,1);
 console.log("784 observations; 3,024 paired trials; missing and tie cases passed");
+
+const edgeCases=[[0,1],[null,0],[1,0],[4,4]];
+assert.equal(windowAt(edgeCases,0,1).kind,"gap");
+assert.equal(windowAt(edgeCases,1,1).kind,"gap");
+assert.equal(windowAt(edgeCases,2,1).kind,"tie");
+assert.deepEqual(windowAt(edgeCases,0,2),{start:0,leads:["B","A"],kind:"switch"});
+for(const lag of [1,2,3]){
+  const windows=Object.values(records).flatMap(day=>day.slice(lag).map((_,i)=>windowAt(day,i,lag)));
+  assert.equal(windows.filter(w=>w.kind==="switch").length,compare(records,lag,1).swaps);
+  assert.equal(windows.filter(w=>w.kind==="gap").length,0);
+}
