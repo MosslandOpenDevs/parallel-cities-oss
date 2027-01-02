@@ -22,6 +22,7 @@
 <div class="stats"><strong id="countB"></strong><span id="unitB"></span></div><button id="chooseB"></button></article>
 </div>
 <div id="decision"><div role="status" id="result"></div><button id="advance"></button></div>
+<div id="compareTimes" hidden><button id="sourceTime"></button><button id="targetTime"></button></div>
 <div id="control"><button id="play"></button><button id="prev">‹</button><input id="timeline" type="range" min="0" step="1"><button id="next">›</button><output id="time"></output></div>
 <p id="key"></p>
 </section>
@@ -29,7 +30,10 @@
 <section>
 <div class="row"><h2 id="chartTitle"></h2><b id="legend"><span>● A</span>　<span>◆ B</span></b></div>
 <svg id="chart" viewBox="0 0 560 210" aria-hidden="true"></svg>
+<div id="snapshot"></div>
 <div class="row"><button id="jump"></button><span id="hint"></span></div>
+<button id="scan" aria-expanded="false" aria-controls="windows"></button>
+<div id="windows" hidden><p id="explain"></p><div id="hours"></div><button id="gap"></button></div>
 <details><summary id="tableTitle"></summary><table><thead><tr><th id="hour"></th><th>A</th><th>B</th></tr></thead><tbody id="rows"></tbody></table></details>
 </section>
 <section><h2 id="compare"></h2><p id="scope"></p><div id="totals"></div><p id="summary"></p><button id="archive"></button></section>

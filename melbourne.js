@@ -1,7 +1,7 @@
 import { tripSuffix, cartSuffix } from "./guide-trace.js";
 import {lang,tr,languageMenu,number} from "./site.js";
 import {records} from "./melbourne-data.js";
-import {trial,compare,pick,sales,valid} from "./melbourne-model.js";
+import {trial,compare,pick,sales,valid,windowAt} from "./melbourne-model.js";
 
 const $=id=>document.getElementById(id);
 const text=(id,v)=>$(id).textContent=v;
@@ -205,7 +205,7 @@ const qty=n=>valid(n)?number(n):"—";
 const units=n=>valid(n)?tr(number(n)+"개",number(n)+" cones",number(n)+"個"):"—";
 const name=i=>i?"B":"A";
 const maxSlot=()=>13-lag;
-let archive=false;
+let archive=false,review=false,sourceView=false;
 function buttons(){
   text("theme",document.documentElement.classList.contains("dark")?tr("☀ 낮","☀ Light","☀ 昼"):tr("☾ 밤","☾ Dark","☾ 夜"));
   text("motion",motion?tr("거리 정지","Still scene","街を停止"):tr("거리 재생","Animate","街を再生"));
@@ -253,25 +253,34 @@ function page(){
   $("rate").replaceChildren(...[1,2,3].map(n=>new Option(tr("구매율 ","Rate ","購入率 ")+n+"%",n,false,n===rate)));
   render();
 }
-function plot(lastIndex){
+function plot(lastIndex,current){
   const x=i=>62+i*36,y=n=>179-n*160/4000;
   const rows=bins();
   let svg="";
   for(const tick of [0,1000,2000,3000,4000]){
     svg+='<path d="M55 '+y(tick)+'H546" stroke="var(--edge)"/><text x="49" y="'+(y(tick)+5)+'" text-anchor="end" fill="var(--sub)">'+tick+'</text>';
   }
-  svg+='<rect x="'+(x(lastIndex)-10)+'" y="10" width="20" height="169" rx="7" fill="var(--sea)" opacity=".12"/>';
+  if(lastIndex!==slot){
+    const other=current===slot?lastIndex:slot;
+    svg+='<path d="M'+x(other)+' 10V179" stroke="var(--sub)" stroke-dasharray="5 4" stroke-width="2"/>';
+  }
+  svg+='<rect x="'+(x(current)-10)+'" y="10" width="20" height="169" rx="7" fill="var(--sea)" opacity=".12"/>';
   for(let i=0;i<14;i++)if(i%2===0||i===13)svg+='<text x="'+x(i)+'" y="202" text-anchor="middle" fill="var(--sub)">'+(i+8)+'</text>';
   for(const side of [0,1]){
     const color=side?"var(--red)":"var(--sea)";
     for(let i=0;i<=lastIndex;i++){
       const v=rows[i][side];
-      if(!valid(v))continue;
+      if(!valid(v)){
+        svg+='<text x="'+x(i)+'" y="'+(32+side*22)+'" text-anchor="middle" fill="'+color+'">'+name(side)+'?</text>';
+        continue;
+      }
       if(i&&valid(rows[i-1][side]))svg+='<path d="M'+x(i-1)+' '+y(rows[i-1][side])+' L'+x(i)+' '+y(v)+'" stroke="'+color+'" stroke-width="3" '+(side?'stroke-dasharray="7 4"':'')+'/>';
       svg+='<g transform="translate('+x(i)+' '+y(v)+')" fill="'+color+'" stroke="var(--card)" stroke-width="1.3">'+(side?'<path d="M0 -7 7 0 0 7 -7 0Z"/>':'<circle r="5.5"/>')+'</g>';
     }
   }
   $("chart").innerHTML=svg;
+  text("snapshot",hour(current)+" · ● A "+qty(rows[current][0])+" / ◆ B "+qty(rows[current][1]));
+  drawWindows();
   $("rows").replaceChildren(...rows.slice(0,lastIndex+1).map((pair,i)=>{
     const row=document.createElement("tr");
     for(const value of [hour(i),...pair.map(qty)]){
@@ -297,7 +306,24 @@ function aggregate(){
     "基準時点で通行の多い方（同数ならA）を選ぶと、"+missed+"回は他方より販売数が少なくなります。除外"+skipped+"回。"));
 }
 function render(){
-  const open=choice!==null, i=slot+(open?lag:0);
+  const open=choice!==null||review, end=slot+(open?lag:0),i=sourceView?slot:end;
+  $("compareTimes").hidden=false;
+  $("targetTime").disabled=!open;
+  $("sourceTime").disabled=!open;
+  for(const [id,h] of [["sourceTime",slot],["targetTime",slot+lag]]){
+    if(!open && id==="targetTime"){
+      $(id).removeAttribute("title");
+      text(id,hour(h)+" · "+tr("선택 후","After pick","選択後"));
+      $(id).setAttribute("aria-pressed","false");
+      continue;
+    }
+    const pair=bins()[h];
+    const lead=pick(pair)===null?null:pair[0]===pair[1]?"=":name(pick(pair));
+    const gap=lead===null?"—":lead==="="?"=":lead+" +"+qty(Math.abs(pair[0]-pair[1]));
+    text(id,hour(h)+" · "+gap);
+    $(id).title=tr("실측 통과 건수 차이","Observed pass difference","実測通過数の差");
+    $(id).setAttribute("aria-pressed",String(h===i));
+  }
   const counts=bins()[i], prior=bins()[slot], result=trial(bins(),slot,lag,rate,choice);
   const known=pick(prior)!==null;
   const addr=new URL(location.href);
@@ -314,11 +340,11 @@ function render(){
     if(tripSuffix(query))text("guideLink",tr("미션으로 돌아가기","Return to the trip","旅に戻る"));
   }
   $("date").value=date;
-  text("phase",open?tr("결과 · 실제 보행 기록","Outcome · Recorded","結果・観測値"):tr("선택 전 · 실제 보행 기록","Decision · Recorded","選択前・観測値"));
+  text("phase",sourceView?tr("기준 · 실제 통과","Start · Recorded","基準・実測"):open?tr("결과 · 실제 보행 기록","Outcome · Recorded","結果・観測値"):tr("선택 전 · 실제 보행 기록","Decision · Recorded","選択前・観測値"));
   text("clock",range(i)+" AEDT");
   ["A","B"].forEach((id,j)=>{
     text("count"+id,qty(counts[j])+tr("건"," passes","件"));
-    text("unit"+id,open?tr("가상 판매 ","Model ","仮の販売 ")+units(sales(counts[j],rate)):
+    text("unit"+id,open&&!sourceView?tr("가상 판매 ","Model ","仮の販売 ")+units(sales(counts[j],rate)):
       tr(hour(slot)+" 관측",hour(slot)+" count",hour(slot)+" 観測"));
     const button=$("choose"+id);
     button.setAttribute("aria-pressed",String(choice===j));button.disabled=!known||open;
@@ -333,25 +359,38 @@ function render(){
       name(choice)+" sells "+Math.abs(delta)+(delta>0?" more":" fewer")+" than "+name(1-choice)+".",
       name(choice)+"の方が"+Math.abs(delta)+"個"+(delta>0?"多く":"少なく")+"売れます。"));
   if(open){
+    if(sourceView&&known&&result)text("result",tr("기준 시간의 통과 건수입니다.","Showing the starting hour.","基準時の通過件数です。"));
+    else if(review&&result){
+      const win=result.units[0]===result.units[1]?"=":result.units[0]>result.units[1]?"A":"B";
+      text("result",tr("가상 판매 우위 ","Model sales lead ","仮の販売数で優位 ")+win+" · "+units(Math.abs(delta)));
+    }
     const previous=document.createElement("small");
-    previous.textContent=hour(slot)+" · A "+qty(prior[0])+" / B "+qty(prior[1]);
+    const other=sourceView?end:slot;
+    previous.textContent=hour(other)+" · A "+qty(bins()[other][0])+" / B "+qty(bins()[other][1]);
     $("result").prepend(previous);
+  }
+  if(review)for(const id of ["chooseA","chooseB"]){
+    $(id).setAttribute("aria-pressed","false");
+    const j=id==="chooseA"?0:1;
+    const shift=valid(prior[j])&&valid(bins()[end][j])?bins()[end][j]-prior[j]:null;
+    text(id,shift===null?tr("기록 없음","Missing","欠測"):
+      tr("통과 변화 ","Passes Δ ","通過数の差 ")+(shift>0?"+":shift<0?"−":"")+qty(Math.abs(shift)));
   }
   $("advance").disabled=!open&&!known;
   text("advance",open?tr("다시 선택","Reset pick","選び直す"):tr("붐빈 곳 선택","Pick busier","多い方へ"));
   $("timeline").max=maxSlot();$("timeline").value=slot;
   $("timeline").setAttribute("aria-valuetext",range(slot));
-  text("time",hour(slot));
+  text("time",tr("기준 ","Start ","基準 ")+hour(slot));
   $("prev").disabled=slot===0;$("next").disabled=slot===maxSlot();
   text("jump",tr("다음 역전 사례","Next reversal","次の逆転例"));
-  text("hint",tr("사후 검색 · 기준 시간으로 이동","Historical search · start of trial","事後検索・基準時刻に移動"));
+  text("hint",tr("월 전체 · 실측 통과 기준","Full month · recorded passes","月全体・実測通過数"));
   $("summary").hidden=$("scope").hidden=$("totals").hidden=!archive;
   text("archive",archive?tr("월간 결과 숨기기","Hide monthly results","月間結果を隠す"):tr("사후 월간 비교 열기","Show full-month hindsight","月間の事後分析を見る"));
   if(archive)aggregate();
-  plot(i);scenes(i,counts);
+  plot(end,i);scenes(i,counts);
 }
 function move(i,nextChoice=null){
-  stop();$("error").hidden=true;
+  stop();$("error").hidden=true;sourceView=false;review=false;
   slot=Math.max(0,Math.min(maxSlot(),i));choice=nextChoice;
   render();
 }
@@ -359,27 +398,68 @@ $("chooseA").onclick=()=>move(slot,0);
 $("chooseB").onclick=()=>move(slot,1);
 $("advance").onclick=()=>move(slot,choice===null?pick(bins()[slot]):null);
 $("date").onchange=e=>{date=e.target.value;move(slot);};
-$("rate").onchange=e=>{rate=+e.target.value;move(slot,choice);};
+$("rate").onchange=e=>{stop();rate=+e.target.value;render();};
 $("lag").onchange=e=>{lag=+e.target.value;move(slot);};
 $("timeline").oninput=e=>move(+e.target.value);
 $("prev").onclick=()=>move(slot-1);
 $("next").onclick=()=>move(slot+1);
-$("archive").onclick=()=>{archive=!archive;move(slot,choice);};
-$("jump").onclick=()=>{
+$("archive").onclick=()=>{stop();archive=!archive;render();};
+function locate(kind){
   const size=maxSlot()+1;
   for(let step=1;step<=size*dates.length;step++){
     const j=(dates.indexOf(date)*size+slot+step)%(size*dates.length);
-    const d=dates[Math.floor(j/size)],i=j%size,r=records[d];
-    if(pick(r[i])!==null&&pick(r[i+lag])!==null&&(r[i][0]-r[i][1])*(r[i+lag][0]-r[i+lag][1])<0){
-      date=d;move(i,pick(r[i]));
-      $("advance").focus({preventScroll:true});
-      $("controlsAnchor").scrollIntoView({block:"start"});
-      return;
-    }
+    const d=dates[Math.floor(j/size)],i=j%size;
+    if(windowAt(records[d],i,lag).kind===kind)return [d,i];
   }
+}
+function inspect(d,i){
+  stop();date=d;slot=i;review=true;sourceView=false;choice=pick(bins()[i]);
+  $("error").hidden=true;
+  render();
+  $("targetTime").focus({preventScroll:true});
+  $("controlsAnchor").scrollIntoView({block:"start"});
+}
+function drawWindows(){
+  const expanded=!$("windows").hidden;
+  $("scan").setAttribute("aria-expanded",String(expanded));
+  text("scan",expanded?tr("시간표 닫기","Close overview","一覧を閉じる"):
+    tr("이날 역전·결측 보기 (사후)","Review this day’s shifts & gaps","逆転と欠測を一覧で見る"));
+  if(!expanded)return;
+  text("explain",date+" · "+tr(lag+"시간 뒤와 비교합니다. 통과가 더 많은 곳은 A 또는 B, 동률은 =, 결측은 ?입니다.",
+    "Compare +"+lag+" h. A or B leads in passes, = is tied, ? is missing.",
+    lag+"時間後と比較。通過数の多い方をA・B、同数を＝、欠測を？で示します。"));
+  const grid=$("hours");
+  while(grid.children.length>maxSlot()+1)grid.lastChild.remove();
+  for(let i=0;i<=maxSlot();i++){
+    const {kind,leads}=windowAt(bins(),i,lag);
+    const button=grid.children[i]??document.createElement("button");
+    if(!button.parentNode){
+      button.onclick=()=>inspect(date,i);
+      button.append(document.createElement("span"),document.createElement("b"));
+      grid.append(button);
+    }
+    button.className=kind;
+    button.setAttribute("aria-current",String(slot===i));
+    button.firstChild.textContent=hour(i).slice(0,2)+"–"+hour(i+lag).slice(0,2);
+    button.lastChild.textContent=leads.map(l=>l??"?").join("→");
+    button.setAttribute("aria-label",hour(i)+" "+(leads[0]??"?")+" → "+hour(i+lag)+" "+(leads[1]??"?"));
+  }
+  $("gap").disabled=!locate("gap");
+  text("gap",$("gap").disabled?tr("이번 달 결측 없음","No gaps this month","今月は欠測なし"):
+    tr("다음 결측 구간","Next missing pair","次の欠測区間"));
+}
+$("scan").onclick=()=>{
+  stop();$("windows").hidden=!$("windows").hidden;drawWindows();
+};
+for(const [id,kind] of [["jump","switch"],["gap","gap"]]){
+  $(id).onclick=()=>{const found=locate(kind);if(found)inspect(...found);};
+}
+$("sourceTime").onclick=$("targetTime").onclick=e=>{
+  stop();sourceView=e.currentTarget.id==="sourceTime";render();
 };
 $("play").onclick=()=>{
   if(timer){stop();return;}
+  if(review||sourceView)move(slot);
   if(slot+lag>maxSlot()&&choice!==null){slot=0;choice=null;render();}
   text("play",tr("Ⅱ 정지","Ⅱ Pause","Ⅱ 停止"));$("play").setAttribute("aria-pressed","true");
   timer=setInterval(()=>{

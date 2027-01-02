@@ -100,3 +100,18 @@ article button[aria-pressed=false]:disabled{opacity:.75}
  #decision{min-height:91px}
  header button,header select{padding-inline:5px}
 }
+#compareTimes,#hours{display:grid;gap:6px}
+#compareTimes{grid-template-columns:1fr 1fr;margin-bottom:6px}
+#compareTimes [aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#snapshot{font-weight:700;margin:-4px 0 10px;font-variant-numeric:tabular-nums}
+#hours{grid-template-columns:repeat(auto-fit,minmax(58px,1fr));margin:10px 0}
+#hours button{padding:5px 2px;font-size:13px}
+#hours b{display:block;font-size:15px}
+#hours .switch{background:var(--pale);color:var(--sea)}
+#hours .gap{color:var(--red);border-style:dashed}
+#hours [aria-current=true]{border:2px solid var(--ink)}
+#scan{width:100%;margin-top:10px}
+#time{white-space:nowrap}
+#compareTimes button:disabled{opacity:1;background:var(--pale);color:var(--ink)}
+#compareTimes button{padding-inline:3px}
+@media(max-width:380px){#time{font-size:11px}#control{gap:2px}}

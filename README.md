@@ -6,6 +6,14 @@
 [![License: mixed](https://img.shields.io/badge/License-mixed-64748b?style=flat)](https://github.com/MosslandOpenDevs/parallel-cities-oss/blob/main/NOTICE.md)
 <!-- opendevs-badges:end -->
 
+[Replay the comparison](https://mosslandopendevs.github.io/parallel-cities-oss/melbourne.html?date=2025-02-01&slot=5&lag=1&rate=2&lang=en) · Which street was busier? On 1 February 2025, counter B recorded 294 more passes at 13:00. At 14:00, A led by 174. Compare the two hourly counts and the gaps in the series. Sales are simulated.
+
+[직접 비교하기](https://mosslandopendevs.github.io/parallel-cities-oss/melbourne.html?date=2025-02-01&slot=5&lag=1&rate=2&lang=ko) · 어느 거리가 더 붐볐을까요? 2025년 2월 1일 오후 1시에는 B 지점의 통행이 294건 더 많았고, 오후 2시에는 A가 174건 앞섰습니다. 시간대별 통행량과 누락 구간을 비교해 보세요. 판매량은 모의 계산입니다.
+
+[比較してみる](https://mosslandopendevs.github.io/parallel-cities-oss/melbourne.html?date=2025-02-01&slot=5&lag=1&rate=2&lang=ja) · どちらの通りが混んでいた？ 2025年2月1日13時の通行件数はB地点が294件多く、14時にはA地点が174件上回りました。時間帯別の件数と欠測区間を比べられます。販売数はシミュレーションです。
+
+[Method and limits](MELBOURNE.md)
+
 **Why open source?** &nbsp; [When a bus waits, who saves time?](https://mosslandopendevs.github.io/parallel-cities-oss/why.html?lang=en) · [한국어](https://mosslandopendevs.github.io/parallel-cities-oss/why-ko.html) · [日本語](https://mosslandopendevs.github.io/parallel-cities-oss/why-ja.html)
 
 ## [🌐 200 cities · 267 cases](https://mosslandopendevs.github.io/parallel-cities-oss/discover.html)
@@ -253,3 +261,5 @@ Original code, documentation and fictional examples use the [MIT License](LICENS
 Authoring: **AI-assisted · human review pending** · [AI-Generated Content Labelling Policy v1.0](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)
 
 AI-assisted · human-reviewed / AI-translated · human-reviewed (the Jamsil, agent spending and charging studies) · [AI content labelling policy](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)
+
+AI-assisted · human-reviewed / AI-translated · human-reviewed (Melbourne hourly comparisons) · [AI content labelling policy](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)
