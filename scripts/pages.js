@@ -25,6 +25,7 @@ for(const file of tracked){
     await mkdir(dirname(out+"/"+file),{recursive:true});
     await copyFile(file,out+"/"+file);
   }else if(data.has(file)||file==="LICENSE"||file==="CDLA-Permissive-2.0.txt"||
+    file==="sitemap.xml"||file==="llms.txt"||
     (/^[a-z][a-z0-9-]*\.(js|css)$/.test(file)&&file!=="run.js")){
     await copyFile(file,out+"/"+file);
   }

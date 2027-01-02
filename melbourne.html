@@ -2,7 +2,43 @@
 <html>
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Melbourne · Parallel Cities</title>
+<title>Where should the ice cream cart go? · Melbourne · Parallel Cities</title>
+<meta name="description" content="Which of two Melbourne streets will be busier next hour? Choose Bourke Street Mall or Princes Bridge from recorded February 2025 pedestrian counts, then reveal the later hour. Sales are simulated.">
+<link rel="canonical" href="https://mosslandopendevs.github.io/parallel-cities-oss/melbourne.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Parallel Cities">
+<meta property="og:title" content="Where should the ice cream cart go? · Melbourne · Parallel Cities">
+<meta property="og:description" content="Which of two Melbourne streets will be busier next hour? Choose Bourke Street Mall or Princes Bridge from recorded February 2025 pedestrian counts, then reveal the later hour. Sales are simulated.">
+<meta property="og:url" content="https://mosslandopendevs.github.io/parallel-cities-oss/melbourne.html">
+<meta property="og:image" content="https://mosslandopendevs.github.io/parallel-cities-oss/docs/city-discover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "@id": "https://mosslandopendevs.github.io/parallel-cities-oss/melbourne.html#app",
+   "name": "Where should the ice cream cart go?",
+   "description": "Which of two Melbourne streets will be busier next hour? Choose Bourke Street Mall or Princes Bridge from recorded February 2025 pedestrian counts, then reveal the later hour. Sales are simulated.",
+   "url": "https://mosslandopendevs.github.io/parallel-cities-oss/melbourne.html",
+   "applicationCategory": "EducationalApplication",
+   "operatingSystem": "Any",
+   "isAccessibleForFree": true,
+   "inLanguage": ["en", "ko", "ja"],
+   "publisher": {"@type": "Organization", "name": "Mossland", "url": "https://moss.land/"}
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "name": "parallel-cities-oss",
+   "codeRepository": "https://github.com/MosslandOpenDevs/parallel-cities-oss",
+   "license": "https://opensource.org/license/mit",
+   "targetProduct": {"@id": "https://mosslandopendevs.github.io/parallel-cities-oss/melbourne.html#app"},
+   "publisher": {"@type": "Organization", "name": "Mossland", "url": "https://moss.land/"}
+  }
+ ]
+}
+</script>
 <link rel="stylesheet" href="melbourne.css"><script type="module" src="melbourne.js"></script>
 <link rel="stylesheet" href="study-nav.css">
 </head>
@@ -17,6 +53,11 @@
 <div class="row title"><div><b class="kicker">MELBOURNE　/　FEB 2025</b><h1 id="title"></h1></div>
 <div class="options"><select id="date"></select><select id="lag"></select><select id="rate"></select></div></div>
 <p id="intro"></p><p id="error" role="status" hidden></p>
+<noscript>
+<p lang="en"><b>Where should the ice cream cart go?</b> On 1 February 2025 counter B (Princes Bridge) recorded 294 more passes than A (Bourke Street Mall) at 13:00. At 14:00 A led by 174. The hourly passes are recorded. Sales are simulated. The replay needs JavaScript.</p>
+<p lang="ko"><b>다음 시간, 아이스크림은 어디서 팔까?</b> 2025년 2월 1일 오후 1시에는 B(프린시스 브리지)의 통행이 A(버크 스트리트 몰)보다 294건 더 많았고, 오후 2시에는 A가 174건 앞섰습니다. 시간당 통과 건수는 실측이고 판매량은 모의 값입니다. 재생하려면 JavaScript가 필요합니다.</p>
+<p lang="ja"><b>次の時間、どこでアイスを売る？</b> 2025年2月1日13時の通過件数はB（プリンセス橋）がA（バーク・ストリート・モール）より294件多く、14時にはAが174件上回りました。通過件数は実測、販売数は仮定です。再生にはJavaScriptが必要です。</p>
+</noscript>
 <section class="stage" id="controlsAnchor">
 <div class="row"><strong id="phase"></strong><span id="clock"></span></div>
 <div id="streets">

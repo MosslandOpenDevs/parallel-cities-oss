@@ -1,0 +1,35 @@
+# Parallel Cities
+
+> Browser experiments that change one rule in a city and replay both outcomes, published by Mossland as open source. The pages use public records, timetables and map data where a line says recorded, and synthetic trips, sales and payments elsewhere. They run in English, Korean or Japanese (`?lang=en`, `?lang=ko`, `?lang=ja`). MOC amounts are simulated and no funds move. The simulations are not forecasts.
+
+## Latest
+
+- Melbourne ice cream cart ([English](https://mosslandopendevs.github.io/parallel-cities-oss/melbourne.html?date=2025-02-01&slot=5&lag=1&rate=2&lang=en), [한국어](https://mosslandopendevs.github.io/parallel-cities-oss/melbourne.html?date=2025-02-01&slot=5&lag=1&rate=2&lang=ko), [日本語](https://mosslandopendevs.github.io/parallel-cities-oss/melbourne.html?date=2025-02-01&slot=5&lag=1&rate=2&lang=ja)): Which street will be busier next hour? On 1 February 2025 the Princes Bridge counter recorded 294 more passes than Bourke Street Mall at 13:00. At 14:00 Bourke Street Mall led by 174. Counts are recorded, sales are simulated. [Method](https://github.com/MosslandOpenDevs/parallel-cities-oss/blob/main/MELBOURNE.md)
+
+## Transport and streets
+
+- [Bus connections](https://mosslandopendevs.github.io/parallel-cities-oss/transfer.html?city=belfast&slot=am&late=3&limit=2): Should a bus wait for a late one? In Belfast, holding route 600 for two minutes brings transferring riders in at 8:55 instead of 9:21. Published 2016 timetable, assumed delay and riders. [Sources](https://github.com/MosslandOpenDevs/parallel-cities-oss/blob/main/TRANSFERS.md)
+- [When a bus waits, who saves time?](https://mosslandopendevs.github.io/parallel-cities-oss/why.html?lang=en): An essay on the same connection and whose minutes get counted.
+- [Rush hour](https://mosslandopendevs.github.io/parallel-cities-oss/rush.html): Close a Han River bridge in Seoul: what jams? At 13:53 elapsed, 891 cars wait with Jamsil Bridge closed and 68 with every bridge open. Synthetic trips on real roads.
+- [Policy effects](https://mosslandopendevs.github.io/parallel-cities-oss/effects.html): Does a result survive other assumptions? Closing Jamsil Bridge delays 72 of 240 trips by 3 to 5 minutes in the default sample. Synthetic trips on real roads. [Method](https://github.com/MosslandOpenDevs/parallel-cities-oss/blob/main/ATLAS.md)
+- [Bridge vote](https://mosslandopendevs.github.io/parallel-cities-oss/ballot.html): Can the same nine votes build a different bridge? Plurality picks bridge A, a runoff picks bridge B. Fictional city.
+- [Traffic flow](https://mosslandopendevs.github.io/parallel-cities-oss/flow.html): One new bridge in Seoul, who gets there sooner? Across 680 simulated people, bridge A saves 261.1 minutes and bridge B 167.0.
+
+## Public data and spending decisions
+
+- [Event dates](https://mosslandopendevs.github.io/parallel-cities-oss/signal.html): Can a venue calendar help a postcard stand? With seven reference days, always buying it changed simulated handouts by +696 over 52 Saturdays in 2024 and by +94 in 2025. Station exits are recorded. [Method](https://github.com/MosslandOpenDevs/parallel-cities-oss/blob/main/SIGNAL.md)
+- [Last charging slot](https://mosslandopendevs.github.io/parallel-cities-oss/reservation.html): Two agents want one slot, who gets it? Compares paying first with holding first. Simulated. [Method](https://github.com/MosslandOpenDevs/parallel-cities-oss/blob/main/RESERVATION.md)
+- [AI report for the cart](https://mosslandopendevs.github.io/parallel-cities-oss/moc-cart.html): Is a paid footfall summary worth its price against free history? Recorded counts, simulated MOC.
+- [Air observations](https://mosslandopendevs.github.io/parallel-cities-oss/observatory.html): Do 696 records cover 696 hours? European NO₂ records for February 2024 in 30 cities. Recorded data, simulated fees. [Sources](https://github.com/MosslandOpenDevs/parallel-cities-oss/blob/main/OBSERVATORY.md)
+
+## More cities
+
+- [Home](https://mosslandopendevs.github.io/parallel-cities-oss/): Two trips on the same street under one changed rule
+- [Explore 200 cities](https://mosslandopendevs.github.io/parallel-cities-oss/discover.html): A map of 267 cases
+- [City stories](https://mosslandopendevs.github.io/parallel-cities-oss/guide.html): Short comparisons with their sources
+
+## Source
+
+- [README](https://github.com/MosslandOpenDevs/parallel-cities-oss/blob/main/README.md)
+- [Sources and reuse](https://github.com/MosslandOpenDevs/parallel-cities-oss/blob/main/NOTICE.md): The code is under the [MIT license](https://github.com/MosslandOpenDevs/parallel-cities-oss/blob/main/LICENSE). Map, timetable and count data keep the terms of their sources.
+- Publisher: [Mossland](https://moss.land/)
