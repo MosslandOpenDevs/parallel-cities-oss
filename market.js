@@ -126,7 +126,7 @@ function sync() {
   text("aiCost", tr("AI 지출 검증", "Agent spending", "AIの支出検証") + " →");
   document.querySelector(".mast").classList.toggle("fromAgent", Boolean(via));
   if (via) {
-    $("home").href = $("goHome").href = $("aiCost").href;
+    $("goHome").href = $("aiCost").href;
     text("goHomeText", tr("지출 검증으로", "Back to spending", "支出に戻る"));
   }
   try {

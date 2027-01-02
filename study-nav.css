@@ -1,0 +1,22 @@
+header { padding-bottom: 4px }
+#studyNav {
+  display: flex; align-items: center; gap: 14px;
+  width: min(1120px, 94%); margin: 0 auto 16px;
+  border-bottom: 1px solid var(--edge, var(--border));
+  font-size: 14px; font-weight: 620;
+}
+#studyNav > * {
+  display: flex; min-height: 44px; align-items: center;
+  color: var(--sub); text-decoration: none;
+  border-bottom: 2px solid transparent; margin-bottom: -1px;
+}
+#studyNav a:hover, #studyNav [aria-current] {
+  color: var(--sea, var(--blue)); border-bottom-color: currentColor;
+}
+#studyNav [aria-current] { font-weight: 760 }
+@media (max-width: 480px) {
+  #studyNav { font-size: 13px; gap: 10px; margin-bottom: 12px }
+}
+@media (max-width: 360px) {
+  #studyNav { font-size: 12px; gap: 8px }
+}

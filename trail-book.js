@@ -202,6 +202,11 @@ function render() {
   document.documentElement.classList.toggle("dark", opt.theme === "dark");
   $("language").value = lang;
   $("language").setAttribute("aria-label", t("언어", "Language", "言語"));
+  if (!pictures) {
+    const home = document.querySelector(".tools .brand");
+    home.href = "earth.html?lang=" + lang;
+    home.setAttribute("aria-label", "Parallel Cities");
+  }
   $("return").hidden = !linked;
   if (linked) {
     $("return").href = href(album.city);

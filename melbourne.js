@@ -218,12 +218,19 @@ function stop(){
   text("play",tr("▶ 재생","▶ Play","▶ 再生"));$("play").setAttribute("aria-pressed","false");
 }
 function page(){
+  $("studyNav").setAttribute("aria-label",tr("도시 실험","City studies","都市の実験"));
+  $("allStudies").href="guide.html?lang="+lang;
+  text("allStudies",tr("전체 사례","All stories","事例一覧"));
+  $("studyPeer").href="signal.html?lang="+lang;
+  text("studyPeer",tr("경기장 일정","Event dates","会場の予定"));
+  text("currentStudy",tr("멜버른 매대","Melbourne cart","メルボルンの屋台"));
+  $("studyPeer").before($("currentStudy"));
   stop();buttons();
   $("home").href="world.html?lang="+lang;
   $("guideLink").href="guide.html?story=cart-melbourne&lang="+lang;
   text("guideLink",tr("다른 도시 사례 53개 보기 →","Browse 53 more city stories →","ほかの53事例を見る →"));
   const words={
-    home:tr("← 세계 도시","← World","← 世界の都市"),
+    home:tr("← 도시 날씨","← Weather","← 都市の天気"),
     title:tr("다음 시간, 아이스크림은 어디서 팔까?","Where should the ice cream cart go?","次の時間、どこでアイスを売る？"),
     intro:tr("두 곳의 시간별 보행 기록을 보고 A나 B를 고르세요. 선택한 뒤에만 다음 시간대의 기록이 열립니다.",
       "Pick A or B using the recorded crossings. Your choice unlocks the later hour.",

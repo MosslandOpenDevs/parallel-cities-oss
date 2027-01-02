@@ -143,6 +143,7 @@ function tag(node, url, str) {
 }
 function textBlock() {
   document.documentElement.lang = lang;
+  $("home").href = "earth.html?lang=" + lang;
   document.title =
     t(
       "AI와 로봇의 모의 결제",

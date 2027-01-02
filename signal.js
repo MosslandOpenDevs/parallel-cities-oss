@@ -28,6 +28,12 @@ function pause(){
   pressed("play",false);
 }
 function page(){
+  $("studyNav").setAttribute("aria-label",tr("도시 실험","City studies","都市の実験"));
+  $("allStudies").href="guide.html?lang="+lang;
+  text("allStudies",tr("전체 사례","All stories","事例一覧"));
+  $("studyPeer").href="melbourne.html?lang="+lang;
+  text("studyPeer",tr("멜버른 매대","Melbourne cart","メルボルンの屋台"));
+  text("currentStudy",tr("경기장 일정","Event dates","会場の予定"));
   theme();pause();
   const strings={
     eyebrow:tr("서울 2호선  /  토요일 13–14시  /  모의실험","SEOUL LINE 2  /  SAT 13–14 KST  /  SIMULATION","ソウル2号線  /  土曜13–14時  /  シミュレーション"),

@@ -110,7 +110,8 @@ function nav() {
   );
   txt("tag", t("판단 실험", "Evidence studies", "判断の実験"));
   txt("back", t("← 결제 실험", "← Payment lab", "← 決済実験"));
-  $("home").href = $("back").href =
+  $("home").href = "earth.html?lang=" + lang;
+  $("back").href =
     "moc.html?lang=" + lang + "&scene=" + (mode === "grid" ? "robot" : "data");
   $("again").href = $("back").href;
   txt("again", t("결제 흐름 보기 →", "Payment replay →", "決済の流れ →"));

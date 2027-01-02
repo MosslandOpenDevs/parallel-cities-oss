@@ -75,7 +75,7 @@ function labels() {
     lang +
     "&theme=" +
     (dark ? "dark" : "light");
-  $("home").href = "moc.html?lang=" + lang;
+  $("home").href = "earth.html?lang=" + lang;
   put("venue", t("토요일 일정", "Saturday events", "土曜の予定"));
   put(
     "question",
